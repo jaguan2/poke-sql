@@ -544,7 +544,8 @@ preload through a bounded decoded-asset cache. Rebuild both outdoor regions with
   See [Overworld exploration](docs/OVERWORLD_EXPLORATION.md) for controls,
   architecture and the prototype's limits.
 
-PC Boxes also has a collapsible **Active party** panel. Select an owned Pokémon
+PC Boxes also has a collapsible **Active party** panel with two columns and three
+rows for a full party. Select an owned Pokémon
 and choose **Add to party**, then reorder up to six members or make one the
 leader. This is separate from the Trainer ID showcase. Party membership survives
 box moves and offline reloads. Training, followers and evolution remain planned;
