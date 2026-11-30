@@ -4,7 +4,10 @@
 .pc-party summary > span { margin-left:8px; color:var(--text-dim); font-size:13px; }
 .pc-party-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:0; margin:0; list-style:none; }
 .pc-party-list > li { min-width:0; padding:10px; border:1px solid var(--border); border-radius:10px; }
-.pc-party-member { display:flex; align-items:center; gap:8px; min-height:56px; width:100%; border:0; padding:0; background:none; color:var(--text); font:inherit; text-align:left; cursor:pointer; }
+.pc-party-member { display:flex; align-items:center; gap:8px; min-height:56px; width:100%; border:0; padding:0; background:none; color:var(--text); font:inherit; text-align:left; cursor:grab; touch-action:none; user-select:none; -webkit-touch-callout:none; }
+.pc-party-list > li.is-held { opacity:.4; }
+.pc-party-list > li.is-held .pc-party-member { cursor:grabbing; }
+.pc-party-list > li.is-drop-target { outline:3px solid var(--highlight); outline-offset:-3px; background:color-mix(in srgb,var(--panel-raised) 75%,var(--highlight)); }
 .pc-party-member img { image-rendering:pixelated; }
 .pc-party-member span { min-width:0; overflow-wrap:anywhere; }
 .pc-party-member small { display:block; margin-top:4px; color:var(--text-dim); font-size:11px; }

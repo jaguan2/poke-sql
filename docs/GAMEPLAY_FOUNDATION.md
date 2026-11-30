@@ -198,6 +198,27 @@ nicknames, favorites, capture history, shiny state and Trainer ID highlights
 remain independent. The party currently organizes Pokémon; it does not yet
 award XP, unlock abilities, render a follower or provide a combat mechanic.
 
+### Party drag reordering
+
+The two-column, three-row panel supports mouse, pen and touch pointer gestures.
+Drag the portrait/name area onto another member's card to place it at that
+position; intervening members shift, and the first position remains the leader.
+The source fades, a bundled sprite follows the pointer, and the destination is
+highlighted. A normal click/tap still opens that Pokémon's PC details. Arrow
+buttons provide the keyboard alternative.
+
+`use-party-drag.ts` owns the preview, pointer capture and click suppression.
+Only a valid release dispatches `party-place` with source/target instance IDs.
+The existing collection transaction resolves both IDs against its latest party;
+removed/non-party targets are rejected. Ownership records, box placements and
+profile highlights do not change. No save migration is required.
+
+Dropping outside the panel or onto the same member makes no change. Escape,
+window blur, hidden-page state, pointer cancellation/lost capture, closing the
+panel, party changes, a busy save or unmount cancel the gesture and release its
+resources. Preview movement never saves. Existing physical-box drag behavior
+uses its own hook and remains separate.
+
 ### Proposed individual progression, not implemented
 
 Keep immutable capture history separate from a current individual profile keyed

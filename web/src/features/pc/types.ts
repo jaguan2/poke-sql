@@ -42,6 +42,7 @@ export type CollectionCommand =
   | { type: "party-remove"; id: string }
   | { type: "party-leader"; id: string }
   | { type: "party-reorder"; id: string; direction: "earlier" | "later" }
+  | { type: "party-place"; id: string; targetId: string }
   | { type: "deposit"; receipts: CaptureReceipt[] }
   | { type: "add-box" }
   | { type: "rename-box"; boxId: number; name: string }

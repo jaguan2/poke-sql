@@ -79,6 +79,11 @@ future versions fail without replacement. `partyIds` references up to six owned
 instances in order, with the first as leader; it is separate from `featuredIds`.
 Granular party commands validate the latest transaction state, so stale tabs
 cannot overwrite a whole lineup or exceed the limit. Box moves preserve IDs.
+`use-party-drag.ts` owns transient pointer previews and cancellation. A valid
+drop sends one `party-place` command with source/target instance IDs; the model
+resolves their current positions inside the existing write transaction and
+shifts intervening members. Dragging never writes storage before the drop and
+cannot move a Pokémon between physical boxes. The arrow controls remain available.
 XP, followers, evolution and party-based rewards are not implemented yet.
 
 PC views memoize ID/placement/species-count indexes per collection revision and

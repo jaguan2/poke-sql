@@ -1,21 +1,30 @@
+import { useRef } from "react";
 import { pokemonSprite } from "../../shared/pokemon/sprites";
+import { usePartyDrag } from "./use-party-drag";
 import type { CapturedPokemon, CollectionCommand } from "./types";
 
 export function ActiveParty({ ids, captures, busy, onCommand, onSelect }: {
   ids: readonly string[]; captures: ReadonlyMap<string, CapturedPokemon>; busy: boolean;
   onCommand: (command: CollectionCommand) => Promise<boolean>; onSelect: (capture: CapturedPokemon) => void;
 }) {
-  return <section className="pc-party" aria-label="Active party"><details>
+  const root = useRef<HTMLElement>(null);
+  const dragging = usePartyDrag(root, ids, busy, (id, targetId) => { void onCommand({ type: "party-place", id, targetId }); });
+  const held = dragging.drag ? captures.get(dragging.drag.id) : undefined;
+  return <section className="pc-party" aria-label="Active party" ref={root}><details onToggle={event => { if (!event.currentTarget.open) dragging.cancel(); }}>
     <summary><strong>Active party</strong> <span>{ids.length}/6</span></summary>
-    <p className="pc-note">Select a Pokémon in your PC to add it. The first member is your leader. Your Trainer ID showcase is separate.</p>
+    <p className="pc-note">Select a Pokémon in your PC to add it. Drag a Pokémon onto another party member to reorder, or use the arrow buttons. The first member is your leader. Your Trainer ID showcase is separate.</p>
     {!ids.length && <p className="pc-note">Your party is empty.</p>}
     <ol className="pc-party-list">{ids.map((id, position) => {
       const capture = captures.get(id);
       if (!capture) return null;
       const name = capture.nickname || capture.pokemon.name;
-      return <li key={id} aria-label={`Party member ${position + 1}: ${name}`}>
-        <button className="pc-party-member" onClick={() => onSelect(capture)}>
-          <img src={pokemonSprite(capture.pokemon.id, capture.shiny)} width={56} height={56} alt="" />
+      return <li key={id} data-party-id={id} aria-label={`Party member ${position + 1}: ${name}`}
+        className={`${dragging.drag?.id === id ? "is-held" : ""}${dragging.drag?.targetId === id && dragging.drag.id !== id ? " is-drop-target" : ""}`}>
+        <button className="pc-party-member" disabled={busy}
+          onPointerDown={event => dragging.start(event, id)} onPointerMove={dragging.move} onPointerUp={dragging.end}
+          onPointerCancel={dragging.lost} onLostPointerCapture={dragging.lost}
+          onClick={event => { if (event.detail > 0 && dragging.consumeClick()) return; onSelect(capture); }}>
+          <img src={pokemonSprite(capture.pokemon.id, capture.shiny)} width={56} height={56} alt="" draggable={false} />
           <span>{name}<small>{position === 0 ? "Leader" : `Member ${position + 1}`}{capture.level !== null && ` · Lv. ${capture.level}`}{capture.shiny && " · ✦ Shiny"}</small></span>
         </button>
         <div className="pc-party-actions">
@@ -26,5 +35,9 @@ export function ActiveParty({ ids, captures, busy, onCommand, onSelect }: {
         </div>
       </li>;
     })}</ol>
-  </details></section>;
+  </details>
+    {held && dragging.drag && <div className="pc-drag-ghost" aria-hidden="true" style={{ left: dragging.drag.x, top: dragging.drag.y }}>
+      <img src={pokemonSprite(held.pokemon.id, held.shiny)} alt="" width={72} height={72} /><span>{held.nickname || held.pokemon.name}</span>
+    </div>}
+  </section>;
 }

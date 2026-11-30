@@ -546,8 +546,9 @@ preload through a bounded decoded-asset cache. Rebuild both outdoor regions with
 
 PC Boxes also has a collapsible **Active party** panel with two columns and three
 rows for a full party. Select an owned Pokémon
-and choose **Add to party**, then reorder up to six members or make one the
-leader. This is separate from the Trainer ID showcase. Party membership survives
+and choose **Add to party**. Drag a Pokémon onto another party member to change
+its position, or use the arrow buttons. The first member is the leader. This is
+separate from the Trainer ID showcase. Party membership survives
 box moves and offline reloads. Training, followers and evolution remain planned;
 see [Gameplay foundation](docs/GAMEPLAY_FOUNDATION.md) for the assessment,
 architecture choices, save migration, research and implementation order.

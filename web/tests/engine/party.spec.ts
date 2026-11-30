@@ -47,6 +47,25 @@ test('party commands keep six distinct owned instances, separate from showcases 
   expect(isCollection(collection)).toBe(true);
 });
 
+test('drag placement shifts party order using current instance IDs without moving ownership', () => {
+  let collection = deposit(createCollection(), 'abcdefg'.split('').map(id => receipt(id)));
+  for (const id of 'abcdef') collection = applyCollectionCommand(collection, { type: 'party-add', id });
+  collection = applyCollectionCommand(collection, { type: 'featured', ids: ['g', 'a'] });
+  const before = collection;
+  collection = applyCollectionCommand(collection, { type: 'party-place', id: 'c', targetId: 'a' });
+  expect(collection.partyIds).toEqual(['c', 'a', 'b', 'd', 'e', 'f']);
+  collection = applyCollectionCommand(collection, { type: 'party-place', id: 'a', targetId: 'f' });
+  expect(collection.partyIds).toEqual(['c', 'b', 'd', 'e', 'f', 'a']);
+  expect(before.partyIds).toEqual(['a', 'b', 'c', 'd', 'e', 'f']);
+  expect(collection.captures).toBe(before.captures); expect(collection.featuredIds).toEqual(before.featuredIds);
+  expect(applyCollectionCommand(collection, { type: 'party-place', id: 'a', targetId: 'a' })).toBe(collection);
+  expect(() => applyCollectionCommand(collection, { type: 'party-place', id: 'g', targetId: 'a' })).toThrow('not in your active party');
+  expect(() => applyCollectionCommand(collection, { type: 'party-place', id: 'a', targetId: 'g' })).toThrow('destination in your active party');
+  const changed = applyCollectionCommand(collection, { type: 'party-remove', id: 'b' });
+  expect(() => applyCollectionCommand(changed, { type: 'party-place', id: 'a', targetId: 'b' })).toThrow('destination in your active party');
+  expect(changed.partyIds).toEqual(['c', 'd', 'e', 'f', 'a']);
+});
+
 test('collection filters preserve instances, combine search and keep unknown levels last', () => {
   let collection = deposit(createCollection(), [receipt('a'), { ...receipt('b'), level: 32, shiny: true }, { ...receipt('c', 133), source: 'legacy', level: null }]);
   collection = applyCollectionCommand(collection, { type: 'favorite', id: 'a', favorite: true });

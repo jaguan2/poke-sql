@@ -49,7 +49,7 @@ export function importLegacy(collection: Collection, legacy: LegacyImport): Coll
 
 export function applyCollectionCommand(collection: Collection, command: CollectionCommand): Collection {
   if (command.type === "deposit") return deposit(collection, command.receipts);
-  if (command.type === "party-add" || command.type === "party-remove" || command.type === "party-leader" || command.type === "party-reorder") return applyPartyCommand(collection, command);
+  if (command.type === "party-add" || command.type === "party-remove" || command.type === "party-leader" || command.type === "party-reorder" || command.type === "party-place") return applyPartyCommand(collection, command);
   if (command.type === "add-box") return { ...collection, boxes: [...collection.boxes, makeBox(collection.boxes.length + 1)] };
   if (command.type === "featured") {
     if (command.ids.length > 6 || new Set(command.ids).size !== command.ids.length || command.ids.some(id => !collection.captures.some(capture => capture.id === id)))
