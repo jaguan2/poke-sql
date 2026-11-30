@@ -1,13 +1,18 @@
 # Project memory
 
-Verified 2026-11-28 on `dev` at `2ee0da0`. `git fetch origin` confirmed local
-`dev` and `origin/dev` match. This is a repository-backed context snapshot;
-refresh it after relevant changes rather than treating it as timeless truth.
+Baseline verified 2026-11-28 on `dev` at `2ee0da0`; local and remote matched at
+that point. Later party changes and integration are recorded below. This is a
+repository-backed context snapshot; refresh it after relevant changes rather
+than treating it as timeless truth.
 
 ## Recent commits and their actual state
 
 | Commit | Result |
 | --- | --- |
+| `420e007` | Merges the newer town/keyboard/native-art commits from `origin/dev` while preserving the local party layout and drag work. |
+| `b1d7920` | Pointer drag reorders the active party using source/target instance IDs, with transient preview, destination highlight and cancellation. The existing transaction validates the final placement; no ownership or box movement occurs. |
+| `c86691a` | Active party uses a fixed two-column, three-row layout for six members, including desktop and tablet sizes. |
+| `507071e` | Native UI artwork, improved keyboard controls and redesigned authored Sinnoh towns/routes. This content is committed, not just a pending working-tree update. |
 | `2ee0da0` | Soft interaction treatment: activation pulses, stable shared Run/Stop controls, native details expansion, blurred icon crossfades, staged page content, Bag heading focus and personalization focus restoration. Reduced motion is respected. These changes are committed now. |
 | `d240322` | Active party, domain collection schema version 2, additive migration with backup, party commands, cached collection lookups, filters/search and bounded result rendering. |
 | `23b17ca` | Opt-in continuous Canvas overworld movement, Surf, connected outdoor maps and visible Pokémon that enter the existing SQL catch flow. |
@@ -27,7 +32,9 @@ refresh it after relevant changes rather than treating it as timeless truth.
 - Unova geography/art is retired. Its 156 species, sprites and owned Pokémon
   remain. `retired-unova.ts` archives affected expeditions and returns retired
   visits/bookmarks to supported locations; it does not delete the collection.
-- Sinnoh walking layouts are authored with native Gen III terrain/building crops, not extracted DS field maps. The pending native-asset update replaces its town map with original Platinum art and native location anchors.
+- Sinnoh walking layouts are authored with native Gen III terrain/building crops,
+  not extracted DS field maps. Its town map uses original Platinum art and native
+  location anchors from the committed native-asset update.
 - Smooth movement/Surf uses `features/safari/world/` pure physics/terrain/wild
   modules with a Canvas runtime. Surf is immediately available; it is not
   gated by the active party. Walking alone does not start Smooth encounters:
@@ -47,6 +54,11 @@ refresh it after relevant changes rather than treating it as timeless truth.
 - Ordered `partyIds` contains at most six owned instance IDs; the first is the
   leader. This is separate from `featuredIds`, the six-member Trainer ID showcase.
   Party members retain canonical box placements. Ownership is instance-based.
+- Drag a party portrait/name onto another member to move into that position;
+  intervening members shift. Arrow controls remain available. Preview gestures
+  never save; `party-place` resolves source/target IDs inside the canonical
+  collection transaction. Escape, outside drops, blur, pointer cancellation,
+  panel closure and changed/busy party state cancel safely.
 - New collections start with 64 thirty-slot boxes; more are available and added
   automatically as necessary. Capture reward IDs and unique slot placements
   deduplicate/commit within one write transaction; the capture outbox bridges
@@ -67,6 +79,24 @@ refresh it after relevant changes rather than treating it as timeless truth.
   from ownership, party, profile highlights and exploration progress.
 - App/game state stays local; production assets are bundled/generated offline.
   Keep the SQL worker and Electron sandbox contracts in AGENTS.md intact.
+
+## Party drag integration evidence
+
+The merged build passes TypeScript, architecture, asset checks and offline cache
+generation (1,569 files, including 19 native UI assets). All 33 selected party,
+PC and Sinnoh engine/browser checks pass in `web/test-results/party-drag-final/`.
+They cover mouse/touch drag in both tablet orientations, leader/order changes,
+no writes during preview, cancellation, offline restore, ownership/box/showcase
+preservation and the existing keyboard/touch controls. Three additional native-art
+offline checks passed in `web/test-results/party-drag-integrated/`; their unchanged
+asset coverage was reused after the preview-only fix.
+
+The preview renders through a body portal because the newer panel-entry
+animations otherwise change the containing block for fixed-position children.
+Its viewport position is checked against the drop destination and the final
+preview was visually inspected. Existing overworld review findings below remain
+outside this party-only implementation; no XP/evolution or Windows release is
+claimed by this change.
 
 ## Not implemented by the foundation commits
 
@@ -103,9 +133,9 @@ review. Runtime code was left unchanged; the review and memory are documentation
 - [World-map provenance](WORLD_MAPS.md)
 - [Historical design rationale](../NOTES.md)
 
-## Native-asset changes in the dev working tree
+## Native-asset changes committed in `507071e`
 
-The working tree after this snapshot imports original FireRed/Platinum menu,
+These changes import original FireRed/Platinum menu,
 window, PC wallpaper, Trainer Card, badge and town-map artwork. It restores native
 battle palettes and replaces Sinnoh's ordinary hand-drawn buildings/painted terrain
 with native Gen III crops. See [asset inventory](NATIVE_ASSETS.md) for source pins,
@@ -118,7 +148,7 @@ reproduce the same files. Refreshed screenshots live in docs/screenshots. See
 [implementation review](REVIEWS/2026-11-28-native-assets.md) for evidence and limits.
 
 
-## Walking-map changes in the dev working tree
+## Walking-map changes committed in `507071e`
 
 The subsequent walking-layout pass redesigns six Sinnoh towns with native-size
 buildings and connected narrow paths. Routes 201–204 and Eterna Forest are larger,

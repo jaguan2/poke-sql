@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { createPortal } from "react-dom";
 import { pokemonSprite } from "../../shared/pokemon/sprites";
 import { usePartyDrag } from "./use-party-drag";
 import type { CapturedPokemon, CollectionCommand } from "./types";
@@ -36,8 +37,8 @@ export function ActiveParty({ ids, captures, busy, onCommand, onSelect }: {
       </li>;
     })}</ol>
   </details>
-    {held && dragging.drag && <div className="pc-drag-ghost" aria-hidden="true" style={{ left: dragging.drag.x, top: dragging.drag.y }}>
+    {held && dragging.drag && createPortal(<div className="pc-drag-ghost pc-party-drag-ghost" aria-hidden="true" style={{ left: dragging.drag.x, top: dragging.drag.y }}>
       <img src={pokemonSprite(held.pokemon.id, held.shiny)} alt="" width={72} height={72} /><span>{held.nickname || held.pokemon.name}</span>
-    </div>}
+    </div>, document.body)}
   </section>;
 }

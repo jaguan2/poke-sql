@@ -30,13 +30,17 @@ test('dragging party members shifts order, previews without saving, and persists
   await page.setViewportSize({ width: 1440, height: 1100 }); const party = await openParty(page);
   const before = await collectionSnapshot(page), [first, second, third, fourth, fifth, last] = before.partyIds;
   await startDrag(page, member(party, first), member(party, last));
-  await expect(party.locator('.pc-drag-ghost')).toBeVisible();
+  await expect(page.locator('.pc-party-drag-ghost')).toBeVisible();
+  const floating = (await page.locator('.pc-party-drag-ghost').boundingBox())!, destination = (await member(party, last).boundingBox())!;
+  expect(Math.abs(floating.x + floating.width / 2 - destination.x - destination.width / 2)).toBeLessThan(2);
+  expect(floating.y).toBeLessThan(destination.y + destination.height / 2);
+  expect(floating.y + floating.height).toBeGreaterThan(destination.y + destination.height / 2);
   await expect(party.locator('.is-drop-target')).toHaveAttribute('data-party-id', last);
   expect((await collectionSnapshot(page)).partyIds).toEqual(before.partyIds);
   await party.screenshot({ path: info.outputPath('party-drag-preview.png') });
   await page.mouse.up();
   await expect.poll(async () => (await collectionSnapshot(page)).partyIds).toEqual([second, third, fourth, fifth, last, first]);
-  await expect(party.locator('.pc-drag-ghost')).toHaveCount(0);
+  await expect(page.locator('.pc-party-drag-ghost')).toHaveCount(0);
   // A completed drag must not also select the dragged Pokémon in the PC.
   await expect(page.getByRole('region', { name: 'Selected Pokémon', exact: true }).getByRole('heading', { name: 'Eevee', exact: true })).toBeVisible();
   await member(party, first).dragTo(member(party, second));
@@ -51,14 +55,14 @@ test('Escape, blur, leaving the party and closing its panel cancel a gesture wit
   await page.setViewportSize({ width: 1440, height: 1100 }); const party = await openParty(page);
   const before = await collectionSnapshot(page), [first, second] = before.partyIds;
   for (const reason of ['escape', 'blur', 'outside', 'collapse'] as const) {
-    await startDrag(page, member(party, first), member(party, second)); await expect(party.locator('.pc-drag-ghost')).toBeVisible();
+    await startDrag(page, member(party, first), member(party, second)); await expect(page.locator('.pc-party-drag-ghost')).toBeVisible();
     if (reason === 'escape') await page.keyboard.press('Escape');
     if (reason === 'blur') await page.evaluate(() => window.dispatchEvent(new Event('blur')));
     if (reason === 'outside') {
       const box = (await party.boundingBox())!; await page.mouse.move(box.x - 8, box.y + 20);
     }
     if (reason === 'collapse') { await party.locator('summary').focus(); await page.keyboard.press('Enter'); }
-    await page.mouse.up(); await expect(party.locator('.pc-drag-ghost')).toHaveCount(0);
+    await page.mouse.up(); await expect(page.locator('.pc-party-drag-ghost')).toHaveCount(0);
     expect(await collectionSnapshot(page)).toEqual(before);
     if (reason === 'collapse') await party.locator('summary').click();
   }
@@ -80,9 +84,9 @@ test.describe('touch party dragging', () => {
         await input.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
         for (let step = 1; step <= 8; step++) await input.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ ...end, x: start.x + (end.x - start.x) * step / 8, y: start.y + (end.y - start.y) * step / 8 }] });
       };
-      await move(); await expect(party.locator('.pc-drag-ghost')).toBeVisible();
+      await move(); await expect(page.locator('.pc-party-drag-ghost')).toBeVisible();
       await input.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
-      await expect(party.locator('.pc-drag-ghost')).toHaveCount(0); expect((await collectionSnapshot(page)).partyIds).toEqual(before.partyIds);
+      await expect(page.locator('.pc-party-drag-ghost')).toHaveCount(0); expect((await collectionSnapshot(page)).partyIds).toEqual(before.partyIds);
       await move(); await input.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await expect.poll(async () => (await collectionSnapshot(page)).partyIds).toEqual([third, first, second, ...rest]);
       expect((await collectionSnapshot(page)).captures).toEqual(before.captures);

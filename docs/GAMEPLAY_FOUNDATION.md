@@ -208,6 +208,9 @@ highlighted. A normal click/tap still opens that Pokémon's PC details. Arrow
 buttons provide the keyboard alternative.
 
 `use-party-drag.ts` owns the preview, pointer capture and click suppression.
+The floating preview uses a body-level portal so animated ancestor panels cannot
+offset its viewport coordinates. The visual-position check covers this interaction
+with the newer UI entry animations.
 Only a valid release dispatches `party-place` with source/target instance IDs.
 The existing collection transaction resolves both IDs against its latest party;
 removed/non-party targets are rejected. Ownership records, box placements and
@@ -218,6 +221,12 @@ window blur, hidden-page state, pointer cancellation/lost capture, closing the
 panel, party changes, a busy save or unmount cancel the gesture and release its
 resources. Preview movement never saves. Existing physical-box drag behavior
 uses its own hook and remains separate.
+
+The merged production build and all 33 focused party/PC/Sinnoh checks passed;
+traces and desktop/tablet screenshots are in `web/test-results/party-drag-final/`.
+Three native-art offline checks passed separately in
+`web/test-results/party-drag-integrated/`. The final drag preview was visually
+inspected after correcting its containing-block interaction with entry animations.
 
 ### Proposed individual progression, not implemented
 
