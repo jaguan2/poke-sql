@@ -34,6 +34,8 @@ async function open(page: Page, theme: string, safari?: SafariSession, date = '2
 
 async function shoot(page: Page, name: string, fullPage = false) {
   await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0); });
+  const entry = page.locator('.safari-pokedex-entry');
+  if (await entry.count()) await expect(entry.locator('footer')).toBeVisible();
   await page.locator('.main').evaluate(element => { element.scrollTop = 0; element.scrollLeft = 0; });
   // Reject an unstyled capture even when its text and images have loaded.
   const menu = (await page.getByRole('complementary', { name: 'Workspace menu' }).boundingBox())!;

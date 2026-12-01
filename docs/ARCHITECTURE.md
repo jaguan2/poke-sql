@@ -26,7 +26,8 @@ web/
     main.tsx                React entry point
     app/
       App.tsx               Screen composition and app layout styles
-      use-workspace.ts      Workspace state, commands, persistence, async results
+      use-workspace.ts      Workspace navigation, commands and async results
+      use-trainer-preferences.ts  Validated trainer/settings state and persistence
       workspace-types.ts    Selection, submitted query contexts, saved queries
       navigation.ts         Typed sectioned navigation destinations
       components/           Sidebar, workspace library and schema-aware SQL editor
@@ -335,3 +336,28 @@ own heading focus, the Bag follows the same convention, and App restores
 personalization focus after the destination page mounts. No animation delays
 query execution, cancellation or keyboard input. Reduced-motion preferences
 skip activation pulses, blurs, disclosure transitions and staged entry effects.
+
+
+## Cleanup boundaries — December 1, 2026
+
+Trainer identity, name/model, theme, autocomplete, flee preferences, save errors
+and document theme effects live in app/use-trainer-preferences.ts. The workspace
+controller composes those values/actions with queries and game state rather than
+owning their persistence details. Existing command names and storage keys remain.
+
+Safari zones.ts owns the zone/species catalog and encounter tables. Camera,
+Classic movement/ledge/ice rules and reachable shaking-grass selection live in
+map-navigation.ts. The original feature entry points are re-exported for existing
+callers. Hotspot metadata is indexed once per layout, and one last-position result
+per zone avoids duplicate renderer/model searches. Positions and replacement map
+references invalidate that result; directional ledges are not treated as
+undirected components. Returned coordinates are copied, so callers cannot mutate
+the cached index. No-grass maps skip the reachability search.
+
+shared/pokemon/pokedex-entry.ts owns on-demand access to the bundled descriptions.
+Its chunk remains in the generated complete offline cache; this reduces the main
+JavaScript parse/evaluation payload, not the total first-time offline download.
+The entry UI owns loading/error/cancellation state and retains capture identity,
+types and measurements while descriptions load. A failed chunk never removes a
+capture; reloading retries against the already committed catch. No remote fallback,
+new persistence schema or additional runtime dependency was introduced.

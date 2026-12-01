@@ -1,3 +1,5 @@
+import { useTrainerPreferences } from "./use-trainer-preferences";
+import { dailyProgressForDates } from "../features/mystery/progress";
 import { useSeenPokemon } from "../features/pokedex/use-seen-pokemon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { encounterLevel, legacyEncounterLevel } from "../shared/pokemon/encounter-level";
@@ -12,28 +14,21 @@ import { useUtcDay } from "../features/mystery/use-utc-day";
 import { useEncounters } from "../features/pokedex/use-encounters";
 import { useSafari } from "./use-safari";
 import type { AssignmentId, SafariCaptureContext, SafariQueryMode } from "../features/safari/types";
-import type { SafariFleeLimit } from "../features/safari/types";
-import { isSafariFleeLimit } from "../features/safari/model";
 import { CHALLENGES } from "../features/practice/challenges";
 import { SAMPLE_QUERIES } from "../features/practice/samples";
 import { isStringArray, readLocal, writeLocal } from "../shared/storage/local";
 import { prepareOffline } from "../shared/offline";
-import ballThemes from "../shared/pokemon/ball-themes.json" with { type: "json" };
-import { isTrainerId, isTrainerName, MAX_TRAINER_NAME } from "../shared/trainer/profile";
 import { POKEDEX_SPECIES_COUNT } from "../features/pokedex/encounters";
-import type { TrainerId } from "../shared/trainer/profile";
-import { createTrainerIdentity, isTrainerIdentity, trainerAgeDays } from "../shared/trainer/identity";
+import { trainerAgeDays } from "../shared/trainer/identity";
 import type { PokedexView } from "../features/pokedex/PersonalPokedex";
 import type { SavedQuery, RunState, PracticeSelection, QueryContext } from "./workspace-types";
 import type { NavigationId, WorkspaceView } from "./navigation";
 import type { CatalogFilters, CatalogKind } from "../features/practice/types";
 import { useCollection } from "../features/pc/use-collection";
-import { collectionDiscoveries, dailyRewardId, randomRewardId, readLegacyCollection, restoreRandomRound, restoreSolvedRound } from "./capture-rewards";
+import { collectionDiscoveries, completedDailyDates, dailyRewardId, randomRewardId, readLegacyCollection, restoreRandomRound, restoreSolvedRound } from "./capture-rewards";
 import { zoneById } from "../features/safari/zones";
 
 const INITIAL_QUERY = "SELECT * FROM pokedex LIMIT 15;";
-const isBallTheme = (value: unknown): value is string => typeof value === "string" && ballThemes.some(theme => theme.id === value);
-const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
 const isDrafts = (v: unknown): v is Record<string, string> => !!v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every(x => typeof x === "string");
 const isSaved = (v: unknown): v is SavedQuery[] => Array.isArray(v) && v.every(item => item && typeof item.id === "string" && typeof item.name === "string" && typeof item.sql === "string");
 /** Owns workspace transitions, async query contexts, and persistence. */
@@ -74,14 +69,10 @@ export function useWorkspace() {
   const [notice, setNotice] = useState<string | undefined>();
   const [storageError, setStorageError] = useState(false);
   const [offlineStatus, setOfflineStatus] = useState("");
-  const [ballTheme, setBallTheme] = useState(() => readLocal("ball-theme", "poke-ball", isBallTheme));
-  const [trainer, setTrainer] = useState<TrainerId>(() => readLocal("trainer", "red", isTrainerId));
-  const [trainerName, setTrainerName] = useState(() => readLocal("trainer-name", "", isTrainerName));
-  const [trainerIdentity] = useState(() => readLocal("trainer-id", createTrainerIdentity(), isTrainerIdentity));
-  const [autocomplete, setAutocomplete] = useState(() => readLocal("autocomplete", true, isBoolean));
-  const [safariFleeAfter, setSafariFleeAfter] = useState<SafariFleeLimit>(() => readLocal("safari-flee-after", null, isSafariFleeLimit));
-  const [profileSaveError, setProfileSaveError] = useState(false);
+  const preferences = useTrainerPreferences();
+  const { ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, profileSaveError } = preferences;
   const pc = useCollection(readLegacyCollection);
+  const dailyProgress = useMemo(() => pc.collection ? dailyProgressForDates(completedDailyDates(pc.collection), today) : null, [pc.collection, today]);
   const activeChallenge = selection?.kind === "challenge" ? selection.id : null;
   const isMystery = selection?.kind === "mystery";
   const challenge = CHALLENGES.find(c => c.id === activeChallenge);
@@ -114,7 +105,6 @@ export function useWorkspace() {
   useEffect(() => { persist("completed", completed); }, [completed, persist]);
   useEffect(() => { persist("mystery-round", randomMysteryRound); }, [randomMysteryRound, persist]);
   useEffect(() => { persist("daily-mystery-round", dailyMysteryRound); }, [dailyMysteryRound, persist]);
-  useEffect(() => { if (!writeLocal("trainer-id", trainerIdentity)) setProfileSaveError(true); }, [trainerIdentity]);
 
   useEffect(() => {
     let disposed = false;
@@ -127,10 +117,6 @@ export function useWorkspace() {
     return () => { disposed = true; };
   }, []);
   useEffect(() => prepareOffline(setOfflineStatus), []);
-  useEffect(() => {
-    document.documentElement.dataset.ballTheme = ballTheme;
-    return () => { delete document.documentElement.dataset.ballTheme; };
-  }, [ballTheme]);
 
   const runSafariCheck = useCallback(async (sql: string, pokemonId: number, assignmentId: AssignmentId, context: SafariCaptureContext, mode: SafariQueryMode) => {
     if (!ready || busyRef.current) throw new Error("Wait for the current query before checking a catch.");
@@ -335,27 +321,6 @@ export function useWorkspace() {
     const next = saved.filter(item => item.id !== id); setSaved(next); persist("saved", next);
   };
   const clearHistory = () => { setHistory([]); persist("history", []); };
-  const changeTheme = (theme: string) => {
-    setBallTheme(theme);
-    if (!writeLocal("ball-theme", theme)) setProfileSaveError(true);
-  };
-  const changeAutocomplete = (enabled: boolean) => {
-    setAutocomplete(enabled);
-    if (!writeLocal("autocomplete", enabled)) setProfileSaveError(true);
-  };
-  const changeTrainer = (id: TrainerId) => {
-    setTrainer(id);
-    if (!writeLocal("trainer", id)) setProfileSaveError(true);
-  };
-  const changeTrainerName = (name: string) => {
-    const value = name.slice(0, MAX_TRAINER_NAME);
-    setTrainerName(value);
-    if (!writeLocal("trainer-name", value)) setProfileSaveError(true);
-  };
-  const changeSafariFleeAfter = (limit: SafariFleeLimit) => {
-    setSafariFleeAfter(limit);
-    if (!writeLocal("safari-flee-after", limit)) setProfileSaveError(true);
-  };
   const openPersonalization = (next: "profiles" | "settings") => {
     if (busyRef.current) return;
     if (view !== "profiles" && view !== "settings") personalizationReturn.current = view;
@@ -380,11 +345,11 @@ export function useWorkspace() {
       challenges: completedCount, challengeTotal: CHALLENGES.length,
       types: new Set(encounters.flatMap(entry => [entry.pokemon.type1, entry.pokemon.type2].filter((type): type is string => type !== null))).size,
       typeTotal: achievementCatalog?.types.length ?? 18 },
-    profileSaveError, mysteryRound, mysteryMode, dailyMysteryRound, today, completed, history,
+    profileSaveError, mysteryRound, mysteryMode, dailyMysteryRound, today, dailyProgress, completed, history,
     saved, runState,
     actions: {
       run, stop: cancelQuery, reset: handleReset, newMystery: handleNewMystery,
-      editQuery: onEditorChange, changeTheme, changeTrainer, changeTrainerName, changeAutocomplete, changeSafariFleeAfter, setPokedexView,
+      editQuery: onEditorChange, ...preferences.actions, setPokedexView,
       openProfiles: () => openPersonalization("profiles"), openSettings: () => openPersonalization("settings"),
       navigate, setCatalogFilters: (kind: CatalogKind, filters: CatalogFilters) => setCatalogFilters(previous => ({ ...previous, [kind]: filters })),
       closePersonalization: () => { if (!busyRef.current) setView(personalizationReturn.current); },

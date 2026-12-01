@@ -292,6 +292,12 @@ See [releasing and testing updates](docs/RELEASING.md).
   **New Pokémon** starts another random round. Both modes work offline, using
   the device's UTC clock for the daily schedule. Only the latest opened daily
   round is retained; past-day puzzle archives are not included.
+  **Daily progress** shows your current streak, best streak and total daily wins.
+  Earn streak milestones at 3, 7, 14 and 30 consecutive UTC puzzle dates. Each
+  date counts once; random practice does not count. Missing a day resets only
+  the current streak. Finishing an older saved round credits its original date.
+  Progress comes from saved daily rewards and known legacy completion dates;
+  older journal entries without puzzle dates cannot reconstruct a full history.
 - **Game music:** seven FireRed/LeafGreen themes cover all 15 Kanto locations
   and nine Ruby/Sapphire/Emerald themes cover the first 14 Hoenn locations.
   Ten Gold/Silver/Crystal themes cover Johto's 17 included maps. **Follow

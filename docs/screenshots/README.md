@@ -170,3 +170,16 @@ checks also cross an exit in each region and restore the destination offline.
 | [Kanto Route 1](kanto-route-exits.png) | 1600 × 1100 |
 | [Hoenn Route 103](hoenn-route-exits.png) | 1600 × 1100 |
 | [Johto Route 29](johto-route-exits.png) | 1600 × 1100 |
+
+
+### Daily streaks — December 1, 2026
+
+Production-build detail captures from isolated demonstration saves. The desktop
+view earns the three-day milestone with a correct SQL answer; the portrait tablet
+view shows a saved overnight puzzle followed by today's completion. These are
+cropped progress panels, not physical-device photographs.
+
+| Daily progress | Source viewport |
+| --- | --- |
+| [Desktop streak milestone](daily-progress.png) | 1600 × 1100 |
+| [Portrait tablet progress](daily-progress-tablet.png) | 820 × 1180 |

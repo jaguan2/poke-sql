@@ -1,9 +1,9 @@
 # Project memory
 
-Updated November 30, 2026 on `dev`, baseline `63ee221`. The regional exploration
-work stashed by GitHub Desktop before the pull has been restored as uncommitted
-changes alongside the newer party layout/drag commits. The original stash is
-retained as a backup. This is repository-backed context; refresh it after changes.
+Updated December 1, 2026 on `dev`, baseline `a2a4fa6`, with daily progress and the engineering cleanup
+currently uncommitted. The November stash restoration and party work are
+now committed in the baseline. Historical verification and artifact dates below
+remain scoped to their recorded builds; refresh this context after changes.
 
 ## Recent commits and their actual state
 
@@ -188,7 +188,8 @@ version 0.2.7 and was not published as an automatic update. See RELEASING.md.
 Restored all 17 paths from GitHub Desktop stash 90e6885 onto 63ee221. Only this
 memory document required reconciliation; the newer party/drag notes and all
 regional and installer notes were preserved. Runtime files applied without a
-conflict. The stash remains available; no commit, stash drop or publication was
+conflict. The stash was retained at restoration, then dropped on December 1
+after confirming that its work was committed in a2a4fa6. No publication was
 performed. The November 28 installer still predates the newer party commits;
 restoring source does not update that binary.
 
@@ -198,3 +199,50 @@ selected engine/browser checks, including newer party dragging alongside the
 restored exploration, catches and offline travel. See
 [restoration review](REVIEWS/2026-11-30-stash-restoration.md) and retained evidence
 under web/test-results/stash-restore-2026-11-30. No installer was rebuilt.
+
+
+## Daily progress — December 1 working tree
+
+Daily challenge progress shows current streak, best streak and unique daily wins,
+with earned milestones at 3, 7, 14 and 30 consecutive UTC puzzle dates. An unfinished
+today preserves yesterday's streak; missing an entire day resets only current.
+Best/total/milestones remain. A late saved-round win credits the original puzzle
+date. Random/Safari/practice queries give no daily credit.
+
+There is no new progress save or migration: app/capture-rewards.ts extracts dated
+committed daily reward IDs and known legacy completion IDs; mystery/progress.ts
+derives stats. Duplicate dates (including versions/tabs) count once. Existing
+recorded daily wins backfill automatically; aggregated old journal entries without
+exact puzzle dates cannot be reconstructed. Pending captures count after the
+existing PC retry/commit path succeeds. SQL reset does not modify ownership.
+
+Production build and focused engine/browser checks cover UTC boundaries, leap/year
+rollovers, old-round credit, random exclusion, cross-tab/reload/offline behavior,
+missed days and all milestone levels. Existing PC persistence checks pass. See
+[review](REVIEWS/2026-12-01-daily-progress.md) and the new gallery detail captures.
+No installer rebuild or publication was performed for this feature.
+
+
+## Engineering cleanup — December 1 working tree
+
+use-trainer-preferences.ts now owns preference validation/state/save errors/theme
+effects; use-workspace.ts retains cross-feature orchestration. Safari navigation
+mechanics and hotspot search moved to map-navigation.ts, while zones.ts retains
+catalog/encounter ownership and compatible public exports. One cached last-position
+search per zone/layout avoids duplicate walking/render searches; empty-grass maps
+skip it. Ledge/ice directionality, replaced layouts and mutable result coordinates
+have explicit coverage.
+
+Pokédex descriptions now load through shared/pokemon/pokedex-entry.ts on first
+catch-entry use. Main JS is 1,080,516 bytes versus 1,295,913 before deferral (16.6%
+smaller). The 217,484-byte description chunk remains in the offline cache. This
+changes initial JS parsing/evaluation, not total offline asset size. The entry
+shows saved capture details during loading or failure; reload can recover the
+text without re-executing SQL or awarding another capture.
+
+Retained benchmark evidence shows identical selections and roughly 2.6–3.1× faster
+hotspot calls across sampled routes/caves/ice; this is a local paired-call
+microbenchmark, not a physical-device FPS claim. Full engine and focused browser
+checks plus two production-frontend Electron catch/restart checks pass. See
+[cleanup review](REVIEWS/2026-12-01-cleanup.md). The pre-existing uncommitted daily
+progress feature remains intact. No installer rebuild or publication was done.

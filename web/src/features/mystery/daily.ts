@@ -27,12 +27,16 @@ export function utcDateKey(now = new Date()): string {
   return now.toISOString().slice(0, 10);
 }
 
-export function dailyPokemonForDate(date: string): number {
+export function utcDayNumber(date: string): number {
   const timestamp = Date.parse(`${date}T00:00:00.000Z`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(timestamp) || utcDateKey(new Date(timestamp)) !== date) {
     throw new Error("Use a valid UTC calendar date (YYYY-MM-DD).");
   }
-  const day = Math.floor((timestamp - EPOCH) / DAY_MS);
+  return timestamp / DAY_MS;
+}
+
+export function dailyPokemonForDate(date: string): number {
+  const day = utcDayNumber(date) - EPOCH / DAY_MS;
   const index = ((day % schedule.length) + schedule.length) % schedule.length;
   return schedule[index];
 }

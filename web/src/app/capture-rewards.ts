@@ -48,3 +48,13 @@ export function restoreSolvedRound<T extends MysteryRound>(round: T, capture: Ca
     type1: "correct", type2: "correct", generation: "correct", height: "correct", weight: "correct" });
   return { ...round, ...solved, guessCount: capture.attempts };
 }
+
+
+/** Only committed daily rewards and known completed legacy rounds grant credit. */
+export function completedDailyDates(collection: Collection): string[] {
+  const ids = [...collection.legacyRewardIds, ...collection.captures.filter(capture => capture.source === "daily").map(capture => capture.id)];
+  return ids.flatMap(id => {
+    const date = /^daily:[1-9]\d*:(\d{4}-\d{2}-\d{2})$/.exec(id)?.[1];
+    return date ? [date] : [];
+  });
+}
