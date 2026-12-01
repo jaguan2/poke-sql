@@ -66,3 +66,20 @@ export function canInteract(player: Player, entity: WildPokemon, map: TerrainMap
   }
   return true;
 }
+
+
+/** Retire off-screen wildlife, preserving the identities of Pokémon being approached. */
+export function updateWild(previous: readonly WildPokemon[], candidates: readonly WildPokemon[], player: Player): WildPokemon[] {
+  const aquatic = player.mode === "surfing";
+  const retained = previous.filter(entity => entity.aquatic === aquatic
+    && Math.abs(entity.position.x - player.position.x) <= 16
+    && Math.abs(entity.position.y - player.position.y) <= 12);
+  const nearby = (entity: WildPokemon) => Math.hypot(entity.position.x - player.position.x, entity.position.y - player.position.y) < 8;
+  let count = retained.filter(nearby).length;
+  for (const entity of candidates) {
+    if (count >= 3) break;
+    if (retained.some(old => old.id === entity.id || Math.hypot(old.position.x - entity.position.x, old.position.y - entity.position.y) <= 2)) continue;
+    retained.push(entity); count++;
+  }
+  return retained;
+}

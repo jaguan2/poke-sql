@@ -1,14 +1,15 @@
 # Project memory
 
-Baseline verified 2026-11-28 on `dev` at `2ee0da0`; local and remote matched at
-that point. Later party changes and integration are recorded below. This is a
-repository-backed context snapshot; refresh it after relevant changes rather
-than treating it as timeless truth.
+Updated November 30, 2026 on `dev`, baseline `63ee221`. The regional exploration
+work stashed by GitHub Desktop before the pull has been restored as uncommitted
+changes alongside the newer party layout/drag commits. The original stash is
+retained as a backup. This is repository-backed context; refresh it after changes.
 
 ## Recent commits and their actual state
 
 | Commit | Result |
 | --- | --- |
+| `63ee221` | Party drag previews are portaled outside animated panels so pointer alignment remains correct. |
 | `420e007` | Merges the newer town/keyboard/native-art commits from `origin/dev` while preserving the local party layout and drag work. |
 | `b1d7920` | Pointer drag reorders the active party using source/target instance IDs, with transient preview, destination highlight and cancellation. The existing transaction validates the final placement; no ownership or box movement occurs. |
 | `c86691a` | Active party uses a fixed two-column, three-row layout for six members, including desktop and tablet sizes. |
@@ -106,20 +107,22 @@ breeding remain design proposals. Recorded encounter level is capture history,
 not an earned progression level. `GAMEPLAY_FOUNDATION.md` describes staged future
 work as well as the shipped foundation; distinguish them before implementing.
 
-## Latest review and follow-up order
+## Historical review and follow-up status
 
-See [2026-11-28 review](REVIEWS/2026-11-28-dev.md). Reproduced issues:
+The [2026-11-28 review](REVIEWS/2026-11-28-dev.md) reproduced the following
+issues. Their fixes are now present in the restored regional-exploration working
+tree; the original observations below describe the earlier baseline:
 
 1. Smooth world hotkeys intercept Space on focused buttons.
 2. A world encounter can start while Region map is open.
 3. Crossing a six-tile spawn-cell boundary replaces all nearby entities in view.
 
-Address input gating and in-session entity continuity first. Then measure real
+With input gating and in-session entity continuity restored, measure real
 collection write latency before adding atomic progression/item/evolution work.
 Keep the existing pure physics/renderer/transaction boundaries and ship small
 SQL-learning increments rather than treating all roadmap systems as implemented.
 
-Current review evidence: production build and 39 focused engine/browser tests
+Original review evidence: production build and 39 focused engine/browser tests
 passed. Three separate production-browser probes reproduced the issues above;
 they are observations of defects, not passing acceptance tests for those behaviors.
 No Windows installer/release or physical iPad verification was performed in this
@@ -157,3 +160,41 @@ Classic maps, not extracted DS geography. Revisions advance so existing saves
 return to a safe trailhead without losing progress. Kanto/Hoenn/Johto geometry,
 encounter pools, music, SQL and collection ownership are unchanged. See the
 walking-layout section of WORLD_MAPS.md and refreshed Sinnoh gallery photos.
+
+
+## Other-region exploration follow-up in the dev working tree
+
+Originally developed on 507071e; restored onto 63ee221 on November 30.
+The preceding artwork and Sinnoh pass is committed.
+Native Kanto/Hoenn/Johto geography is retained. Classic maps have numbered exit
+markers, named destination directories, and nearby crossing labels. Smooth
+Kanto/Hoenn fixes focused-control shortcuts, a shared menu/action pause gate,
+and nearby Pokémon identity across spawn cells. Map/mode changes still replace
+local populations. The three issues in REVIEWS/2026-11-28-dev.md have scoped fixes
+and regression coverage in this working tree. Johto remains Classic.
+
+
+## Local installer rebuilt — November 28, 2026
+
+The root PokeSQL.exe and matching 0.2.7 payload were refreshed from dev plus the
+regional exploration working tree. Build/release checks, 8 updater unit tests
+and 11 packaged desktop checks pass; root copies match release hashes. Installer
+and payload must stay together for manual local installation. This rebuild keeps
+version 0.2.7 and was not published as an automatic update. See RELEASING.md.
+
+
+## Stash restoration — November 30, 2026
+
+Restored all 17 paths from GitHub Desktop stash 90e6885 onto 63ee221. Only this
+memory document required reconciliation; the newer party/drag notes and all
+regional and installer notes were preserved. Runtime files applied without a
+conflict. The stash remains available; no commit, stash drop or publication was
+performed. The November 28 installer still predates the newer party commits;
+restoring source does not update that binary.
+
+
+The combined restored/pulled source passes the production build and all 58
+selected engine/browser checks, including newer party dragging alongside the
+restored exploration, catches and offline travel. See
+[restoration review](REVIEWS/2026-11-30-stash-restoration.md) and retained evidence
+under web/test-results/stash-restore-2026-11-30. No installer was rebuilt.

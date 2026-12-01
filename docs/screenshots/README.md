@@ -157,3 +157,16 @@ Shiny Charm effects are visible in the Bag photos.
 Sinnoh walking photos include the November 28 town/path redesign and expanded
 routes/forest. Other gallery captures retain the same native-art production build
 from the preceding artwork pass; their maps did not change in this layout pass.
+
+
+### Regional exit references — November 28
+
+The native walking layouts are unchanged. These detail captures show the new
+numbered exit markers and destination directory; desktop and portrait-tablet
+checks also cross an exit in each region and restore the destination offline.
+
+| Route overview | Source viewport |
+| --- | --- |
+| [Kanto Route 1](kanto-route-exits.png) | 1600 × 1100 |
+| [Hoenn Route 103](hoenn-route-exits.png) | 1600 × 1100 |
+| [Johto Route 29](johto-route-exits.png) | 1600 × 1100 |

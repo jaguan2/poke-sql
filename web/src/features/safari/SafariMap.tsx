@@ -1,3 +1,4 @@
+import { routeExits } from "./route-exits";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { SafariSession } from "./types";
@@ -45,7 +46,7 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
   const tree = zone.honeyTree;
   const canCheckTree = tree && active && slideMs === 0 && isBesideHoneyTree(tree, session.position);
   const terrain = terrainFor(zone.id);
-  const exits = regionPortals(zone.id).filter((portal, index, all) => all.findIndex(other => other.to === portal.to && Math.abs(other.x - portal.x) <= 2 && Math.abs(other.y - portal.y) <= 2) === index);
+  const exits = useMemo(() => routeExits(zone), [zone]);
   const position = (x: number, y: number): CSSProperties => ({ left: `${(x + 0.5) / width * 100}%`, top: `${(y + 0.5) / height * 100}%` });
   return <>
     <div className={`safari-map safari-terrain-${zone.encounterTerrain}${isRegionLocation(zone.id) ? " is-region" : ""}${rustling ? " is-rustling" : ""}${slideMs ? " is-sliding" : ""}`} ref={map} role="group" aria-label={`${zone.name} exploration map`} aria-describedby="safari-controls-help" tabIndex={active ? 0 : -1}
@@ -55,7 +56,8 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
         <WorldTerrain key={zone.id} zoneId={zone.id} width={width} height={height} />
         <span className="safari-trailhead" style={position(zone.start.x, zone.start.y)} aria-hidden="true">⚑</span>
         {patch && <span className="safari-rustle" style={position(patch.x, patch.y)} data-x={patch.x} data-y={patch.y} aria-hidden="true"><span>✦</span><i className="safari-hotspot-grass" /></span>}
-        {exits.map(exit => <span key={`${exit.x}-${exit.y}`} className="safari-exit" style={position(Math.max(0, Math.min(exit.x, width - 1)), Math.max(0, Math.min(exit.y, height - 1)))} aria-hidden="true">{exit.y < 0 ? "↑" : exit.y >= height ? "↓" : exit.x < 0 ? "←" : exit.x >= width ? "→" : "↕"}<span>{zoneById(exit.to).name}</span></span>)}
+        {exits.map((exit, index) => <span key={`${exit.x}-${exit.y}`} className="safari-exit" style={position(exit.x, exit.y)}
+          data-side={exit.side} data-near={Math.abs(exit.x - session.position.x) <= 4 && Math.abs(exit.y - session.position.y) <= 4} aria-hidden="true">{exit.symbol}<span>{index + 1}. {zoneById(exit.to).name}</span></span>)}
         <RouteTrainers zoneId={zone.id} position={position} />
         <div className="safari-player" style={{ ...position(session.position.x, session.position.y), zIndex: session.position.y + 2 }} data-x={session.position.x} data-y={session.position.y} data-facing={session.direction}>
           <TrainerSprite trainer={trainer} pose="walking" frame={frame} flipped={session.direction === "right"} className="safari-trainer" />
@@ -82,15 +84,18 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
     </div>
     {tree && <p id="safari-honey-help" className="safari-honey-help">Walk beside the golden tree and select Check Honey Tree to meet a wild Pokémon.</p>}
     <details className="safari-route-overview"><summary>Route map <span>{isRegionLocation(zone.id) ? "Your position and exits" : "Find the trailhead and shaking patch"}</span></summary>
-      <div className="safari-route-miniature" style={{ width: Math.min(640, width * 12, 300 * width / height), aspectRatio: `${width}/${height}` }} role="img" aria-label={`${zone.routeName} overview: your position, trailhead, and shaking patch`}>
+      <div className="safari-route-miniature" style={{ width: Math.min(640, width * 12, 300 * width / height), aspectRatio: `${width}/${height}` }} role="img" aria-label={`${zone.routeName} overview: your position, trailhead, shaking patch, and numbered exits`}>
         <img src={terrain} alt="" width={width * 16} height={height * 16} draggable={false} />
         <span className="safari-mini-start" style={position(zone.start.x, zone.start.y)} aria-hidden="true">⚑</span>
         {ranger && <span className="safari-mini-ranger" style={position(ranger.x, ranger.y)} aria-hidden="true">!</span>}
         {tree && <span className="safari-mini-honey" style={position(tree.x + .5, tree.y + .5)} title="Honey Tree">◆</span>}
         {patch && <span className="safari-mini-patch" style={position(patch.x, patch.y)} aria-hidden="true">✦</span>}
-        {exits.map(exit => <span key={`${exit.x}-${exit.y}`} className="safari-mini-start" style={position(Math.max(0, Math.min(exit.x, width - 1)), Math.max(0, Math.min(exit.y, height - 1)))} title={zoneById(exit.to).name}>↕</span>)}
+        {exits.map((exit, index) => <span key={`${exit.x}-${exit.y}`} className="safari-mini-exit" data-side={exit.side} style={position(exit.x, exit.y)} title={zoneById(exit.to).name}>{index + 1}</span>)}
         <span className="safari-mini-player" style={position(session.position.x, session.position.y)} aria-hidden="true">●</span>
-      </div><p>● You · ⚑ Start{ranger ? " · ! Ranger" : ""}{tree ? " · ◆ Honey Tree" : ""}{patch ? " · ✦ Shaking patch" : ""}{exits.length ? " · ↕ Exit" : ""}</p><p className="safari-position" role="status">Trail position {session.position.x + 1}, {session.position.y + 1} · {session.steps} steps</p>
+      </div><p>● You · ⚑ Start{ranger ? " · ! Ranger" : ""}{tree ? " · ◆ Honey Tree" : ""}{patch ? " · ✦ Shaking patch" : ""}{exits.length ? " · Numbers: exits" : ""}</p><p className="safari-position" role="status">Trail position {session.position.x + 1}, {session.position.y + 1} · {session.steps} steps</p>
+      {exits.length > 0 && <ol className="safari-exit-directory" aria-label="Route exits">{exits.map(exit => <li key={`${exit.x}-${exit.y}`}>
+        <span aria-hidden="true">{exit.symbol}</span> {zoneById(exit.to).name} <small>{exit.side === "entrance" ? "Entrance / stairs" : `${exit.side[0].toUpperCase()}${exit.side.slice(1)} edge`}</small>
+      </li>)}</ol>}
     </details>
   </>;
 }

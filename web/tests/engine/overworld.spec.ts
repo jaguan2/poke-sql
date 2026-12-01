@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import initSqlJs from 'sql.js';
 import { advancePlayer, canStand, createPlayer, traverse, type Player } from '../../src/features/safari/world/physics';
 import { parseTerrain, type TerrainMap } from '../../src/features/safari/world/terrain';
-import { spawnWild, canInteract, wanderWild } from '../../src/features/safari/world/wild';
+import { spawnWild, updateWild, canInteract, wanderWild } from '../../src/features/safari/world/wild';
 import { createSafariSession, saveExploration, interactWithWild, recordSafariReply, restoreSafariSession, changeSafariZone } from '../../src/features/safari/model';
 import { checkSafariQuery } from '../../src/features/safari/assignments';
 import { zoneById } from '../../src/features/safari/zones';
@@ -121,4 +121,21 @@ test('visible encounters reuse canonical SQL grading, allow unlimited retries an
     expect(caught.catches).toBe(1); expect(restoreSafariSession(JSON.parse(JSON.stringify(caught)))).toEqual(caught);
     expect(recordSafariReply(caught, caught.encounter!.id, reply, '2026-11-27T12:00:00.000Z')).toBe(caught);
   } finally { db.close(); }
+});
+
+
+test('crossing a spawn boundary keeps nearby Pokémon and retires only distant or incompatible wildlife', () => {
+  const player = createPlayer(open, { x: 18.1, y: 8 });
+  const approaching = { id: 'approaching', pokemonId: 16, name: 'Pidgey', position: { x: 19, y: 8 },
+    home: { x: 19, y: 8 }, aquatic: false, elevation: 3, state: 'wander' as const };
+  const refreshed = updateWild([approaching,
+    { ...approaching, id: 'off-screen', position: { x: 0, y: 8 } },
+    { ...approaching, id: 'water-only', aquatic: true }], [
+    { ...approaching, id: 'replacement', pokemonId: 19, name: 'Rattata' },
+    { ...approaching, id: 'new-nearby', position: { x: 22, y: 8 } },
+  ], player);
+  expect(refreshed.map(entity => [entity.id, entity.pokemonId, entity.position, entity.state])).toEqual([
+    ['approaching', 16, { x: 19, y: 8 }, 'wander'],
+    ['new-nearby', 16, { x: 22, y: 8 }, 'wander'],
+  ]);
 });

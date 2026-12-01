@@ -17,6 +17,17 @@ async function open(page: Page) {
   await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-x', /\d/);
 }
 
+async function approachWild(page: Page) {
+  const entities = page.getByRole('list', { name: 'Wild Pokémon debug', exact: true }).locator('li');
+  await expect(entities).toHaveCount(3);
+  for (let i = 0; i < 10 && !await page.getByRole('button', { name: /^Interact with/ }).count(); i++) {
+    const current = await position(page), target = await entities.first().evaluate(node => ({ x: Number((node as HTMLElement).dataset.x), y: Number((node as HTMLElement).dataset.y) }));
+    const key = Math.abs(target.x - current.x) > Math.abs(target.y - current.y) ? target.x > current.x ? 'd' : 'a' : target.y > current.y ? 's' : 'w';
+    await page.locator('.smooth-overworld').focus(); await page.keyboard.down(key); await page.waitForTimeout(160); await page.keyboard.up(key); await page.waitForTimeout(160);
+  }
+  await expect(page.getByRole('button', { name: /^Interact with/ }).first()).toBeVisible();
+}
+
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 1180 }, { width: 1180, height: 820 }]) {
   test(`smooth walking, running, pause and save recovery work at ${viewport.width}×${viewport.height}`, async ({ page }, info) => {
     await page.setViewportSize(viewport); await seed(page, 'pallet-town', 6, 8); await open(page);
@@ -90,14 +101,7 @@ test('Surf mounts at a real shoreline, saves on water and restores offline', asy
 test('choosing a visible Pokémon reuses SQL catching and retains its PC reward offline', async ({ page, context }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' }); await seed(page, 'route-1', 15, 8); await open(page);
   await page.locator('.overworld-debug > summary').click();
-  const entities = page.getByRole('list', { name: 'Wild Pokémon debug', exact: true }).locator('li');
-  await expect(entities).toHaveCount(3);
-  for (let i = 0; i < 8 && !await page.getByRole('button', { name: /^Interact with/ }).count(); i++) {
-    const current = await position(page), target = await entities.first().evaluate(node => ({ x: Number((node as HTMLElement).dataset.x), y: Number((node as HTMLElement).dataset.y) }));
-    const key = Math.abs(target.x - current.x) > Math.abs(target.y - current.y) ? target.x > current.x ? 'd' : 'a' : target.y > current.y ? 's' : 'w';
-    await page.locator('.smooth-overworld').focus(); await page.keyboard.down(key); await page.waitForTimeout(160); await page.keyboard.up(key); await page.waitForTimeout(160);
-  }
-  await expect(page.getByRole('button', { name: /^Interact with/ }).first()).toBeVisible();
+  await approachWild(page);
   await page.locator('.overworld-viewport').screenshot({ path: info.outputPath('visible-pokemon.png') });
   await page.getByRole('button', { name: /^Interact with/ }).first().click(); await openSafariQuery(page);
   const parked = await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!).exploration);
@@ -117,4 +121,51 @@ test('choosing a visible Pokémon reuses SQL catching and retains its PC reward 
   await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-ready', 'true');
   expect((await collectionSnapshot(page)).captures).toHaveLength(1);
+});
+
+
+test('Space and Enter activate focused world controls without being stolen by interaction shortcuts', async ({ page }) => {
+  await seed(page, 'pallet-town', 6, 8); await open(page);
+  for (const key of ['Space', 'Enter']) {
+    await page.getByRole('button', { name: 'Pause', exact: true }).focus();
+    await page.keyboard.press(key);
+    const resume = page.getByRole('button', { name: 'Resume exploration', exact: true });
+    await expect(resume).toBeVisible(); await resume.focus(); await page.keyboard.press(key);
+    await expect(resume).toHaveCount(0);
+  }
+  await page.getByRole('button', { name: 'Pause', exact: true }).focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByRole('button', { name: 'Resume exploration', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Resume exploration', exact: true })).toHaveCount(0);
+});
+
+test('nearby wildlife keeps its identity across a six-tile spawn boundary', async ({ page }) => {
+  await seed(page, 'route-1', 17.7, 8); await open(page);
+  await page.locator('.overworld-debug > summary').click();
+  const entities = page.getByRole('list', { name: 'Wild Pokémon debug', exact: true }).locator('li');
+  await expect(entities).toHaveCount(3);
+  const before = await entities.evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.id!));
+  await page.locator('.smooth-overworld').focus(); await page.keyboard.down('d');
+  await expect.poll(async () => (await position(page)).x).toBeGreaterThan(18.2);
+  await page.keyboard.up('d');
+  await expect.poll(() => entities.evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.id!))).toEqual(expect.arrayContaining(before));
+});
+
+test('an open region map blocks encounters, traversal and pointer walking', async ({ page }) => {
+  await seed(page, 'route-1', 15, 8); await open(page);
+  await page.locator('.overworld-debug > summary').click();
+  await approachWild(page);
+  await page.locator('.smooth-overworld').focus(); await page.keyboard.press('m');
+  await expect(page.locator('.region-map')).toHaveAttribute('open', '');
+  const parked = await position(page);
+  await page.keyboard.press('e'); await page.keyboard.press('f');
+  await page.getByRole('button', { name: 'Walk right', exact: true }).hover();
+  await page.mouse.down(); await page.waitForTimeout(200); await page.mouse.up();
+  expect(await position(page)).toEqual(parked);
+  await expect(page.locator('.safari-encounter')).toHaveCount(0);
+  await page.locator('.smooth-overworld').focus(); await page.keyboard.press('m');
+  await expect(page.locator('.region-map')).not.toHaveAttribute('open', '');
+  await page.keyboard.press('e');
+  await expect(page.locator('.safari-encounter')).toBeVisible();
 });

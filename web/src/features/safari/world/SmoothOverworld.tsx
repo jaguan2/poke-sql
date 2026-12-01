@@ -4,7 +4,7 @@ import { isZoneId, zoneById } from "../zones";
 import type { TrainerId } from "../../../shared/trainer/profile";
 import { worldAssets, hasWorldMap, type WorldAsset } from "./assets";
 import { advancePlayer, canStand, createPlayer, traverse, type Player } from "./physics";
-import { canInteract, spawnWild, wanderWild, type WildPokemon } from "./wild";
+import { canInteract, spawnWild, updateWild, wanderWild, type WildPokemon } from "./wild";
 import { renderOverworld, createImages, type PlacedMap } from "./render";
 import type { TerrainMap } from "./terrain";
 import "./overworld.css";
@@ -17,7 +17,8 @@ interface Props {
   onPokedex: () => void;
 }
 const keys: Record<string, [number, number]> = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
-const typing = (target: EventTarget | null) => target instanceof Element && !!target.closest("input,textarea,select,[contenteditable=true],[role=textbox]");
+const nativeControl = (target: EventTarget | null) => target instanceof Element && !!target.closest("button,a[href],summary,input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=button],[role=combobox],[role=slider],audio,video");
+const openMenus = "dialog:modal,.region-map[open],.safari-area-picker[open],.safari-events[open]";
 
 export function SmoothOverworld(props: Props) {
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), current = useRef(props);
@@ -76,44 +77,47 @@ export function SmoothOverworld(props: Props) {
           if (disposed || version !== generation) return;
           if (!canStand(terrainMaps(), candidate.mapId, position, mode, candidate.elevation)) candidate = createPlayer(asset.terrain, session.position, "walking", session.direction);
         }
-        player = candidate; savedDistance = 0; locking = false; wildKey = ""; origin = { x: 0, y: 0 };
+        player = candidate; savedDistance = 0; locking = false; wild = []; wildKey = ""; origin = { x: 0, y: 0 };
         camera = { x: player.position.x + .5 - 12, y: player.position.y + .5 - 8 };
         around(player.mapId); node.focus({ preventScroll: true });
         setHud(h => ({ ...h, ready: true, error: "", map: player!.mapId }));
       } catch { if (!disposed) setHud(h => ({ ...h, ready: false, error: "Could not load this overworld. Return to Classic movement or reload to retry." })); }
     };
+    const inputBlocked = () => settings.current.paused || locking || document.hidden || !!document.querySelector(openMenus);
     const interact = (id?: string) => {
-      if (!player || locking || settings.current.paused || player.transition) return;
+      if (!player || inputBlocked() || player.transition) return;
       const map = assets.get(player.mapId)?.terrain;
       const entity = map && wild.find(p => (!id || p.id === id) && canInteract(player!, p, map));
       if (!entity) return;
       clear(); locking = true; entity.state = "encounter";
       current.current.onInteract(entity.pokemonId, entity.id, entity.aquatic, ...snapshot());
     };
-    commands.current = { save, interact, traverse: () => { if (player && !locking && !settings.current.paused) player = traverse(player, terrainMaps()); },
+    commands.current = { save, interact, traverse: () => { if (player && !inputBlocked()) player = traverse(player, terrainMaps()); },
       pause: () => { settings.current.paused = !settings.current.paused; clear(); setPaused(settings.current.paused); },
       teleport: () => { if (player?.mapId !== current.current.session.zoneId) { clear(); void load(); } },
-      press: (id, x, y) => held.set(id, [x, y]), release: id => { held.delete(id); } };
+      press: (id, x, y) => { if (!inputBlocked()) held.set(id, [x, y]); }, release: id => { held.delete(id); } };
     const keyDown = (event: KeyboardEvent) => {
-      if (event.isComposing || event.ctrlKey || event.altKey || event.metaKey || typing(event.target) || !node.contains(document.activeElement)) return;
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || !node.contains(document.activeElement)) return;
       const key = event.key.toLowerCase();
+      if (nativeControl(event.target) && key !== "escape") return;
+      if (key === "m" && !event.repeat) { event.preventDefault(); clear(); const map = document.querySelector<HTMLDetailsElement>(".region-map"); if (map) map.open = !map.open; return; }
+      if (key === "escape" && !event.repeat && !document.querySelector(openMenus)) { event.preventDefault(); commands.current?.pause(); return; }
+      if (inputBlocked()) return;
       if (keys[key]) { event.preventDefault(); held.set(key, keys[key]); }
       if (event.repeat) return;
       if (key === "shift") held.set("shift", [0, 0]);
       if (key === "e" || key === " ") { event.preventDefault(); interact(); }
       if (key === "f") { event.preventDefault(); commands.current?.traverse(); }
-      if (key === "escape") { event.preventDefault(); commands.current?.pause(); }
       if (key === "p") { save(); current.current.onPokedex(); }
-      if (key === "m") { clear(); const map = document.querySelector<HTMLDetailsElement>(".region-map"); if (map) map.open = !map.open; }
     };
     const keyUp = (event: KeyboardEvent) => { held.delete(event.key.toLowerCase()); };
-    const focus = (event: FocusEvent) => { if (typing(event.target) || !node.contains(document.activeElement)) clear(); };
+    const focus = (event: FocusEvent) => { if (nativeControl(event.target) || !node.contains(document.activeElement)) clear(); };
     window.addEventListener("keydown", keyDown); window.addEventListener("keyup", keyUp); window.addEventListener("blur", clear);
     document.addEventListener("visibilitychange", clear); document.addEventListener("focusin", focus);
     const loop = (now: number) => {
       const dt = previous ? Math.min((now - previous) / 1000, .1) : 0; previous = now; time += dt;
       const maps = terrainMaps(), p = player;
-      const blocked = settings.current.paused || locking || document.hidden || !!document.querySelector("dialog:modal,.region-map[open],.safari-area-picker[open],.safari-events[open]");
+      const blocked = inputBlocked();
       if (blocked) held.clear();
       if (p) {
         const vector = [...held.values()].reduce((sum, v) => ({ x: sum.x + v[0], y: sum.y + v[1] }), { x: 0, y: 0 });
@@ -127,14 +131,14 @@ export function SmoothOverworld(props: Props) {
             origin = { x: origin.x + (direction === "left" ? -other.width : direction === "right" ? source.width : offset),
               y: origin.y + (direction === "up" ? -other.height : direction === "down" ? source.height : offset) };
           }
-          around(next.mapId); save(); wildKey = "";
+          around(next.mapId); save(); wild = []; wildKey = "";
         }
         const asset = assets.get(next.mapId), terrain = asset?.terrain;
         if (terrain && isZoneId(next.mapId)) {
-          const key = `${next.mapId}:${next.mode === "surfing"}:${current.current.session.catches}:${Math.floor(next.position.x / 6)}:${Math.floor(next.position.y / 6)}`;
+          const key = `${next.mapId}:${next.mode === "surfing"}:${current.current.session.catches}:${!!current.current.session.bag?.repelSteps}:${Math.floor(next.position.x / 6)}:${Math.floor(next.position.y / 6)}`;
           if (!blocked && key !== wildKey) {
             wildKey = key;
-            wild = current.current.session.bag?.repelSteps ? [] : spawnWild(terrain, zoneById(next.mapId), next, `${current.current.date}:${key}`, current.current.date);
+            wild = current.current.session.bag?.repelSteps ? [] : updateWild(wild, spawnWild(terrain, zoneById(next.mapId), next, `${current.current.date}:${key}`, current.current.date), next);
           }
           if (!blocked) for (const entity of wild) wanderWild(entity, terrain, time, dt);
           const placed: PlacedMap[] = [{ asset: asset!, ...origin }];
@@ -193,7 +197,7 @@ export function SmoothOverworld(props: Props) {
       {!hud.near.length && <span>Approach a visible Pokémon to interact. Exploration does not trigger random encounters.</span>}
     </div>
     <div className="overworld-pad" aria-label="Movement controls">{Object.entries({ Up: [0, -1], Left: [-1, 0], Down: [0, 1], Right: [1, 0] }).map(([label, [x, y]]) => <button key={label} type="button" aria-label={`Walk ${label.toLowerCase()}`}
-      onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); root.current?.focus(); commands.current?.press(`touch-${e.pointerId}`, x, y); }}
+      onPointerDown={e => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); root.current?.focus(); commands.current?.press(`touch-${e.pointerId}`, x, y); }}
       onPointerUp={e => commands.current?.release(`touch-${e.pointerId}`)} onPointerCancel={e => commands.current?.release(`touch-${e.pointerId}`)}
       onLostPointerCapture={e => commands.current?.release(`touch-${e.pointerId}`)}>{label}</button>)}</div>
     {debug && <details className="overworld-debug"><summary>Overworld debug</summary><label><input type="checkbox" onChange={e => { settings.current.debug = e.target.checked; }} /> Collision grid</label>

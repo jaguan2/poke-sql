@@ -214,3 +214,23 @@ persistence, isolated challenges, cancellation, transactions, offline SQL, Hoenn
 travel/tablet layouts and Classic Kanto catches. That broader run was interrupted
 to build the final renderer fixes; it is not reported as a completed full suite.
 No packaged installer build or physical-device performance certification is claimed.
+
+
+## Regional exploration follow-up — 2026-11-28
+
+The dev follow-up preserves native Kanto, Hoenn and Johto field geography. Classic
+route overviews now number contiguous exits and list their destinations and edge
+or entrance type. Nearby field labels identify the crossing without requiring
+keyboard focus, including touch exploration. Distinct doorways remain separate;
+continuous multi-tile openings share one marker.
+
+Smooth Kanto/Hoenn shortcuts preserve native activation on focused controls.
+Movement, interaction, Surf and pointer commands use the same menu/pause gate;
+M intentionally opens/closes the atlas. Direction-pad gestures retain world focus.
+
+Nearby wild Pokémon retain their identity, species and wandering state across
+six-tile spawn-cell boundaries. Off-screen wildlife is retired outside the
+24 × 16 tile viewport plus a four-tile margin; nearby candidates fill gaps without
+overlapping the retained population. Map changes and land/water changes still
+start compatible local populations. These are in-session lifetimes, not a new
+persistent wildlife save or an expansion of Smooth movement to Johto.
