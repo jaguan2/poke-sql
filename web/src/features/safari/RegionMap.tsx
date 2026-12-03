@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { SafariSession } from "./types";
 import type { ZoneId } from "./zones";
 import { zoneById } from "./zones";
@@ -8,11 +8,22 @@ import { canTravelTo, visitedLocations } from "./model";
 import overviews from "./region-overviews.json" with { type: "json" };
 import sinnohOverview from "./sinnoh-overview.json" with { type: "json" };
 import "./RegionMap.css";
+import { isFlyDestination, type EonPokemon } from "./fly-travel";
 
 interface RegionOverview { file: string; game: string; width: number; height: number; points: Record<string, { x: number; y: number }>; markers: readonly string[] }
 const regionMaps: Record<RegionId, RegionOverview> = { ...overviews, sinnoh: sinnohOverview };
 
-export function RegionMap({ session, disabled, onTravel, onRegion }: { session: SafariSession; disabled: boolean; onTravel: (id: ZoneId) => void; onRegion: (id: RegionId) => void }) {
+export function RegionMap({ session, disabled, onTravel, onRegion, flightRequested = false, onFlightOpened }: { session: SafariSession; disabled: boolean;
+  onTravel: (id: ZoneId, mount?: EonPokemon) => void; onRegion: (id: RegionId, mount?: EonPokemon) => void;
+  flightRequested?: boolean; onFlightOpened?: () => void }) {
+  const details = useRef<HTMLDetailsElement>(null);
+  const [mount, setMount] = useState<EonPokemon>("latios");
+  useEffect(() => {
+    if (!flightRequested || !details.current) return;
+    details.current.open = true; details.current.scrollIntoView({ block: "start" });
+    details.current.querySelector<HTMLSelectElement>("select")?.focus({ preventScroll: true });
+    onFlightOpened?.();
+  }, [flightRequested, onFlightOpened]);
   const currentRegion = regionFor(session.zoneId);
   const [regionId, setRegionId] = useState<RegionId>(currentRegion?.id ?? "kanto");
   const [selection, setSelection] = useState<ZoneId>(currentRegion ? session.zoneId : "pallet-town");
@@ -24,7 +35,7 @@ export function RegionMap({ session, disabled, onTravel, onRegion }: { session: 
   const overview = regionMaps[regionId];
   const landmarks = region.locations.filter(location => overview.markers.includes(location.id));
   const point = (id: ZoneId) => ({ left: `${overview.points[id].x / overview.width * 100}%`, top: `${overview.points[id].y / overview.height * 100}%` });
-  return <details className="region-map">
+  return <details className="region-map" ref={details}>
     <summary><strong>Region map</strong><span>{region.name} · {region.locations.filter(location => visited.includes(location.id)).length} / {region.locations.length} places visited</span></summary>
     <nav className="region-selector" aria-label="Regions">{REGIONS.map(item => <button type="button" key={item.id} aria-pressed={regionId === item.id}
       onClick={() => { setRegionId(item.id); setSelection(currentRegion?.id === item.id ? session.zoneId : session.regionPositions?.[item.id]?.zoneId ?? item.start); }}>{item.name}</button>)}</nav>
@@ -47,10 +58,11 @@ export function RegionMap({ session, disabled, onTravel, onRegion }: { session: 
       <div className="region-place-details">
         <small>{visited.includes(selection) ? "Visited" : "Unexplored"} · {region.name}</small><h3>{selected.name}</h3><p>{selected.description}</p>
         {selected.honeyTree && <p>◆ Honey Tree</p>}
-        <div className="region-travel-actions"><button type="button" className="btn btn-primary" disabled={disabled || !canTravelTo(session, selection)} onClick={() => onTravel(selection)}>{session.zoneId === selection ? "You are here" : `Travel to ${selected.name}`}</button>
-          {remote && resume && <button type="button" className="btn" disabled={disabled} onClick={() => onRegion(regionId)}>Continue {region.name}</button>}</div>
+        {isFlyDestination(selection) && <label>Flying Pokémon <select aria-label="Flying Pokémon" value={mount} onChange={event => setMount(event.target.value as EonPokemon)}><option value="latios">Latios</option><option value="latias">Latias</option></select></label>}
+        <div className="region-travel-actions"><button type="button" className="btn btn-primary" disabled={disabled || !canTravelTo(session, selection)} onClick={() => onTravel(selection, mount)}>{session.zoneId === selection ? "You are here" : `${isFlyDestination(selection) ? "Fly" : "Travel"} to ${selected.name}`}</button>
+          {remote && resume && <button type="button" className="btn" disabled={disabled} onClick={() => onRegion(regionId, mount)}>Continue {region.name}</button>}</div>
         {remote && resume && <p>Resume at {zoneById(resume.zoneId).name}. Your position and discoveries are saved.</p>}
-        <p className="region-map-help">Choose a marked location or use Area. Gates and cave floors are in the list. Finish or leave your encounter before traveling.</p>
+        <p className="region-map-help">The Eon Flute summons your ride. No party Pokémon or move is required. Gates and cave floors keep direct travel. Finish or leave your encounter before traveling.</p>
       </div>
     </div>
   </details>;

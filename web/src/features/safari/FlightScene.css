@@ -1,0 +1,35 @@
+.flight-scene { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; padding:0; margin:0; border:0; background:transparent; color:var(--text); overflow:hidden; }
+.flight-scene::backdrop { background:transparent; }
+.flight-fade { position:absolute; inset:0; pointer-events:none; background:#101e2b; opacity:0; }
+.flight-anchor { position:absolute; width:0; height:0; transform:scale(var(--flight-scale)); }
+.flight-carrier { position:absolute; left:-32px; top:-40px; width:64px; height:64px; }
+.flight-bird { position:absolute; inset:0; background-size:64px 128px; image-rendering:pixelated; animation:eon-wings .24s steps(1) infinite; }
+.flight-rider { position:absolute; left:25px; top:-3px; width:16px; height:32px; opacity:0; }
+.flight-rider .trainer-sprite { display:block; width:16px; height:32px; }
+.flight-flute { position:absolute; left:10px; top:-36px; width:16px; height:16px; image-rendering:pixelated; opacity:0; }
+.flight-status { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100% - 32px); padding:12px 18px; border:1px solid var(--border); border-radius:10px; background:var(--panel); text-align:center; }
+.flight-status p { margin:6px 0 10px; font-size:13px; }
+.flight-status .btn { min-height:44px; }
+.flight-scene[data-stage=preparing] .flight-carrier { visibility:hidden; }
+.flight-scene[data-stage=call] .flight-flute { opacity:1; }
+.flight-scene[data-stage=call] .flight-carrier { animation:eon-swoop-in .45s ease-out both; }
+.flight-scene[data-stage=pickup] .flight-rider { animation:eon-board .5s ease-out both; }
+.flight-scene[data-stage=depart] .flight-rider,.flight-scene[data-stage=arrive] .flight-rider { opacity:1; }
+.flight-scene[data-stage=depart] .flight-carrier { animation:eon-depart .55s ease-in both; }
+.flight-scene[data-stage=depart] .flight-fade { animation:eon-fade-in .55s ease-in both; }
+.flight-scene[data-stage=arrive] .flight-carrier { animation:eon-arrive .55s ease-out both; }
+.flight-scene[data-stage=arrive] .flight-fade { animation:eon-fade-in .55s ease-out reverse both; }
+.flight-scene[data-stage=drop] .flight-rider { animation:eon-dismount .4s ease-in both; }
+.flight-scene[data-stage=leave] .flight-carrier { animation:eon-leave .4s ease-in both; }
+.flight-scene[data-origin-outdoor=false]:is([data-stage=call],[data-stage=pickup],[data-stage=depart]) .flight-anchor { visibility:hidden; }
+.flight-scene[data-reduced=true] .flight-anchor { display:none; }
+.flight-scene[data-reduced=true] .flight-fade { animation:none; opacity:.4; }
+@keyframes eon-wings { 0%,100% { background-position:0 0; } 50% { background-position:0 -64px; } }
+@keyframes eon-swoop-in { from { transform:translate(240px,-100px) rotate(-18deg); } to { transform:translate(0,0); } }
+@keyframes eon-board { from { opacity:1; transform:translate(0,11px); } 60%,to { opacity:1; transform:translate(0,0); } }
+@keyframes eon-depart { to { transform:translate(-260px,-180px) rotate(15deg); } }
+@keyframes eon-arrive { from { transform:translate(240px,-160px) rotate(-15deg); } to { transform:translate(0,0); } }
+@keyframes eon-dismount { from { opacity:1; transform:translate(0,0); } to { opacity:1; transform:translate(0,11px); } }
+@keyframes eon-leave { to { transform:translate(-280px,-130px) rotate(12deg); } }
+@keyframes eon-fade-in { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .flight-scene * { animation:none!important; } }

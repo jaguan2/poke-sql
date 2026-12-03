@@ -3,6 +3,7 @@ import type { PokemonProfile } from "../../shared/pokemon/profile";
 import type { Direction, Position, ZoneId } from "./zones";
 import type { QueryResult } from "../../shared/sql/types";
 import type { RegionId, RegionLocationId } from "./regions";
+import type { FieldObstacleState } from "./obstacles";
 
 export type AssignmentId = "field-notes" | "stat-scan" | "type-tracker" | "ability-survey" | "tracking" | "ranger-survey";
 export type SafariQueryMode = "preview" | "catch";
@@ -21,6 +22,8 @@ export interface SafariSession {
   draft: string; lastCatch: SafariCatch | null;
   layoutRevision?: number;
   bag?: BagState; // Additive item effects; older expeditions start without an active effect.
+  fieldObstacles?: FieldObstacleState;
+  fieldObstaclesBackup?: unknown;
   retiredUnova?: unknown; // Original expedition archived when Unova world references are removed.
   exploration?: { enabled: boolean; mapId: string; x: number; y: number; mode: "walking" | "running" | "surfing"; direction: Direction; autoSurf: boolean; generation?: number };
   visited?: ZoneId[]; // Additive save field; older Safari expeditions stay at their original habitat.

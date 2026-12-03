@@ -1,0 +1,1138 @@
+{
+  "version": 1,
+  "revisions": {
+    "firered": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+    "emerald": "9103e529c2fbdd7add4a1ff3350c6c1f92112c42",
+    "crystal": "9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482"
+  },
+  "generatorSha256": "0ad64c1e0a9cc7fdb1529fa369b2bb0dcdc60690906c536fc3ddd13cdc489118",
+  "trainerSha256": "1a7e377552cb52fa5fe2055cbf303fdc6aead9454c6f8bd941606bd11445ecc2",
+  "sources": {
+    "emerald:graphics/object_events/pics/misc/cuttable_tree.png": "7777b5b630cb9a430d1313e6d9603a6e2e4829c5954f08dc1f11b4a0a4f5eac1",
+    "emerald:graphics/object_events/pics/misc/breakable_rock.png": "accf417ec0b1958af56e2964eda5dadd1ba97a52def6bbf6057d11f4a02be316",
+    "emerald:graphics/object_events/pics/misc/pushable_boulder.png": "9ff11e929fbc9c221dd5228e342be51a04b19591b7248ad12aa698e60221e663",
+    "firered:data/maps/PalletTown/map.json": "2816338934241bac34f52dae8b101ac3add59e0ebdde3e3fb6575f3b525b01c3",
+    "firered:data/maps/Route1/map.json": "11b1ad78ae12d7a61c35756281fd5127929f5f5155dc20022fbae147424c4869",
+    "firered:data/maps/ViridianCity/map.json": "5ce922b65f76335556ace9a047feeb1968854b604c8469c39cbbd60985f61bc1",
+    "firered:data/maps/Route22/map.json": "3d77705fd405402183c292d15d47d698f96cd9cdf2e4e7534c2833032b6e7951",
+    "firered:data/maps/Route2/map.json": "2562e3736b600c95b8c0a4c2a1bb3fb062f5c50208bebc43cd4303328ccda7ea",
+    "firered:data/maps/Route2_ViridianForest_SouthEntrance/map.json": "e00af0f21d008868ed5b9b183e38d86e8b516c0d4d632abe527b5bb96a32d655",
+    "firered:data/maps/ViridianForest/map.json": "6d6f082604d3c220eeb2c72cb6a606403330df44c58d9ed2523cd81c53fdaba2",
+    "firered:data/maps/Route2_ViridianForest_NorthEntrance/map.json": "8404cb80094b615571abb1332e65fa9b88f7331810b8d317b268b5f53caaf008",
+    "firered:data/maps/PewterCity/map.json": "3ac96ddc080696a68ee46babc5db239aef29b45147614470f085f8ba72a5809d",
+    "firered:data/maps/Route3/map.json": "7a5ca63e9f21f0a3beaab0e5970f84ebaa70f55fe9928b0105207886eb3c3815",
+    "firered:data/maps/Route4/map.json": "5b0b84cb73ecc6597470d01d5933ca36d5e4410cdda53dddb72922689e5653ac",
+    "firered:data/maps/MtMoon_1F/map.json": "312b2de23d9942d3326da9fe9597b25ef7c3537bcedfcafa7922d5c8b8e8d8fc",
+    "firered:data/maps/MtMoon_B1F/map.json": "f654d2cbc3983a0e0d161f7d4505d855aa7f06f7f614cdcc116ba029e275d36d",
+    "firered:data/maps/MtMoon_B2F/map.json": "451a05df92c5df570c121affa75c846996d3561c12e7e5d67d91814482a37ff3",
+    "firered:data/maps/CeruleanCity/map.json": "0aac1538194aad4cbe4fd605ef025529557d6c2e6b2305b0c21784eedec31c9b",
+    "emerald:data/maps/LittlerootTown/map.json": "5bdd4157ca532864c0ba4bc8d0246e4b9e55c82e52b4d373d58270836ae9330f",
+    "emerald:data/maps/Route101/map.json": "d66cd8eeed6b6f164ed28060de85262476e016b668a6d9b26cf434efdb1d69f9",
+    "emerald:data/maps/OldaleTown/map.json": "8521b74ceafe0a85c637205db2e9afb04746bfb1f7531ab8e71147e767e95996",
+    "emerald:data/maps/Route103/map.json": "bd478d1cb62d54fe14f1f8d0c41e5809b208e953fba097afd2b9f1629e5d653c",
+    "emerald:data/maps/Route102/map.json": "b5dee9994c80f4983c997121d05fe408141e97a022915d3c867a541514348f50",
+    "emerald:data/maps/PetalburgCity/map.json": "0018ee193173c55b295f46a11a82dad9db0f37e7717a18261efc587c71d7d20e",
+    "emerald:data/maps/Route104/map.json": "a508508e63e83ad350d6dec54ce5ddba8305e51215f477bb035d21a532994d9a",
+    "emerald:data/maps/PetalburgWoods/map.json": "31038be29e39c493a1e3cdf74a7cccaae7f9d024e55112973528813b5d24b45a",
+    "emerald:data/maps/RustboroCity/map.json": "72db80f88de45b45dec9d2e589510ebe716e32c6470852d6a9993aa0b3fc2186",
+    "emerald:data/maps/Route116/map.json": "1b5dfe9feb2f098cd73e272510b89896c71ddecefe38e575cca71818531715f6",
+    "emerald:data/maps/RusturfTunnel/map.json": "ade833d8a4f0809628ab2f1ab4f17506880fb6fc27ce3dda5fb1524aea366d37",
+    "emerald:data/maps/VerdanturfTown/map.json": "d6c989eb9341629f0f50efbd5741bd6918e4a75bca524070b2836cf54d6d39d3",
+    "emerald:data/maps/Route117/map.json": "17ac8608077d307cd12fd59eead5362021d92a8642cad9d3c17a72636ae3815d",
+    "emerald:data/maps/MauvilleCity/map.json": "086e31cb9a0f80ca10c58faf92738f1746581a0943632e976cf48fa392104eca",
+    "crystal:maps/NewBarkTown.asm": "398eb846b3775a5530b3a439abcf37eea2624fffb5c826db8aa8e2a1618b0c0d",
+    "crystal:maps/Route29.asm": "807f5b4cc8d0f0a5da1a8acdcfb2653b569ba87a973e85015053f40226d69f43",
+    "crystal:maps/CherrygroveCity.asm": "323e51304944f5df03946535b4f8734629c493d3b9990e5b426856b97f5ba3bc",
+    "crystal:maps/Route30.asm": "f525a04ea9131e5458f1349782c7f0ab0807e357d4ea0ad83cb17b3e183092f7",
+    "crystal:maps/Route31.asm": "edfb92c77e810107671f88e2d477dea438e3622dac3e94f3efa025ba382db795",
+    "crystal:maps/Route31VioletGate.asm": "aa9c42680a0d05e129c1586487375b8612266c4dcda44ff6050c22993ab0eeea",
+    "crystal:maps/VioletCity.asm": "11b47cc94b08d06ad7356d59278711bfe4251be505b5292421ef24b5ec920931",
+    "crystal:maps/Route32.asm": "d50f7cda3d6ad391a9039c90355608decc67749ebfa75a6e61fda3cd0e47103d",
+    "crystal:maps/UnionCave1F.asm": "0424ec4f54b1a198a6bcfefa9c23e535b110e80a8d82d92ec1f723fe130caa11",
+    "crystal:maps/Route33.asm": "deff008928b6a328aa5752e3c9d58ebd79a9f89c89937a7d999e58a0e48901b8",
+    "crystal:maps/AzaleaTown.asm": "8737b84581b295c71c703183950faa659ec00a624196668c5469d76a96d1a9a5",
+    "crystal:maps/SlowpokeWellB1F.asm": "e7c670e4a57fa5cee45ec4d40f7e5ace23f07aa3a38251ee0024b27cdb10c4ae",
+    "crystal:maps/IlexForestAzaleaGate.asm": "d74b3c411146cc57fa64ecc281c823a8f1e6e10b4a9a6e4abd1893b4c2dd5f2d",
+    "crystal:maps/IlexForest.asm": "c18d2e3db31a1cea2ac0780c1ef746f1eebff27e7eeb577e147a30022efd9f26",
+    "crystal:maps/Route34IlexForestGate.asm": "b9771a8a976bde199cb3bea183ab101ae30dcbc44f4b39a10283830ec9be6784",
+    "crystal:maps/Route34.asm": "868f21da5a8a1db70f118b9b2a218a477de0f0b9999c1aeeedb20043f72429f3",
+    "crystal:maps/GoldenrodCity.asm": "4bf0c95929d17bcebfe86e4f1d73ac4243df98ffb2975bbb4258d720cabe6238"
+  },
+  "assets": [
+    {
+      "file": "obstacles/cut.png",
+      "width": 64,
+      "height": 16,
+      "sha256": "cfac8d570362f9c32d05d438b04b17a4d4899ea18fe78bf8dfd7659a7d33d25b"
+    },
+    {
+      "file": "obstacles/smash.png",
+      "width": 64,
+      "height": 16,
+      "sha256": "68d0aa0ac30989fe5b48c160e0733f050901934ae39d1cc27207f5184969e79a"
+    },
+    {
+      "file": "obstacles/strength.png",
+      "width": 16,
+      "height": 16,
+      "sha256": "3a72e08becda35bfec27c5d5807e43bb9459170ea44512f096e9527a272972d2"
+    },
+    {
+      "file": "obstacles/CREDITS.txt",
+      "sha256": "8136404e005d044f7195a29170ed00b0394c6a50241d9b6e770d8bd6d7105870"
+    }
+  ],
+  "maps": {
+    "viridian-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "fb7ff8997c076a0eed867b87bf20543376de2393bb5087ab2e6ace7c374be130",
+      "recipeSha256": "9eec05308ff2b9faa4eab6cdc1f56cc34cf5017feebb36a9ebe62c57319ea364",
+      "revision": "c4eaaa88e9f22c5de1f5452142b9fdb5445e412c4cdac32277ef62805cdb7c89",
+      "obstacles": [
+        {
+          "id": "event-1",
+          "kind": "cut",
+          "x": 11,
+          "y": 24,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-7",
+          "kind": "cut",
+          "x": 18,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 16
+        },
+        {
+          "x": -1,
+          "y": 17
+        },
+        {
+          "x": -1,
+          "y": 18
+        },
+        {
+          "x": -1,
+          "y": 19
+        },
+        {
+          "x": 0,
+          "y": 16
+        },
+        {
+          "x": 0,
+          "y": 17
+        },
+        {
+          "x": 0,
+          "y": 18
+        },
+        {
+          "x": 0,
+          "y": 19
+        },
+        {
+          "x": 19,
+          "y": -1
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 20,
+          "y": -1
+        },
+        {
+          "x": 20,
+          "y": 0
+        },
+        {
+          "x": 21,
+          "y": -1
+        },
+        {
+          "x": 21,
+          "y": 0
+        },
+        {
+          "x": 22,
+          "y": -1
+        },
+        {
+          "x": 22,
+          "y": 0
+        },
+        {
+          "x": 22,
+          "y": 39
+        },
+        {
+          "x": 22,
+          "y": 40
+        },
+        {
+          "x": 23,
+          "y": -1
+        },
+        {
+          "x": 23,
+          "y": 0
+        },
+        {
+          "x": 23,
+          "y": 39
+        },
+        {
+          "x": 23,
+          "y": 40
+        },
+        {
+          "x": 24,
+          "y": 39
+        },
+        {
+          "x": 24,
+          "y": 40
+        },
+        {
+          "x": 25,
+          "y": 39
+        },
+        {
+          "x": 25,
+          "y": 40
+        },
+        {
+          "x": 26,
+          "y": 32
+        },
+        {
+          "x": 33,
+          "y": 26
+        }
+      ]
+    },
+    "route-2": {
+      "width": 24,
+      "height": 80,
+      "layoutSha256": "0170cb65906bd5e48d14197915e51ccce2e2837c271b106615bf28cf42cc13ed",
+      "recipeSha256": "37e1cd2a5ff15d38d93c1ed175602934b8d43879d95b08802ea639eb8830d445",
+      "revision": "ab20837a266f6897484c8b5c5b30469d5998e562d7d9be3351c02a47a12e1567",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "cut",
+          "x": 16,
+          "y": 62,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-1",
+          "kind": "cut",
+          "x": 15,
+          "y": 69,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-2",
+          "kind": "cut",
+          "x": 11,
+          "y": 13,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-3",
+          "kind": "cut",
+          "x": 18,
+          "y": 26,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 13
+        },
+        {
+          "x": 5,
+          "y": 51
+        },
+        {
+          "x": 6,
+          "y": 13
+        },
+        {
+          "x": 6,
+          "y": 51
+        },
+        {
+          "x": 7,
+          "y": 79
+        },
+        {
+          "x": 7,
+          "y": 80
+        },
+        {
+          "x": 8,
+          "y": -1
+        },
+        {
+          "x": 8,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 79
+        },
+        {
+          "x": 8,
+          "y": 80
+        },
+        {
+          "x": 9,
+          "y": -1
+        },
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 79
+        },
+        {
+          "x": 9,
+          "y": 80
+        },
+        {
+          "x": 10,
+          "y": -1
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 79
+        },
+        {
+          "x": 10,
+          "y": 80
+        },
+        {
+          "x": 11,
+          "y": -1
+        },
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 79
+        },
+        {
+          "x": 11,
+          "y": 80
+        },
+        {
+          "x": 12,
+          "y": 78
+        }
+      ]
+    },
+    "pewter-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "ef53c15fccca7d14165477a79e63f5d01b4f8e37862816cfeba0d0bb481048f0",
+      "recipeSha256": "8d513545b0c6a580dc143bbc5a8cc752ea97ce34e06fd6c41688f4ae80ac403f",
+      "revision": "5b22d8c62f8d0929fa172b9f0e9ec881a199c1d7909df6625a9a1c5ff068ef3d",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "cut",
+          "x": 30,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 6,
+          "y": 15
+        },
+        {
+          "x": 20,
+          "y": 39
+        },
+        {
+          "x": 20,
+          "y": 40
+        },
+        {
+          "x": 21,
+          "y": 39
+        },
+        {
+          "x": 21,
+          "y": 40
+        },
+        {
+          "x": 22,
+          "y": 39
+        },
+        {
+          "x": 22,
+          "y": 40
+        },
+        {
+          "x": 23,
+          "y": 39
+        },
+        {
+          "x": 23,
+          "y": 40
+        },
+        {
+          "x": 26,
+          "y": 34
+        },
+        {
+          "x": 33,
+          "y": 27
+        },
+        {
+          "x": 47,
+          "y": 20
+        },
+        {
+          "x": 47,
+          "y": 21
+        },
+        {
+          "x": 47,
+          "y": 22
+        },
+        {
+          "x": 48,
+          "y": 20
+        },
+        {
+          "x": 48,
+          "y": 21
+        },
+        {
+          "x": 48,
+          "y": 22
+        }
+      ]
+    },
+    "cerulean-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "fa706effafe552259666203a5ded56f5d633d05dd1cb55f2fad22f48b014fa47",
+      "recipeSha256": "b7eba679b9a5870dd8e56ef0910f2615b49ae94b17c4c39dc3095822dc17d5f3",
+      "revision": "8ef97d0a0677ad1ed757f7abe5daf376b945b9df638fd5fbd333c4b843ea8ef3",
+      "obstacles": [
+        {
+          "id": "event-8",
+          "kind": "cut",
+          "x": 26,
+          "y": 32,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 20
+        },
+        {
+          "x": -1,
+          "y": 21
+        },
+        {
+          "x": -1,
+          "y": 22
+        },
+        {
+          "x": 0,
+          "y": 20
+        },
+        {
+          "x": 0,
+          "y": 21
+        },
+        {
+          "x": 0,
+          "y": 22
+        },
+        {
+          "x": 1,
+          "y": 20
+        },
+        {
+          "x": 33,
+          "y": 29
+        },
+        {
+          "x": 34,
+          "y": 22
+        }
+      ]
+    },
+    "route-103": {
+      "width": 80,
+      "height": 22,
+      "layoutSha256": "16bcb2d27d685aca3785815b2c3d6fd976e8c8d006ad2d62a857bca6ebaed90d",
+      "recipeSha256": "e36f6f2feda228711716bc0dbcec94104a4fc9eb938000d9cb6f860dd7bc471d",
+      "revision": "907a25fa577bc1dc001b56f60df4b22b10f41d31e879abf0227e565699c24e16",
+      "obstacles": [
+        {
+          "id": "event-13",
+          "kind": "cut",
+          "x": 67,
+          "y": 7,
+          "classic": false,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-14",
+          "kind": "cut",
+          "x": 72,
+          "y": 8,
+          "classic": false,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 8,
+          "y": 21
+        },
+        {
+          "x": 8,
+          "y": 22
+        },
+        {
+          "x": 9,
+          "y": 21
+        },
+        {
+          "x": 9,
+          "y": 22
+        },
+        {
+          "x": 10,
+          "y": 21
+        },
+        {
+          "x": 10,
+          "y": 22
+        },
+        {
+          "x": 11,
+          "y": 21
+        },
+        {
+          "x": 11,
+          "y": 22
+        },
+        {
+          "x": 20,
+          "y": 10
+        }
+      ]
+    },
+    "route-104": {
+      "width": 40,
+      "height": 80,
+      "layoutSha256": "00eb586c6b0459d8e9ee1d61b1b543ccacdf79d973d7f349ff16d2b64624839b",
+      "recipeSha256": "06769d7dd33e25bb3d626fd4cb6a0db828bd9db1c0b333153c5554febc76411b",
+      "revision": "c110aeb4eeb8f5f08f878fbdd290dad031a6569c54ccde5b64a2b716253f0fb1",
+      "obstacles": [
+        {
+          "id": "event-29",
+          "kind": "cut",
+          "x": 35,
+          "y": 22,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 26
+        },
+        {
+          "x": 10,
+          "y": 30
+        },
+        {
+          "x": 10,
+          "y": 38
+        },
+        {
+          "x": 11,
+          "y": 30
+        },
+        {
+          "x": 11,
+          "y": 38
+        },
+        {
+          "x": 12,
+          "y": -1
+        },
+        {
+          "x": 12,
+          "y": 0
+        },
+        {
+          "x": 13,
+          "y": -1
+        },
+        {
+          "x": 13,
+          "y": 0
+        },
+        {
+          "x": 14,
+          "y": -1
+        },
+        {
+          "x": 14,
+          "y": 0
+        },
+        {
+          "x": 15,
+          "y": -1
+        },
+        {
+          "x": 15,
+          "y": 0
+        },
+        {
+          "x": 15,
+          "y": 60
+        },
+        {
+          "x": 16,
+          "y": -1
+        },
+        {
+          "x": 16,
+          "y": 0
+        },
+        {
+          "x": 17,
+          "y": -1
+        },
+        {
+          "x": 17,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": -1
+        },
+        {
+          "x": 18,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": 67
+        },
+        {
+          "x": 19,
+          "y": -1
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 25,
+          "y": 49
+        },
+        {
+          "x": 27,
+          "y": 62
+        },
+        {
+          "x": 31,
+          "y": 24
+        },
+        {
+          "x": 32,
+          "y": 42
+        },
+        {
+          "x": 33,
+          "y": -1
+        },
+        {
+          "x": 33,
+          "y": 0
+        },
+        {
+          "x": 33,
+          "y": 42
+        },
+        {
+          "x": 39,
+          "y": 62
+        },
+        {
+          "x": 39,
+          "y": 63
+        },
+        {
+          "x": 40,
+          "y": 62
+        },
+        {
+          "x": 40,
+          "y": 63
+        }
+      ]
+    },
+    "petalburg-woods": {
+      "width": 48,
+      "height": 44,
+      "layoutSha256": "66e19c887906adfd9af8c0ec1477c9e2e61589d0072b00b6327c34daff4fdd08",
+      "recipeSha256": "8562aabde063de1ac15656e0e411ba5c193e7536a2e8373bb1028e23a06e5309",
+      "revision": "c2860cbee000709c89db3feea4fe008c115dc9382a43a7ac0e6cc55de14f2a87",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "cut",
+          "x": 19,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-1",
+          "kind": "cut",
+          "x": 19,
+          "y": 11,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 7,
+          "y": 32
+        },
+        {
+          "x": 8,
+          "y": 24
+        },
+        {
+          "x": 14,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 19
+        },
+        {
+          "x": 16,
+          "y": 38
+        },
+        {
+          "x": 17,
+          "y": 38
+        },
+        {
+          "x": 33,
+          "y": 5
+        },
+        {
+          "x": 36,
+          "y": 38
+        },
+        {
+          "x": 37,
+          "y": 38
+        }
+      ]
+    },
+    "route-116": {
+      "width": 100,
+      "height": 20,
+      "layoutSha256": "81677185434597205f5a95b0ead7c4365f5b04b5b619c6dd14dd2ac3776c7110",
+      "recipeSha256": "24b28cb5a9e5e058bc74a67fd567eb59431f08128f91b2b30ec0dadfb8a86fa9",
+      "revision": "bfc4b31b5ab89b6c355c11ae0ab9508087737248511bc62ac8ca5af331660717",
+      "obstacles": [
+        {
+          "id": "event-3",
+          "kind": "cut",
+          "x": 21,
+          "y": 6,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-4",
+          "kind": "cut",
+          "x": 32,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-11",
+          "kind": "cut",
+          "x": 28,
+          "y": 11,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-13",
+          "kind": "cut",
+          "x": 24,
+          "y": 9,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-25",
+          "kind": "cut",
+          "x": 30,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": -1,
+          "y": 12
+        },
+        {
+          "x": -1,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 17
+        },
+        {
+          "x": 26,
+          "y": 6
+        },
+        {
+          "x": 33,
+          "y": 5
+        },
+        {
+          "x": 36,
+          "y": 13
+        },
+        {
+          "x": 36,
+          "y": 17
+        },
+        {
+          "x": 42,
+          "y": 13
+        },
+        {
+          "x": 47,
+          "y": 8
+        },
+        {
+          "x": 65,
+          "y": 10
+        }
+      ]
+    },
+    "rusturf-tunnel": {
+      "width": 36,
+      "height": 24,
+      "layoutSha256": "e18b5ea242efa3cea5f261800edfb47db43e7cbe65fc8e4ee0be9657f694f754",
+      "recipeSha256": "0c07f691f8f7491f33b83ca6397faeca59291f97e58840ce09b0d07156a5f156",
+      "revision": "0749616b432b864e55d90aa8b92c2aff01334a79967ff8fff899afced979ee6e",
+      "obstacles": [
+        {
+          "id": "event-1",
+          "kind": "smash",
+          "x": 24,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 24,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 18,
+          "y": 20
+        },
+        {
+          "x": 29,
+          "y": 16
+        },
+        {
+          "x": 32,
+          "y": 13
+        }
+      ]
+    },
+    "route-117": {
+      "width": 60,
+      "height": 20,
+      "layoutSha256": "049839b51c7366d922c5045761e0d35055f78b4e1ad84adffdf69613aa75f2b3",
+      "recipeSha256": "b9f9f2526a3eab93c00df3eacd074f3e956b0d97523d084f3067a1ab5ac15b9f",
+      "revision": "e83a492bbed77f7767d9b8d7052b33ba0265c191f72173115d8835fe8e6d590f",
+      "obstacles": [
+        {
+          "id": "event-14",
+          "kind": "cut",
+          "x": 15,
+          "y": 2,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 6
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": -1,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 15,
+          "y": 4
+        },
+        {
+          "x": 42,
+          "y": 6
+        },
+        {
+          "x": 43,
+          "y": 6
+        },
+        {
+          "x": 48,
+          "y": 10
+        },
+        {
+          "x": 59,
+          "y": 7
+        },
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 59,
+          "y": 9
+        },
+        {
+          "x": 59,
+          "y": 10
+        },
+        {
+          "x": 60,
+          "y": 7
+        },
+        {
+          "x": 60,
+          "y": 8
+        },
+        {
+          "x": 60,
+          "y": 9
+        },
+        {
+          "x": 60,
+          "y": 10
+        }
+      ]
+    },
+    "slowpoke-well-b1f": {
+      "width": 20,
+      "height": 18,
+      "layoutSha256": "e43093f57eb32e0467af186a127c279bbb471c2e2338044a3ccc05cc77b25003",
+      "recipeSha256": "5873918985d986bca7be321aa8a5d346ae96adff0dbb23386886c214795f175f",
+      "revision": "3890554f3890c0f829aa8c3788ccf12f158ff0683e218ef9acecbe383aed5d66",
+      "obstacles": [
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 3,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 17,
+          "y": 15
+        }
+      ]
+    }
+  }
+}

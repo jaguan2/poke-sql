@@ -11,6 +11,7 @@ import type { QueryResult } from "../shared/sql/types";
 import { writeLocal } from "../shared/storage/local";
 import { legacyEncounterLevel } from "../shared/pokemon/encounter-level";
 import { trainerAgeDays } from "../shared/trainer/identity";
+import { applyObstacleCommand, type ObstacleCommand } from "../features/safari/obstacle-model";
 
 const ICE_STEP_MS = 75;
 interface State { session: SafariSession; phase: SafariPhase; slideMs: number; results: QueryResult[]; message: string; error: string }
@@ -30,6 +31,7 @@ type Action =
   | { type: "item"; id: BagItemId }
   | { type: "exploration"; snapshot: NonNullable<SafariSession["exploration"]>; steps: number }
   | { type: "smooth-mode"; enabled: boolean }
+  | { type: "obstacle"; command: ObstacleCommand; snapshot?: NonNullable<SafariSession["exploration"]>; steps: number }
   | ({ type: "wild"; pokemonId: number; entityId: string; aquatic: boolean; snapshot: NonNullable<SafariSession["exploration"]>; steps: number } & EncounterRoll);
 
 function initialState(): State {
@@ -38,6 +40,13 @@ function initialState(): State {
 }
 function reducer(state: State, action: Action): State {
   switch (action.type) {
+    case "obstacle": {
+      if (state.phase !== "roaming" || state.slideMs) return state;
+      const saved = action.snapshot ? saveExploration(state.session, action.snapshot, action.steps) : state.session;
+      if (action.snapshot && saved === state.session) return state;
+      const result = applyObstacleCommand(saved, action.command);
+      return { ...state, ...result, error: "" };
+    }
     case "smooth-mode": return state.phase !== "roaming" ? state : { ...state, session: { ...state.session, exploration: {
       mapId: state.session.zoneId, x: state.session.position.x, y: state.session.position.y, mode: "walking", direction: state.session.direction,
       autoSurf: state.session.exploration?.autoSurf ?? false,
@@ -155,6 +164,9 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
     finally { checking.current = false; }
   };
   return { ...state, saveError, visiblePokemonId: visibleSafariPokemonId(state.session.encounter, state.phase), actions: { move,
+    obstacle: (command: ObstacleCommand, snapshot?: NonNullable<SafariSession["exploration"]>, steps = 0) => {
+      if (!checking.current) dispatch({ type: "obstacle", command, snapshot, steps });
+    },
     setSmooth: (enabled: boolean) => { if (!checking.current) dispatch({ type: "smooth-mode", enabled }); },
     saveExploration: (snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => { if (!checking.current) dispatch({ type: "exploration", snapshot, steps }); },
     interact: (pokemonId: number, entityId: string, aquatic: boolean, snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => {

@@ -6,7 +6,12 @@ import { worldAssets, hasWorldMap, type WorldAsset } from "./assets";
 import { advancePlayer, canStand, createPlayer, traverse, type Player } from "./physics";
 import { canInteract, spawnWild, updateWild, wanderWild, type WildPokemon } from "./wild";
 import { renderOverworld, createImages, type PlacedMap } from "./render";
-import type { TerrainMap } from "./terrain";
+import { obstacleTerrain, type TerrainMap } from "./terrain";
+import { FIELD_MENUS, INTERACTION_KEYS, isFieldControl, fieldMessage, facingTile, type FieldMessage } from "../field-interactions";
+import { FieldDialogue } from "../FieldDialogue";
+import { obstacleAt, obstacleName, placedObstacles } from "../obstacles";
+import type { ObstacleCommand } from "../obstacle-model";
+import { ObstacleAnimation } from "./obstacle-animation";
 import "./overworld.css";
 
 type Snapshot = NonNullable<SafariSession["exploration"]>;
@@ -15,29 +20,34 @@ interface Props {
   onSave: (snapshot: Snapshot, steps: number) => void;
   onInteract: (pokemonId: number, id: string, aquatic: boolean, snapshot: Snapshot, steps: number) => void;
   onPokedex: () => void;
+  airborne?: boolean;
+  onObstacle: (command: ObstacleCommand, snapshot?: Snapshot, steps?: number) => void;
 }
 const keys: Record<string, [number, number]> = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
-const nativeControl = (target: EventTarget | null) => target instanceof Element && !!target.closest("button,a[href],summary,input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=button],[role=combobox],[role=slider],audio,video");
-const openMenus = "dialog:modal,.region-map[open],.safari-area-picker[open],.safari-events[open]";
 
 export function SmoothOverworld(props: Props) {
   const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), current = useRef(props);
   useLayoutEffect(() => { current.current = props; });
-  const commands = useRef<{ save: () => void; interact: (id?: string) => void; traverse: () => void; pause: () => void; teleport: () => void; press: (id: string, x: number, y: number) => void; release: (id: string) => void }>();
-  const settings = useRef({ autoSurf: props.session.exploration?.autoSurf ?? false, run: false, paused: false, debug: false });
+  const commands = useRef<{ save: () => void; interact: (id?: string) => void; traverse: () => void; closeDialogue: (surf?: boolean, obstacle?: ObstacleCommand) => void; pause: () => void; teleport: () => void; press: (id: string, x: number, y: number) => void; release: (id: string) => void }>();
+  const settings = useRef({ autoSurf: props.session.exploration?.autoSurf ?? false, run: false, paused: false, debug: false, reduced: matchMedia("(prefers-reduced-motion: reduce)").matches });
   const [hud, setHud] = useState({ ready: false, map: props.session.zoneId as string, mode: "walking", x: 0, y: 0, elevation: 0, fps: 0, error: "", near: [] as WildPokemon[], visible: [] as WildPokemon[] });
   const [paused, setPaused] = useState(false);
+  const [dialogue, setDialogue] = useState<(FieldMessage & { surf?: boolean; obstacle?: ObstacleCommand }) | null>(null);
+  const [feedback, setFeedback] = useState("");
   const debug = import.meta.env.DEV || new URLSearchParams(location.search).get("debug") === "overworld";
   useEffect(() => {
     const node = root.current, display = canvas.current;
     if (!node || !display) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => { settings.current.reduced = motion.matches; };
+    updateMotion(); motion.addEventListener("change", updateMotion);
     display.width = 384; display.height = 256;
     let disposed = false, player: Player | undefined, origin = { x: 0, y: 0 }, camera = { x: 0, y: 0 };
     let wild: WildPokemon[] = [], wildKey = "", lastHud = 0, time = 0, previous = 0, savedDistance = 0, lastSave = 0, locking = false;
-    let generation = 0, frame = 0, lastMoving = false, epoch = 0;
+    let generation = 0, frame = 0, lastMoving = false, epoch = 0, fieldOpen = false;
     const assets = new Map<string, WorldAsset>(), leases = new Map<string, ReturnType<typeof worldAssets.acquire>>();
-    const held = new Map<string, [number, number]>(), images = createImages();
-    const terrainMaps = () => new Map([...assets].flatMap(([id, asset]) => asset.terrain ? [[id, asset.terrain] as [string, TerrainMap]] : []));
+    const held = new Map<string, [number, number]>(), images = createImages(), obstacleAnimation = new ObstacleAnimation();
+    const terrainMaps = () => new Map([...assets].flatMap(([id, asset]) => asset.terrain ? [[id, obstacleTerrain(asset.terrain, current.current.session.fieldObstacles)] as [string, TerrainMap]] : []));
     const snapshot = (): [Snapshot, number] => {
       const p = player!;
       const count = Math.floor(p.distance) - savedDistance; savedDistance += count;
@@ -60,6 +70,7 @@ export function SmoothOverworld(props: Props) {
     const load = async () => {
       const version = ++generation, session = current.current.session;
       player = undefined; held.clear();
+      fieldOpen = false; setDialogue(null); setFeedback("");
       if (!hasWorldMap(session.zoneId)) { setHud(h => ({ ...h, ready: false, error: "Smooth exploration is available in outdoor Kanto and Hoenn areas. Choose Classic movement here." })); return; }
       try {
         const asset = await retain(session.zoneId);
@@ -83,35 +94,66 @@ export function SmoothOverworld(props: Props) {
         setHud(h => ({ ...h, ready: true, error: "", map: player!.mapId }));
       } catch { if (!disposed) setHud(h => ({ ...h, ready: false, error: "Could not load this overworld. Return to Classic movement or reload to retry." })); }
     };
-    const inputBlocked = () => settings.current.paused || locking || document.hidden || !!document.querySelector(openMenus);
+    const inputBlocked = () => fieldOpen || settings.current.paused || locking || document.hidden || !!document.querySelector(FIELD_MENUS);
+    const crossShore = (p: Player) => traverse(p, terrainMaps(), settings.current.reduced ? .1 : .48);
+    const offerSurf = () => { clear(); fieldOpen = true; setDialogue({ title: "Surf", text: "The water looks calm. Surf with Lapras?", surf: true }); };
     const interact = (id?: string) => {
       if (!player || inputBlocked() || player.transition) return;
-      const map = assets.get(player.mapId)?.terrain;
+      setFeedback("");
+      const map = terrainMaps().get(player.mapId);
+      if (!id && map && isZoneId(player.mapId)) {
+        const object = obstacleAt(player.mapId, facingTile(player.position, player.direction), current.current.session.fieldObstacles, "smooth");
+        if (object && player.mode !== "surfing" && (!object.elevation || !player.elevation || object.elevation === player.elevation)) {
+          clear(); fieldOpen = true;
+          setDialogue({ title: obstacleName[object.kind], text: object.kind === "cut" ? "This small tree can be cut down. Use Cut?"
+            : object.kind === "smash" ? "This cracked rock can be broken. Use Rock Smash?" : "Push this boulder one tile with Strength?",
+            obstacle: { type: object.kind === "strength" ? "push" : "clear", mapId: player.mapId, id: object.id, at: { x: object.x, y: object.y }, direction: player.direction } });
+          return;
+        }
+        const message = fieldMessage(zoneById(player.mapId), player.position, player.direction, map.signs ?? [], true, player.elevation);
+        if (message) { clear(); fieldOpen = true; setDialogue(message); return; }
+      }
+      if (!id) {
+        const next = crossShore(player);
+        if (next !== player) {
+          clear();
+          if (player.mode === "surfing") player = next;
+          else offerSurf();
+          return;
+        }
+      }
       const entity = map && wild.find(p => (!id || p.id === id) && canInteract(player!, p, map));
-      if (!entity) return;
+      if (!entity) { if (!id) setFeedback("Face a sign, trainer or shoreline, or approach a visible Pokémon, then interact."); return; }
       clear(); locking = true; entity.state = "encounter";
       current.current.onInteract(entity.pokemonId, entity.id, entity.aquatic, ...snapshot());
     };
-    commands.current = { save, interact, traverse: () => { if (player && !inputBlocked()) player = traverse(player, terrainMaps()); },
+    commands.current = { save, interact, traverse: () => { if (player && !inputBlocked()) player = crossShore(player); },
+      closeDialogue: (surf, obstacle) => {
+        const wasOpen = fieldOpen, mount = surf && wasOpen;
+        fieldOpen = false;
+        if (mount && player && !inputBlocked()) player = crossShore(player);
+        if (obstacle && wasOpen && player && !inputBlocked()) current.current.onObstacle(obstacle, ...snapshot());
+        setDialogue(null); node.focus({ preventScroll: true });
+      },
       pause: () => { settings.current.paused = !settings.current.paused; clear(); setPaused(settings.current.paused); },
-      teleport: () => { if (player?.mapId !== current.current.session.zoneId) { clear(); void load(); } },
+      teleport: () => { if (player?.mapId !== current.current.session.zoneId || epoch !== (current.current.session.exploration?.generation ?? 0)) { clear(); void load(); } },
       press: (id, x, y) => { if (!inputBlocked()) held.set(id, [x, y]); }, release: id => { held.delete(id); } };
     const keyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey || !node.contains(document.activeElement)) return;
       const key = event.key.toLowerCase();
-      if (nativeControl(event.target) && key !== "escape") return;
+      if (isFieldControl(event.target) && key !== "escape") return;
       if (key === "m" && !event.repeat) { event.preventDefault(); clear(); const map = document.querySelector<HTMLDetailsElement>(".region-map"); if (map) map.open = !map.open; return; }
-      if (key === "escape" && !event.repeat && !document.querySelector(openMenus)) { event.preventDefault(); commands.current?.pause(); return; }
+      if (key === "escape" && !event.repeat && !document.querySelector(FIELD_MENUS)) { event.preventDefault(); commands.current?.pause(); return; }
       if (inputBlocked()) return;
       if (keys[key]) { event.preventDefault(); held.set(key, keys[key]); }
       if (event.repeat) return;
       if (key === "shift") held.set("shift", [0, 0]);
-      if (key === "e" || key === " ") { event.preventDefault(); interact(); }
+      if (INTERACTION_KEYS.has(key)) { event.preventDefault(); clear(); interact(); }
       if (key === "f") { event.preventDefault(); commands.current?.traverse(); }
       if (key === "p") { save(); current.current.onPokedex(); }
     };
     const keyUp = (event: KeyboardEvent) => { held.delete(event.key.toLowerCase()); };
-    const focus = (event: FocusEvent) => { if (nativeControl(event.target) || !node.contains(document.activeElement)) clear(); };
+    const focus = (event: FocusEvent) => { if (isFieldControl(event.target) || !node.contains(document.activeElement)) clear(); };
     window.addEventListener("keydown", keyDown); window.addEventListener("keyup", keyUp); window.addEventListener("blur", clear);
     document.addEventListener("visibilitychange", clear); document.addEventListener("focusin", focus);
     const loop = (now: number) => {
@@ -121,8 +163,10 @@ export function SmoothOverworld(props: Props) {
       if (blocked) held.clear();
       if (p) {
         const vector = [...held.values()].reduce((sum, v) => ({ x: sum.x + v[0], y: sum.y + v[1] }), { x: 0, y: 0 });
-        const next = blocked ? { ...p, velocity: { x: 0, y: 0 } } : advancePlayer(p, { ...vector, run: settings.current.run || held.has("shift"), autoSurf: settings.current.autoSurf }, dt, maps);
+        const next = blocked ? { ...p, velocity: { x: 0, y: 0 } } : advancePlayer(p, { ...vector, run: settings.current.run || held.has("shift"), autoSurf: settings.current.autoSurf, reducedMotion: settings.current.reduced }, dt, maps);
         player = next;
+        if (!blocked && !settings.current.autoSurf && next.mode !== "surfing" && !next.transition
+          && (!!vector.x || !!vector.y) && (!vector.x || !vector.y) && crossShore(next) !== next) offerSurf();
         if (next.mapId !== p.mapId) {
           const connection = assets.get(p.mapId)?.terrain?.connections.find(c => c.runtimeDestination === next.mapId);
           const other = assets.get(next.mapId)?.terrain, source = assets.get(p.mapId)?.terrain;
@@ -133,7 +177,7 @@ export function SmoothOverworld(props: Props) {
           }
           around(next.mapId); save(); wild = []; wildKey = "";
         }
-        const asset = assets.get(next.mapId), terrain = asset?.terrain;
+        const asset = assets.get(next.mapId), terrain = maps.get(next.mapId);
         if (terrain && isZoneId(next.mapId)) {
           const key = `${next.mapId}:${next.mode === "surfing"}:${current.current.session.catches}:${!!current.current.session.bag?.repelSteps}:${Math.floor(next.position.x / 6)}:${Math.floor(next.position.y / 6)}`;
           if (!blocked && key !== wildKey) {
@@ -151,12 +195,15 @@ export function SmoothOverworld(props: Props) {
           const follow = 1 - Math.exp(-14 * dt);
           camera.x += (origin.x + next.position.x + .5 - 12 - camera.x) * follow;
           camera.y += (origin.y + next.position.y + .5 - 8 - camera.y) * follow;
-          renderOverworld(display, placed, origin, next, wild, current.current.trainer, camera, time, images, settings.current.debug);
+          renderOverworld(display, placed, origin, next, wild, current.current.trainer, camera, time, images, settings.current.debug, !!current.current.airborne, settings.current.reduced,
+            obstacleAnimation.update(next.mapId, placedObstacles(next.mapId, current.current.session.fieldObstacles, "smooth"), time, settings.current.reduced));
           const moving = Math.hypot(next.velocity.x, next.velocity.y) > .03;
           if (!next.transition && (lastMoving && !moving || next.mode !== p.mode || time - lastSave > 2 && moving)) save();
           lastMoving = moving;
           node.dataset.map = next.mapId; node.dataset.x = next.position.x.toFixed(3); node.dataset.y = next.position.y.toFixed(3); node.dataset.mode = next.mode;
           node.dataset.cameraX = camera.x.toFixed(3); node.dataset.cameraY = camera.y.toFixed(3);
+          node.dataset.screenX = String((origin.x + next.position.x + .5 - camera.x) * 16);
+          node.dataset.screenY = String((origin.y + next.position.y + .5 - camera.y) * 16);
           if (time - lastHud > .25) {
             lastHud = time;
             setHud({ ready: true, error: "", map: next.mapId, mode: next.mode, x: next.position.x, y: next.position.y, elevation: next.elevation,
@@ -168,6 +215,7 @@ export function SmoothOverworld(props: Props) {
     };
     void load(); frame = requestAnimationFrame(loop);
     return () => {
+      motion.removeEventListener("change", updateMotion);
       save(); disposed = true; generation++; cancelAnimationFrame(frame);
       for (const lease of leases.values()) lease.release(); leases.clear(); assets.clear(); images.clear();
       display.width = display.height = 0;
@@ -175,21 +223,27 @@ export function SmoothOverworld(props: Props) {
       document.removeEventListener("visibilitychange", clear); document.removeEventListener("focusin", focus);
     };
   }, []);
-  useEffect(() => { commands.current?.teleport(); }, [props.session.zoneId]);
+  useEffect(() => { commands.current?.teleport(); }, [props.session.zoneId, props.session.exploration?.generation]);
   return <div className="smooth-overworld" ref={root} tabIndex={0} role="group" aria-label="Smooth overworld" data-ready={hud.ready}>
-    <div className="overworld-viewport"><canvas ref={canvas} width={384} height={256} aria-hidden="true" onPointerDown={() => root.current?.focus()} />
+    <div className="overworld-viewport"><canvas ref={canvas} width={384} height={256} aria-hidden="true"
+      onClick={event => { if (event.button === 0) { root.current?.focus({ preventScroll: true }); commands.current?.interact(); } }} />
       <span className="overworld-location">{isZoneId(hud.map) ? zoneById(hud.map).name : hud.map}</span>
       {paused && <div className="overworld-pause"><button className="btn btn-primary" onClick={() => commands.current?.pause()}>Resume exploration</button></div>}
     </div>
     {hud.error && <p role="alert">{hud.error}</p>}
     {!hud.ready && !hud.error && <p role="status">Loading overworld…</p>}
     <div className="overworld-controls">
-      <span>WASD / arrows · Shift: run · E / Space: interact · F: Surf · Esc: pause</span>
+      <span>WASD / arrows · Shift: run · E / Space or left-click / tap map: interact · F: Surf · Esc: pause</span>
+      <button type="button" className="btn btn-primary" disabled={!hud.ready || paused} onClick={() => commands.current?.interact()}>Interact</button>
       <button className="btn" onClick={() => commands.current?.traverse()}>Surf / Land</button>
       <button className="btn" onClick={() => commands.current?.pause()}>Pause</button>
       <label><input type="checkbox" defaultChecked={settings.current.autoSurf} onChange={e => { settings.current.autoSurf = e.target.checked; commands.current?.save(); }} /> Automatic Surf</label>
       <label><input type="checkbox" onChange={e => { settings.current.run = e.target.checked; }} /> Run</label>
     </div>
+    {feedback && <p className="overworld-feedback" role="status">{feedback}</p>}
+    {dialogue && <FieldDialogue message={dialogue} onClose={() => commands.current?.closeDialogue()}
+      confirm={dialogue.obstacle ? { label: dialogue.title, action: () => commands.current?.closeDialogue(false, dialogue.obstacle) }
+        : dialogue.surf ? { label: "Surf", action: () => commands.current?.closeDialogue(true) } : undefined} />}
     <div className="overworld-interactions" aria-label="Nearby Pokémon">
       {hud.near.map(entity => <button key={entity.id} className="btn" disabled={paused} onClick={() => commands.current?.interact(entity.id)}>
         Interact with {entity.name}{props.registeredIds.includes(entity.pokemonId) ? " · Registered" : ""}

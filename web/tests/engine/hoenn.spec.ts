@@ -6,11 +6,18 @@ import { HOENN_LOCATIONS, regionPortals } from '../../src/features/safari/region
 import { chooseSpecies, encounterTable, isWalkable, zoneById } from '../../src/features/safari/zones';
 import { areaTrack } from '../../src/features/music/catalog';
 import { regionJourney, nearSafariGrass } from '../fixtures/safari';
+import { obstacleAt, obstacleMap, type FieldObstacleState } from '../../src/features/safari/obstacles';
+import { applyObstacleCommand } from '../../src/features/safari/obstacle-model';
+import { facingTile } from '../../src/features/safari/field-interactions';
 
-test('all fourteen Hoenn maps form a walkable journey from Littleroot to Mauville', () => {
+test('all fourteen Hoenn maps connect on foot with free Cut and Rock Smash actions', () => {
   const initial = changeSafariRegion(createSafariSession(), 'hoenn');
   expect(initial).toMatchObject({ zoneId: 'littleroot-town', position: { x: 10, y: 12 }, catches: 0 });
-  const journey = regionJourney(initial.zoneId, initial.position, 'mauville-city');
+  const fields: FieldObstacleState = { version: 1, maps: Object.fromEntries(HOENN_LOCATIONS.flatMap(zone => {
+    const map = obstacleMap(zone.id);
+    return map ? [[zone.id, { revision: map.revision, removed: map.obstacles.filter(o => o.kind !== 'strength').map(o => o.id), boulders: {} }]] : [];
+  })) };
+  const journey = regionJourney(initial.zoneId, initial.position, 'mauville-city', fields);
   expect(journey.locations).toEqual(['littleroot-town', 'mauville-city', 'oldale-town', 'petalburg-city', 'petalburg-woods', 'route-101', 'route-102', 'route-103', 'route-104', 'route-116', 'route-117', 'rustboro-city', 'rusturf-tunnel', 'verdanturf-town']);
   for (const zone of HOENN_LOCATIONS) {
     expect(isWalkable(zone, zone.start), zone.id).toBe(true);
@@ -18,13 +25,23 @@ test('all fourteen Hoenn maps form a walkable journey from Littleroot to Mauvill
   }
   expect(journey.path).toBeDefined();
   let session = initial;
+  const actions = new Set<string>();
   for (const [step, direction] of journey.path!.entries()) {
-    session = walkSafari(session, direction, 1, 0, `journey-${step}`);
+    let next = walkSafari(session, direction, 1, 0, `journey-${step}`);
+    if (next.steps === session.steps) {
+      const object = obstacleAt(next.zoneId, facingTile(next.position, direction), next.fieldObstacles);
+      expect(object).toBeDefined();
+      const cleared = applyObstacleCommand(next, { type: 'clear', mapId: next.zoneId, id: object!.id, at: object!, direction });
+      expect(cleared.session).not.toBe(next); actions.add(object!.kind);
+      next = walkSafari(cleared.session, direction, 1, 0, `journey-${step}`);
+    }
+    session = next;
     if (session.encounter) session = { ...session, encounter: null, draft: '', grassSteps: 0 };
   }
   expect(session.zoneId).toBe('mauville-city');
   expect(session.catches).toBe(0);
   expect(isSafariSession(session)).toBe(true);
+  expect(actions.has('smash')).toBe(true);
 });
 
 test('region switching preserves both positions, visited places, catch totals and legacy saves', () => {

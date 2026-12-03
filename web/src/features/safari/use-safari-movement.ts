@@ -1,15 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import type { Direction } from "./zones";
+import { FIELD_MENUS, INTERACTION_KEYS, isFieldControl } from "./field-interactions";
 
 export const SAFARI_STEP_MS = 110;
 const keys: Readonly<Record<string, Direction>> = { arrowup: "up", w: "up", arrowdown: "down", s: "down", arrowleft: "left", a: "left", arrowright: "right", d: "right" };
 const typing = (target: EventTarget | null) => target instanceof Element && target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false']), [role='textbox'], [role='combobox'], [role='slider'], audio, video") !== null;
-const paused = () => typing(document.activeElement) || document.querySelector("dialog:modal, .safari-area-picker[open], .safari-events[open], .region-map[open]") !== null;
+const paused = () => typing(document.activeElement) || document.querySelector(FIELD_MENUS) !== null;
 
 /** Input owns walking cadence; game state still owns collisions and encounters. */
-export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, active: boolean, onMove: (direction: Direction) => void) {
+export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, active: boolean, onMove: (direction: Direction) => void, onInteract?: () => void) {
   const move = useRef(onMove);
+  const interact = useRef(onInteract);
   useLayoutEffect(() => { move.current = onMove; }, [onMove]);
+  useLayoutEffect(() => { interact.current = onInteract; }, [onInteract]);
   useEffect(() => {
     const map = mapRef.current;
     if (!active || !map) return;
@@ -35,6 +38,10 @@ export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, acti
     const keyDown = (event: KeyboardEvent) => {
       if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) { cancel(); return; }
       const key = event.key.toLowerCase(), next = keys[key];
+      if (INTERACTION_KEYS.has(key) && !event.defaultPrevented && !event.repeat && !paused()
+        && map.contains(document.activeElement) && !isFieldControl(event.target)) {
+        event.preventDefault(); cancel(); interact.current?.(); return;
+      }
       if (!next || event.defaultPrevented || typing(event.target) || paused()) return;
       event.preventDefault();
       if (event.repeat) return;
@@ -64,10 +71,11 @@ export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, acti
       if (!swipe || swipe.id !== event.pointerId) return;
       const next = swipeDirection(event);
       if (!swipe.walking && next && !paused()) move.current(next);
+      if (!swipe.walking && !next && !paused()) { cancel(); interact.current?.(); return; }
       swipe = null; release("pointer");
     };
     const cancelPointer = () => { swipe = null; release("pointer"); };
-    const focus = (event: FocusEvent) => { if (typing(event.target)) cancel(); };
+    const focus = (event: FocusEvent) => { if (isFieldControl(event.target) || !map.contains(document.activeElement)) cancel(); };
     window.addEventListener("keydown", keyDown); window.addEventListener("keyup", keyUp);
     window.addEventListener("blur", cancel); document.addEventListener("visibilitychange", cancel);
     document.addEventListener("focusin", focus);

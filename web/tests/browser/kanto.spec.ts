@@ -3,7 +3,7 @@ import { createSafariSession, visitedLocations } from '../../src/features/safari
 import { safariAssignment } from '../../src/features/safari/assignments';
 import { isWalkable, movePosition, zoneById, type Direction } from '../../src/features/safari/zones';
 import type { SafariSession } from '../../src/features/safari/types';
-import { routePath, openSafariQuery } from '../fixtures/safari';
+import { waitForFlight, routePath, openSafariQuery } from '../fixtures/safari';
 import { collectionSnapshot } from '../fixtures/pc';
 import { regionPortals } from '../../src/features/safari/regions';
 
@@ -33,7 +33,7 @@ test('a new trainer walks from Pallet Town into Route 1 and resumes there offlin
   await page.screenshot({ path: info.outputPath('kanto-pallet-town-desktop.png') });
   await page.locator('.region-map > summary').click();
   await page.getByRole('button', { name: 'View Viridian City', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Travel to Viridian City', exact: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Fly to Viridian City', exact: true })).toBeEnabled();
   await page.keyboard.press('d');
   expect((await saved(page)).position).toEqual({ x: 6, y: 8 });
   await page.screenshot({ path: info.outputPath('kanto-region-map-desktop.png') });
@@ -104,11 +104,13 @@ test('walking into Viridian City records the visit and keeps the visited map aft
   expect(visitedLocations(await saved(page))).toEqual(['pallet-town', 'route-1', 'viridian-city']);
   await page.locator('.region-map > summary').click();
   await page.getByRole('button', { name: 'View Pallet Town', exact: true }).click();
-  await page.getByRole('button', { name: 'Travel to Pallet Town', exact: true }).click();
+  await page.getByRole('button', { name: 'Fly to Pallet Town', exact: true }).click();
+  await waitForFlight(page);
   await expect(page.getByRole('group', { name: 'Pallet Town exploration map' })).toBeVisible();
   await page.locator('.region-map > summary').click();
   await page.getByRole('button', { name: 'View Viridian City', exact: true }).click();
-  await page.getByRole('button', { name: 'Travel to Viridian City', exact: true }).click();
+  await page.getByRole('button', { name: 'Fly to Viridian City', exact: true }).click();
+  await waitForFlight(page);
   await expect(page.getByRole('group', { name: 'Viridian City exploration map' })).toBeVisible();
   const before = await saved(page);
   await page.reload();

@@ -1,0 +1,6 @@
+.field-dialogue { width:min(440px,calc(100% - 32px)); padding:22px; border:1px solid var(--border); border-radius:12px; background:var(--panel); color:var(--text); }
+.field-dialogue::backdrop { background:#101e2b88; }
+.field-dialogue h3 { margin:0 0 12px; }
+.field-dialogue p { line-height:1.6; }
+.field-dialogue-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; }
+.field-dialogue-actions .btn { min-height:44px; }

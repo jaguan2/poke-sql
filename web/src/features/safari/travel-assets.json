@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/pret/pokeemerald",
+  "revision": "9103e529c2fbdd7add4a1ff3350c6c1f92112c42",
+  "sources": {
+    "graphics/intro/scene_2/latios.png": "bcd57f108451e584e1f1d3c1510e9f5683083bcba7f6320f5a83355940e87716",
+    "graphics/intro/scene_2/latias.png": "24978ce36608c9ee320a8ae79bdf9aa90e18f7ec506784f3ce42625fa6e43234",
+    "graphics/pokemon/lapras/anim_front.png": "1295c7601c1e473e244576687df847d1b504445c1230098b93bc9d017ffb04dd",
+    "graphics/pokemon/lapras/back.png": "a1fe6dbf4284104790fc297e87d33fa87bd742b9052b03b9327089713637cbe0",
+    "graphics/pokemon/lapras/icon.png": "8399b501b87c2aa6b41927b8cc320637d3a5c0d383a0ffa0df208d4e0f0aa81e"
+  },
+  "generatorSha256": "fed8e72eb152572f0482367cfa5d4cf14e4c78409a57b468acd9671d13ae70c2",
+  "assets": [
+    {
+      "file": "travel/latios.png",
+      "sha256": "547be197da18ba8ed34f70335cedce0b235aaa9f4a71eb0413de4c70441cafc4",
+      "width": 64,
+      "height": 128
+    },
+    {
+      "file": "travel/latias.png",
+      "sha256": "e2ab7946d6e247b99950ca346176567e99c07f7b63fe976d9cc13a2c728fe129",
+      "width": 64,
+      "height": 128
+    },
+    {
+      "file": "travel/lapras.png",
+      "sha256": "c28fc9992e57cc2f4a5ebb25c371943a596e8950fd9539d386edb92481f73870",
+      "width": 64,
+      "height": 128
+    },
+    {
+      "file": "travel/CREDITS.txt",
+      "sha256": "b37d6dade48d2032e8ff148660c400b7ce07169881d12ef17e536fd8d3fef93e"
+    },
+    {
+      "file": "travel/flute.wav",
+      "sha256": "bea5684d7a17fc86275cdbcb8a181a19d411da3d4929dc91c2604600a0900363"
+    }
+  ]
+}

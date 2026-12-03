@@ -1,9 +1,26 @@
 # Original game artwork inventory
 
-Updated 2026-11-28 on dev. This records artwork provenance, not a claim that
+Updated 2026-12-02 on dev. This records artwork provenance, not a claim that
 PokéSQL's desktop layout or authored regions are exact copies of a game.
 
 ## Replaced custom artwork
+
+Cut, Rock Smash and Strength add native Emerald Cut-tree, breakable-rock and
+pushable-boulder sheets. The catalog uses designated FireRed/Emerald/Crystal
+object coordinates; ordinary terrain is unchanged. Rebuild with
+`python scripts/build_field_obstacles.py`. `field-obstacles.json` records pinned
+sources, output hashes and collision-layout dependencies; local credits ship in
+`web/public/safari/obstacles/CREDITS.txt`.
+
+The December 2 travel increment adds Emerald's two native Latios/Latias intro
+flight frames per Pokémon. It also derives a compact Lapras ride atlas from
+native animated front/back/icon art, with mirrored side poses. The Lapras atlas
+and trainer riding composition are adaptations, not original overworld ride
+sheets. Sources are pinned at `9103e529c2fbdd7add4a1ff3350c6c1f92112c42`.
+Rebuild using `python scripts/build_travel_assets.py`; source/output/generator
+hashes live in `web/src/features/safari/travel-assets.json`. Local credits ship
+in `web/public/safari/travel/CREDITS.txt`. The Eon Flute icon comes through the
+existing PokéAPI sprite vendor; its optional synthesized sound is original.
 
 | Surface | Original game source now used |
 | --- | --- |

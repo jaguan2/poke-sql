@@ -1,14 +1,16 @@
 # Project memory
 
-Updated December 1, 2026 on `dev`, baseline `a2a4fa6`, with daily progress and the engineering cleanup
-currently uncommitted. The November stash restoration and party work are
-now committed in the baseline. Historical verification and artifact dates below
+Updated December 2, 2026 on `dev`, baseline `d7ae5d1`, with overworld interaction
+controls, Eon Flute/Surf and Cut/Strength/Rock Smash currently uncommitted. Daily
+progress and the engineering cleanup are now committed in the baseline.
+Historical verification and artifact dates below
 remain scoped to their recorded builds; refresh this context after changes.
 
 ## Recent commits and their actual state
 
 | Commit | Result |
 | --- | --- |
+| `d7ae5d1` | Commits daily progress, modular loading improvements and loading-failure recovery. |
 | `63ee221` | Party drag previews are portaled outside animated panels so pointer alignment remains correct. |
 | `420e007` | Merges the newer town/keyboard/native-art commits from `origin/dev` while preserving the local party layout and drag work. |
 | `b1d7920` | Pointer drag reorders the active party using source/target instance IDs, with transient preview, destination highlight and cancellation. The existing transaction validates the final placement; no ownership or box movement occurs. |
@@ -26,7 +28,8 @@ remain scoped to their recorded builds; refresh this context after changes.
 ## Current gameplay surface
 
 - Classic exploration: Kanto 15, Hoenn 14, Johto 17 and Sinnoh 16 locations,
-  plus nine Safari habitats. Region/area selection permits direct travel.
+  plus nine Safari habitats. Region-map outdoor travel now uses Eon Flute flight;
+  gate/cave destinations retain direct travel.
 - Smooth exploration: optional, 23 exported outdoor Kanto/Hoenn maps. Classic
   remains the default and fallback. Johto, Sinnoh, caves/gates and Safari
   habitats are outside this Smooth slice. Interiors remain unimplemented.
@@ -47,6 +50,108 @@ remain scoped to their recorded builds; refresh this context after changes.
   after ten Safari catches and changes supported shiny odds from 1/128 to 1/64.
 - Bundled species sprites: 1,025 normal and 295 shiny variants. Alternate-form
   SQL metadata does not imply complete alternate-form/directional sprite art.
+
+## Field obstacles — December 2 working tree
+
+Cut, Rock Smash and Strength use the existing E / Space, map click/tap and
+Interact action with a confirmation. No party/move/item requirement. The catalog
+exports 22 native object events in 11 Kanto/Hoenn/Johto locations. Cut works in
+supported Classic/Smooth maps. Rock Smash in Rusturf Tunnel and Strength in
+Slowpoke Well B1F currently use Classic. Ordinary terrain and static Gen II Cut
+tiles remain unchanged; there are no imported hole/switch puzzle scripts.
+
+Strength pushes one tile per confirmed interaction; it is not a walk-to-push
+activation mode. Collision prevents pushes into invalid terrain, occupied or
+reserved tiles. Reset boulders restores that area's boulders and relocates the
+trainer to the trailhead if necessary to avoid overlap. Cut/smash/move state saves
+in optional version-1 `fieldObstacles` inside the existing expedition. It stays
+separate from SQL/PC ownership and survives travel/offline reload. Actions do not
+consume steps/Repels or award catches. Invalid/stale edits reset independently
+with the original data retained in `fieldObstaclesBackup`; older players inside
+new obstacles relocate without losing their catch/draft.
+
+Rendering and physics share immutable collision masks. Source maps, world atlases
+and cache entries are untouched. `build_field_obstacles.py` reproduces the native
+sprites/catalog; checks include layout, recipe, trainer reservation and generator
+hashes. UTF-8 decoding and LF-normalized text hashes cover Windows checkouts.
+
+Final production build passes with 1,580 offline assets (`ae3e5d7ba93c7be6`).
+The 115-check broad run passed 113; the two old obstacle-free assumptions were
+updated to execute real Rock Smash on the Hoenn journey and use the live Johto
+collision mask for reachable patches. Final targeted run: all 29 passed. Reused
+86 unchanged passing cases: 115 distinct passing checks. Evidence is retained in
+`web/test-results/obstacles-regressions/` and `web/test-results/obstacles-final/`.
+No packaged Electron/physical iPad or installer update is claimed. See
+[field obstacle review](REVIEWS/2026-12-02-field-obstacles.md).
+
+## Eon Flute and Surf — earlier December 2 working tree
+
+Bag → Key Items → Eon Flute → Use opens the existing region map. Choose Latios
+or Latias and Fly to an implemented outdoor destination, including unvisited
+areas. Region-map shortcuts and outdoor Continue bookmarks share the flight
+controller. The reusable flute is always available; it does not alter Bag effects,
+ownership or party slots. Gate/cave destinations keep direct Travel buttons;
+adjacent walking exits are unchanged. Unsupported Smooth destinations use Classic.
+
+Flight preloads/validates assets before departure. Call, pickup, takeoff/fade,
+arrival, dismount and fly-away phases remain transient; the canonical arrival
+action commits once at the fade. Cancel before pickup, Skip animation afterward,
+and short reduced-motion fades are supported. Reload before the commit retains
+the origin; reload afterward retains the settled destination. Fly consumes no
+steps or Repel duration. The optional original flute cue respects Sound effects.
+
+Smooth movement now prompts when walking toward valid water. Cancel clears held
+input; a fresh input is required to prompt again. Automatic Surf skips confirmation.
+Walking ashore dismounts automatically. Boarding/dismount uses a 0.48-second hop
+(0.1 with reduced motion), an animated Lapras atlas, wakes and a fading departure.
+Surf still requires the exported Smooth terrain; Classic offers switching where
+supported. No owned Pokémon or learned move is required.
+
+`scripts/build_travel_assets.py` vendors native Emerald intro flight frames and
+derives the compact Lapras atlas from native front/back/icon poses. It is an
+adaptation, not an original directional overworld sheet. All trainer avatars
+reuse existing art. `travel-assets.json` records source/output/generator hashes;
+credits and audio ship offline. The item icon uses the existing sprite vendor.
+
+Production build passes with 1,576 offline assets (`3ecbe20d50fd5c0f`). The broad
+109-check run passed 106 checks; three native-map checks had stale pre-Platinum
+Sinnoh expectations, now corrected. After structural review, the final 46-check
+run passes, including all native region maps and a new Surf departure/seam case.
+Together with 64 unchanged passing checks, this is 110 distinct checks. Two
+successive asset builds produce identical manifests/hashes. Retained evidence:
+`web/test-results/eon-flute-regressions/` and `web/test-results/eon-flute-final/`.
+These are production Chrome and emulated tablet checks, not physical iPad or
+packaged Electron verification. The existing Windows installer is unchanged.
+See [flight/Surf review](REVIEWS/2026-12-02-eon-flute.md).
+
+## Overworld interaction foundation — earlier December 2 increment
+
+Classic and Smooth share E / Space, left-click or tap on the map, and a visible
+Interact button. Signs and route trainers use the facing tile; Smooth retains
+nearby Pokémon interaction. Native sign coordinates are read from the existing
+23 Kanto/Hoenn world exports. Signs display area descriptions or authored tips,
+and trainers provide guidance without trainer battles. Classic also handles
+the trailhead flag, nearby Ranger and facing Honey Trees. Native sign targets
+for other regions remain unavailable.
+
+Smooth interaction at a valid shoreline opens a Surf/Cancel confirmation;
+interaction toward land dismounts. Party ownership/moves are never required.
+F, Surf / Land and optional Automatic Surf retain their existing behavior.
+Classic offers switching to Smooth at supported shores. This earlier increment
+did not include flight; the subsequent Eon Flute/Surf work is described above.
+
+Dialogues clear held input, pause world actions and close before restoring map
+focus. Queued native close events from an earlier opening are ignored after
+reopening, including React StrictMode effect replay. Native button/input keyboard
+behavior and Classic swipe cancellation remain intact.
+
+Production build and a 48-check engine/browser regression run passed. After the
+final dialogue lifecycle/gating review, all 12 focused interaction checks passed
+again (49 distinct checks with unchanged regression evidence reused). Screenshots
+are retained in `web/test-results/field-interactions-final/` and
+`web/test-results/field-interactions-dialogue-final/`. This is Chrome desktop and
+emulated tablet evidence, not physical iPad or packaged Electron verification.
+See [review and verification](REVIEWS/2026-12-02-field-interactions.md).
 
 ## Ownership and persistence decisions to preserve
 

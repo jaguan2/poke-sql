@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { obstacleZone } from '../../src/features/safari/obstacles';
 import initSqlJs from 'sql.js';
 import { readFileSync } from 'node:fs';
 import { changeSafariRegion, changeSafariZone, createSafariSession, isSafariSession, walkSafari } from '../../src/features/safari/model';
@@ -59,7 +60,7 @@ test('Johto shaking patches remain reachable after cave entrances, gates and rep
     expect(rustlingPatch(zone, 0, zone.start), zone.id).not.toBeNull();
     const arrivals = JOHTO_LOCATIONS.flatMap(from => regionPortals(from.id).filter(exit => exit.to === zone.id).map(exit => exit.arrival));
     for (const position of [zone.start, ...arrivals]) for (let catches = 0; catches < 6; catches++) {
-      const patch = rustlingPatch(zone, catches, position);
+      const patch = rustlingPatch(obstacleZone(zone), catches, position);
       if (patch) expect(() => routePath(zone.id, position, patch), `${zone.id}, catch ${catches}`).not.toThrow();
     }
   }

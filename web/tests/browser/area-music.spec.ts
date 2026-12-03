@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import { regionPortals } from '../../src/features/safari/regions';
 import { isWalkable, zoneById, type ZoneId } from '../../src/features/safari/zones';
-import { routePath } from '../fixtures/safari';
+import { waitForFlight, routePath } from '../fixtures/safari';
 
 async function seed(page: Page, zoneId: ZoneId = 'pallet-town', position = zoneById(zoneId).start) {
   await page.addInitScript(session => {
@@ -23,7 +23,8 @@ async function play(page: Page) {
 async function travel(page: Page, name: string) {
   await page.locator('.region-map > summary').click();
   await page.getByRole('button', { name: `View ${name}`, exact: true }).click();
-  await page.getByRole('button', { name: `Travel to ${name}`, exact: true }).click();
+  await page.getByRole('button', { name: `Fly to ${name}`, exact: true }).click();
+  await waitForFlight(page);
 }
 
 test('walking changes the area theme while playback, pause, mute, manual tracks and reload keep their meaning', async ({ page }) => {

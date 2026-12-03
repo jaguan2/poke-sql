@@ -13,12 +13,23 @@ import { RANGER_POSITIONS, rangerSighting } from "./ranger";
 import { SAFARI_STEP_MS, useSafariMovement } from "./use-safari-movement";
 import { RouteTrainers } from "./RouteTrainers";
 import { WorldTerrain } from "./world/WorldTerrain";
+import { FieldDialogue } from "./FieldDialogue";
+import { FIELD_MENUS, facingTile, fieldMessage, type FieldMessage } from "./field-interactions";
+import { hasWorldMap } from "./world/assets";
+import { createPlayer, traverse } from "./world/physics";
+import type { TerrainMap } from "./world/terrain";
+import { FieldObstacles } from "./FieldObstacles";
+import { obstacleAt, obstacleName, placedObstacles } from "./obstacles";
+import type { ObstacleCommand } from "./obstacle-model";
 
 const controlsKey = "pokesql:safari-controls-seen";
 const terrainFor = (id: ZoneId) => `${import.meta.env.BASE_URL}safari/${regionFor(id)?.id ?? "maps"}/${id}.png`;
 
-export function SafariMap({ zone, session, active, slideMs, rustling, weather, date, onMove, onHoneyTree, trainer }: { zone: SafariZoneDefinition; session: SafariSession; active: boolean; slideMs: number; rustling: boolean; weather: WeatherId; date: string; onMove: (direction: Direction) => void; onHoneyTree: () => void; trainer: TrainerId }) {
+export function SafariMap({ zone, session, active, slideMs, rustling, weather, date, onMove, onHoneyTree, onSmooth, onObstacle, trainer, airborne = false }: { zone: SafariZoneDefinition; session: SafariSession; active: boolean; slideMs: number; rustling: boolean; weather: WeatherId; date: string; onMove: (direction: Direction) => void; onHoneyTree: () => void; onSmooth: () => void; onObstacle: (command: ObstacleCommand) => void; trainer: TrainerId; airborne?: boolean }) {
   const map = useRef<HTMLDivElement>(null);
+  const [terrainData, setTerrainData] = useState<TerrainMap | null>(null);
+  const [dialogue, setDialogue] = useState<(FieldMessage & { water?: boolean; obstacle?: ObstacleCommand }) | null>(null);
+  const [feedback, setFeedback] = useState("");
   const [showControls, setShowControls] = useState(() => {
     try { return sessionStorage.getItem(controlsKey) !== "yes"; } catch { return true; }
   });
@@ -27,7 +38,38 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
     try { sessionStorage.setItem(controlsKey, "yes"); } catch { /* Walking still works when storage is unavailable. */ }
   }, []);
   const move = useCallback((direction: Direction) => { if (showControls) dismissControls(); onMove(direction); }, [showControls, dismissControls, onMove]);
-  useSafariMovement(map, active, move);
+  const interact = useCallback(() => {
+    if (!active || slideMs || document.querySelector(FIELD_MENUS)) return;
+    setFeedback("");
+    dismissControls();
+    const tile = facingTile(session.position, session.direction);
+    const obstacle = obstacleAt(zone.id, tile, session.fieldObstacles);
+    if (obstacle) {
+      setDialogue({ title: obstacleName[obstacle.kind], text: obstacle.kind === "cut" ? "This small tree can be cut down. Use Cut?"
+        : obstacle.kind === "smash" ? "This cracked rock can be broken. Use Rock Smash?" : "Push this boulder one tile with Strength?",
+        obstacle: { type: obstacle.kind === "strength" ? "push" : "clear", mapId: zone.id, id: obstacle.id, at: { x: obstacle.x, y: obstacle.y }, direction: session.direction } });
+      return;
+    }
+    const ranger = !isRegionLocation(zone.id) && RANGER_POSITIONS[zone.id];
+    if (ranger && tile.x === ranger.x && tile.y === ranger.y) {
+      setDialogue({ title: "Safari Ranger", text: rangerSighting(zone, weather, session.lastCatch?.pokemon.id, date) }); return;
+    }
+    if (zone.honeyTree && isBesideHoneyTree(zone.honeyTree, session.position)
+      && tile.x >= zone.honeyTree.x && tile.x <= zone.honeyTree.x + 1 && tile.y >= zone.honeyTree.y && tile.y <= zone.honeyTree.y + 1) { onHoneyTree(); return; }
+    const terrain = terrainData?.id === zone.id ? terrainData : null;
+    const message = fieldMessage(zone, session.position, session.direction, terrain?.signs ?? [], false);
+    if (message) { setDialogue(message); return; }
+    if (tile.x === zone.start.x && tile.y === zone.start.y) { setDialogue({ title: zone.name, text: zone.description }); return; }
+    const shore = terrain && traverse(createPlayer(terrain, session.position, "walking", session.direction), new Map([[terrain.id, terrain]])).transition;
+    if (shore || !terrain && tileAt(zone, tile) === "~") {
+      setDialogue({ title: "Water", text: hasWorldMap(zone.id) ? "Surf is available with Smooth movement. Switch movement to use Surf here?"
+        : "Surf is not available in this area yet.", water: hasWorldMap(zone.id) }); return;
+    }
+    setFeedback("Face a sign, trainer or water, then interact.");
+  }, [active, slideMs, dismissControls, session, zone, weather, date, terrainData, onHoneyTree]);
+  useEffect(() => { setDialogue(null); setFeedback(""); }, [zone.id, active]);
+  useSafariMovement(map, active, move, interact);
+  const closeDialogue = () => { setDialogue(null); map.current?.focus({ preventScroll: true }); };
   useEffect(() => { if (active) map.current?.focus({ preventScroll: true }); }, [active, zone.id]);
   useEffect(() => {
     for (const id of new Set(regionPortals(zone.id).map(portal => portal.to))) {
@@ -53,13 +95,14 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
       data-camera-x={camera.x} data-camera-y={camera.y} style={{ aspectRatio: `${camera.width}/${camera.height}`, "--safari-step-duration": `${slideMs || SAFARI_STEP_MS}ms` } as CSSProperties}>
       <div className="safari-route-world" key={zone.id} style={{ width: `${width / camera.width * 100}%`, height: `${height / camera.height * 100}%`, transform: `translate(${-camera.x / width * 100}%, ${-camera.y / height * 100}%)`, "--route-columns": width, "--route-foreground-depth": height + 3 } as CSSProperties}>
         <img className="safari-terrain" src={terrain} alt="" width={width * 16} height={height * 16} draggable={false} />
-        <WorldTerrain key={zone.id} zoneId={zone.id} width={width} height={height} />
+        <WorldTerrain key={zone.id} zoneId={zone.id} width={width} height={height} onTerrain={setTerrainData} />
         <span className="safari-trailhead" style={position(zone.start.x, zone.start.y)} aria-hidden="true">⚑</span>
         {patch && <span className="safari-rustle" style={position(patch.x, patch.y)} data-x={patch.x} data-y={patch.y} aria-hidden="true"><span>✦</span><i className="safari-hotspot-grass" /></span>}
         {exits.map((exit, index) => <span key={`${exit.x}-${exit.y}`} className="safari-exit" style={position(exit.x, exit.y)}
           data-side={exit.side} data-near={Math.abs(exit.x - session.position.x) <= 4 && Math.abs(exit.y - session.position.y) <= 4} aria-hidden="true">{exit.symbol}<span>{index + 1}. {zoneById(exit.to).name}</span></span>)}
         <RouteTrainers zoneId={zone.id} position={position} />
-        <div className="safari-player" style={{ ...position(session.position.x, session.position.y), zIndex: session.position.y + 2 }} data-x={session.position.x} data-y={session.position.y} data-facing={session.direction}>
+        <FieldObstacles mapId={zone.id} state={session.fieldObstacles} position={position} />
+        <div className="safari-player" style={{ ...position(session.position.x, session.position.y), zIndex: session.position.y + 2, visibility: airborne ? "hidden" : undefined }} data-x={session.position.x} data-y={session.position.y} data-facing={session.direction}>
           <TrainerSprite trainer={trainer} pose="walking" frame={frame} flipped={session.direction === "right"} className="safari-trainer" />
         </div>
         {rangerVisible && <SafariRanger style={position(ranger.x, ranger.y)} active={active} trainer={trainer}
@@ -74,14 +117,24 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
       </div>
       <div className={`safari-weather safari-weather-${weather}`} aria-hidden="true" />
       <span className="safari-map-label" key={`label-${zone.id}`}>{zone.routeName}</span>
-      <p id="safari-controls-help" hidden>Hold WASD or arrow keys to walk. On a touchscreen, swipe and hold to keep walking. Open menus and typing pause walking.</p>
+      <p id="safari-controls-help" hidden>Hold WASD or arrow keys to walk. Face a target and press E or Space, left-click or tap the map to interact. On a touchscreen, swipe and hold to keep walking. Open menus and typing pause walking.</p>
       {showControls && <aside className="safari-controls-popup" aria-label="Safari controls">
         <p>Use <kbd>WASD</kbd> or <kbd>arrow keys</kbd> to walk.</p>
         <p>On a touchscreen, swipe the map and hold to keep walking.</p>
+        <p>Face a sign, trainer or water. Press <kbd>E</kbd> / <kbd>Space</kbd>, or click or tap the map to interact.</p>
         <button type="button" className="btn btn-primary" onClick={dismissControls}>Got it</button>
       </aside>}
       {rustling && <p className="safari-grass-alert" role="status">{session.encounter?.source === "honey-tree" ? "The Honey Tree is shaking!" : zone.encounterTerrain === "grass" ? "Something is moving in the grass!" : "Something is moving nearby!"}</p>}
     </div>
+    <div className="overworld-controls"><span>E / Space · Left-click or tap map: interact with what you are facing</span>
+      <button type="button" className="btn" disabled={!active || !!slideMs} onClick={interact}>Interact</button>
+      {placedObstacles(zone.id, session.fieldObstacles).some(o => o.kind === "strength") && <button type="button" className="btn" disabled={!active || !!slideMs || !Object.keys(session.fieldObstacles?.maps[zone.id]?.boulders ?? {}).length}
+        onClick={() => setDialogue({ title: "Reset boulders", text: "Return this area's boulders to their starting places? If a boulder would cover you, you will return to the trailhead.", obstacle: { type: "reset", mapId: zone.id } })}>Reset boulders</button>}
+      {feedback && <span role="status">{feedback}</span>}
+    </div>
+    {dialogue && <FieldDialogue message={dialogue} onClose={closeDialogue}
+      confirm={dialogue.obstacle ? { label: dialogue.title, action: () => { onObstacle(dialogue.obstacle!); closeDialogue(); } }
+        : dialogue.water ? { label: "Use Smooth movement", action: () => { setDialogue(null); onSmooth(); } } : undefined} />}
     {tree && <p id="safari-honey-help" className="safari-honey-help">Walk beside the golden tree and select Check Honey Tree to meet a wild Pokémon.</p>}
     <details className="safari-route-overview"><summary>Route map <span>{isRegionLocation(zone.id) ? "Your position and exits" : "Find the trailhead and shaking patch"}</span></summary>
       <div className="safari-route-miniature" style={{ width: Math.min(640, width * 12, 300 * width / height), aspectRatio: `${width}/${height}` }} role="img" aria-label={`${zone.routeName} overview: your position, trailhead, shaking patch, and numbered exits`}>

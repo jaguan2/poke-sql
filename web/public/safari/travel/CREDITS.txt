@@ -1,0 +1,11 @@
+TRAVEL ARTWORK
+Pokémon Emerald: Game Freak / Nintendo / The Pokémon Company.
+Source: https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/graphics
+Latios/Latias: native scene_2 intro flight frames, transparent palette entry zero.
+Lapras: derived compact atlas from native animated front, back and icon art.
+Down uses front poses; up uses the back pose; left/right use mirrored icon poses.
+This is an adaptation, not an original directional overworld riding sheet.
+Riders reuse the selected trainer's existing walking art.
+Flute sound: original three-note synthesized cue created for PokéSQL.
+Eon Flute icon: PokéAPI sprites, vendored by scripts/vendor_sprites.mjs.
+Rebuild: python scripts/build_travel_assets.py. Source/output hashes: travel-assets.json.

@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { waitForFlight } from '../fixtures/safari';
 
 const regions = [
   { name: 'Kanto', game: 'Pokémon FireRed', width: 192, height: 144, target: 'Cerulean City', id: 'cerulean-city', x: 124, y: 44 },
   { name: 'Johto', game: 'Pokémon Crystal', width: 160, height: 144, target: 'Goldenrod City', id: 'goldenrod-city', x: 52, y: 92 },
   { name: 'Hoenn', game: 'Pokémon Emerald', width: 240, height: 160, target: 'Mauville City', id: 'mauville-city', x: 80, y: 68 },
-  { name: 'Sinnoh', game: 'PokéSQL', width: 176, height: 152, target: 'Eterna Forest', id: 'eterna-forest', x: 54, y: 33 },
+  { name: 'Sinnoh', game: 'Pokémon Platinum', width: 512, height: 512, target: 'Eterna Forest', id: 'eterna-forest', x: 112, y: 272 },
 ];
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 1180 }, { width: 1180, height: 820 }]) {
@@ -30,7 +31,8 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 118
       expect(Math.abs(cursor.y + cursor.height / 2 - art.y - art.height * region.y / region.height)).toBeLessThan(2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
       await page.screenshot({ path: info.outputPath(`${region.name.toLowerCase()}-native-map.png`) });
-      await page.getByRole('button', { name: `Travel to ${region.target}`, exact: true }).click();
+      await page.getByRole('button', { name: `Fly to ${region.target}`, exact: true }).click();
+      await waitForFlight(page);
       await expect(page.getByRole('group', { name: `${region.target} exploration map`, exact: true })).toBeVisible();
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!).catches)).toBe(0);
     });

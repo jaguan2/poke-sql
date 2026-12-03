@@ -4,6 +4,9 @@ import type { WildPokemon } from "./wild";
 import { TRAINERS, type TrainerId } from "../../../shared/trainer/profile";
 import trainers from "../route-trainers.json" with { type: "json" };
 import spriteBounds from "../../../shared/pokemon/sprite-bounds.json";
+import { trainersIn } from "../field-interactions";
+import { drawSurfMount } from "./surf-render";
+import type { ObstacleVisual } from "./obstacle-animation";
 
 export interface PlacedMap { asset: WorldAsset; x: number; y: number }
 export interface Camera { x: number; y: number }
@@ -24,7 +27,7 @@ export function createImages() {
 /** Only visible tiles are submitted; animation and camera updates do not render React. */
 export function renderOverworld(canvas: HTMLCanvasElement, placed: readonly PlacedMap[], origin: { x: number; y: number },
   player: Player, wild: readonly WildPokemon[], trainer: TrainerId, camera: Camera, clock: number,
-  getImage: ReturnType<typeof createImages>, debug: boolean) {
+  getImage: ReturnType<typeof createImages>, debug: boolean, hidePlayer = false, reduced = false, obstacles: readonly ObstacleVisual[] = []) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
   ctx.imageSmoothingEnabled = false;
@@ -45,11 +48,13 @@ export function renderOverworld(canvas: HTMLCanvasElement, placed: readonly Plac
   };
   for (const p of placed) { drawLayer(p, 0); drawLayer(p, 1); }
   type Npc = { x: number; y: number; kind: string; facing: string };
-  const npcs: readonly Npc[] = (trainers.locations as Record<string, Npc[]>)[player.mapId] ?? [];
-  const actors: { y: number; entity?: WildPokemon; npc?: Npc }[] = [
+  const npcs = trainersIn(player.mapId);
+  const actors: { y: number; entity?: WildPokemon; npc?: Npc; obstacle?: ObstacleVisual }[] = [
     ...wild.map(entity => ({ y: entity.position.y, entity })), ...npcs.map(npc => ({ y: npc.y, npc })),
+    ...obstacles.map(obstacle => ({ y: obstacle.y, obstacle })),
   ];
   const drawPlayer = () => {
+    if (hidePlayer) return;
     const profile = TRAINERS[trainer].walking, image = getImage(`safari/${profile.file}`);
     if (!image.complete || !image.naturalWidth) return;
     const walking = Math.hypot(player.velocity.x, player.velocity.y) > .05;
@@ -57,16 +62,14 @@ export function renderOverworld(canvas: HTMLCanvasElement, placed: readonly Plac
     const frame = pose[walking ? Math.floor(clock * (player.mode === "running" ? 12 : 8)) % 4 : 0];
     const x = Math.round((origin.x + player.position.x + .5) * 16) - cameraX;
     const y = Math.round((origin.y + player.position.y + .5) * 16) - cameraY;
-    if (player.mode === "surfing" || player.transition?.mode === "surfing") {
-      ctx.strokeStyle = "#bdeeff"; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.ellipse(x, y + 2, 8 + Math.sin(clock * 5), 3, 0, 0, Math.PI * 2); ctx.stroke();
-      const mount = getImage("sprites/131.png");
-      const bounds = spriteBounds["131"];
-      if (mount.complete && mount.naturalWidth) ctx.drawImage(mount, bounds.left, bounds.top, bounds.width, bounds.height, x - 15, y - 5, 30, 25);
-    } else { ctx.fillStyle = "#233b3b55"; ctx.beginPath(); ctx.ellipse(x, y + 3, 5, 2, 0, 0, Math.PI * 2); ctx.fill(); }
-    ctx.save(); ctx.translate(x, y - (player.transition?.jump ? Math.sin(player.transition.elapsed / player.transition.duration * Math.PI) * 8 : 0));
+    drawSurfMount(ctx, player, clock, point => ({ x: Math.round((origin.x + point.x + .5) * 16) - cameraX,
+      y: Math.round((origin.y + point.y + .5) * 16) - cameraY }), getImage("safari/travel/lapras.png"), reduced);
+    if (player.mode !== "surfing" && (!player.transition || player.transition.jump)) { ctx.fillStyle = "#233b3b55"; ctx.beginPath(); ctx.ellipse(x, y + 3, 5, 2, 0, 0, Math.PI * 2); ctx.fill(); }
+    const transition = player.transition;
+    const hopping = transition && (transition.jump || transition.mode !== player.mode);
+    ctx.save(); ctx.translate(x, y - (!reduced && hopping ? Math.sin(transition.elapsed / transition.duration * Math.PI) * 10 : 0));
     if (player.direction === "right") ctx.scale(-1, 1);
-    const riding = player.mode === "surfing" || player.transition?.mode === "surfing";
+    const riding = player.mode === "surfing" && !player.transition;
     ctx.drawImage(image, frame * image.naturalWidth / profile.columns, 0, image.naturalWidth / profile.columns,
       image.naturalHeight * (riding ? .75 : 1), -8, -25, 16, riding ? 24 : 32);
     ctx.restore();
@@ -75,6 +78,15 @@ export function renderOverworld(canvas: HTMLCanvasElement, placed: readonly Plac
   actors.sort((a, b) => a.y - b.y);
   for (const actor of actors) {
     if (!paintedPlayer && player.position.y < actor.y) { drawPlayer(); paintedPlayer = true; }
+    if (actor.obstacle) {
+      const object = actor.obstacle, image = getImage(`safari/obstacles/${object.kind}.png`);
+      if (image.complete && image.naturalWidth) {
+        ctx.save(); ctx.globalAlpha = object.opacity;
+        ctx.drawImage(image, object.frame * 16, 0, 16, 16, Math.round((origin.x + object.x + .5) * 16) - cameraX - 8,
+          Math.round((origin.y + object.y + .5) * 16) - cameraY - 8, 16, 16); ctx.restore();
+      }
+      continue;
+    }
     if (actor.npc) {
       const npc = actor.npc, sprite = (trainers.sprites as Record<string, { file: string }>)[npc.kind];
       const image = getImage(`safari/${sprite.file}`), frame = ["down", "up", "left", "right"].indexOf(npc.facing);

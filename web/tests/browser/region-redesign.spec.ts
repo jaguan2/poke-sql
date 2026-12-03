@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { waitForFlight } from '../fixtures/safari';
 
 for (const viewport of [{ width: 1440, height: 1050 }, { width: 820, height: 1180 }]) {
   test(`rebuilt towns and routes load local art at ${viewport.width}px`, async ({ page }, info) => {
@@ -13,7 +14,8 @@ for (const viewport of [{ width: 1440, height: 1050 }, { width: 820, height: 118
       await page.locator('.region-map > summary').click();
       await page.getByRole('navigation', { name: 'Regions' }).getByRole('button', { name: region, exact: true }).click();
       await page.getByLabel('Area', { exact: true }).selectOption(id);
-      await page.getByRole('button', { name: `Travel to ${name}`, exact: true }).click();
+      await page.getByRole('button', { name: `Fly to ${name}`, exact: true }).click();
+      await waitForFlight(page);
       const map = page.getByRole('group', { name: `${name} exploration map`, exact: true });
       await expect(map).toBeVisible();
       await expect(map.locator('.safari-terrain')).toHaveJSProperty('complete', true);

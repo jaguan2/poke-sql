@@ -50,14 +50,24 @@ test('Surf validates shorelines, locks transitions, stops at rocks, and supports
   const land = createPlayer(map, { x: 1, y: 2 }, 'walking', 'right');
   expect(walk(land, maps, 1, 0, 1).position.x).toBeLessThan(1.3);
   const mount = traverse(land, maps); expect(mount.transition).toBeDefined(); expect(traverse(mount, maps)).toBe(mount);
-  let surf = walk(mount, maps, 0, 0, .3); expect(surf.mode).toBe('surfing');
+  let surf = walk(mount, maps, 0, 0, .55); expect(surf.mode).toBe('surfing');
   const blocked = walk(surf, maps, 1, 0, 2); expect(blocked.position.x).toBeLessThan(4.3);
   surf = { ...surf, direction: 'left' };
-  const landed = walk(traverse(surf, maps), maps, 0, 0, .3); expect(landed.mode).toBe('walking');
+  const landed = walk(traverse(surf, maps), maps, 0, 0, .55); expect(landed.mode).toBe('walking');
   const bridge = terrain(['~~~', '~B~', '~~~']); bridge.elevation[4] = 3;
   expect(canStand(new Map([['test', bridge]]), 'test', { x: 1, y: 1 }, 'walking', 3)).toBe(true);
   expect(canStand(new Map([['test', bridge]]), 'test', { x: 1, y: 1 }, 'surfing', 1)).toBe(true);
   expect(traverse(createPlayer(map, { x: 4, y: 2 }, 'surfing', 'right'), maps).transition).toBeUndefined();
+});
+
+test('a departing Surf mount stays on its original map when the walking trainer crosses a seam', () => {
+  const a = terrain(Array(6).fill('......'), 'a'), b = terrain(Array(6).fill('......'), 'b');
+  a.connections = [{ direction: 'right', offset: 0, runtimeDestination: 'b' }];
+  b.connections = [{ direction: 'left', offset: 0, runtimeDestination: 'a' }];
+  const player = { ...createPlayer(a, { x: 5.3, y: 3 }),
+    departingMount: { position: { x: 4.3, y: 3 }, direction: 'right' as const, elapsed: 0 } };
+  const crossed = walk(player, new Map([['a', a], ['b', b]]), 1, 0, .2);
+  expect(crossed.mapId).toBe('b'); expect(crossed.departingMount).toBeUndefined();
 });
 
 test('native directional ledges jump only in their permitted direction', () => {

@@ -4,9 +4,10 @@ import type { BagItemId } from "./bag-model";
 import type { SafariSession } from "./types";
 import "./Bag.css";
 
-export function Bag({ session, canUse, saveError, onUse, onClose }: {
+export function Bag({ session, canUse, saveError, onUse, onClose, onFly }: {
   session: SafariSession; canUse: boolean; saveError: boolean;
   onUse: (id: BagItemId) => void; onClose: () => void;
+  onFly: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
@@ -31,6 +32,7 @@ export function Bag({ session, canUse, saveError, onUse, onClose }: {
         })}</div>
       </div>
       <div className="bag-description"><div className="bag-selected-art" aria-hidden="true">{BAG_ITEMS.map(entry => <img key={entry.id} className="motion-icon" data-active={entry.id === item.id} src={`${import.meta.env.BASE_URL}sprites/items/${entry.id}.png`} alt="" width={72} height={72} />)}</div><div><h3>{item.name}</h3><p>{item.description}</p>{item.id === "shiny-charm" && !quantity && <p>{Math.min(session.catches, CHARM_UNLOCK_CATCHES)} / {CHARM_UNLOCK_CATCHES} catches</p>}<button className="btn btn-primary" disabled={disabled} onClick={() => {
+          if (item.id === "eon-flute") { onFly(); return; }
           onUse(item.id); setMessage(item.id === "shiny-charm" ? bag.charmEnabled ? "Shiny Charm put away." : "Shiny Charm activated." : `Used ${item.name}. Encounters are prevented for ${item.steps} steps.`);
         }}>{item.id === "shiny-charm" ? bag.charmEnabled ? "Put away" : "Activate" : "Use"}</button></div></div>
       <p className="bag-message" role="status">{message || (!canUse ? "Return to the route after this encounter to use items." : bag.repelSteps ? "A Repel is already active." : "Choose an item to use.")}</p>

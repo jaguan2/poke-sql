@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import type { SafariSession } from '../../src/features/safari/types';
 import { collectionSnapshot } from '../fixtures/pc';
-import { openSafariQuery, regionJourney, routePath } from '../fixtures/safari';
+import { waitForFlight, openSafariQuery, regionJourney, routePath } from '../fixtures/safari';
 
 async function saved(page: Page): Promise<SafariSession> {
   return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
@@ -34,7 +34,8 @@ test('Sinnoh works offline from the atlas through a shiny catch and PC deposit',
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await page.locator('.region-map > summary').click();
   await page.getByRole('navigation', { name: 'Regions' }).getByRole('button', { name: 'Sinnoh', exact: true }).click();
-  await page.getByRole('button', { name: 'Travel to Twinleaf Town', exact: true }).click();
+  await page.getByRole('button', { name: 'Fly to Twinleaf Town', exact: true }).click();
+  await waitForFlight(page);
   await expect(page.getByRole('button', { name: 'Open PC Boxes', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Got it', exact: true }).click();
   const town = await saved(page);
@@ -93,7 +94,8 @@ test('a nearby Honey Tree starts an immediate offline SQL encounter and can be c
   await page.locator('.region-map > summary').click();
   await page.getByRole('navigation', { name: 'Regions' }).getByRole('button', { name: 'Sinnoh', exact: true }).click();
   await page.getByLabel('Area', { exact: true }).selectOption('eterna-forest');
-  await page.getByRole('button', { name: 'Travel to Eterna Forest', exact: true }).click();
+  await page.getByRole('button', { name: 'Fly to Eterna Forest', exact: true }).click();
+  await waitForFlight(page);
 
   const map = page.getByRole('group', { name: 'Eterna Forest exploration map' });
   const tree = map.getByRole('button', { name: 'Check Honey Tree', exact: true });

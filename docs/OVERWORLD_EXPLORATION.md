@@ -12,9 +12,9 @@ Unova's world stays retired, while its species, sprites and collections remain.
 | --- | --- |
 | WASD / arrows | Continuous movement, including diagonals |
 | Shift / Run checkbox | Run |
-| E / Space / nearby Pokémon button | Choose an encounter |
+| E / Space / left-click or tap map / Interact button | Interact with the facing sign, trainer, field obstacle or shoreline; otherwise choose a nearby Pokémon |
 | F / Surf / Land button | Mount or dismount at a valid shoreline |
-| Automatic Surf checkbox | Traverse a shoreline while moving toward it |
+| Automatic Surf checkbox | Skip the boarding confirmation while moving toward valid water |
 | M | Open or close Region map |
 | P | Open My Pokédex |
 | Escape / Pause | Pause or resume |
@@ -29,6 +29,101 @@ guarantees capture, and these encounters allow unlimited incorrect attempts.
 Leaving an encounter remains available. Keep exploring returns to the saved
 continuous position and traversal mode. Walking alone never starts an encounter
 in Smooth mode.
+
+Both movement modes share E / Space and a visible Interact button. Clicking or
+tapping the map performs that same facing action; it does not walk to a distant
+object. Classic swipes still walk, and cancelled gestures do not interact.
+Native sign targets come from the existing 23 Kanto/Hoenn world exports. They
+show area descriptions or authored Trainer Tips, rather than running the original
+game scripts. Existing route trainers across the regions offer brief guidance;
+talking does not start a trainer battle. Classic also supports the trailhead flag,
+the nearby Safari Ranger and facing Honey Trees. Other regions do not yet have
+native sign-event metadata.
+
+In Smooth mode, walking toward or interacting with a valid shoreline offers
+**Surf with Lapras** with Surf/Cancel actions. Cancel clears held movement; the
+prompt does not reopen until a fresh movement/action. Walking toward accessible
+land dismounts automatically; the interaction action also remains available. No owned Pokémon or
+move is required. F and Surf / Land retain their immediate shortcuts, and
+Automatic Surf remains optional. Classic shoreline interaction offers a switch
+to Smooth where the exported terrain supports it. Dialogues clear held movement,
+block world actions and restore map focus on Close, Cancel or Escape. Focused
+buttons, menus and text controls keep their native keyboard behavior.
+
+## Cut, Rock Smash and Strength
+
+Face a designated obstacle and use E / Space, left-click/tap the map or select
+Interact. Confirm Cut for a small tree, Rock Smash for a cracked rock, or Strength
+to push a boulder one tile in the facing direction. No owned Pokémon, learned
+move, badge or item is required. Strength is a deliberate interaction per push,
+rather than an activation mode that automatically pushes while walking.
+
+The initial catalog contains 22 native object events in 11 Kanto/Hoenn/Johto
+areas. Try Cut beside Viridian City's tree at 11,24; Rock Smash beside the rocks
+at 24,4/24,5 in Rusturf Tunnel; and Strength beside the boulder at 3,2 in Slowpoke
+Well B1F. These are zero-based logical coordinates. Cut is available in supported
+Classic/Smooth areas; the current rock/boulder examples are Classic cave maps.
+Ordinary forest borders, terrain rocks and static Gen II Cut tiles are not
+converted into removable objects. No original hole/switch puzzle scripts run.
+
+Objects block walking and Smooth wildlife until cleared or moved. Pushes require
+ordinary open land and cannot enter walls, water, ledges, other obstacles, rendered
+NPCs, starts or reserved exits/arrival tiles. Reset boulders restores only that
+area's boulder positions. If an original position would overlap the trainer,
+reset returns them to the trailhead. Clearing and pushing do not spend steps or
+Repel duration, start encounters or award captures; subsequent walking behaves
+normally. Cleared objects and moved boulders persist across travel/reload/offline.
+
+`fieldObstacles` is an optional version-1 addition to the version-3 expedition
+save, not a new collection or SQL schema. Per-map revisions invalidate obsolete
+edits. Invalid edits are sanitized independently and retained in
+`fieldObstaclesBackup`; catches, drafts and ownership survive. Older trainers
+standing inside a newly introduced object relocate safely. Classic and Smooth
+derive collision overlays without modifying the source layouts or cached assets.
+
+`python scripts/build_field_obstacles.py` exports the designated source object
+events and native Emerald sprites to `field-obstacles.json` and
+`web/public/safari/obstacles/`. Build checks validate layout/recipe/trainer
+reservations, generator hashes and output assets. UTF-8 and canonical LF hashes
+keep source checks independent of platform text conventions. Animation is
+transient and reduced motion is respected.
+
+## Eon Flute and animated travel
+
+Open **Bag → Key Items → Eon Flute → Use**, select a destination, choose Latios
+or Latias, then **Fly to [area]**. The Region map shortcut uses the same flow.
+The reusable flute is available from the start, including when a Repel is active.
+It never adds the helper to ownership or the active party. Unvisited implemented
+outdoor destinations are available across all four regions and outdoor habitats.
+Gates and cave floors retain direct Travel buttons until outdoor landing anchors
+are defined; walking through adjacent exits is unchanged.
+
+The flight controller validates/preloads the destination and visual assets before
+the call, pickup, departure/fade, arrival, dismount and fly-away stages. The player
+is hidden in the ordinary renderer while carried; the selected trainer's local
+sprite rides with the native Eon animation. A departure from a cave uses the fade
+instead of drawing the bird inside. Continue [region] flies to the existing saved
+bookmark when it is outdoors. Unsupported Smooth destinations automatically use
+Classic movement; an invalid Smooth landing likewise uses the safe Classic
+arrival rather than putting the trainer into water or an unsupported renderer.
+
+Cancel is available before pickup; Skip animation lands immediately once assets
+are ready. Reduced motion uses a short fade. A synthesized flute cue follows the
+existing Sound effects preference (off by default). Flight phases are transient:
+only the established arrival action changes the save, once. Reload before that
+commit retains the origin; reload afterward retains a settled destination. Travel
+does not consume steps or Repel duration. Missing/failed assets leave the origin
+intact and offer retry. Modal input gating prevents movement/encounters in transit.
+
+Flight sprites come from Emerald's intro scene, pinned at the existing source
+revision. The compact Lapras ride atlas adapts native animated front/back/icon
+poses into down/up/left/right rows; it is not a newly discovered original
+overworld sheet. All trainer models reuse their existing art for boarding.
+Rebuild with `python scripts/build_travel_assets.py`; `travel-assets.json` records
+source/output hashes and the generator hash. Build validation checks those files.
+The Eon Flute icon uses `node scripts/vendor_sprites.mjs`. Credits ship in
+`web/public/safari/travel/CREDITS.txt`; the generated offline cache includes all
+images and the optional sound.
 
 ## Existing systems and reuse
 
@@ -64,8 +159,9 @@ community engine or implementation code was incorporated.
 The earlier [world-map report](WORLD_MAPS.md#community-research) covers DSPRE,
 CTRMap, DS extraction and source-art provenance. DS extraction is still deferred.
 No redistribution rights are inferred from decompilation or editor licenses.
-Existing local trainer sheets and PokéAPI Pokémon sprites are reused; no new art
-was downloaded for this slice.
+The original slice reused local trainer sheets and PokéAPI Pokémon sprites.
+The December 2 travel increment adds the pinned flight art and derived Lapras
+atlas described above.
 
 ## Runtime architecture
 
@@ -79,7 +175,8 @@ background stalls therefore cannot teleport a player through obstacles.
 Feet use a square radius of 0.21 tiles. Each corner must have a permitted surface
 at a compatible elevation. Movement resolves each axis separately for wall
 sliding. Native cardinal ledges initiate a short validated jump to their landing
-cell; reverse traversal remains blocked. Shoreline transitions take 0.22 seconds,
+cell; reverse traversal remains blocked. Shoreline transitions take 0.48 seconds
+(0.1 with reduced motion),
 lock repeated activation, require land elevation 3 or shared elevation 0, and
 cannot switch planes on bridge tiles.
 

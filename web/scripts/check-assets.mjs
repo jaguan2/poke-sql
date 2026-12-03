@@ -1,4 +1,6 @@
 import nativeUi from '../src/shared/ui/native-assets.json' with { type: 'json' };
+import travelAssets from '../src/features/safari/travel-assets.json' with { type: 'json' };
+import fieldObstacles from '../src/features/safari/field-obstacles.json' with { type: 'json' };
 import bagItems from '../src/features/safari/bag-items.json' with { type: 'json' };
 import { checkWorldAssets } from './check-world-assets.mjs';
 import { readFile, readdir } from 'node:fs/promises';
@@ -32,6 +34,28 @@ import spriteBounds from '../src/shared/pokemon/sprite-bounds.json' with { type:
 import pokedex from '../src/shared/pokemon/pokedex-entries.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 const SQL = await initSqlJs();
+const travelGenerator = await readFile(new URL('../../scripts/build_travel_assets.py', import.meta.url));
+if (createHash('sha256').update(travelGenerator.toString('utf8').replaceAll('\r\n', '\n')).digest('hex') !== travelAssets.generatorSha256) throw new Error('Travel asset generator changed; rebuild travel assets.');
+for (const asset of travelAssets.assets) {
+  const bytes = await readFile(new URL(`../public/safari/${asset.file}`, import.meta.url));
+  if (createHash('sha256').update(asset.file.endsWith('.txt') ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes).digest('hex') !== asset.sha256 || asset.width && (bytes.readUInt32BE(16) !== asset.width || bytes.readUInt32BE(20) !== asset.height)) throw new Error(`Invalid travel asset: ${asset.file}`);
+}
+console.log('Verified pinned Eon flight sheets and derived Lapras atlas.');
+if (createHash('sha256').update((await readFile(new URL('../../scripts/build_field_obstacles.py', import.meta.url), 'utf8')).replaceAll('\r\n', '\n')).digest('hex') !== fieldObstacles.generatorSha256) throw new Error('Field obstacle generator changed; rebuild obstacles.');
+for (const asset of fieldObstacles.assets) {
+  const bytes = await readFile(new URL(`../public/safari/${asset.file}`, import.meta.url));
+  if (createHash('sha256').update(asset.file.endsWith('.txt') ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes).digest('hex') !== asset.sha256 || asset.width && (bytes.readUInt32BE(16) !== asset.width || bytes.readUInt32BE(20) !== asset.height)) throw new Error(`Invalid field obstacle asset: ${asset.file}`);
+}
+const fieldLayouts = { ...kantoMaps, ...hoennMaps, ...johtoMaps };
+const fieldRecipes = { ...kantoRoutes, ...hoennRoutes, ...johtoRoutes };
+if (createHash('sha256').update(JSON.stringify(routeTrainers.locations)).digest('hex') !== fieldObstacles.trainerSha256) throw new Error('Obstacle trainer reservations changed; rebuild obstacles.');
+for (const [id, map] of Object.entries(fieldObstacles.maps)) {
+  if (createHash('sha256').update(JSON.stringify(fieldLayouts[id])).digest('hex') !== map.layoutSha256
+    || createHash('sha256').update(JSON.stringify(fieldRecipes[id])).digest('hex') !== map.recipeSha256
+    || new Set(map.obstacles.map(o => o.id)).size !== map.obstacles.length
+    || map.obstacles.some(o => !['cut','smash','strength'].includes(o.kind) || o.x < 0 || o.y < 0 || o.x >= map.width || o.y >= map.height || !o.classic && !o.smooth || map.reserved.some(p => p.x === o.x && p.y === o.y))) throw new Error(`Invalid obstacle catalog: ${id}`);
+}
+console.log(`Verified native field obstacles in ${Object.keys(fieldObstacles.maps).length} areas.`);
 const db = new SQL.Database(await readFile(new URL('../public/pokemon.sqlite', import.meta.url)));
 const species = db.exec('SELECT id, genus FROM pokemon ORDER BY id')[0].values;
 const ids = species.map(row => row[0]);
@@ -44,7 +68,7 @@ if (Object.keys(pokedex.entries).length !== ids.length || species.some(([id, cat
 console.log(`Verified ${ids.length} bundled English Pokédex descriptions.`);
 const missing = [];
 // This JSON is shared with typed gameplay code; reject invalid IDs at build time.
-const bagIds = ['repel', 'super-repel', 'max-repel', 'shiny-charm'];
+const bagIds = ['repel', 'super-repel', 'max-repel', 'shiny-charm', 'eon-flute'];
 if (bagItems.length !== bagIds.length || bagIds.some(id => bagItems.filter(item => item.id === id).length !== 1)
   || bagItems.some(item => !['items', 'key-items'].includes(item.pocket) || !Number.isInteger(item.steps) || item.steps < 0)) {
   throw new Error('Invalid Bag manifest. Keep bag-items.json aligned with bag-model.ts and the bundled item sprites.');

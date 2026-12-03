@@ -10,6 +10,8 @@ import { retireUnovaReferences } from "./retired-unova";
 import type { RegionId } from "./regions";
 import type { Direction, Position, WeatherId, ZoneId } from "./zones";
 import type { AssignmentId, SafariCheckReply, SafariEncounter, SafariFleeLimit, SafariPhase, SafariSession } from "./types";
+import { obstacleZone, obstacleAt, sanitizeObstacles, validObstacleState } from "./obstacles";
+import { obstacleFloor, relocateObstaclePlayer } from "./obstacle-model";
 
 export const ASSIGNMENTS: readonly AssignmentId[] = ["field-notes", "stat-scan", "type-tracker", "ability-survey"];
 export function isExploration(value: unknown): value is NonNullable<SafariSession["exploration"]> {
@@ -23,6 +25,7 @@ export function saveExploration(session: SafariSession, snapshot: NonNullable<Sa
   if (session.encounter || session.exploration?.enabled === false || !isExploration(snapshot) || !Number.isSafeInteger(steps) || steps < 0 || steps > 1000) return session;
   if (session.exploration && (snapshot.generation ?? 0) !== (session.exploration.generation ?? 0)) return session;
   const zone = zoneById(snapshot.mapId as ZoneId), cell = { x: Math.floor(snapshot.x + .5), y: Math.floor(snapshot.y + .5) };
+  if (obstacleAt(zone.id, cell, session.fieldObstacles, "smooth")) return session;
   const position = isWalkable(zone, cell) ? cell : session.zoneId === zone.id ? session.position : zone.start;
   return { ...session, zoneId: zone.id, position, direction: snapshot.direction, exploration: snapshot,
     steps: session.steps + steps, layoutRevision: zone.layoutRevision ?? 0, visited: [...new Set([...visitedLocations(session), zone.id])],
@@ -84,6 +87,7 @@ export function isSafariSession(value: unknown): value is SafariSession {
   }
   if (value.bag !== undefined && !isBagState(value.bag)) return false;
   if (value.exploration !== undefined && !isExploration(value.exploration)) return false;
+  if (value.fieldObstacles !== undefined && !validObstacleState(value.fieldObstacles, obstacleFloor)) return false;
   const encounter = value.encounter;
   if (encounter !== null && !isSafariEncounter(encounter, value.zoneId)) return false;
   const caught = value.lastCatch;
@@ -131,7 +135,14 @@ export function restoreSafariSession(value: unknown): SafariSession | null {
         .map(([id, bookmark]) => [id, record(bookmark) ? relocateRebuiltMap(bookmark) : bookmark])) };
     }
   }
-  return isSafariSession(value) ? value : null;
+  if (record(value) && value.fieldObstacles !== undefined && !validObstacleState(value.fieldObstacles, obstacleFloor)) {
+    const cleaned = sanitizeObstacles(value.fieldObstacles, obstacleFloor);
+    if (JSON.stringify(cleaned) !== JSON.stringify(value.fieldObstacles)) {
+      const { fieldObstacles: original, ...saved } = value;
+      value = { ...saved, ...(!("fieldObstaclesBackup" in saved) ? { fieldObstaclesBackup: original } : {}), ...(cleaned ? { fieldObstacles: cleaned } : {}) };
+    }
+  }
+  return isSafariSession(value) ? relocateObstaclePlayer(value) : null;
 }
 
 function relocateRebuiltMap(value: Record<string, unknown>): Record<string, unknown> {
@@ -156,7 +167,7 @@ export function walkSafari(
 ): SafariSession {
   if (session.encounter) return session;
   const portal = regionTravel(session.zoneId, session.position, direction);
-  const zone = zoneById(session.zoneId);
+  const zone = obstacleZone(zoneById(session.zoneId), session.fieldObstacles);
   const { position, steps } = portal ? { position: { ...portal.arrival }, steps: 1 } : resolveMovement(zone, session.position, direction);
   if (steps === 0) return { ...session, direction };
   const bag = session.bag ?? createBag();
@@ -211,6 +222,7 @@ export function canTravelTo(session: SafariSession, zoneId: ZoneId): boolean {
 }
 
 function arrive(session: SafariSession, zoneId: ZoneId, position: Position, direction: Direction): SafariSession {
+  if (obstacleAt(zoneId, position, session.fieldObstacles)) position = zoneById(zoneId).start;
   const leaving = regionFor(session.zoneId);
   const regionPositions = leaving && isRegionLocation(session.zoneId) && leaving.id !== regionFor(zoneId)?.id
     ? { ...session.regionPositions, [leaving.id]: { zoneId: session.zoneId, position: session.position, direction: session.direction, layoutRevision: session.layoutRevision } }

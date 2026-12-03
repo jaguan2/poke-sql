@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { waitForFlight } from '../fixtures/safari';
 import manifest from '../../src/features/safari/world-assets.json' with { type: 'json' };
 import { createSafariSession } from '../../src/features/safari/model';
 import { zoneById, type ZoneId } from '../../src/features/safari/zones';
 import { regionPortals } from '../../src/features/safari/regions';
 
-test.use({ serviceWorkers: 'block', viewport: { width: 1440, height: 1100 } });
+test.use({ serviceWorkers: 'block', reducedMotion: 'reduce', viewport: { width: 1440, height: 1100 } });
 
 for (const region of ['kanto', 'hoenn']) {
   test(`all ${region} outdoor maps draw their source layers and release old surfaces`, async ({ page }, info) => {
@@ -20,7 +21,8 @@ for (const region of ['kanto', 'hoenn']) {
       if (index) {
         await page.locator('.region-map > summary').click();
         await page.getByLabel('Area', { exact: true }).selectOption(id);
-        await page.getByRole('button', { name: `Travel to ${zoneById(id as ZoneId).name}`, exact: true }).click();
+        await page.getByRole('button', { name: `Fly to ${zoneById(id as ZoneId).name}`, exact: true }).click();
+        await waitForFlight(page);
       }
       await expect(page.locator('.safari-world-ground')).toHaveAttribute('data-ready', 'true');
       await expect(page.locator('.safari-world-foreground')).toHaveAttribute('data-ready', 'true');

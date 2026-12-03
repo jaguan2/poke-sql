@@ -8,8 +8,9 @@ export interface Player {
   mapId: string; position: Position; velocity: Position; direction: Direction;
   mode: MovementMode; elevation: number; distance: number;
   transition?: { from: Position; to: Position; elapsed: number; duration: number; mode: MovementMode; jump: boolean };
+  departingMount?: { position: Position; direction: Direction; elapsed: number };
 }
-export interface MovementInput { x: number; y: number; run: boolean; autoSurf: boolean }
+export interface MovementInput { x: number; y: number; run: boolean; autoSurf: boolean; reducedMotion?: boolean }
 export const FOOT_RADIUS = .21;
 const delta: Record<Direction, Position> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
 const planeMode = (mode: MovementMode) => mode === "surfing" ? "surf" : "walk";
@@ -49,7 +50,7 @@ export function createPlayer(map: terrain.TerrainMap, position: Position, mode: 
 }
 
 /** A shoreline action is validated before locking the short mount/dismount. */
-export function traverse(player: Player, maps: TerrainMaps): Player {
+export function traverse(player: Player, maps: TerrainMaps, duration = .48): Player {
   if (player.transition) return player;
   const map = maps.get(player.mapId);
   if (!map) return player;
@@ -61,12 +62,16 @@ export function traverse(player: Player, maps: TerrainMaps): Player {
   const landElevation = mode === "walking" ? s.elevation : player.elevation;
   if (!s.allowed || s.tile === "B" || terrain.terrainAt(map, at) === "B" || ![0, 3].includes(landElevation) || Math.hypot(target.x - player.position.x, target.y - player.position.y) > 1.2
     || !canStand(maps, map.id, target, mode, s.elevation)) return player;
-  return { ...player, velocity: { x: 0, y: 0 }, transition: { from: player.position, to: target, elapsed: 0, duration: .22, mode, jump: false } };
+  return { ...player, velocity: { x: 0, y: 0 }, departingMount: undefined, transition: { from: player.position, to: target, elapsed: 0, duration, mode, jump: false } };
 }
 
 export function advancePlayer(player: Player, input: MovementInput, elapsed: number, maps: TerrainMaps): Player {
   let p = { ...player, position: { ...player.position }, velocity: { ...player.velocity } };
   let remaining = Math.max(0, Math.min(elapsed, .1));
+  if (p.departingMount) {
+    const elapsed = p.departingMount.elapsed + remaining;
+    p.departingMount = elapsed < .4 && !input.reducedMotion ? { ...p.departingMount, elapsed } : undefined;
+  }
   while (remaining > 1e-7) {
     const dt = Math.min(remaining, 1 / 120); remaining -= dt;
     if (p.transition) {
@@ -74,7 +79,10 @@ export function advancePlayer(player: Player, input: MovementInput, elapsed: num
       const before = p.position;
       p.position = { x: t.from.x + (t.to.x - t.from.x) * progress, y: t.from.y + (t.to.y - t.from.y) * progress };
       p.distance += Math.hypot(p.position.x - before.x, p.position.y - before.y);
-      if (progress === 1) { p.mode = t.mode; p.transition = undefined; p.elevation = terrain.surface(maps.get(p.mapId)!, p.position, planeMode(p.mode)).elevation; }
+      if (progress === 1) {
+        if (p.mode === "surfing" && t.mode === "walking" && !input.reducedMotion) p.departingMount = { position: t.from, direction: p.direction, elapsed: 0 };
+        p.mode = t.mode; p.transition = undefined; p.elevation = terrain.surface(maps.get(p.mapId)!, p.position, planeMode(p.mode)).elevation;
+      }
       else p.transition = t;
       continue;
     }
@@ -105,9 +113,11 @@ export function advancePlayer(player: Player, input: MovementInput, elapsed: num
     }
     p.distance += Math.hypot(p.position.x - before.x, p.position.y - before.y);
     const location = locate(maps, p.mapId, p.position);
-    if (location) { p.mapId = location.map.id; p.position = location.position;
+    if (location) {
+      if (p.mapId !== location.map.id) p.departingMount = undefined;
+      p.mapId = location.map.id; p.position = location.position;
       p.elevation = terrain.surface(location.map, { x: Math.floor(p.position.x + .5), y: Math.floor(p.position.y + .5) }, planeMode(p.mode)).elevation; }
-    if (length && input.autoSurf) p = traverse(p, maps);
+    if (length && (input.autoSurf || p.mode === "surfing")) p = traverse(p, maps, input.reducedMotion ? .1 : .48);
   }
   return p;
 }

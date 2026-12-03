@@ -8,6 +8,7 @@
 .overworld-controls label { display:flex; align-items:center; gap:5px; }
 .overworld-interactions button { min-height:44px; }
 .overworld-interactions p { margin:0; }
+.overworld-feedback { padding:0 12px; font-size:12px; color:var(--text-dim); }
 .overworld-controls .btn { min-height:44px; }
 .overworld-pause { position:absolute; inset:0; display:grid; place-items:center; background:#18362a77; }
 .overworld-pad { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; padding:0 12px 12px; }
