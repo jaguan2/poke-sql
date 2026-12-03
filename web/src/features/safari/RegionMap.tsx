@@ -9,6 +9,7 @@ import overviews from "./region-overviews.json" with { type: "json" };
 import sinnohOverview from "./sinnoh-overview.json" with { type: "json" };
 import "./RegionMap.css";
 import { isFlyDestination, type EonPokemon } from "./fly-travel";
+import { canLeaveKanto, fieldUnlocked, inAdventure } from "./adventure";
 
 interface RegionOverview { file: string; game: string; width: number; height: number; points: Record<string, { x: number; y: number }>; markers: readonly string[] }
 const regionMaps: Record<RegionId, RegionOverview> = { ...overviews, sinnoh: sinnohOverview };
@@ -31,6 +32,7 @@ export function RegionMap({ session, disabled, onTravel, onRegion, flightRequest
   const visited = visitedLocations(session);
   const selected = zoneById(selection);
   const remote = currentRegion?.id !== regionId;
+  const beginRegion = inAdventure(session) && canLeaveKanto(session) && remote && selection === region.start && fieldUnlocked(session, "fly");
   const resume = session.regionPositions?.[regionId];
   const overview = regionMaps[regionId];
   const landmarks = region.locations.filter(location => overview.markers.includes(location.id));
@@ -42,6 +44,8 @@ export function RegionMap({ session, disabled, onTravel, onRegion, flightRequest
     <label className="region-area">Area<select aria-label="Area" value={selection} onChange={event => setSelection(event.target.value as ZoneId)}>
       {region.locations.map(location => <option key={location.id} value={location.id}>{location.name}</option>)}
     </select></label>
+    {inAdventure(session) && !fieldUnlocked(session, "fly") && <p className="notice">Follow the marked walking exits. The Boulder Badge unlocks flights to visited Kanto places.</p>}
+    {inAdventure(session) && fieldUnlocked(session, "fly") && <p className="notice">Fly to places you have visited. {canLeaveKanto(session) ? "Begin another region from its starting town." : "Earn the Cascade Badge in Cerulean City to visit other regions."}</p>}
     <div className="region-content">
       <div className="region-chart" data-region={regionId} role="group" aria-label={`${region.name} region map`}>
         <div className="region-map-viewport" style={{ "--atlas-width": overview.width, "--atlas-height": overview.height } as CSSProperties}>
@@ -59,8 +63,8 @@ export function RegionMap({ session, disabled, onTravel, onRegion, flightRequest
         <small>{visited.includes(selection) ? "Visited" : "Unexplored"} · {region.name}</small><h3>{selected.name}</h3><p>{selected.description}</p>
         {selected.honeyTree && <p>◆ Honey Tree</p>}
         {isFlyDestination(selection) && <label>Flying Pokémon <select aria-label="Flying Pokémon" value={mount} onChange={event => setMount(event.target.value as EonPokemon)}><option value="latios">Latios</option><option value="latias">Latias</option></select></label>}
-        <div className="region-travel-actions"><button type="button" className="btn btn-primary" disabled={disabled || !canTravelTo(session, selection)} onClick={() => onTravel(selection, mount)}>{session.zoneId === selection ? "You are here" : `${isFlyDestination(selection) ? "Fly" : "Travel"} to ${selected.name}`}</button>
-          {remote && resume && <button type="button" className="btn" disabled={disabled} onClick={() => onRegion(regionId, mount)}>Continue {region.name}</button>}</div>
+        <div className="region-travel-actions"><button type="button" className="btn btn-primary" disabled={disabled || !beginRegion && !canTravelTo(session, selection)} onClick={() => beginRegion ? onRegion(regionId, mount) : onTravel(selection, mount)}>{beginRegion ? `Start ${region.name} journey` : session.zoneId === selection ? "You are here" : `${isFlyDestination(selection) ? "Fly" : "Travel"} to ${selected.name}`}</button>
+          {remote && resume && <button type="button" className="btn" disabled={disabled || !canLeaveKanto(session)} onClick={() => onRegion(regionId, mount)}>Continue {region.name}</button>}</div>
         {remote && resume && <p>Resume at {zoneById(resume.zoneId).name}. Your position and discoveries are saved.</p>}
         <p className="region-map-help">The Eon Flute summons your ride. No party Pokémon or move is required. Gates and cave floors keep direct travel. Finish or leave your encounter before traveling.</p>
       </div>

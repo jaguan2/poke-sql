@@ -27,6 +27,8 @@ import type { CatalogFilters, CatalogKind } from "../features/practice/types";
 import { useCollection } from "../features/pc/use-collection";
 import { collectionDiscoveries, completedDailyDates, dailyRewardId, randomRewardId, readLegacyCollection, restoreRandomRound, restoreSolvedRound } from "./capture-rewards";
 import { zoneById } from "../features/safari/zones";
+import { adventureTaskFor, isAdventureAssignment } from "../features/safari/adventure";
+import { ADVENTURE_TASKS, adventureRewardId } from "../shared/pokemon/activity";
 
 const INITIAL_QUERY = "SELECT * FROM pokedex LIMIT 15;";
 const isDrafts = (v: unknown): v is Record<string, string> => !!v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every(x => typeof x === "string");
@@ -128,9 +130,13 @@ export function useWorkspace() {
       if (mode === "catch" && !reply.error && reply.passed && reply.safariPokemon?.id === pokemonId) {
         const at = new Date().toISOString();
         const area = zoneById(context.zoneId).name;
-        await pc.award({ id: `safari:${context.id}`, pokemon: reply.safariPokemon, source: "safari", sources: ["safari"],
+        const kind = context.assignmentId ? adventureTaskFor(context.assignmentId) ?? "catch" : "catch";
+        const awarded = await pc.award({ id: `safari:${context.id}`, pokemon: reply.safariPokemon, source: "safari", sources: ["safari"],
           level: context.level, shiny: context.shiny, ball: ballTheme, caughtAt: at, firstRecordedAt: at,
-          location: context.source === "honey-tree" ? `${area} · Honey Tree` : area, attempts: context.attempts + 1, sql });
+          location: context.source === "honey-tree" ? `${area} · Honey Tree` : area, attempts: context.attempts + 1, sql,
+          ...(context.assignmentId && isAdventureAssignment(context.assignmentId) ? { activity: { version: 1, kind, partyIds: [...(pc.collection?.partyIds ?? [])] } } : {}) });
+        if (!awarded && context.assignmentId && isAdventureAssignment(context.assignmentId)) throw new Error("Your catch is waiting for a PC save. Use Retry PC save; your SQL does not need to run again.");
+        if (awarded && pc.committedCapture(`safari:${context.id}`)?.pokemon.id !== pokemonId) throw new Error("This adventure reward was already claimed in another tab. Return to the route to continue with your saved partner.");
         return { ...reply, caughtAt: at };
       }
       return reply;
@@ -138,12 +144,19 @@ export function useWorkspace() {
       try { setSchema((await initDb()).schema); } catch { /* The query error stays visible. */ }
       throw error;
     } finally { busyRef.current = false; setBusy(false); }
-  }, [ready, pc.award, ballTheme]);
+  }, [ready, pc.award, pc.committedCapture, pc.collection?.partyIds, ballTheme]);
   const safari = useSafari(runSafariCheck, safariFleeAfter, trainerIdentity.issuedAt);
   const discoveries = useMemo(() => collectionDiscoveries(pc.collection), [pc.collection]);
   const { encounters, saveError: encounterSaveError, recovered: encountersRecovered } = useEncounters(dailyMysteryRound, randomMysteryRound, safari.session.lastCatch, discoveries);
   const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari ? safari.visiblePokemonId : undefined);
   const restoreSafariCatch = safari.actions.restoreCatch;
+  const syncAdventureProgress = safari.actions.syncProgress;
+  useEffect(() => {
+    if (!pc.collection) return;
+    const completed = ADVENTURE_TASKS.filter(task => pc.collection!.captures.some(c => c.id === adventureRewardId(task) && c.activity?.kind === task));
+    const starter = pc.collection.captures.find(c => c.id === adventureRewardId("oak"));
+    syncAdventureProgress({ completed, ...(starter ? { starterId: starter.pokemon.id } : {}) });
+  }, [pc.collection, safari.session.adventure?.active, syncAdventureProgress]);
   useEffect(() => {
     if (!pc.collection || busyRef.current) return;
     const captures = pc.collection.captures;

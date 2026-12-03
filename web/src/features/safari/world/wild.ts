@@ -1,4 +1,4 @@
-import { encounterTable, rollEncounter, waterSpecies, weatherFor, type Position, type SafariZoneDefinition } from "../zones";
+import { encounterTable, rollEncounter, waterSpeciesFor, weatherFor, type Position, type SafariZoneDefinition } from "../zones";
 import { canStand, type Player } from "./physics";
 import { surface, terrainAt, type TerrainMap } from "./terrain";
 
@@ -13,6 +13,7 @@ export function hash(text: string) {
 }
 export function spawnWild(map: TerrainMap, zone: SafariZoneDefinition, player: Player, seed: string, date: string): WildPokemon[] {
   const aquatic = player.mode === "surfing", mode = aquatic ? "surf" : "walk";
+  const waterSpecies = waterSpeciesFor(zone);
   const table = aquatic ? { rows: waterSpecies.map(pokemon => ({ pokemon, weight: pokemon.weight })), totalWeight: waterSpecies.reduce((n, p) => n + p.weight, 0) }
     : encounterTable(zone, weatherFor(zone, date), undefined, date);
   if (!table.rows.length) return [];

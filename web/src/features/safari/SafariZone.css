@@ -158,3 +158,27 @@
 
 .safari-item-bar { display:flex; align-items:center; gap:14px; margin:10px 0 16px; font-size:12px; color:var(--text-dim); }
 .safari-item-bar .btn { min-height:44px; }
+
+/* Keep navigation close at hand while giving the map the main exploration area. */
+.safari-heading { margin-bottom:10px; }.safari-heading h2 { font-size:24px; margin:0; }
+.safari-pass { display:flex; gap:10px; align-items:center; padding:6px 12px; transform:none; }.safari-pass strong { font-size:22px; }
+.safari-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:12px; }
+.safari-toolbar > .region-map,.safari-toolbar > .safari-area-picker { flex:1 1 250px; margin:0; }
+.safari-toolbar > .region-map[open],.safari-toolbar > .safari-area-picker[open] { flex-basis:100%; }
+.safari-toolbar .safari-sound-controls,.safari-toolbar .overworld-mode,.safari-toolbar .safari-item-bar { margin:0; }
+.safari-toolbar > .safari-rules { flex-basis:100%; margin:0; }.safari-toolbar .overworld-mode > span { display:none; }
+.safari-toolbar .safari-area-picker > summary { padding:10px 12px; }.safari-toolbar .safari-item-bar > span { font-size:10px; }
+.safari-toolbar > .safari-day-note { flex-basis:100%; margin:0; }
+
+.safari-game-window { min-width:0; width:100%; overflow:hidden; border:1px solid var(--border); border-radius:14px; background:var(--panel-raised); }
+.safari-game-window > .safari-field { border:0; border-radius:0; }
+.safari-game-window > .safari-toolbar { padding:8px 12px; margin:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.safari-game-window > .notice { margin:10px 12px; }
+.safari-game-window > .safari-toolbar > .region-map,.safari-game-window > .safari-toolbar > .safari-area-picker { flex-basis:200px; }
+.safari-game-window > .safari-toolbar > .region-map[open],.safari-game-window > .safari-toolbar > .safari-area-picker[open] { flex-basis:100%; }
+.safari-workspace.safari-encounter { gap:18px; border:0; border-radius:0; overflow:visible; background:transparent; }
+.safari-workspace.safari-encounter:not(.has-sidebar) { justify-items:stretch; }
+.safari-workspace.safari-encounter:not(.has-sidebar) > .safari-game-window { max-width:960px; justify-self:center; }
+.safari-workspace .safari-assignment { border:1px solid var(--border); border-radius:14px; background:var(--panel-raised); }
+.safari-game-window .region-town { padding:16px; }
+.safari-game-window .safari-battle-scene { width:100%; }

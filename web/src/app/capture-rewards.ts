@@ -37,8 +37,10 @@ export function readLegacyCollection(): LegacyImport {
 }
 
 export function collectionDiscoveries(collection: Collection | null): PokemonEncounter[] {
-  return recordCollectionEncounters([], collection?.captures.map(capture => ({ pokemon: capture.pokemon, firstFoundAt: capture.firstRecordedAt,
-    bestGuessCount: capture.attempts, sources: [...capture.sources] })) ?? []);
+  return recordCollectionEncounters([], collection?.captures.flatMap(capture => [
+    { pokemon: capture.pokemon, firstFoundAt: capture.firstRecordedAt },
+    ...(capture.training?.evolutions.map(e => ({ pokemon: e.pokemon, firstFoundAt: e.evolvedAt ?? capture.firstRecordedAt })) ?? []),
+  ].map(entry => ({ ...entry, bestGuessCount: capture.attempts, sources: [...capture.sources] }))) ?? []);
 }
 
 // A committed capture can restore an interrupted game-save update without SQL replay.

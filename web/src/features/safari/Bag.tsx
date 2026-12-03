@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BAG_ITEMS, CHARM_UNLOCK_CATCHES, createBag, itemQuantity, shinyOdds, SHINY_ODDS } from "./bag-model";
 import type { BagItemId } from "./bag-model";
 import type { SafariSession } from "./types";
+import { fieldUnlocked } from "./adventure";
 import "./Bag.css";
 
 export function Bag({ session, canUse, saveError, onUse, onClose, onFly }: {
@@ -17,7 +18,8 @@ export function Bag({ session, canUse, saveError, onUse, onClose, onFly }: {
   const item = BAG_ITEMS.find(item => item.id === selectedId)!;
   const pocket = item.pocket;
   const quantity = itemQuantity(session.catches, item.id);
-  const disabled = !canUse || !quantity || (item.steps > 0 && bag.repelSteps > 0);
+  const flightLocked = item.id === "eon-flute" && !fieldUnlocked(session, "fly");
+  const disabled = !canUse || !quantity || flightLocked || (item.steps > 0 && bag.repelSteps > 0);
   const choosePocket = (next: string) => { setSelectedId(next === "items" ? "repel" : "shiny-charm"); setMessage(""); };
   return <section className="bag-page" aria-labelledby="bag-title">
     <header className="bag-heading"><h2 id="bag-title" ref={heading} tabIndex={-1}>Bag</h2><button className="btn" onClick={onClose}>Close Bag</button></header>
@@ -35,7 +37,7 @@ export function Bag({ session, canUse, saveError, onUse, onClose, onFly }: {
           if (item.id === "eon-flute") { onFly(); return; }
           onUse(item.id); setMessage(item.id === "shiny-charm" ? bag.charmEnabled ? "Shiny Charm put away." : "Shiny Charm activated." : `Used ${item.name}. Encounters are prevented for ${item.steps} steps.`);
         }}>{item.id === "shiny-charm" ? bag.charmEnabled ? "Put away" : "Activate" : "Use"}</button></div></div>
-      <p className="bag-message" role="status">{message || (!canUse ? "Return to the route after this encounter to use items." : bag.repelSteps ? "A Repel is already active." : "Choose an item to use.")}</p>
+      <p className="bag-message" role="status">{message || (flightLocked ? "Earn the Boulder Badge in Pewter City to use the Eon Flute." : !canUse ? "Return to the route after this encounter to use items." : bag.repelSteps ? "A Repel is already active." : "Choose an item to use.")}</p>
     </div>
     <div className="bag-effects game-window" aria-label="Active item effects"><span>Repel: <strong>{bag.repelSteps ? `${bag.repelSteps} steps left` : "Inactive"}</strong></span><span>Shiny Charm: <strong>{shinyOdds(bag, session.catches) < SHINY_ODDS ? "Active" : "Inactive"} · 1 in {shinyOdds(bag, session.catches)}</strong></span></div>
     <p className="bag-supplies">Repels are unlimited for now. Use another when the current Repel wears off. Items affect future encounters only. SQL errors and failed catches never use items.</p>

@@ -1,5 +1,83 @@
 # Gameplay foundation and progression plan
 
+## December 3, 2026 implementation
+
+The current quest sits above the game window and contains objective/progress
+information only. Starter selection and research conversations render over the
+Classic/Smooth map, with movement paused until the conversation closes. Game
+controls, travel, town services and capture summaries live inside the game frame.
+SQL assignments, hints, the editor and query results are adjacent to that frame.
+New exploration interactions should preserve this gameplay/SQL boundary.
+
+New Explore sessions start in Adventure mode. The first-time introduction runs
+inside the game window: Oak's welcome, three real walking steps, and partner
+selection. The first catch opens a SQL guide beside the game, explaining
+SELECT/FROM/WHERE and offering an example to load into the editor. Loading it
+does not run SQL or award a Pokémon. Only the ordinary successful catch path
+finishes the lesson. Classic swipes/keyboard and Smooth walking share saved
+tutorial progress. Skipping dismisses the tips; Oak's SQL task remains required.
+Completed introductions do not replay. Free Roam is an explicit saved choice.
+
+The working tree includes an opening Kanto adventure: Oak's choice
+of Bulbasaur/Charmander/Squirtle, a Viridian identification task, a forest
+aggregate survey, Brock's type-matchup JOIN challenge, a Mt. Moon LEFT JOIN
+evolution study, Misty's JOIN/GROUP BY team survey, and an optional Route 2
+sighting after using Cut. Six main milestones lead to the Cascade Badge; the
+clearing has separate optional progress and never replaces the main objective.
+These services use the existing outdoor maps and
+SQL encounter UI; there are no new building interiors or conventional battles.
+Adventure catches require their requested results instead of the Free Roam
+full-entry alternative. All retries are unlimited. Sightings hide their species
+until solved. Field actions remain ordinary interactions after being unlocked.
+
+Cut follows the forest survey. The Boulder Badge opens Route 3 and Mt. Moon,
+and unlocks return flights to visited Kanto areas. The B2F research opens
+Cerulean City; Misty's Cascade Badge unlocks Surf, Rock Smash, Strength, Safari
+habitats and the other regional starting points. The current Kanto chapter ends
+there. These are PokéSQL progression rewards, not a recreation of the original
+games' HM schedule. Adventure flight returns to visited regional areas.
+Saved expeditions resume their selected mode; fresh sessions use Adventure.
+Existing maps, ownership and field-obstacle saves are retained.
+
+An in-game direction names the next exit, and Classic highlights its exact
+doorway group. Routing searches reachable tiles with current obstacles and
+progress gates, rather than a graph of maps: Route 4 and Mt. Moon have separate
+passages within one map. Directions update as the player walks. Research dialogue
+and earned-reward summaries explain the next destination and unlocked action.
+Arriving at a service changes the quest from travel directions to the local
+action. Returning from an encounter brings the current quest back into view.
+Optional clearing dialogue opens only on request, including when cutting a tree
+first makes the task available. Research SQL walkthroughs explain each lesson
+and load an example only after an explicit click; grading and rewards still
+require an explicit successful query against the isolated original database.
+
+Capture receipts optionally contain a version-1 activity reward and the frozen
+party instance IDs. The existing capture/placement transaction deduplicates the
+reward, applies XP and enrolls Oak's partner when there is party space. The same
+outbox retries the whole reward without SQL replay. Committed task captures are
+the authority for reconstructing the local adventure progress projection.
+The collection remains domain schema 2 / IndexedDB store version 1; training is
+an additive, validated per-capture field, preserved by existing object spreads.
+
+Training uses PokéSQL's explicit 100 XP per level, rather than the original
+games' growth curves: 40 XP per ordinary adventure catch, 100 per research task,
+200 for each Gym challenge, no XP for Oak's initial choice. Training level caps at 100. The
+original capture species/level/SQL and placement remain unchanged; training has
+the current species and timestamped evolution history. The journal uses the
+evolution timestamp for a newly discovered evolved species. Evolution is an optional PC command
+validated against bundled unconditional level-up rules. Item, trade, friendship,
+branching/conditional evolution, moves, battle stats and breeding remain future
+work. Rebuild rules with `python scripts/build_progression.py`; it reads the
+bundled SQLite database without modifying it and records the source CSV hash.
+
+Surf pools now have regional defaults and selected coastal overrides; these are
+authored PokéSQL pools. Active old shared-pool encounters remain restorable.
+The compact exploration toolbar replaces the stacked control rows, and the
+encounter scene no longer displays a decorative HP bar.
+
+The original assessment below is historical; its XP/evolution/Gym inventory
+describes the November baseline, not this increment.
+
 Assessment: 2026-11-27, starting from `23b17ca` on `dev`. The first increment
 implements versioned collection metadata, an active party and collection lookup,
 filtering and allocation improvements. This document separates that shipped

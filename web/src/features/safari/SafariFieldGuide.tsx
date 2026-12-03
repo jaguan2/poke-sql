@@ -1,4 +1,4 @@
-import { encounterTable, honeyTreeTable, waterSpecies, WEATHER } from "./zones";
+import { encounterTable, honeyTreeTable, waterSpeciesFor, zoneById, WEATHER } from "./zones";
 import type { SafariSpecies, SafariZoneDefinition, WeatherId } from "./zones";
 
 export function SafariFieldGuide({ zone, registeredIds, weather, previousId, date, shinyOdds, visible = false }: { zone: SafariZoneDefinition; registeredIds: readonly number[]; weather: WeatherId; previousId?: number; date: string; shinyOdds: number; visible?: boolean }) {
@@ -24,7 +24,8 @@ export function SafariFieldGuide({ zone, registeredIds, weather, previousId, dat
   </aside>;
 }
 
-export function WaterFieldGuide({ registeredIds }: { registeredIds: readonly number[] }) {
+export function WaterFieldGuide({ registeredIds, zone = zoneById("wetlands") }: { registeredIds: readonly number[]; zone?: SafariZoneDefinition }) {
+  const waterSpecies = waterSpeciesFor(zone);
   const total = waterSpecies.reduce((sum, species) => sum + species.weight, 0);
   return <aside className="safari-field-guide" aria-label="Water encounter pool">
     <h3>Water encounters</h3><p>Approach a visible Pokémon while surfing to interact.</p>

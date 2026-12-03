@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 import { waitForFlight } from '../fixtures/safari';
+import { createSafariSession } from '../../src/features/safari/model';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
+});
 
 for (const viewport of [{ width: 1440, height: 1050 }, { width: 820, height: 1180 }]) {
   test(`rebuilt towns and routes load local art at ${viewport.width}px`, async ({ page }, info) => {

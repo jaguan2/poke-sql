@@ -4,8 +4,12 @@ import type { Direction, Position, ZoneId } from "./zones";
 import type { QueryResult } from "../../shared/sql/types";
 import type { RegionId, RegionLocationId } from "./regions";
 import type { FieldObstacleState } from "./obstacles";
+import type { AdventureProgress } from "./adventure";
+import type { AdventureTask } from "../../shared/pokemon/activity";
+import type { TutorialProgress } from "./tutorial";
 
-export type AssignmentId = "field-notes" | "stat-scan" | "type-tracker" | "ability-survey" | "tracking" | "ranger-survey";
+export type AssignmentId = "field-notes" | "stat-scan" | "type-tracker" | "ability-survey" | "tracking" | "ranger-survey"
+  | `adventure-${AdventureTask}` | "adventure-filter" | "adventure-types" | "adventure-abilities";
 export type SafariQueryMode = "preview" | "catch";
 export type SafariFleeLimit = null | 5 | 8;
 export interface SafariCatch { encounterId: string; pokemon: PokemonProfile; attempts: number; caughtAt: string }
@@ -20,6 +24,10 @@ export interface SafariSession {
   version: 3; zoneId: ZoneId; position: Position; direction: Direction;
   steps: number; grassSteps: number; catches: number; encounter: SafariEncounter | null;
   draft: string; lastCatch: SafariCatch | null;
+  adventure?: AdventureProgress;
+  adventureBackup?: unknown;
+  tutorial?: TutorialProgress;
+  tutorialBackup?: unknown;
   layoutRevision?: number;
   bag?: BagState; // Additive item effects; older expeditions start without an active effect.
   fieldObstacles?: FieldObstacleState;
@@ -30,5 +38,5 @@ export interface SafariSession {
   regionPositions?: Partial<Record<RegionId, { zoneId: RegionLocationId; position: Position; direction: Direction; layoutRevision?: number }>>;
 }
 export type SafariPhase = "roaming" | "rustling" | "entering" | "battle" | "catching" | "caught" | "fled";
-export interface SafariCaptureContext { id: string; level: number; shiny: boolean; zoneId: ZoneId; attempts: number; source?: SafariEncounter["source"] }
+export interface SafariCaptureContext { id: string; level: number; shiny: boolean; zoneId: ZoneId; attempts: number; source?: SafariEncounter["source"]; assignmentId?: AssignmentId }
 export interface SafariCheckReply { results?: QueryResult[]; passed?: boolean; safariPokemon?: PokemonProfile; safariFeedback?: string; error?: string; caughtAt?: string }

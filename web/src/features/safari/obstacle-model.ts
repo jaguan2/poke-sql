@@ -2,6 +2,7 @@ import type { SafariSession } from "./types";
 import { zoneById, type Direction, type Position, type ZoneId } from "./zones";
 import { facingTile } from "./field-interactions";
 import { DIRECTION_STEP } from "./regions";
+import { fieldUnlocked } from "./adventure";
 import { obstacleAt, obstacleMap, placedObstacles, samePoint, type ObstacleEdit } from "./obstacles";
 
 export type ObstacleCommand = { type: "clear" | "push"; mapId: ZoneId; id: string; at: Position; direction: Direction }
@@ -43,6 +44,7 @@ export function applyObstacleCommand(session: SafariSession, command: ObstacleCo
     const target = obstacleAt(session.zoneId, facingTile(p, p.direction), session.fieldObstacles, mode);
     if (p.surfing || !target || target.id !== command.id || !samePoint(target, command.at) || p.direction !== command.direction
       || Math.hypot(p.x - target.x, p.y - target.y) > 1.6) return reject();
+    if (!fieldUnlocked(session, target.kind)) return reject(target.kind === "cut" ? "Complete the forest ranger survey to earn Cut." : "Earn the Cascade Badge in Cerulean City to unlock this field action.");
     if (command.type === "clear") {
       if (target.kind === "strength") return reject();
       next = { ...edit, removed: [...edit.removed, target.id] };

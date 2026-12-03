@@ -8,6 +8,8 @@ import { collectionSnapshot } from '../fixtures/pc';
 import { regionPortals } from '../../src/features/safari/regions';
 
 async function open(page: Page) {
+  // These walking/travel cases use Free Roam rather than the guided first visit.
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Kanto', exact: true })).toBeVisible();

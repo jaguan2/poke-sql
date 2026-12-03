@@ -17,6 +17,6 @@ export function routeExits(zone: SafariZoneDefinition) {
     const width = zone.map[0].length, height = zone.map.length;
     const side = portal.y < 0 ? "north" : portal.y >= height ? "south" : portal.x < 0 ? "west" : portal.x >= width ? "east" : "entrance";
     const symbol = { north: "↑", south: "↓", west: "←", east: "→", entrance: "◇" }[side];
-    return { ...portal, side, symbol, x: Math.max(0, Math.min(portal.x, width - 1)), y: Math.max(0, Math.min(portal.y, height - 1)) };
+    return { ...portal, portals: group, side, symbol, x: Math.max(0, Math.min(portal.x, width - 1)), y: Math.max(0, Math.min(portal.y, height - 1)) };
   });
 }

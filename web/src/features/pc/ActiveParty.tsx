@@ -1,3 +1,4 @@
+import { currentPokemon, currentLevel } from "./progression";
 import { useRef } from "react";
 import { createPortal } from "react-dom";
 import { pokemonSprite } from "../../shared/pokemon/sprites";
@@ -18,15 +19,15 @@ export function ActiveParty({ ids, captures, busy, onCommand, onSelect }: {
     <ol className="pc-party-list">{ids.map((id, position) => {
       const capture = captures.get(id);
       if (!capture) return null;
-      const name = capture.nickname || capture.pokemon.name;
+      const name = capture.nickname || currentPokemon(capture).name;
       return <li key={id} data-party-id={id} aria-label={`Party member ${position + 1}: ${name}`}
         className={`${dragging.drag?.id === id ? "is-held" : ""}${dragging.drag?.targetId === id && dragging.drag.id !== id ? " is-drop-target" : ""}`}>
         <button className="pc-party-member" disabled={busy}
           onPointerDown={event => dragging.start(event, id)} onPointerMove={dragging.move} onPointerUp={dragging.end}
           onPointerCancel={dragging.lost} onLostPointerCapture={dragging.lost}
           onClick={event => { if (event.detail > 0 && dragging.consumeClick()) return; onSelect(capture); }}>
-          <img src={pokemonSprite(capture.pokemon.id, capture.shiny)} width={56} height={56} alt="" draggable={false} />
-          <span>{name}<small>{position === 0 ? "Leader" : `Member ${position + 1}`}{capture.level !== null && ` · Lv. ${capture.level}`}{capture.shiny && " · ✦ Shiny"}</small></span>
+          <img src={pokemonSprite(currentPokemon(capture).id, capture.shiny)} width={56} height={56} alt="" draggable={false} />
+          <span>{name}<small>{position === 0 ? "Leader" : `Member ${position + 1}`}{currentLevel(capture) !== null && ` · Lv. ${currentLevel(capture)}`}{capture.shiny && " · ✦ Shiny"}</small></span>
         </button>
         <div className="pc-party-actions">
           <button className="btn" disabled={busy || position === 0} aria-label={`Move ${name} earlier in party`} onClick={() => void onCommand({ type: "party-reorder", id, direction: "earlier" })}>↑</button>
@@ -38,7 +39,7 @@ export function ActiveParty({ ids, captures, busy, onCommand, onSelect }: {
     })}</ol>
   </details>
     {held && dragging.drag && createPortal(<div className="pc-drag-ghost pc-party-drag-ghost" aria-hidden="true" style={{ left: dragging.drag.x, top: dragging.drag.y }}>
-      <img src={pokemonSprite(held.pokemon.id, held.shiny)} alt="" width={72} height={72} /><span>{held.nickname || held.pokemon.name}</span>
+      <img src={pokemonSprite(currentPokemon(held).id, held.shiny)} alt="" width={72} height={72} /><span>{held.nickname || currentPokemon(held).name}</span>
     </div>, document.body)}
   </section>;
 }

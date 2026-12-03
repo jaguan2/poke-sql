@@ -4,6 +4,18 @@ Practice real SQL with 1,025 Pokémon from Generations I–IX. Explore types,
 stats, evolutions, Mega and regional forms, abilities, and the type-effectiveness chart in a web app
 or a Windows desktop application. No account, cloud database, or backend.
 
+**Explore** starts in Adventure mode with Professor Oak’s introduction, walking
+practice, a choice of Bulbasaur, Charmander or Squirtle, and a guided SQL catch.
+Tutorial progress saves between visits, and the tips can be skipped. Follow Kanto
+through Viridian Forest, Brock, Mt. Moon and Misty in Cerulean City. Research earns
+field abilities, the Boulder and Cascade Badges, and XP for your active party; supported level evolutions are
+available in PC Boxes. Choose Free Roam for unrestricted exploration.
+
+Your current quest stays above the game. Directions identify the next reachable
+exit, and research walkthroughs help with the SQL beside it. The Route 2 Cut
+clearing is optional. Brock unlocks return flights in Kanto; Misty unlocks Surf
+and journeys to the other regions.
+
 Browse the [current screenshot gallery](docs/screenshots/README.md) for the
 practice pages, all eight Poké Ball themes, Kanto, Hoenn, Johto and Sinnoh exploration, Safari catches, Trainer ID,
 Pokédex and iPad-sized layouts.

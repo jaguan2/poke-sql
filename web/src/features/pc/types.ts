@@ -1,4 +1,5 @@
 import type { PokemonProfile } from "../../shared/pokemon/profile";
+import type { ActivityReward } from "../../shared/pokemon/activity";
 
 export type DiscoverySource = "safari" | "daily" | "random";
 export type Wallpaper = "forest" | "coast" | "cave" | "city";
@@ -16,9 +17,11 @@ export interface CaptureReceipt {
   location: string | null;
   attempts: number;
   sql: string | null;
+  activity?: ActivityReward;
 }
 export interface CapturedPokemon extends CaptureReceipt {
   boxId: number; slot: number; nickname: string; favorite: boolean;
+  training?: { version: 1; xp: number; pokemon: PokemonProfile; evolutions: { pokemon: PokemonProfile; level: number; evolvedAt?: string }[] };
 }
 export interface Collection {
   schemaVersion: 2;
@@ -38,6 +41,7 @@ export interface LegacyImport {
   backup: Record<string, string | null> | null;
 }
 export type CollectionCommand =
+  | { type: "evolve"; id: string; at: string }
   | { type: "party-add"; id: string }
   | { type: "party-remove"; id: string }
   | { type: "party-leader"; id: string }

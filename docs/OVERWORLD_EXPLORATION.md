@@ -1,5 +1,15 @@
 # Overworld exploration
 
+New **Explore** sessions start with Oak's Adventure tutorial in Pallet Town.
+Adventure requires the starter task before leaving Pallet and the forest survey
+before entering Pewter. Cut unlocks after the survey; Brock opens Mt. Moon and
+return flights in Kanto. Complete the B2F evolution study, then challenge Misty
+in Cerulean. Her Cascade Badge unlocks Surf and other regions. Directions follow
+reachable exits in either movement mode; Classic highlights the next doorway.
+Free Roam retains
+the ungated controls below. See [gameplay foundation](GAMEPLAY_FOUNDATION.md)
+for the starter, task, reward and evolution contracts.
+
 ## Play the initial slice
 
 Open **Explore → Movement → Smooth overworld** in an outdoor Kanto or Hoenn

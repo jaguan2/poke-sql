@@ -2,6 +2,8 @@ import { isPokemonProfile } from "../../shared/pokemon/profile";
 import { isEncounterLevel } from "../../shared/pokemon/encounter-level";
 import balls from "../../shared/pokemon/ball-themes.json" with { type: "json" };
 import type { CaptureReceipt, Collection, DiscoverySource, Wallpaper } from "./types";
+import { isActivityReward, adventureRewardId } from "../../shared/pokemon/activity";
+import { validTraining } from "./progression";
 
 export const WALLPAPERS: { id: Wallpaper; name: string }[] = [
   { id: "forest", name: "Forest" }, { id: "coast", name: "Coast" },
@@ -26,7 +28,9 @@ export function isCaptureReceipt(v: unknown): v is CaptureReceipt {
     && date(v.firstRecordedAt) && (v.caughtAt === null || date(v.caughtAt))
     && (v.source === "legacy" || (v.caughtAt !== null && v.ball !== null && v.level !== null))
     && (v.location === null || text(v.location, 100)) && positive(v.attempts)
-    && (v.sql === null || text(v.sql, 100_000));
+    && (v.sql === null || text(v.sql, 100_000))
+    && (v.activity === undefined || isActivityReward(v.activity) && v.source === "safari"
+      && (v.activity.kind === "catch" || v.id === adventureRewardId(v.activity.kind)));
 }
 
 export function isCollection(v: unknown): v is Collection {
@@ -45,7 +49,8 @@ export function isCollection(v: unknown): v is Collection {
   for (const capture of v.captures) {
     if (!record(capture) || !isCaptureReceipt(capture) || !positive(capture.boxId) || !boxIds.has(capture.boxId)
       || !Number.isInteger(capture.slot) || Number(capture.slot) < 0 || Number(capture.slot) >= 30
-      || !text(capture.nickname, 24) || typeof capture.favorite !== "boolean" || ids.has(capture.id)) return false;
+      || !text(capture.nickname, 24) || typeof capture.favorite !== "boolean" || ids.has(capture.id)
+      || capture.training !== undefined && !validTraining(capture.training)) return false;
     const position = `${capture.boxId}:${capture.slot}`;
     if (positions.has(position)) return false;
     ids.add(capture.id); positions.add(position);

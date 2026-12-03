@@ -1,6 +1,9 @@
 import { createBag, useBagItem, type BagItemId } from "../features/safari/bag-model";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { visibleSafariPokemonId, changeSafariRegion, changeSafariZone, checkHoneyTree, recordSafariReply, walkSafari, saveExploration, interactWithWild } from "../features/safari/model";
+import { visibleSafariPokemonId, changeSafariRegion, changeSafariZone, checkHoneyTree, recordSafariReply, walkSafari, saveExploration, interactWithWild, setAdventureMode, startAdventureTask } from "../features/safari/model";
+import { adventureObjective, inAdventure, recordAdventureWin, type AdventureProgress } from "../features/safari/adventure";
+import type { AdventureTask } from "../shared/pokemon/activity";
+import { finishTutorial, skipTutorial, startTutorialWalk } from "../features/safari/tutorial";
 import type { RegionId } from "../features/safari/regions";
 import { loadSafariSession } from "../features/safari/persistence";
 import { SAFARI_TRANSITIONS } from "../features/safari/animation";
@@ -17,6 +20,10 @@ const ICE_STEP_MS = 75;
 interface State { session: SafariSession; phase: SafariPhase; slideMs: number; results: QueryResult[]; message: string; error: string }
 interface EncounterRoll { pick: number; id: string; fleeAfter: SafariFleeLimit; trainerDays: number; shinyRoll: number }
 type Action =
+  | { type: "tutorial"; action: "start" | "skip" }
+  | { type: "adventure"; active: boolean }
+  | { type: "task"; task: AdventureTask; starterId?: number }
+  | { type: "progress"; progress: Pick<AdventureProgress, "completed" | "starterId"> }
   | ({ type: "move"; direction: Direction; chance: number; date: string } & EncounterRoll)
   | ({ type: "honey-tree"; zoneId: ZoneId } & EncounterRoll)
   | { type: "zone"; id: ZoneId }
@@ -40,6 +47,20 @@ function initialState(): State {
 }
 function reducer(state: State, action: Action): State {
   switch (action.type) {
+    case "tutorial": return { ...state, session: action.action === "skip" ? skipTutorial(state.session) : state.phase === "roaming" ? startTutorialWalk(state.session) : state.session };
+    case "adventure": return state.phase !== "roaming" ? state : { ...state, session: setAdventureMode(state.session, action.active), error: "", message: "" };
+    case "task": {
+      if (state.phase !== "roaming") return state;
+      const session = startAdventureTask(state.session, action.task, action.starterId);
+      return session === state.session ? state : { ...state, session, phase: "entering", error: "", message: "", results: [] };
+    }
+    case "progress": {
+      const previous = state.session.adventure;
+      if (!previous) return state;
+      const session = finishTutorial({ ...state.session, adventure: { ...previous, ...action.progress } });
+      if (JSON.stringify({ completed: previous.completed, starterId: previous.starterId }) === JSON.stringify(action.progress) && session.tutorial === state.session.tutorial) return state;
+      return { ...state, session };
+    }
     case "obstacle": {
       if (state.phase !== "roaming" || state.slideMs) return state;
       const saved = action.snapshot ? saveExploration(state.session, action.snapshot, action.steps) : state.session;
@@ -69,7 +90,7 @@ function reducer(state: State, action: Action): State {
       const steps = session.steps - state.session.steps;
       // Save the landing once. The animation gates input and encounter reveals.
       const slideMs = steps > 1 ? steps * ICE_STEP_MS : 0;
-      return { ...state, session, slideMs, phase: session.encounter && !slideMs ? "rustling" : "roaming", error: "", message: "" };
+      return { ...state, session, slideMs, phase: session.encounter && !slideMs ? "rustling" : "roaming", error: "", message: inAdventure(session) && session.steps === state.session.steps ? adventureObjective(session) : "" };
     }
     case "honey-tree": {
       if (state.phase !== "roaming" || state.slideMs || action.zoneId !== state.session.zoneId) return state;
@@ -96,7 +117,7 @@ function reducer(state: State, action: Action): State {
     case "restore-catch": {
       const encounter = state.session.encounter;
       if (!encounter || encounter.outcome !== "active" || encounter.id !== action.caught.encounterId || encounter.pokemonId !== action.caught.pokemon.id) return state;
-      return { ...state, phase: "caught", session: { ...state.session, catches: state.session.catches + 1,
+      return { ...state, phase: "caught", session: { ...recordAdventureWin(state.session, encounter.assignmentId, encounter.pokemonId), catches: state.session.catches + 1,
         lastCatch: action.caught, encounter: { ...encounter, shiny: action.shiny, outcome: "caught", attempts: action.caught.attempts } } };
     }
     case "leave": return { ...state, session: { ...state.session, encounter: null, draft: "", grassSteps: 0 }, phase: "roaming", results: [],
@@ -127,6 +148,7 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
   const [saveError, setSaveError] = useState(false);
   const checking = useRef(false);
   const restoreCatch = useCallback((caught: SafariCatch, shiny: boolean) => dispatch({ type: "restore-catch", caught, shiny }), []);
+  const syncProgress = useCallback((progress: Pick<AdventureProgress, "completed" | "starterId">) => dispatch({ type: "progress", progress }), []);
   useEffect(() => { if (!writeLocal("safari", state.session)) setSaveError(true); }, [state.session]);
   useEffect(() => {
     if (!state.slideMs) return;
@@ -157,13 +179,17 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
     try {
       const reply = await check(state.session.draft, encounter.pokemonId, encounter.assignmentId, {
         id: encounter.id, level: encounter.level ?? legacyEncounterLevel(encounter.id), shiny: encounter.shiny === true,
-        zoneId: state.session.zoneId, attempts: encounter.attempts, source: encounter.source,
+        zoneId: state.session.zoneId, attempts: encounter.attempts, source: encounter.source, assignmentId: encounter.assignmentId,
       }, mode);
       dispatch({ type: "reply", id: encounter.id, reply, at: reply.caughtAt ?? new Date().toISOString(), mode });
     } catch (error) { dispatch({ type: "error", message: (error as Error).message }); }
     finally { checking.current = false; }
   };
   return { ...state, saveError, visiblePokemonId: visibleSafariPokemonId(state.session.encounter, state.phase), actions: { move,
+    tutorial: (action: "start" | "skip") => { if (!checking.current) dispatch({ type: "tutorial", action }); },
+    setAdventure: (active: boolean) => { if (!checking.current) dispatch({ type: "adventure", active }); },
+    startTask: (task: AdventureTask, starterId?: number) => { if (!checking.current) dispatch({ type: "task", task, starterId }); },
+    syncProgress,
     obstacle: (command: ObstacleCommand, snapshot?: NonNullable<SafariSession["exploration"]>, steps = 0) => {
       if (!checking.current) dispatch({ type: "obstacle", command, snapshot, steps });
     },

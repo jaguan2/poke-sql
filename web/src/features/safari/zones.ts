@@ -4,6 +4,7 @@ import { SAFARI_EVENT_VISITORS, safariEvents } from "./events";
 import { REGIONS } from "./regions";
 import type { RegionLocationId } from "./regions";
 import type { SafariEncounter } from "./types";
+import { regionalWaterSpecies } from "./water-encounters";
 
 export type SafariHabitatId = keyof typeof maps;
 export type ZoneId = SafariHabitatId | RegionLocationId;
@@ -112,10 +113,14 @@ export const EXPLORATION_LOCATIONS: readonly SafariZoneDefinition[] = [...REGION
 export const zoneById = (id: ZoneId): SafariZoneDefinition => EXPLORATION_LOCATIONS.find(zone => zone.id === id)!;
 export const isZoneId = (id: unknown): id is ZoneId => EXPLORATION_LOCATIONS.some(zone => zone.id === id);
 export const encounterSpecies = (zone: SafariZoneDefinition, source: SafariEncounter["source"]) =>
-  source === "honey-tree" ? zone.honeyTree?.species ?? [] : source === "overworld-water" ? waterSpecies : zone.species;
+  source === "honey-tree" ? zone.honeyTree?.species ?? [] : source === "overworld-water" ? waterSpeciesFor(zone) : zone.species;
 export const waterSpecies = REGULAR_ZONES.find(zone => zone.id === "wetlands")!.species;
+export const waterSpeciesFor = (zone: SafariZoneDefinition): readonly SafariSpecies[] => {
+  const region = REGIONS.find(region => region.locations.some(location => location.id === zone.id));
+  return region ? regionalWaterSpecies(region.id, zone.id) ?? waterSpecies : waterSpecies;
+};
 // Historical catches and verified rewards remain valid after retiring a region.
-export const isSafariSpecies = (id: unknown): boolean => unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
+export const isSafariSpecies = (id: unknown): boolean => typeof id === "number" && [1, 4, 7, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
   zone.species.some(species => species.id === id) || zone.honeyTree?.species.some(species => species.id === id));
 
 export function isBesideHoneyTree(tree: Position, position: Position): boolean {

@@ -1,6 +1,8 @@
 import type { CaptureReceipt, Collection, CollectionCommand, LegacyImport, PCBox } from "./types";
 import { isCaptureReceipt, WALLPAPERS } from "./validation";
 import { applyPartyCommand } from "./party-model";
+import { activityXp } from "../../shared/pokemon/activity";
+import { addTrainingXp, evolveCapture } from "./progression";
 
 const makeBox = (id: number): PCBox => ({ id, name: `Box ${id}`, wallpaper: WALLPAPERS[(id - 1) % WALLPAPERS.length].id });
 export function createCollection(): Collection {
@@ -22,6 +24,8 @@ export function deposit(collection: Collection, receipts: CaptureReceipt[]): Col
     for (let slot = 0; slot < 30; slot++) if (!occupied.has(`${box.id}:${slot}`)) free.push({ boxId: box.id, slot });
   }
   let cursor = 0;
+  let partyIds = collection.partyIds;
+  const trainingXp = new Map<string, number>();
   for (const receipt of receipts) {
     if (!isCaptureReceipt(receipt)) throw new Error("This capture could not be verified.");
     if (ids.has(receipt.id)) continue;
@@ -31,9 +35,17 @@ export function deposit(collection: Collection, receipts: CaptureReceipt[]): Col
     }
     const placement = free[cursor++];
     captures.push({ ...receipt, ...placement, nickname: "", favorite: false });
+    if (receipt.activity) {
+      trainingXp.set(receipt.id, trainingXp.get(receipt.id) ?? 0);
+      for (const id of receipt.activity.partyIds) {
+        if (!captures.some(capture => capture.id === id)) throw new Error("A training recipient is no longer owned. Your reward has been kept for retry.");
+        trainingXp.set(id, (trainingXp.get(id) ?? 0) + activityXp(receipt.activity.kind));
+      }
+      if (receipt.activity.kind === "oak" && partyIds.length < 6) partyIds = [...partyIds, receipt.id];
+    }
     ids.add(receipt.id);
   }
-  return { ...collection, boxes, captures };
+  return { ...collection, boxes, partyIds, captures: captures.map(capture => trainingXp.has(capture.id) ? addTrainingXp(capture, trainingXp.get(capture.id)!) : capture) };
 }
 
 export function importLegacy(collection: Collection, legacy: LegacyImport): Collection {
@@ -69,6 +81,7 @@ export function applyCollectionCommand(collection: Collection, command: Collecti
   }
   const capture = collection.captures.find(item => item.id === command.id);
   if (!capture) throw new Error("This Pokémon is not in your PC.");
+  if (command.type === "evolve") return { ...collection, captures: collection.captures.map(item => item.id === capture.id ? evolveCapture(item, command.at) : item) };
   if (command.type === "nickname") {
     const nickname = command.name.trim();
     if (nickname.length > 24) throw new Error("Nicknames can contain up to 24 characters.");

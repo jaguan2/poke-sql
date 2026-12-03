@@ -34,7 +34,6 @@ export const EncounterScene = forwardRef<HTMLDivElement, {
         <small aria-label={`Level ${identity.level}`}>Lv.{identity.level}</small>
       </div>
       {identity.badge && <span>{identity.badge}</span>}
-      <div className="encounter-hp" aria-hidden="true"><span>HP</span><div className="encounter-hp-track"><i className="encounter-hp-fill" /></div></div>
     </div>
     {pokemon && bounds && <span className="encounter-sprite" role="img" aria-label={pokemon.label}
       style={{ width: `${bounds.width * scale / 240 * 100}%`, height: `${bounds.height * scale / 160 * 100}%` }}>

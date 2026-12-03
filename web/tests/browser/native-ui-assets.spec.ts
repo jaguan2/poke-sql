@@ -1,4 +1,9 @@
 import { test, expect } from '@playwright/test';
+import { createSafariSession } from '../../src/features/safari/model';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
+});
 
 for (const viewport of [{ width: 1600, height: 1100 }, { width: 820, height: 1180 }, { width: 1180, height: 820 }]) {
   test(`original UI artwork loads offline across menus, PC, trainer card and Sinnoh at ${viewport.width}`, async ({ page, context }, info) => {

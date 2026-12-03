@@ -18,6 +18,7 @@ export const SafariBattleScene = forwardRef<HTMLDivElement, {
   const previouslyRegistered = useRef(registered).current;
   const fled = phase === "fled";
   const hidden = visibleSafariPokemonId(encounter, phase) === undefined;
+  const firstPartner = encounter.assignmentId === "adventure-oak";
   const name = hidden ? "The wild Pokémon" : species.name;
   const remaining = encounter.fleeAfter === null ? null : encounter.fleeAfter - encounter.attempts;
   const warning = encounter.attempts === 0 || remaining === null ? null : remaining === 1 ? "looks ready to flee!"
@@ -30,7 +31,7 @@ export const SafariBattleScene = forwardRef<HTMLDivElement, {
     dialogue={phase === "battle" ? <SafariCommands {...commands} ballTheme={ballTheme} prompt={warning ? <><span>{name}</span> {warning}</> : undefined} /> : undefined}
     caption={catching ? "Nice query! Making the catch…" : caught
       ? <>Gotcha! <span>{name}</span> was caught!</> : fled ? <>Oh no! <span>{name}</span> fled!</>
-        : warning ? <><span>{name}</span> {warning}</> : hidden ? "Something is hiding in the grass." : <>A wild <span>{name}</span> appeared!</>}>
+        : warning ? <><span>{name}</span> {warning}</> : hidden ? "Follow the clues to identify the Pokémon." : firstPartner ? <>Professor Oak offers you <span>{name}</span>.</> : <>A wild <span>{name}</span> appeared!</>}>
     {phase === "entering" && <div className="safari-battle-wipe" aria-hidden="true"><span /><span /></div>}
     {encounter.shiny && <span className="safari-shiny-badge"><span aria-hidden="true">✦</span> Shiny</span>}
   </EncounterScene>;

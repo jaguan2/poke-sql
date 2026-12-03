@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import type { SafariSession } from "../types";
 import { isZoneId, zoneById } from "../zones";
 import type { TrainerId } from "../../../shared/trainer/profile";
@@ -12,6 +13,7 @@ import { FieldDialogue } from "../FieldDialogue";
 import { obstacleAt, obstacleName, placedObstacles } from "../obstacles";
 import type { ObstacleCommand } from "../obstacle-model";
 import { ObstacleAnimation } from "./obstacle-animation";
+import { adventureAccess, adventureObjective, fieldUnlocked, inAdventure } from "../adventure";
 import "./overworld.css";
 
 type Snapshot = NonNullable<SafariSession["exploration"]>;
@@ -21,6 +23,7 @@ interface Props {
   onInteract: (pokemonId: number, id: string, aquatic: boolean, snapshot: Snapshot, steps: number) => void;
   onPokedex: () => void;
   airborne?: boolean;
+  gameplay?: ReactNode;
   onObstacle: (command: ObstacleCommand, snapshot?: Snapshot, steps?: number) => void;
 }
 const keys: Record<string, [number, number]> = { w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1], a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0] };
@@ -47,7 +50,7 @@ export function SmoothOverworld(props: Props) {
     let generation = 0, frame = 0, lastMoving = false, epoch = 0, fieldOpen = false;
     const assets = new Map<string, WorldAsset>(), leases = new Map<string, ReturnType<typeof worldAssets.acquire>>();
     const held = new Map<string, [number, number]>(), images = createImages(), obstacleAnimation = new ObstacleAnimation();
-    const terrainMaps = () => new Map([...assets].flatMap(([id, asset]) => asset.terrain ? [[id, obstacleTerrain(asset.terrain, current.current.session.fieldObstacles)] as [string, TerrainMap]] : []));
+    const terrainMaps = () => new Map([...assets].flatMap(([id, asset]) => asset.terrain && adventureAccess(current.current.session, id) ? [[id, obstacleTerrain(asset.terrain, current.current.session.fieldObstacles)] as [string, TerrainMap]] : []));
     const snapshot = (): [Snapshot, number] => {
       const p = player!;
       const count = Math.floor(p.distance) - savedDistance; savedDistance += count;
@@ -90,12 +93,12 @@ export function SmoothOverworld(props: Props) {
         }
         player = candidate; savedDistance = 0; locking = false; wild = []; wildKey = ""; origin = { x: 0, y: 0 };
         camera = { x: player.position.x + .5 - 12, y: player.position.y + .5 - 8 };
-        around(player.mapId); node.focus({ preventScroll: true });
+        around(player.mapId); if (!document.querySelector(FIELD_MENUS)) node.focus({ preventScroll: true });
         setHud(h => ({ ...h, ready: true, error: "", map: player!.mapId }));
       } catch { if (!disposed) setHud(h => ({ ...h, ready: false, error: "Could not load this overworld. Return to Classic movement or reload to retry." })); }
     };
     const inputBlocked = () => fieldOpen || settings.current.paused || locking || document.hidden || !!document.querySelector(FIELD_MENUS);
-    const crossShore = (p: Player) => traverse(p, terrainMaps(), settings.current.reduced ? .1 : .48);
+    const crossShore = (p: Player) => p.mode !== "surfing" && !fieldUnlocked(current.current.session, "surf") ? p : traverse(p, terrainMaps(), settings.current.reduced ? .1 : .48);
     const offerSurf = () => { clear(); fieldOpen = true; setDialogue({ title: "Surf", text: "The water looks calm. Surf with Lapras?", surf: true }); };
     const interact = (id?: string) => {
       if (!player || inputBlocked() || player.transition) return;
@@ -110,7 +113,7 @@ export function SmoothOverworld(props: Props) {
             obstacle: { type: object.kind === "strength" ? "push" : "clear", mapId: player.mapId, id: object.id, at: { x: object.x, y: object.y }, direction: player.direction } });
           return;
         }
-        const message = fieldMessage(zoneById(player.mapId), player.position, player.direction, map.signs ?? [], true, player.elevation);
+        const message = fieldMessage(zoneById(player.mapId), player.position, player.direction, map.signs ?? [], true, player.elevation, current.current.session);
         if (message) { clear(); fieldOpen = true; setDialogue(message); return; }
       }
       if (!id) {
@@ -163,7 +166,7 @@ export function SmoothOverworld(props: Props) {
       if (blocked) held.clear();
       if (p) {
         const vector = [...held.values()].reduce((sum, v) => ({ x: sum.x + v[0], y: sum.y + v[1] }), { x: 0, y: 0 });
-        const next = blocked ? { ...p, velocity: { x: 0, y: 0 } } : advancePlayer(p, { ...vector, run: settings.current.run || held.has("shift"), autoSurf: settings.current.autoSurf, reducedMotion: settings.current.reduced }, dt, maps);
+        const next = blocked ? { ...p, velocity: { x: 0, y: 0 } } : advancePlayer(p, { ...vector, run: settings.current.run || held.has("shift"), autoSurf: settings.current.autoSurf && fieldUnlocked(current.current.session, "surf"), reducedMotion: settings.current.reduced }, dt, maps);
         player = next;
         if (!blocked && !settings.current.autoSurf && next.mode !== "surfing" && !next.transition
           && (!!vector.x || !!vector.y) && (!vector.x || !vector.y) && crossShore(next) !== next) offerSurf();
@@ -229,18 +232,20 @@ export function SmoothOverworld(props: Props) {
       onClick={event => { if (event.button === 0) { root.current?.focus({ preventScroll: true }); commands.current?.interact(); } }} />
       <span className="overworld-location">{isZoneId(hud.map) ? zoneById(hud.map).name : hud.map}</span>
       {paused && <div className="overworld-pause"><button className="btn btn-primary" onClick={() => commands.current?.pause()}>Resume exploration</button></div>}
+      {props.gameplay}
     </div>
     {hud.error && <p role="alert">{hud.error}</p>}
     {!hud.ready && !hud.error && <p role="status">Loading overworld…</p>}
     <div className="overworld-controls">
       <span>WASD / arrows · Shift: run · E / Space or left-click / tap map: interact · F: Surf · Esc: pause</span>
       <button type="button" className="btn btn-primary" disabled={!hud.ready || paused} onClick={() => commands.current?.interact()}>Interact</button>
-      <button className="btn" onClick={() => commands.current?.traverse()}>Surf / Land</button>
+      <button className="btn" disabled={!fieldUnlocked(props.session, "surf")} title={fieldUnlocked(props.session, "surf") ? undefined : "Earn the Cascade Badge to use Surf"} onClick={() => commands.current?.traverse()}>Surf / Land</button>
       <button className="btn" onClick={() => commands.current?.pause()}>Pause</button>
-      <label><input type="checkbox" defaultChecked={settings.current.autoSurf} onChange={e => { settings.current.autoSurf = e.target.checked; commands.current?.save(); }} /> Automatic Surf</label>
+      <label><input type="checkbox" disabled={!fieldUnlocked(props.session, "surf")} defaultChecked={settings.current.autoSurf} onChange={e => { settings.current.autoSurf = e.target.checked; commands.current?.save(); }} /> Automatic Surf</label>
       <label><input type="checkbox" onChange={e => { settings.current.run = e.target.checked; }} /> Run</label>
     </div>
     {feedback && <p className="overworld-feedback" role="status">{feedback}</p>}
+    {inAdventure(props.session) && <p className="overworld-feedback">{adventureObjective(props.session)}</p>}
     {dialogue && <FieldDialogue message={dialogue} onClose={() => commands.current?.closeDialogue()}
       confirm={dialogue.obstacle ? { label: dialogue.title, action: () => commands.current?.closeDialogue(false, dialogue.obstacle) }
         : dialogue.surf ? { label: "Surf", action: () => commands.current?.closeDialogue(true) } : undefined} />}

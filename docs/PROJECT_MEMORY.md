@@ -1,5 +1,158 @@
 # Project memory
 
+## Kanto chapter flow refinement
+
+The main journey now runs Oak → Viridian → forest survey → Brock → Mt. Moon
+B2F evolution study → Misty in Cerulean. The two new rewards use appended
+`moon`/`cerulean` activity kinds and stable `safari:kanto-v1:*` receipt IDs.
+Mt. Moon teaches a self LEFT JOIN with a real NULL endpoint; Misty's team
+survey combines JOIN, GROUP BY and COUNT, including Starmie's second type.
+Clefairy and Starmie rewards use the existing isolated grading, capture outbox,
+IndexedDB transaction, XP and committed-progress reconciliation. No storage
+version or independent badge/ownership authority was added.
+
+The forest survey still grants Cut. Brock opens Route 3/Mt. Moon and return
+flights to visited Kanto places. Mt. Moon research opens Cerulean. The Cascade
+Badge grants Surf, Rock Smash, Strength, Safari habitats and other regions.
+These are PokéSQL progression rules. The current map chapter ends at Cerulean.
+The optional Route 2 sighting neither replaces the main quest nor opens its
+dialogue automatically when Cut first makes it available. Main progress is
+six milestones; optional research is listed separately.
+
+Directions inside the game name the next reachable exit, with the exact doorway
+group highlighted in Classic. Tile-based routing respects current gates,
+obstacles, ledges and disconnected cave/Route 4 passages. Both movement modes
+share the direction text. Objectives change to local instructions on arrival;
+returning from an encounter restores the quest to view. Research dialogue and
+earned-reward summaries explain the next step and unlocked actions. Optional
+SQL walkthroughs remain outside the game and only load editor text on request.
+Ordinary catches stay on filters until the forest survey, then use type JOINs;
+ability JOINs begin after the Cascade Badge.
+
+Production build passes with 138 source files checked, 1,580 offline assets
+and cache revision `84869ec146a43e67`. The broad engine/travel/Kanto/tutorial
+run passed all 200 checks. After the dialogue/scroll review fixes, all 40
+adventure, tutorial, recovery and encounter-layout browser checks passed.
+The final location-specific objective and NULL/second-type grading recheck
+passed all ten cases; its screenshots live in `kanto-flow-context/`.
+Evidence is retained in `web/test-results/kanto-flow-verified/` and
+`kanto-flow-final/`, including full chapter completion and offline reload on
+desktop and both tablet orientations. The first focused run caught Starmie
+missing from the existing allowed reward species list; that guard was fixed.
+
+Local structural review covered one reward authority, stable IDs, frozen XP
+recipients, saved drafts, route reachability, all travel/Surf/field gates,
+optional dialogue becoming available while mounted, and quest return scrolling.
+The upstream toolkit is unavailable in both documented install locations;
+repository-local rules were applied. Tests use isolated Chrome and emulated
+tablets. No physical iPad or packaged Electron rebuild is claimed.
+
+## Adventure default and first-time tutorial
+
+Fresh Explore sessions now start in Adventure mode in Pallet Town. The opening
+sequence replaces the old controls popup: Oak's welcome, three real walking
+steps, in-game starter selection, then a SELECT/FROM/WHERE guide beside the
+game for the first SQL catch. The example button only fills the editor. SQL
+grading and the existing committed capture/reward path still earn the starter.
+The quest stays above the game. Keyboard, Classic swipe-and-hold and Smooth
+movement advance the same saved tutorial progress. Reload restores the stage
+and SQL draft without running it. Completed introductions do not replay.
+Skipping hides the tips without granting catches or adventure milestones.
+Free Roam is an explicit saved choice; valid expeditions resume their mode.
+The application's initial SQL workspace navigation remains unchanged.
+
+Production build passes with 137 source files checked and 1,580 offline assets
+(`9c476ac36c2f2fc5`). Across focused runs, 157 engine and 25 relevant browser
+cases passed, reusing valid evidence for unchanged behavior. The final tutorial
+run passes all nine checks, including desktop keyboard, Smooth movement,
+portrait/landscape tablet swipes and starter taps, skipping, incorrect SQL,
+offline draft reload and exactly one earned starter. Screenshots/traces remain
+under `web/test-results/tutorial/`, `tutorial-final/` and `tutorial-verified/`.
+Earlier test investigations and the passing continuous swipe check are retained
+in `tutorial-touch-*`; rapid separate synthetic gestures suppressed Chrome's
+next tap, while the taught swipe-and-hold path passes. The initial Smooth test
+attempted to walk north into a house and now uses the open eastward path.
+
+Local structural review checked persisted stage validation, input/focus gates,
+domain-owned movement progress, committed-reward reconciliation, and the
+gameplay/SQL boundary. An abandoned starter encounter now points back to partner
+selection in its objective. The upstream toolkit remains unavailable; local
+project instructions were applied. Browser evidence uses isolated Chrome and
+emulated tablets; no physical iPad or packaged Electron rebuild is claimed.
+
+## Game window layout follow-up
+
+The quest remains at the top during exploration and SQL catches. Its objective
+card has no gameplay buttons. Oak's starter choices and the other research
+conversations now appear over the map in a bounded game dialogue, with Escape,
+Back to exploring, and an in-map Talk action for reopening. Both Classic and
+Smooth pause movement through the shared interaction gate while it is open.
+Dialogue buttons keep native keyboard/touch behavior and focus returns to the
+world when dismissed. Game controls, travel menus, town services and caught
+summaries share the game window; SQL assignments, hints, editor and results sit
+outside it. Reward, catch, draft and storage contracts are unchanged.
+
+The production build passes with 1,580 offline assets (`395830e266f0fca9`).
+All 42 game-window browser checks passed; after moving the flee recovery action
+inside the frame, all 16 adventure/recovery checks passed again. Reusing the 32
+unaffected passes gives 48 distinct passing browser cases. Evidence is retained
+in `web/test-results/game-window/` and `game-window-final/`, including desktop
+and portrait/landscape tablet starter screenshots. Native keyboard selection,
+Escape/reopening, paused walking in Classic/Smooth, separate SQL editing,
+encounter layout at eight widths, sound, offline reload and failed-query
+recovery were checked. Structural review preserved the shared input pause gate
+and the mounted sound-cue lifecycle across exploration/encounter transitions.
+No storage or grading changes, packaged Electron build or physical iPad test
+are included in this layout follow-up.
+
+## December 3, 2026 — Kanto adventure working tree
+
+The opening adventure was initially opt-in from Explore → Visit Professor Oak;
+the tutorial/default follow-up above supersedes that entry behavior. Choose
+Bulbasaur, Charmander or Squirtle and solve its SQL task. Viridian research,
+the forest survey, Brock's challenge and a Cut-gated Route 2 sighting form the
+initial journey. Ordinary Adventure tasks have required result shapes and
+unlimited retries; existing Free Roam grading and saves are preserved.
+
+Version-1 activity details travel with capture outbox receipts and freeze party
+recipients. Capture, slot allocation, XP and starter party enrollment use the
+existing IndexedDB transaction/reward deduplication. Canonical committed task
+receipts reconcile the session's optional adventure projection. Training keeps
+capture history separate from current species/level, with optional PC evolution
+using bundled unconditional level-up data. Collection domain/store versions stay
+2/1; no new game-state database or ownership authority is introduced.
+
+Regional/coastal Surf pools replace the shared pool for new regional water
+encounters. Legacy active water catches still restore. Exploration controls are
+more compact and the decorative encounter HP bar is removed. See the current
+implementation section of [gameplay foundation](GAMEPLAY_FOUNDATION.md).
+
+Verification: production build passes with 1,580 offline assets
+(`6afc0e3009dfcb6b`). The final timestamp/history recheck passes all 161 engine
+and adventure-browser checks. The preceding broad run passed 190 checks, and
+all nine layout/evolution evidence checks passed. Together with 31 unchanged
+passing field-interaction, flight, Kanto and party browser cases, this is 229
+distinct passing checks with valid evidence reused. An earlier Charmander case
+failed at page navigation with Chrome's machine-sleep network error; its final
+rerun passes. Evidence lives under `web/test-results/adventure-browser/`,
+`adventure-final/`, `adventure-layout/` and `adventure-history-final/`.
+
+Structural review checked reward identity/atomicity, frozen XP recipients,
+canonical progress recovery, saved draft isolation, historical capture metadata,
+current-species UI consistency and travel gates in both movement modes. Fixed
+the post-badge new-region entry path, preserved old shared-water encounters and
+Free Roam's existing pending-catch behavior, and gave evolution discoveries
+their own timestamps. The shared upstream toolkit was unavailable in both
+documented install locations; local project rules were applied.
+
+A 1,001-capture IndexedDB evolution/UI command completed successfully; its
+single-sample round-trip measurement is retained in the history-final test's
+`collection-command-latency.json`. This is not a transaction-only benchmark or
+a performance guarantee. Chrome desktop and emulated tablets were checked;
+no physical iPad, packaged Electron rebuild or installer update is claimed.
+
+The dated entries below retain their original baseline and verification scope.
+
 Updated December 2, 2026 on `dev`, baseline `d7ae5d1`, with overworld interaction
 controls, Eon Flute/Surf and Cut/Strength/Rock Smash currently uncommitted. Daily
 progress and the engineering cleanup are now committed in the baseline.
