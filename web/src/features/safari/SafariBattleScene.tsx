@@ -24,7 +24,7 @@ export const SafariBattleScene = forwardRef<HTMLDivElement, {
   const warning = encounter.attempts === 0 || remaining === null ? null : remaining === 1 ? "looks ready to flee!"
     : remaining <= Math.ceil(encounter.fleeAfter! / 2) ? "seems wary…" : "is watching carefully.";
   return <EncounterScene ref={ref} className={`safari-battle-scene safari-battle-${zone.encounterTerrain}`}
-    label={hidden ? "Wild Pokémon encounter" : `Wild ${species.name} encounter`} titleId="safari-wild-name" terrain={zone.battleTerrain}
+    label={hidden ? "Wild Pokémon encounter" : `Wild ${species.name} encounter`} titleId="safari-wild-name" terrain={encounter.source === "overworld-water" ? "water" : zone.battleTerrain}
     identity={{ name: hidden ? "???" : species.name, level: encounter.level ?? legacyEncounterLevel(encounter.id), badge: caught ? "CAUGHT" : fled ? "FLED" : null, registered: !hidden && (caught || previouslyRegistered) }}
     pokemon={hidden ? null : { id: species.id, label: `Wild ${species.name}`, shiny: encounter.shiny }}
     trainer={trainer} capture={catching || caught ? { phase: catching ? "catching" : "caught", ball: ballTheme } : undefined}

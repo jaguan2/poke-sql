@@ -4,19 +4,29 @@ New **Explore** sessions start with Oak's Adventure tutorial in Pallet Town.
 Adventure requires the starter task before leaving Pallet and the forest survey
 before entering Pewter. Cut unlocks after the survey; Brock opens Mt. Moon and
 return flights in Kanto. Complete the B2F evolution study, then challenge Misty
-in Cerulean. Her Cascade Badge unlocks Surf and other regions. Directions follow
+in Cerulean. Her Cascade Badge unlocks Surf and other regions. Continue through
+Bill, S.S. Anne, the remaining six badges, Rocket Hideout, Pokémon Tower,
+Silph Co., Safari research, Mansion, Victory Road and the League. Champion
+records the winning party; enter the Hall of Fame and explore optional Legendary research. Directions follow
 reachable exits in either movement mode; Classic highlights the next doorway.
 Free Roam retains
 the ungated controls below. See [gameplay foundation](GAMEPLAY_FOUNDATION.md)
 for the starter, task, reward and evolution contracts.
 
-## Play the initial slice
+## Play the overworld
 
 Open **Explore → Movement → Smooth overworld** in an outdoor Kanto or Hoenn
 location. Classic remains the default and is available for every existing area.
-The shared controller supports all 23 exported outdoor maps. Caves, gates,
-Johto, Sinnoh and Safari habitats still require Classic. Interiors are not implemented;
+The shared controller supports all 55 exported outdoor maps. Interact enters
+included native doors, switching to Classic indoors. Caves, gates, Johto, Sinnoh
+and Safari habitats require Classic. Kanto has 155 connected locations;
 Unova's world stays retired, while its species, sprites and collections remain.
+
+Classic also supports Surf in Kanto: face water and use F, Surf / Land, or Interact → Surf.
+Lapras carries the trainer across native water tiles and map connections; walking
+onto shore dismounts. Water coordinates and riding mode persist through reload
+and Classic/Smooth switches. The usual encounter and Repel rules apply.
+Hoenn shorelines retain their existing handoff to Smooth Surf.
 
 | Control | Action |
 | --- | --- |
@@ -43,7 +53,7 @@ in Smooth mode.
 Both movement modes share E / Space and a visible Interact button. Clicking or
 tapping the map performs that same facing action; it does not walk to a distant
 object. Classic swipes still walk, and cancelled gestures do not interact.
-Native sign targets come from the existing 23 Kanto/Hoenn world exports. They
+Native sign targets come from the 55 Kanto/Hoenn world exports. They
 show area descriptions or authored Trainer Tips, rather than running the original
 game scripts. Existing route trainers across the regions offer brief guidance;
 talking does not start a trainer battle. Classic also supports the trailhead flag,

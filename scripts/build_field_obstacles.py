@@ -24,6 +24,8 @@ def digest(value):
 def build():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     sources, assets, result = {}, [], {}
+    manifest_path = FEATURE / "field-obstacles.json"
+    previous = json.loads(manifest_path.read_text(encoding="utf-8"))["maps"] if manifest_path.exists() else {}
     trainers = json.loads((FEATURE / "route-trainers.json").read_text(encoding="utf-8"))["locations"]
     layouts = {region: json.loads((FEATURE / f"{region}-maps.json").read_text(encoding="utf-8")) for region in ("kanto", "hoenn", "johto")}
 
@@ -79,8 +81,12 @@ def build():
                     "classic": classic, "smooth": smooth,
                     "elevation": world["cells"]["elevation"][y * width + x] if smooth else 0})
             if obstacles:
+                old = previous.get(id)
+                # Terrain/door additions need not invalidate already-cleared
+                # objects when the objects and their coordinates are identical.
+                revision = old["revision"] if old and old["width"] == width and old["height"] == height and old["obstacles"] == obstacles else digest({"layout": layout, "obstacles": obstacles})
                 result[id] = {"width": width, "height": height, "layoutSha256": digest(layout), "recipeSha256": digest(recipe),
-                    "revision": digest({"layout": layout, "obstacles": obstacles}), "obstacles": obstacles,
+                    "revision": revision, "obstacles": obstacles,
                     "reserved": [{"x": x, "y": y} for x, y in sorted(reserved)]}
     credits = OUTPUT / "CREDITS.txt"
     credits.write_text("Field obstacle artwork: Pokémon Emerald, Game Freak / Nintendo / The Pokémon Company.\n"

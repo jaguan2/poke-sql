@@ -1,3 +1,4 @@
+import { surfSurface } from "../../src/features/safari/classic-surf";
 import { createSafariSession } from '../../src/features/safari/model';
 import { regionTravel } from '../../src/features/safari/regions';
 import { isWalkable, movePosition, zoneById, type Direction, type Position, type ZoneId } from '../../src/features/safari/zones';
@@ -25,17 +26,34 @@ export function nearSafariGrass(zoneId: ZoneId = 'forest') {
   return { ...createSafariSession(zoneId), position: { x: zone.rustle.x + 1, y: zone.rustle.y } };
 }
 
-export function regionJourney(id: ZoneId, position: Position, destination: ZoneId, fields?: FieldObstacleState) {
-  const queue: { id: ZoneId; position: Position; path: Direction[] }[] = [{ id, position, path: [] }];
-  const seen = new Set([`${id}:${position.x},${position.y}`]);
-  for (const point of queue) for (const direction of ['up', 'down', 'left', 'right'] as const) {
-    const portal = regionTravel(point.id, point.position, direction);
-    const id = portal?.to ?? point.id;
-    const position = portal?.arrival ?? movePosition(obstacleZone(zoneById(id), fields), point.position, direction);
-    const key = `${id}:${position.x},${position.y}`;
-    if (!seen.has(key)) { seen.add(key); queue.push({ id, position, path: [...point.path, direction] }); }
+export function regionJourney(id: ZoneId, position: Position, destination: ZoneId, fields?: FieldObstacleState,
+  options: { surf?: boolean; access?: (id: ZoneId) => boolean; stopAtDestination?: boolean } = {}) {
+  const token = (map: ZoneId, at: Position) => `${map}:${at.x},${at.y}`;
+  const origin = token(id, position);
+  const queue: { id: ZoneId; position: Position; key: string }[] = [{ id, position, key: origin }];
+  const seen = new Set([origin]), parents = new Map<string, { from: string; direction: Direction }>();
+  const zones = new Map<ZoneId, ReturnType<typeof obstacleZone>>();
+  const zone = (map: ZoneId) => {
+    if (!zones.has(map)) { const value = obstacleZone(zoneById(map), fields); zones.set(map, options.surf ? surfSurface(value) : value); }
+    return zones.get(map)!;
+  };
+  let target: string | undefined;
+  for (let i = 0; i < queue.length; i++) {
+    const point = queue[i];
+    if (point.id === destination && !target) { target = point.key; if (options.stopAtDestination) break; }
+    for (const direction of ['up', 'down', 'left', 'right'] as const) {
+      const portal = regionTravel(point.id, point.position, direction), nextId = portal?.to ?? point.id;
+      if (options.access && !options.access(nextId)) continue;
+      const at = portal?.arrival ?? movePosition(zone(nextId), point.position, direction);
+      const next = token(nextId, at);
+      if (!seen.has(next) && isWalkable(zone(nextId), at)) {
+        seen.add(next); parents.set(next, { from: point.key, direction }); queue.push({ id: nextId, position: at, key: next });
+      }
+    }
   }
-  return { seen, locations: [...new Set(queue.map(p => p.id))].sort(), path: queue.find(p => p.id === destination)?.path };
+  let path: Direction[] | undefined;
+  if (target) { path = []; for (let point = target; point !== origin;) { const parent = parents.get(point)!; path.push(parent.direction); point = parent.from; } path.reverse(); }
+  return { seen, locations: [...new Set(queue.map(p => p.id))].sort(), path };
 }
 
 export function routePath(zoneId: ZoneId, from: Position, to: Position): Direction[] {

@@ -1,0 +1,26 @@
+import { useLayoutEffect, useRef, useState } from "react";
+import type { HallOfFameMember } from "../../shared/pokemon/activity";
+import { pokemonSprite } from "../../shared/pokemon/sprites";
+
+export function HallOfFame({ party, region = "Kanto" }: { region?: "Kanto" | "Hoenn"; party?: readonly HallOfFameMember[] }) {
+  const [open, setOpen] = useState(true);
+  const root = useRef<HTMLDivElement>(null), dialogue = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (open) dialogue.current?.focus({ preventScroll: true });
+    else root.current?.closest<HTMLElement>('[role="group"]')?.focus({ preventScroll: true });
+  }, [open]);
+  return <div className={`adventure-gameplay${open ? " is-open" : ""}`} ref={root} data-gameplay-overlay={open ? "true" : undefined}
+    onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>
+    {open ? <section className="adventure-dialogue game-window" ref={dialogue} tabIndex={-1} aria-label="Hall of Fame">
+      <h3>Hall of Fame</h3><p>You are the {region} Champion!</p>
+      <p>Your winning party is saved with your Champion record.</p>
+      {!!party?.length && <ol className="hall-of-fame-party">{party.map(member => <li key={member.captureId}>
+        <img src={pokemonSprite(member.pokemon.id, member.shiny)} width={64} height={64} alt="" />
+        <strong>{member.pokemon.name}</strong><span>{member.level === null ? "" : `Lv. ${member.level}`}{member.shiny ? " · Shiny" : ""}</span>
+      </li>)}</ol>}
+      {!party?.length && <p>Your Champion achievement is saved. No party members were recorded for this challenge.</p>}
+      <p>{region === "Hoenn" ? "Explore Sky Pillar, Terra and Marine Caves, the Regi ruins, Southern Island and the Battle Frontier for optional research." : "Explore Seafoam Islands, the Power Plant, Victory Road and Cerulean Cave for optional Legendary research."}</p>
+      <button className="btn adventure-dialogue-close" onClick={() => setOpen(false)}>Keep exploring</button>
+    </section> : <button className="btn adventure-talk" onClick={() => setOpen(true)}>View Hall of Fame</button>}
+  </div>;
+}

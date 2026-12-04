@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { createSafariSession } from '../../src/features/safari/model';
 import { waitForFlight } from '../fixtures/safari';
 
 const regions = [
@@ -11,7 +12,9 @@ const regions = [
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 1180 }, { width: 1180, height: 820 }]) {
   for (const region of regions) {
     test(`${region.name} native town map selects and travels at ${viewport.width}×${viewport.height}`, async ({ page }, info) => {
-      await page.setViewportSize(viewport); await page.goto('/');
+      await page.setViewportSize(viewport);
+      await page.addInitScript(session => localStorage.setItem('pokesql:safari', JSON.stringify(session)), createSafariSession());
+      await page.goto('/');
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await page.getByRole('button', { name: 'Hide menu', exact: true }).click();
       await page.locator('.region-map > summary').click();

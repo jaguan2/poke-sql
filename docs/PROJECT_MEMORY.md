@@ -1,6 +1,65 @@
 # Project memory
 
-## Kanto chapter flow refinement
+## December 4, 2026 — full main Kanto adventure
+
+Supersedes the Cerulean endpoint in the historical sections below. Kanto now has
+155 connected native FireRed locations, 26 main SQL milestones, all eight
+badges, the Elite Four, Champion and Hall of Fame. Five optional tasks cover the
+Route 2 clearing and postgame Articuno/Zapdos/Moltres/Mewtwo research. Oak,
+Brock, Misty and their stable receipt IDs remain compatible. Other regions and
+Surf/Strength/Smash still open after Misty under the existing PokéSQL rules.
+
+The later story is authored once in `features/safari/kanto-story.json`: Bill →
+S.S. Anne → Surge → Rock Tunnel → Erika → Hideout → Tower → Koga → Safari →
+Silph → Sabrina → Mansion → Blaine → Giovanni → Victory Road → League. Task
+metadata derives dialogue, SQL assignments, canonical rewards and access gates.
+Only correctly graded SQL commits rewards, XP and the progress projection.
+Worked examples load a draft only. Optional conversations stay closed until asked.
+
+`build_kanto_catalog.py` retains the original fifteen recipes and selects main
+Kanto routes, Gyms, dungeons and League rooms from pinned FireRed data. Native
+warp/edge geometry is retained. Shared tileset artwork is resolved through the
+native headers. Rocket conveyors become ordinary floor; Mansion switch passages
+and scripted League thresholds import open. Milestones replace the original
+scripts. This does not recreate forced currents, hole/ice puzzles, conventional
+battles, every house/NPC/minigame, or Sevii. New ordinary encounter pools retain
+native relative slot weights after filtering to Generation I; optional
+Legendaries are SQL rewards, never ordinary rolls.
+
+Classic Surf uses native water tiles/portals, Lapras art, local encounter pools,
+step/Repel accounting and saved riding position. Classic/Smooth switches retain
+Kanto water coordinates. Hoenn keeps its existing Smooth Surf handoff where its
+Classic geometry has no water tiles. Smooth now covers 55 Kanto/Hoenn outdoor
+maps; Interact enters included native doors in Classic. Unsupported interiors
+cannot enable Smooth. Existing obstacle revisions survive when dimensions and
+object geometry are identical. The generated catalog has 111 usable obstacles
+in 35 areas and 141 decorative NPC positions. Kanto has 23 local music themes;
+all regions total 42. No runtime network fallback was added.
+
+The Champion receipt contains frozen winning-party profiles, levels after the
+500 XP reward and shiny flags, in the same outbox/atomic capture transaction.
+Hall of Fame reads that committed snapshot, including empty parties. Subsequent
+training, evolution or party changes cannot rewrite it. Collection and Safari
+save versions stay unchanged. Random encounter rolls still cap at 50; persisted
+authored rewards validate through 100. Main progression totals 4,500 party XP
+before optional tasks or ordinary catches. The route guide uses one reverse
+reachability index per objective/obstacle state rather than a full search every
+step; ledges and warps remain directed.
+
+Production build passes with 141 source files checked and 1,832 offline assets
+(cache `0dd0a95142d6deca`). Verification covers 166 passing engine tests, 84
+distinct affected browser checks and five Python checks. Browser evidence includes
+six-member Hall records on both iPad orientations, desktop Legendary catches,
+later evolution preserving the winning snapshot, offline restore and pixel
+comparisons of every outdoor map. Evidence lives in `kanto-complete-final/`,
+`kanto-complete-followup/` and `kanto-complete-last-check/` under test-results.
+
+Verification and local structural review are recorded in
+[the full Kanto review](REVIEWS/2026-12-04-full-kanto.md). The shared upstream
+agent-toolkit skills are not installed in this environment; the local adapters
+and repository fallback rules were used.
+
+## Kanto chapter flow refinement (historical)
 
 The main journey now runs Oak → Viridian → forest survey → Brock → Mt. Moon
 B2F evolution study → Misty in Cerulean. The two new rewards use appended

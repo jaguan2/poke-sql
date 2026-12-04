@@ -1,5 +1,6 @@
 {
   "revisions": {
+    "platinum": "0660186c565124910371a3b0516a1b1df31b5b93",
     "emerald": "9103e529c2fbdd7add4a1ff3350c6c1f92112c42",
     "firered": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
     "crystal": "9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482"
@@ -160,7 +161,14 @@
         "facing": "down"
       }
     ],
-    "route-4": [],
+    "route-4": [
+      {
+        "x": 75,
+        "y": 3,
+        "kind": "lass",
+        "facing": "right"
+      }
+    ],
     "mt-moon-1f": [
       {
         "x": 20,
@@ -215,12 +223,585 @@
         "facing": "down"
       }
     ],
+    "lavender-town": [],
+    "vermilion-city": [],
+    "celadon-city": [],
+    "fuchsia-city": [
+      {
+        "x": 33,
+        "y": 11,
+        "kind": "youngster",
+        "facing": "up"
+      },
+      {
+        "x": 15,
+        "y": 11,
+        "kind": "bug_catcher",
+        "facing": "up"
+      },
+      {
+        "x": 40,
+        "y": 6,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "cinnabar-island": [],
+    "indigo-plateau": [],
+    "saffron-city": [
+      {
+        "x": 37,
+        "y": 32,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 32,
+        "y": 39,
+        "kind": "lass",
+        "facing": "left"
+      }
+    ],
+    "route-5-south-entrance": [],
+    "route-6-north-entrance": [],
+    "route-7-east-entrance": [],
+    "route-8-west-entrance": [],
+    "route-11-east-entrance-1-f": [],
+    "route-12-north-entrance-1-f": [],
+    "route-15-west-entrance-1-f": [],
+    "route-16-north-entrance-1-f": [],
+    "route-18-east-entrance-1-f": [],
+    "route-22-north-entrance": [],
+    "sea-cottage": [],
+    "indigo-plateau-pokemon-center-1-f": [],
+    "celadon-city-game-corner": [],
+    "kanto-safari-entrance": [],
+    "pewter-gym": [],
+    "cerulean-gym": [],
+    "vermilion-gym": [],
+    "celadon-gym": [
+      {
+        "x": 3,
+        "y": 11,
+        "kind": "lass",
+        "facing": "right"
+      },
+      {
+        "x": 7,
+        "y": 4,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "fuchsia-gym": [],
+    "saffron-gym": [],
+    "cinnabar-gym": [],
+    "viridian-gym": [],
+    "route-5": [],
+    "route-6": [
+      {
+        "x": 3,
+        "y": 16,
+        "kind": "bug_catcher",
+        "facing": "right"
+      },
+      {
+        "x": 20,
+        "y": 25,
+        "kind": "bug_catcher",
+        "facing": "left"
+      }
+    ],
+    "route-7": [],
+    "route-8": [
+      {
+        "x": 62,
+        "y": 14,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 29,
+        "y": 3,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 29,
+        "y": 5,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 29,
+        "y": 6,
+        "kind": "lass",
+        "facing": "right"
+      }
+    ],
+    "route-9": [
+      {
+        "x": 20,
+        "y": 17,
+        "kind": "hiker",
+        "facing": "left"
+      },
+      {
+        "x": 61,
+        "y": 16,
+        "kind": "hiker",
+        "facing": "down"
+      },
+      {
+        "x": 26,
+        "y": 1,
+        "kind": "bug_catcher",
+        "facing": "down"
+      },
+      {
+        "x": 49,
+        "y": 7,
+        "kind": "bug_catcher",
+        "facing": "right"
+      },
+      {
+        "x": 53,
+        "y": 2,
+        "kind": "hiker",
+        "facing": "left"
+      }
+    ],
+    "route-10": [
+      {
+        "x": 4,
+        "y": 62,
+        "kind": "hiker",
+        "facing": "down"
+      },
+      {
+        "x": 4,
+        "y": 68,
+        "kind": "hiker",
+        "facing": "left"
+      }
+    ],
+    "route-11": [
+      {
+        "x": 19,
+        "y": 8,
+        "kind": "youngster",
+        "facing": "left"
+      },
+      {
+        "x": 31,
+        "y": 8,
+        "kind": "youngster",
+        "facing": "left"
+      },
+      {
+        "x": 28,
+        "y": 10,
+        "kind": "youngster",
+        "facing": "left"
+      },
+      {
+        "x": 50,
+        "y": 14,
+        "kind": "youngster",
+        "facing": "up"
+      }
+    ],
+    "route-12": [],
+    "route-13": [],
+    "route-14": [],
+    "route-15": [],
+    "route-16": [],
+    "route-17": [],
+    "route-18": [],
+    "route-19": [],
+    "route-20": [],
+    "route-21-north": [],
+    "route-21-south": [],
+    "route-23": [],
+    "route-24": [
+      {
+        "x": 10,
+        "y": 22,
+        "kind": "lass",
+        "facing": "right"
+      },
+      {
+        "x": 12,
+        "y": 25,
+        "kind": "youngster",
+        "facing": "left"
+      },
+      {
+        "x": 10,
+        "y": 28,
+        "kind": "lass",
+        "facing": "right"
+      },
+      {
+        "x": 12,
+        "y": 31,
+        "kind": "bug_catcher",
+        "facing": "left"
+      }
+    ],
+    "route-25": [
+      {
+        "x": 11,
+        "y": 4,
+        "kind": "hiker",
+        "facing": "right"
+      },
+      {
+        "x": 18,
+        "y": 2,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 17,
+        "y": 7,
+        "kind": "hiker",
+        "facing": "right"
+      },
+      {
+        "x": 22,
+        "y": 4,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 27,
+        "y": 9,
+        "kind": "hiker",
+        "facing": "up"
+      },
+      {
+        "x": 36,
+        "y": 4,
+        "kind": "youngster",
+        "facing": "up"
+      },
+      {
+        "x": 42,
+        "y": 5,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "ssanne-exterior": [],
+    "ssanne-1-f-corridor": [],
+    "ssanne-2-f-corridor": [],
+    "ssanne-3-f-corridor": [],
+    "ssanne-b1-f-corridor": [],
+    "ssanne-deck": [
+      {
+        "x": 11,
+        "y": 5,
+        "kind": "youngster",
+        "facing": "left"
+      }
+    ],
+    "ssanne-kitchen": [],
+    "ssanne-captains-office": [],
+    "ssanne-1-f-room-1": [],
+    "ssanne-1-f-room-2": [
+      {
+        "x": 5,
+        "y": 3,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "kind": "youngster",
+        "facing": "right"
+      }
+    ],
+    "ssanne-1-f-room-3": [],
+    "ssanne-1-f-room-4": [],
+    "ssanne-1-f-room-5": [],
+    "ssanne-1-f-room-7": [],
+    "ssanne-2-f-room-1": [],
+    "ssanne-2-f-room-2": [],
+    "ssanne-2-f-room-3": [],
+    "ssanne-2-f-room-4": [
+      {
+        "x": 3,
+        "y": 3,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "ssanne-2-f-room-5": [],
+    "ssanne-2-f-room-6": [],
+    "ssanne-b1-f-room-1": [],
+    "ssanne-b1-f-room-2": [],
+    "ssanne-b1-f-room-3": [],
+    "ssanne-b1-f-room-4": [],
+    "ssanne-b1-f-room-5": [],
+    "ssanne-1-f-room-6": [],
+    "underground-path-north-entrance": [],
+    "underground-path-north-south-tunnel": [],
+    "underground-path-south-entrance": [],
+    "underground-path-west-entrance": [],
+    "underground-path-east-west-tunnel": [],
+    "underground-path-east-entrance": [],
+    "digletts-cave-north-entrance": [
+      {
+        "x": 4,
+        "y": 4,
+        "kind": "hiker",
+        "facing": "down"
+      }
+    ],
+    "digletts-cave-b1-f": [],
+    "digletts-cave-south-entrance": [],
+    "victory-road-1-f": [],
+    "victory-road-2-f": [],
+    "victory-road-3-f": [],
+    "rocket-hideout-b1-f": [],
+    "rocket-hideout-b2-f": [],
+    "rocket-hideout-b3-f": [],
+    "rocket-hideout-b4-f": [],
+    "silph-co-1-f": [],
+    "silph-co-2-f": [],
+    "silph-co-3-f": [],
+    "silph-co-4-f": [],
+    "silph-co-5-f": [],
+    "silph-co-6-f": [],
+    "silph-co-7-f": [],
+    "silph-co-8-f": [],
+    "silph-co-9-f": [],
+    "silph-co-10-f": [],
+    "silph-co-11-f": [],
+    "pokemon-mansion-1-f": [
+      {
+        "x": 8,
+        "y": 8,
+        "kind": "youngster",
+        "facing": "left"
+      }
+    ],
+    "pokemon-mansion-2-f": [],
+    "pokemon-mansion-3-f": [],
+    "pokemon-mansion-b1-f": [],
+    "safari-zone-center": [],
+    "safari-zone-east": [],
+    "safari-zone-north": [],
+    "safari-zone-west": [],
+    "safari-zone-center-rest-house": [],
+    "safari-zone-east-rest-house": [],
+    "safari-zone-north-rest-house": [],
+    "safari-zone-west-rest-house": [],
+    "safari-zone-secret-house": [],
+    "cerulean-cave-1-f": [],
+    "cerulean-cave-2-f": [],
+    "cerulean-cave-b1-f": [],
+    "pokemon-league-loreleis-room": [],
+    "pokemon-league-brunos-room": [],
+    "pokemon-league-agathas-room": [],
+    "pokemon-league-lances-room": [],
+    "pokemon-league-champions-room": [],
+    "hall-of-fame": [],
+    "rock-tunnel-1-f": [
+      {
+        "x": 20,
+        "y": 17,
+        "kind": "hiker",
+        "facing": "left"
+      },
+      {
+        "x": 5,
+        "y": 20,
+        "kind": "hiker",
+        "facing": "down"
+      },
+      {
+        "x": 7,
+        "y": 5,
+        "kind": "hiker",
+        "facing": "down"
+      }
+    ],
+    "rock-tunnel-b1-f": [
+      {
+        "x": 5,
+        "y": 11,
+        "kind": "hiker",
+        "facing": "down"
+      },
+      {
+        "x": 36,
+        "y": 11,
+        "kind": "hiker",
+        "facing": "down"
+      },
+      {
+        "x": 41,
+        "y": 5,
+        "kind": "hiker",
+        "facing": "right"
+      },
+      {
+        "x": 2,
+        "y": 29,
+        "kind": "youngster",
+        "facing": "right"
+      }
+    ],
+    "seafoam-islands-1-f": [],
+    "seafoam-islands-b1-f": [],
+    "seafoam-islands-b2-f": [],
+    "seafoam-islands-b3-f": [],
+    "seafoam-islands-b4-f": [],
+    "pokemon-tower-1-f": [],
+    "pokemon-tower-2-f": [],
+    "pokemon-tower-3-f": [],
+    "pokemon-tower-4-f": [],
+    "pokemon-tower-5-f": [],
+    "pokemon-tower-6-f": [],
+    "pokemon-tower-7-f": [],
+    "power-plant": [],
+    "petalburg-city": [
+      {
+        "x": 8,
+        "y": 22,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 12,
+        "y": 15,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "slateport-city": [
+      {
+        "x": 8,
+        "y": 42,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "mauville-city": [],
+    "rustboro-city": [
+      {
+        "x": 12,
+        "y": 45,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 31,
+        "y": 36,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "fortree-city": [
+      {
+        "x": 32,
+        "y": 16,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 11,
+        "y": 14,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "lilycove-city": [
+      {
+        "x": 15,
+        "y": 18,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "mossdeep-city": [
+      {
+        "x": 45,
+        "y": 18,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 23,
+        "y": 13,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "sootopolis-city": [
+      {
+        "x": 9,
+        "y": 43,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 43,
+        "y": 26,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 19,
+        "y": 37,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "ever-grande-city": [],
     "littleroot-town": [
       {
         "x": 14,
         "y": 17,
         "kind": "youngster",
         "facing": "down"
+      }
+    ],
+    "oldale-town": [],
+    "dewford-town": [
+      {
+        "x": 1,
+        "y": 6,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "lavaridge-town": [],
+    "fallarbor-town": [
+      {
+        "x": 8,
+        "y": 11,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "verdanturf-town": [
+      {
+        "x": 7,
+        "y": 11,
+        "kind": "youngster",
+        "facing": "up"
+      }
+    ],
+    "pacifidlog-town": [
+      {
+        "x": 10,
+        "y": 23,
+        "kind": "lass",
+        "facing": "left"
       }
     ],
     "route-101": [
@@ -235,15 +816,6 @@
         "y": 13,
         "kind": "youngster",
         "facing": "left"
-      }
-    ],
-    "oldale-town": [],
-    "route-103": [
-      {
-        "x": 20,
-        "y": 10,
-        "kind": "youngster",
-        "facing": "down"
       }
     ],
     "route-102": [
@@ -278,16 +850,10 @@
         "facing": "down"
       }
     ],
-    "petalburg-city": [
+    "route-103": [
       {
-        "x": 8,
-        "y": 22,
-        "kind": "youngster",
-        "facing": "down"
-      },
-      {
-        "x": 12,
-        "y": 15,
+        "x": 20,
+        "y": 10,
         "kind": "youngster",
         "facing": "down"
       }
@@ -324,44 +890,142 @@
         "facing": "down"
       }
     ],
-    "petalburg-woods": [
+    "route-105": [
       {
-        "x": 15,
-        "y": 19,
+        "x": 17,
+        "y": 48,
+        "kind": "hiker",
+        "facing": "up"
+      },
+      {
+        "x": 4,
+        "y": 58,
+        "kind": "hiker",
+        "facing": "up"
+      }
+    ],
+    "route-106": [],
+    "route-107": [],
+    "route-108": [],
+    "route-109": [],
+    "route-110": [
+      {
+        "x": 33,
+        "y": 15,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 33,
+        "y": 69,
+        "kind": "youngster",
+        "facing": "left"
+      }
+    ],
+    "route-111": [
+      {
+        "x": 27,
+        "y": 69,
+        "kind": "hiker",
+        "facing": "left"
+      },
+      {
+        "x": 23,
+        "y": 8,
+        "kind": "lass",
+        "facing": "left"
+      },
+      {
+        "x": 13,
+        "y": 20,
         "kind": "youngster",
         "facing": "up"
       },
       {
-        "x": 7,
-        "y": 32,
-        "kind": "bug_catcher",
+        "x": 29,
+        "y": 77,
+        "kind": "hiker",
         "facing": "left"
       },
       {
-        "x": 4,
-        "y": 14,
-        "kind": "bug_catcher",
+        "x": 14,
+        "y": 56,
+        "kind": "hiker",
+        "facing": "right"
+      }
+    ],
+    "route-112": [
+      {
+        "x": 24,
+        "y": 34,
+        "kind": "hiker",
+        "facing": "left"
+      },
+      {
+        "x": 15,
+        "y": 40,
+        "kind": "hiker",
         "facing": "right"
       },
       {
-        "x": 33,
-        "y": 5,
+        "x": 8,
+        "y": 50,
+        "kind": "hiker",
+        "facing": "up"
+      }
+    ],
+    "route-113": [
+      {
+        "x": 62,
+        "y": 8,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 21,
+        "y": 11,
+        "kind": "youngster",
+        "facing": "left"
+      }
+    ],
+    "route-114": [
+      {
+        "x": 15,
+        "y": 65,
+        "kind": "hiker",
+        "facing": "right"
+      },
+      {
+        "x": 30,
+        "y": 72,
+        "kind": "hiker",
+        "facing": "left"
+      },
+      {
+        "x": 24,
+        "y": 44,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 23,
+        "y": 44,
         "kind": "lass",
         "facing": "down"
       }
     ],
-    "rustboro-city": [
+    "route-115": [
       {
-        "x": 12,
-        "y": 45,
-        "kind": "youngster",
-        "facing": "down"
+        "x": 10,
+        "y": 7,
+        "kind": "lass",
+        "facing": "right"
       },
       {
-        "x": 31,
-        "y": 36,
-        "kind": "youngster",
-        "facing": "down"
+        "x": 28,
+        "y": 62,
+        "kind": "lass",
+        "facing": "left"
       }
     ],
     "route-116": [
@@ -408,22 +1072,6 @@
         "facing": "left"
       }
     ],
-    "rusturf-tunnel": [
-      {
-        "x": 32,
-        "y": 13,
-        "kind": "hiker",
-        "facing": "left"
-      }
-    ],
-    "verdanturf-town": [
-      {
-        "x": 7,
-        "y": 11,
-        "kind": "youngster",
-        "facing": "up"
-      }
-    ],
     "route-117": [
       {
         "x": 43,
@@ -450,7 +1098,450 @@
         "facing": "right"
       }
     ],
-    "mauville-city": [],
+    "route-118": [
+      {
+        "x": 12,
+        "y": 10,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 7,
+        "y": 7,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "route-119": [
+      {
+        "x": 12,
+        "y": 123,
+        "kind": "bug_catcher",
+        "facing": "down"
+      },
+      {
+        "x": 34,
+        "y": 122,
+        "kind": "bug_catcher",
+        "facing": "down"
+      },
+      {
+        "x": 17,
+        "y": 128,
+        "kind": "bug_catcher",
+        "facing": "down"
+      },
+      {
+        "x": 35,
+        "y": 93,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "route-120": [
+      {
+        "x": 9,
+        "y": 60,
+        "kind": "hiker",
+        "facing": "left"
+      }
+    ],
+    "route-121": [
+      {
+        "x": 39,
+        "y": 9,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 40,
+        "y": 9,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "route-122": [],
+    "route-123": [
+      {
+        "x": 49,
+        "y": 16,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 14,
+        "y": 12,
+        "kind": "youngster",
+        "facing": "up"
+      }
+    ],
+    "route-124": [],
+    "route-125": [
+      {
+        "x": 17,
+        "y": 19,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 18,
+        "y": 19,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
+    "route-126": [],
+    "route-127": [],
+    "route-128": [],
+    "route-129": [],
+    "route-130": [],
+    "route-131": [],
+    "route-132": [],
+    "route-133": [],
+    "route-134": [],
+    "underwater-route-124": [],
+    "underwater-route-126": [],
+    "underwater-route-127": [],
+    "underwater-route-128": [],
+    "underwater-route-129": [],
+    "underwater-route-105": [],
+    "underwater-route-125": [],
+    "littleroot-town-professor-birchs-lab": [],
+    "rustboro-city-devon-corp-1-f": [],
+    "rustboro-city-devon-corp-2-f": [],
+    "rustboro-city-devon-corp-3-f": [],
+    "slateport-city-oceanic-museum-1-f": [],
+    "slateport-city-oceanic-museum-2-f": [],
+    "slateport-city-harbor": [],
+    "lilycove-city-harbor": [],
+    "mossdeep-city-space-center-1-f": [],
+    "mossdeep-city-space-center-2-f": [],
+    "mossdeep-city-stevens-house": [],
+    "route-112-cable-car-station": [],
+    "mt-chimney-cable-car-station": [],
+    "route-119-weather-institute-1-f": [],
+    "route-119-weather-institute-2-f": [],
+    "route-121-safari-zone-entrance": [],
+    "route-114-fossil-maniacs-house": [],
+    "route-114-fossil-maniacs-tunnel": [],
+    "battle-frontier-outside-west": [
+      {
+        "x": 26,
+        "y": 38,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 38,
+        "y": 27,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 35,
+        "y": 5,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 12,
+        "y": 10,
+        "kind": "youngster",
+        "facing": "up"
+      }
+    ],
+    "battle-frontier-outside-east": [
+      {
+        "x": 53,
+        "y": 6,
+        "kind": "hiker",
+        "facing": "down"
+      }
+    ],
+    "battle-frontier-reception-gate": [],
+    "southern-island-exterior": [],
+    "southern-island-interior": [],
+    "dewford-town-gym": [],
+    "lavaridge-town-gym-1-f": [],
+    "lavaridge-town-gym-b1-f": [],
+    "petalburg-city-gym": [],
+    "mauville-city-gym": [
+      {
+        "x": 5,
+        "y": 10,
+        "kind": "youngster",
+        "facing": "left"
+      }
+    ],
+    "rustboro-city-gym": [
+      {
+        "x": 5,
+        "y": 13,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 3,
+        "y": 9,
+        "kind": "youngster",
+        "facing": "left"
+      },
+      {
+        "x": 1,
+        "y": 6,
+        "kind": "hiker",
+        "facing": "down"
+      }
+    ],
+    "fortree-city-gym": [],
+    "mossdeep-city-gym": [
+      {
+        "x": 4,
+        "y": 23,
+        "kind": "lass",
+        "facing": "up"
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "kind": "lass",
+        "facing": "down"
+      },
+      {
+        "x": 25,
+        "y": 25,
+        "kind": "lass",
+        "facing": "left"
+      }
+    ],
+    "sootopolis-city-gym-1-f": [],
+    "sootopolis-city-gym-b1-f": [
+      {
+        "x": 7,
+        "y": 17,
+        "kind": "lass",
+        "facing": "right"
+      },
+      {
+        "x": 4,
+        "y": 8,
+        "kind": "lass",
+        "facing": "right"
+      }
+    ],
+    "ever-grande-city-sidneys-room": [],
+    "ever-grande-city-phoebes-room": [],
+    "ever-grande-city-glacias-room": [],
+    "ever-grande-city-drakes-room": [],
+    "ever-grande-city-champions-room": [],
+    "ever-grande-city-hall-1": [],
+    "ever-grande-city-hall-2": [],
+    "ever-grande-city-hall-3": [],
+    "ever-grande-city-hall-4": [],
+    "ever-grande-city-hall-5": [],
+    "ever-grande-city-pokemon-league-1-f": [],
+    "ever-grande-city-hall-of-fame": [],
+    "ever-grande-city-pokemon-center-1-f": [],
+    "meteor-falls-1-f-1-r": [],
+    "meteor-falls-1-f-2-r": [],
+    "meteor-falls-b1-f-1-r": [],
+    "meteor-falls-b1-f-2-r": [],
+    "underwater-sootopolis-city": [],
+    "desert-ruins": [],
+    "granite-cave-1-f": [
+      {
+        "x": 36,
+        "y": 9,
+        "kind": "hiker",
+        "facing": "down"
+      }
+    ],
+    "granite-cave-b1-f": [],
+    "granite-cave-b2-f": [],
+    "granite-cave-stevens-room": [],
+    "mt-chimney": [
+      {
+        "x": 7,
+        "y": 7,
+        "kind": "hiker",
+        "facing": "right"
+      }
+    ],
+    "jagged-pass": [
+      {
+        "x": 10,
+        "y": 8,
+        "kind": "hiker",
+        "facing": "right"
+      }
+    ],
+    "fiery-path": [],
+    "mt-pyre-1-f": [],
+    "mt-pyre-2-f": [],
+    "mt-pyre-3-f": [
+      {
+        "x": 11,
+        "y": 4,
+        "kind": "lass",
+        "facing": "left"
+      }
+    ],
+    "mt-pyre-4-f": [],
+    "mt-pyre-5-f": [],
+    "mt-pyre-6-f": [],
+    "mt-pyre-exterior": [],
+    "mt-pyre-summit": [],
+    "aqua-hideout-1-f": [],
+    "aqua-hideout-b1-f": [],
+    "aqua-hideout-b2-f": [],
+    "underwater-seafloor-cavern": [],
+    "seafloor-cavern-entrance": [],
+    "seafloor-cavern-room-1": [],
+    "seafloor-cavern-room-2": [],
+    "seafloor-cavern-room-3": [],
+    "seafloor-cavern-room-4": [],
+    "seafloor-cavern-room-5": [],
+    "seafloor-cavern-room-6": [],
+    "seafloor-cavern-room-7": [],
+    "seafloor-cavern-room-8": [],
+    "seafloor-cavern-room-9": [],
+    "cave-of-origin-entrance": [],
+    "cave-of-origin-1-f": [],
+    "cave-of-origin-b1-f": [],
+    "hoenn-victory-road-1-f": [],
+    "hoenn-victory-road-b1-f": [],
+    "hoenn-victory-road-b2-f": [],
+    "shoal-cave-low-tide-entrance-room": [],
+    "shoal-cave-low-tide-inner-room": [],
+    "shoal-cave-low-tide-stairs-room": [],
+    "shoal-cave-low-tide-lower-room": [],
+    "shoal-cave-high-tide-entrance-room": [],
+    "shoal-cave-high-tide-inner-room": [],
+    "new-mauville-entrance": [],
+    "new-mauville-inside": [],
+    "abandoned-ship-deck": [],
+    "abandoned-ship-corridors-1-f": [
+      {
+        "x": 17,
+        "y": 7,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "abandoned-ship-rooms-1-f": [
+      {
+        "x": 10,
+        "y": 16,
+        "kind": "youngster",
+        "facing": "right"
+      }
+    ],
+    "abandoned-ship-corridors-b1-f": [],
+    "abandoned-ship-rooms-b1-f": [],
+    "abandoned-ship-rooms-2-b1-f": [],
+    "abandoned-ship-underwater-1": [],
+    "abandoned-ship-room-b1-f": [],
+    "abandoned-ship-rooms-2-1-f": [],
+    "abandoned-ship-captains-office": [],
+    "abandoned-ship-underwater-2": [],
+    "abandoned-ship-hidden-floor-corridors": [],
+    "abandoned-ship-hidden-floor-rooms": [],
+    "island-cave": [],
+    "ancient-tomb": [],
+    "underwater-route-134": [],
+    "underwater-sealed-chamber": [],
+    "sealed-chamber-outer-room": [],
+    "sealed-chamber-inner-room": [],
+    "scorched-slab": [],
+    "sky-pillar-entrance": [],
+    "sky-pillar-outside": [],
+    "sky-pillar-1-f": [],
+    "sky-pillar-2-f": [],
+    "sky-pillar-3-f": [],
+    "sky-pillar-4-f": [],
+    "shoal-cave-low-tide-ice-room": [],
+    "sky-pillar-5-f": [],
+    "sky-pillar-top": [],
+    "magma-hideout-1-f": [],
+    "magma-hideout-2-f-1-r": [],
+    "magma-hideout-2-f-2-r": [],
+    "magma-hideout-3-f-1-r": [],
+    "magma-hideout-3-f-2-r": [],
+    "magma-hideout-4-f": [],
+    "magma-hideout-3-f-3-r": [],
+    "magma-hideout-2-f-3-r": [],
+    "mirage-tower-1-f": [],
+    "mirage-tower-2-f": [],
+    "mirage-tower-3-f": [],
+    "mirage-tower-4-f": [],
+    "desert-underpass": [],
+    "underwater-marine-cave": [],
+    "marine-cave-entrance": [],
+    "marine-cave-end": [],
+    "terra-cave-entrance": [],
+    "terra-cave-end": [],
+    "meteor-falls-stevens-cave": [],
+    "hoenn-safari-zone-northwest": [],
+    "hoenn-safari-zone-north": [],
+    "hoenn-safari-zone-southwest": [],
+    "hoenn-safari-zone-south": [
+      {
+        "x": 26,
+        "y": 28,
+        "kind": "youngster",
+        "facing": "down"
+      },
+      {
+        "x": 15,
+        "y": 31,
+        "kind": "youngster",
+        "facing": "down"
+      }
+    ],
+    "hoenn-safari-zone-rest-house": [
+      {
+        "x": 7,
+        "y": 4,
+        "kind": "youngster",
+        "facing": "right"
+      }
+    ],
+    "hoenn-safari-zone-northeast": [],
+    "hoenn-safari-zone-southeast": [],
+    "rusturf-tunnel": [
+      {
+        "x": 32,
+        "y": 13,
+        "kind": "hiker",
+        "facing": "left"
+      }
+    ],
+    "petalburg-woods": [
+      {
+        "x": 15,
+        "y": 19,
+        "kind": "youngster",
+        "facing": "up"
+      },
+      {
+        "x": 7,
+        "y": 32,
+        "kind": "bug_catcher",
+        "facing": "left"
+      },
+      {
+        "x": 4,
+        "y": 14,
+        "kind": "bug_catcher",
+        "facing": "right"
+      },
+      {
+        "x": 33,
+        "y": 5,
+        "kind": "lass",
+        "facing": "down"
+      }
+    ],
     "new-bark-town": [],
     "route-29": [
       {

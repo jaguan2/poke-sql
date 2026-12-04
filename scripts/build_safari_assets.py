@@ -72,8 +72,33 @@ class Tileset:
         self.split = 640 if archive == "firered" else 512
         primary = f"data/tilesets/primary/{primary_name}"
         extra = f"data/tilesets/secondary/{secondary}" if secondary else None
-        self.sheets = [Image.open(load(primary + "/tiles.png")),
-                       Image.open(load(extra + "/tiles.png")) if extra else None]
+        def shared_directory(directory, field):
+            if archive not in {"firered", "emerald"} or not directory:
+                return directory
+            # Native tilesets can share graphics and palettes while retaining
+            # separate metatiles (Silph Co. uses Condominiums' art).
+            headers = load("src/data/tilesets/headers.h").read_text()
+            def slug(symbol):
+                symbol = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", symbol)
+                symbol = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", symbol)
+                return re.sub(r"(?<=[a-z])(?=\d)", "_", symbol).lower()
+            for name, body in re.findall(r"const struct Tileset gTileset_(\w+)\s*=\s*\{(.*?)\};", headers, re.S):
+                if slug(name) != directory.rsplit("/", 1)[-1]: continue
+                target = re.search(r"\." + field + r"\s*=\s*gTileset(?:Tiles|Palettes)_(\w+)", body)
+                if target:
+                    if archive == "emerald":
+                        graphics = load("src/data/tilesets/graphics.h").read_text()
+                        symbol = target[0].split("=")[-1].strip()
+                        if symbol not in graphics: return directory
+                        definition = graphics[graphics.index(symbol):].split(";", 1)[0]
+                        path = re.search(r'"(data/tilesets/[^\"]+)"', definition)[1]
+                        return path.split("/palettes/")[0] if field == "palettes" else path.rsplit("/", 1)[0]
+                    return directory.rsplit("/", 1)[0] + "/" + slug(target[1])
+            return directory
+        primary_graphics, extra_graphics = shared_directory(primary, "tiles"), shared_directory(extra, "tiles")
+        primary_palettes, extra_palettes = shared_directory(primary, "palettes"), shared_directory(extra, "palettes")
+        self.sheets = [Image.open(load(primary_graphics + "/tiles.png")),
+                       Image.open(load(extra_graphics + "/tiles.png")) if extra else None]
         self.blocks = [load(primary + "/metatiles.bin").read_bytes(),
                        load(extra + "/metatiles.bin").read_bytes() if extra else None]
         self.attributes = [load(primary + "/metatile_attributes.bin").read_bytes(),
@@ -81,14 +106,14 @@ class Tileset:
         self.palettes = []
         for index in range(16):
             secondary_palette = 7 <= index <= 12 if archive == "firered" else 6 <= index <= 12
-            directory = extra if extra and secondary_palette else primary
+            directory = extra_palettes if extra and secondary_palette else primary_palettes
             lines = load(f"{directory}/palettes/{index:02}.pal").read_text().splitlines()
             self.palettes.append([tuple(map(int, line.split())) for line in lines[3:19]])
         # These tiles are loaded into VRAM by the game's animation callbacks,
         # rather than stored in tiles.png. Use the original first frame.
         self.sheets[0] = self.sheets[0].copy()
         animations = [("water", 432), ("sand_water_edge", 464),
-                             ("land_water_edge", 480), ("waterfall", 496), ("flower", 508)]
+                             ("land_water_edge", 480), ("waterfall", 496), ("flower", 508)] if primary_name == "general" else []
         if archive == "firered":
             animations = [("water_current_landwatersedge", 416), ("sandwatersedge", 464), ("flower", 508)] if primary_name == "general" else []
         for name, offset in animations:

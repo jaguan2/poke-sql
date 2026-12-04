@@ -83,10 +83,10 @@ test('Brock opens the Mt. Moon chapter, while Misty unlocks Surf and other regio
   expect(adventureAccess(moon, 'cerulean-city')).toBe(true);
   expect(nextAdventureTask(moon)).toBe('cerulean');
   const misty = { ...moon, adventure: { ...moon.adventure!, completed: [...moon.adventure!.completed, 'cerulean' as const] } };
-  expect(nextAdventureTask(misty)).toBeUndefined();
+  expect(nextAdventureTask(misty)).toBe('bill');
   expect(fieldUnlocked(misty, 'surf')).toBe(true);
   expect(changeSafariRegion(misty, 'hoenn').zoneId).toBe('littleroot-town');
-  expect(adventureObjective(misty)).toContain('Kanto chapter complete');
+  expect(adventureObjective(misty)).toContain('Bill');
   expect(misty.adventure.completed).not.toContain('clearing');
 });
 

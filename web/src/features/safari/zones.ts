@@ -1,3 +1,5 @@
+import hoennStory from "./hoenn-story.json" with { type: "json" };
+import kantoStory from "./kanto-story.json" with { type: "json" };
 import maps from "./maps.json" with { type: "json" };
 import unovaSpecies from "./unova-species.json" with { type: "json" };
 import { SAFARI_EVENT_VISITORS, safariEvents } from "./events";
@@ -20,6 +22,7 @@ export interface SafariZoneDefinition {
   battleTerrain: "grass" | "sand" | "cave" | "water";
   map: readonly string[]; start: Position; rustle: Position; routeName: string;
   species: readonly SafariSpecies[];
+  waterSpecies?: readonly SafariSpecies[];
   honeyTree?: HoneyTree;
   music?: string;
   layoutRevision?: number;
@@ -116,11 +119,13 @@ export const encounterSpecies = (zone: SafariZoneDefinition, source: SafariEncou
   source === "honey-tree" ? zone.honeyTree?.species ?? [] : source === "overworld-water" ? waterSpeciesFor(zone) : zone.species;
 export const waterSpecies = REGULAR_ZONES.find(zone => zone.id === "wetlands")!.species;
 export const waterSpeciesFor = (zone: SafariZoneDefinition): readonly SafariSpecies[] => {
+  if (zone.waterSpecies) return zone.waterSpecies;
   const region = REGIONS.find(region => region.locations.some(location => location.id === zone.id));
   return region ? regionalWaterSpecies(region.id, zone.id) ?? waterSpecies : waterSpecies;
 };
 // Historical catches and verified rewards remain valid after retiring a region.
-export const isSafariSpecies = (id: unknown): boolean => typeof id === "number" && [1, 4, 7, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
+const storySpeciesIds = new Set(Object.values({ ...kantoStory, ...hoennStory }).map(task => task.pokemon.id));
+export const isSafariSpecies = (id: unknown): boolean => storySpeciesIds.has(id as number) || typeof id === "number" && [1, 4, 7, 252, 255, 258, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
   zone.species.some(species => species.id === id) || zone.honeyTree?.species.some(species => species.id === id));
 
 export function isBesideHoneyTree(tree: Position, position: Position): boolean {

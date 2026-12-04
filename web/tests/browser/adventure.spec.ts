@@ -135,7 +135,7 @@ test.describe('extended Kanto chapter', () => {
         await expect(page.getByRole('region', { name: 'Game window', exact: true }).locator('.adventure-reward')).toContainText(task === 'moon' ? 'eastern exit' : 'Cascade Badge');
         await page.getByRole('button', { name: 'Keep exploring', exact: true }).click();
       }
-      await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Kanto chapter complete');
+      await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Bill');
       await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toBeInViewport({ ratio: 1 });
       await page.screenshot({ path: info.outputPath('cascade-badge.png') });
       collection = await collectionSnapshot(page);
@@ -150,7 +150,7 @@ test.describe('extended Kanto chapter', () => {
       await context.setOffline(true);
       await page.reload();
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
-      await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Boulder Badge earned');
+      await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Professor Birch');
       collection = await collectionSnapshot(page);
       expect(collection.captures).toHaveLength(6);
       await page.getByRole('button', { name: 'Free Roam', exact: true }).click();

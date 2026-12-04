@@ -1,3 +1,7 @@
+import { areaMusicAt } from "../features/music/catalog";
+import { regionFor } from "../features/safari/regions";
+import { adventureChapter } from "../features/safari/adventure";
+import { adventureRewardId } from "../shared/pokemon/activity";
 import { NavigationIcon } from "./components/NavigationIcon";
 import { QueryAction } from "../shared/ui/QueryAction";
 import { confirmAction } from "../shared/ui/action-feedback";
@@ -48,7 +52,7 @@ export default function App() {
 
   if (loadError) return <div className="load-screen"><h1>Could not load PokéSQL</h1><p>{loadError}</p><button className="btn" onClick={() => location.reload()}>Try again</button></div>;
   if (!ready) return <div className="load-screen"><img src={`${import.meta.env.BASE_URL}sprites/items/poke-ball.png`} alt="" width={64} height={64} className="spin" /><p>Loading your Pokédex…</p></div>;
-  const areaMusic = showSafari ? zoneById(safari.session.zoneId).music : undefined;
+  const areaMusic = showSafari ? areaMusicAt(zoneById(safari.session.zoneId).music, safari.session.exploration?.enabled ? safari.session.exploration.x : safari.session.position.x) : undefined;
 
   return <div className="app" onClick={confirmAction}>
     <header className="header">
@@ -99,10 +103,10 @@ export default function App() {
           onFly={() => { setFlightRequested(true); actions.openSafari(); }} />
         : showPc ? <PCBoxes collection={pc.collection} error={pc.error} pendingCount={pc.pendingCount} busy={pc.busy} onCommand={pc.command} onRetry={pc.retry} onSafari={actions.openSafari} onProfile={actions.openProfiles} />
         : showSafari ? <SafariZone session={safari.session} phase={safari.phase} slideMs={safari.slideMs} today={today} busy={busy} saveError={safari.saveError} fleeAfter={safariFleeAfter} ballTheme={ballTheme} trainer={trainer} musicLink={areaMusic && <a href="#game-music">♫ Music</a>} onRegion={safari.actions.changeRegion} flightRequested={flightRequested} onFlightOpened={() => setFlightRequested(false)}
-          adventureReady={!!pc.collection && !pc.busy && !pc.pendingCount} onAdventure={safari.actions.setAdventure} onTask={safari.actions.startTask}
+          hallOfFame={pc.collection?.captures.find(c => c.id === adventureRewardId(adventureChapter(safari.session).champion))?.activity?.hallOfFame} adventureReady={!!pc.collection && !pc.busy && !pc.pendingCount} onAdventure={safari.actions.setAdventure} onTask={safari.actions.startTask}
           onTutorial={safari.actions.tutorial} onExample={safari.actions.editDraft}
           registeredIds={encounters.map(entry => entry.pokemon.id)} results={safari.results} message={safari.message} error={safari.error} onMove={safari.actions.move} onZone={safari.actions.changeZone} onHoneyTree={safari.actions.checkHoneyTree}
-          onSmooth={safari.actions.setSmooth} onExplorationSave={safari.actions.saveExploration} onWild={safari.actions.interact} onObstacle={safari.actions.obstacle}
+          onSurf={safari.actions.surf} onDoor={safari.actions.door} onSmooth={safari.actions.setSmooth} onExplorationSave={safari.actions.saveExploration} onWild={safari.actions.interact} onObstacle={safari.actions.obstacle}
           onBag={() => actions.navigate("bag")} onPreview={safari.actions.preview} onSubmit={safari.actions.submit} onStop={() => actions.stop()} onLeave={safari.actions.leave} onPokedex={actions.openPokedex} onPc={() => actions.navigate("pc")}
           editor={controls => <SqlEditor draftKey={`safari:${safari.session.encounter?.id ?? "map"}`} value={safari.session.draft} schema={editorSchema}
             onChange={safari.actions.editDraft} onRun={safari.actions.submit} busy={busy} autocomplete={autocomplete} autoFocus actions={controls} />} />
@@ -145,7 +149,7 @@ export default function App() {
           </>}
         </div>
         </>}
-        <MusicPlayer areaMusic={areaMusic} />
+        <MusicPlayer areaRegion={showSafari ? regionFor(safari.session.zoneId)?.name : undefined} areaMusic={areaMusic} />
         <footer className="workspace-status"><span>SQLite · stored on this device</span><span role="status">{offlineStatus}</span></footer>
       </main>
     </div>

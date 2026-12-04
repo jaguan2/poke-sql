@@ -11,5 +11,7 @@ export const MUSIC_TRACKS: readonly MusicTrack[] = [
   ...hoenn.map(track => ({ ...track, region: "Hoenn", provider: "Ruby / Sapphire / Emerald soundtrack", creditUrl: "https://www.zophar.net/music/gameboy-advance-gsf/pokemon-sapphire" })),
   ...johto.map(track => ({ ...track, region: "Johto", provider: "Gold / Silver / Crystal soundtrack", creditUrl: "https://www.zophar.net/music/gameboy-gbs/pokemon-gold" })),
 ];
-export const areaTrack = (nativeMusic: string | undefined): MusicTrack | undefined =>
-  nativeMusic ? MUSIC_TRACKS.find(track => track.nativeMusic === nativeMusic) : undefined;
+/** Route 118 has a native split at x=24, rather than a song of its own. */
+export const areaMusicAt = (nativeMusic: string | undefined, x: number) => nativeMusic === "MUS_ROUTE118" ? x < 24 ? "MUS_ROUTE110" : "MUS_ROUTE119" : nativeMusic;
+export const areaTrack = (nativeMusic: string | undefined, region?: string): MusicTrack | undefined =>
+  nativeMusic ? MUSIC_TRACKS.find(track => track.nativeMusic === areaMusicAt(nativeMusic, 0) && (!region || track.region === region)) : undefined;

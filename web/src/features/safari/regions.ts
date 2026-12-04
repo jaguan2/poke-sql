@@ -15,11 +15,12 @@ export type RegionLocationId = keyof typeof maps;
 interface RouteRecipe {
   name: string; kind: string; description: string; pool: (string | number)[][];
   overview?: boolean; landmark?: string; honeyTree?: Position;
+  waterPool?: (string | number)[][];
 }
 const routes: Readonly<Record<RegionLocationId, RouteRecipe>> = { ...kantoRoutes, ...hoennRoutes, ...johtoRoutes, ...sinnohRoutes };
 export const isRegionLocation = (id: unknown): id is RegionLocationId => typeof id === "string" && Object.prototype.hasOwnProperty.call(routes, id);
 export const regionalRoute = (id: ZoneId) => isRegionLocation(id) ? routes[id] : undefined;
-interface RegionPortal extends Position { to: RegionLocationId; arrival: Position }
+interface RegionPortal extends Position { label?: string; to: RegionLocationId; arrival: Position }
 export const regionPortals = (id: ZoneId): readonly RegionPortal[] => isRegionLocation(id) ? maps[id].portals as RegionPortal[] : [];
 const portalsByTile = new Map<ZoneId, Map<string, RegionPortal>>();
 export const DIRECTION_STEP: Record<Direction, Position> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
@@ -47,6 +48,7 @@ function locations(ids: readonly RegionLocationId[], regionName: string): readon
       map: map.rows, start: map.start, rustle: map.rustle ?? map.start,
       layoutRevision: "revision" in map ? Number(map.revision) : 0,
       species: recipeSpecies(route.pool),
+      ...(route.waterPool ? { waterSpecies: recipeSpecies(route.waterPool) } : {}),
       ...(route.honeyTree ? { honeyTree: { ...route.honeyTree, species: honeySpecies } } : {}),
     };
   });

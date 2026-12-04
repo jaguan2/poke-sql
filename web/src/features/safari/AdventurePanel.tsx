@@ -1,20 +1,21 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { SafariSession } from "./types";
 import type { AdventureTask } from "../../shared/pokemon/activity";
-import { adventureObjective, canStartTask, hasMilestone, inAdventure, MAIN_ADVENTURE_TASKS, STARTERS, taskDetails } from "./adventure";
-import { ADVENTURE_TASKS } from "../../shared/pokemon/activity";
+import { adventureObjective, canStartTask, hasMilestone, inAdventure, adventureChapter, starterChoices, taskDetails } from "./adventure";
+import { ADVENTURE_TASKS, ALL_OPTIONAL_TASKS } from "../../shared/pokemon/activity";
 import "./AdventurePanel.css";
 
 /** The quest stays outside the game surface; it never contains gameplay choices. */
 export function AdventureObjective({ session }: { session: SafariSession }) {
   if (!inAdventure(session)) return null;
+  const chapter = adventureChapter(session);
   return <aside className="adventure-objective" aria-label="Adventure objective">
     <strong>Current quest</strong>
     <p role="status">{adventureObjective(session)}</p>
-    {hasMilestone(session, "pewter") && <p className="adventure-badges">Boulder Badge earned{hasMilestone(session, "cerulean") ? " · Cascade Badge earned" : " · Next badge: Cascade"}</p>}
-    <details><summary>Kanto progress · {MAIN_ADVENTURE_TASKS.filter(task => hasMilestone(session, task)).length}/{MAIN_ADVENTURE_TASKS.length}</summary><ul>
-      {MAIN_ADVENTURE_TASKS.map(task => <li key={task}>{hasMilestone(session, task) ? "✓" : "○"} {taskDetails[task].label}</li>)}
-      <li>{hasMilestone(session, "clearing") ? "✓" : "○"} {taskDetails.clearing.label}</li>
+    {chapter.gyms.some(task => hasMilestone(session, task)) && <p className="adventure-badges">Badges · {chapter.gyms.filter(task => hasMilestone(session, task)).length}/8 · {chapter.gyms.filter(task => hasMilestone(session, task)).map(task => `${taskDetails[task].label} earned`).join(" · ")}</p>}
+    <details><summary>{chapter.name} progress · {chapter.main.filter(task => hasMilestone(session, task)).length}/{chapter.main.length}</summary><ul>
+      {chapter.main.map(task => <li key={task}>{hasMilestone(session, task) ? "✓" : "○"} {taskDetails[task].label}</li>)}
+      {chapter.optional.map(task => <li key={task}>{hasMilestone(session, task) ? "✓" : "○"} {taskDetails[task].label}</li>)}
     </ul></details>
   </aside>;
 }
@@ -25,7 +26,7 @@ export function AdventurePanel({ session, disabled, onTask }: {
 }) {
   const task = ADVENTURE_TASKS.find(task => canStartTask(session, task));
   const [conversation, setConversation] = useState<{ task?: AdventureTask; open: boolean }>({ open: true });
-  const open = conversation.task === task ? conversation.open : task !== "clearing";
+  const open = conversation.task === task ? conversation.open : !task || !ALL_OPTIONAL_TASKS.includes(task);
   const root = useRef<HTMLDivElement>(null), dialogue = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!task) return;
@@ -38,7 +39,7 @@ export function AdventurePanel({ session, disabled, onTask }: {
     onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setConversation({ task, open: false }); } }}>
     {open ? <section ref={dialogue} className="adventure-dialogue game-window" aria-label={details.title} tabIndex={-1}>
       <h3>{details.title}</h3>
-      {task === "oak" ? <><p>Choose your first partner.</p><div className="adventure-starters">{STARTERS.map(p => <button className="adventure-starter" key={p.id} disabled={disabled} onClick={() => onTask("oak", p.id)}>
+      {starterChoices(task).length > 0 ? <><p>{task === "oak" ? "Choose your first partner." : "Choose your Hoenn partner."}</p><div className="adventure-starters">{starterChoices(task).map(p => <button className="adventure-starter" key={p.id} disabled={disabled} onClick={() => onTask(task, p.id)}>
         <img src={`${import.meta.env.BASE_URL}sprites/${p.id}.png`} alt="" width={96} height={96}/><strong>Choose {p.name}</strong><span>{p.type}</span></button>)}</div></>
         : <><p>{details.dialogue}</p><button className="btn btn-primary" disabled={disabled} onClick={() => onTask(task)}>{details.action}</button></>}
       <button className="btn adventure-dialogue-close" onClick={() => setConversation({ task, open: false })}>Back to exploring</button>

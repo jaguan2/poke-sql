@@ -1,4 +1,233 @@
 {
+  "petalburg-city": {
+    "native": "PetalburgCity",
+    "name": "Petalburg City",
+    "kind": "town",
+    "entrance": [
+      22,
+      20
+    ],
+    "description": "Head west to Route 104 and Petalburg Woods. Your PC is available here.",
+    "pool": [],
+    "waterPool": [
+      [
+        183,
+        "Marill",
+        100
+      ]
+    ],
+    "requires": [
+      "hoenn-rival"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "slateport-city": {
+    "native": "SlateportCity",
+    "name": "Slateport City",
+    "kind": "town",
+    "entrance": [
+      19,
+      19
+    ],
+    "description": "Explore Slateport City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "mauville-city": {
+    "native": "MauvilleCity",
+    "name": "Mauville City",
+    "kind": "town",
+    "entrance": [
+      2,
+      12
+    ],
+    "description": "The final town in this first Hoenn journey. Visit your PC or return to a place you've explored.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-slateport"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "rustboro-city": {
+    "native": "RustboroCity",
+    "name": "Rustboro City",
+    "kind": "town",
+    "entrance": [
+      16,
+      36
+    ],
+    "description": "Route 116 leads east toward Rusturf Tunnel and Verdanturf Town.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-petalburg"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "fortree-city": {
+    "native": "FortreeCity",
+    "name": "Fortree City",
+    "kind": "town",
+    "entrance": [
+      5,
+      6
+    ],
+    "description": "Explore Fortree City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-weather"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "lilycove-city": {
+    "native": "LilycoveCity",
+    "name": "Lilycove City",
+    "kind": "town",
+    "entrance": [
+      27,
+      6
+    ],
+    "description": "Explore Lilycove City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "mossdeep-city": {
+    "native": "MossdeepCity",
+    "name": "Mossdeep City",
+    "kind": "town",
+    "entrance": [
+      28,
+      9
+    ],
+    "description": "Explore Mossdeep City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "sootopolis-city": {
+    "native": "SootopolisCity",
+    "name": "Sootopolis City",
+    "kind": "town",
+    "entrance": [
+      43,
+      31
+    ],
+    "description": "Explore Sootopolis City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        100
+      ]
+    ],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "ever-grande-city": {
+    "native": "EverGrandeCity",
+    "name": "Ever Grande City",
+    "kind": "town",
+    "entrance": [
+      18,
+      5
+    ],
+    "description": "Explore Ever Grande City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-juan"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
   "littleroot-town": {
     "native": "LittlerootTown",
     "name": "Littleroot Town",
@@ -8,7 +237,145 @@
       12
     ],
     "description": "Begin in Littleroot Town. Route 101 leads north to Oldale Town.",
-    "pool": []
+    "pool": [],
+    "waterPool": [],
+    "requires": [],
+    "classicWater": true,
+    "overview": true
+  },
+  "oldale-town": {
+    "native": "OldaleTown",
+    "name": "Oldale Town",
+    "kind": "town",
+    "entrance": [
+      10,
+      16
+    ],
+    "description": "Continue west along Route 102, or explore Route 103 to the north.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-birch"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "dewford-town": {
+    "native": "DewfordTown",
+    "name": "Dewford Town",
+    "kind": "town",
+    "entrance": [
+      3,
+      3
+    ],
+    "description": "Explore Dewford Town. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "lavaridge-town": {
+    "native": "LavaridgeTown",
+    "name": "Lavaridge Town",
+    "kind": "town",
+    "entrance": [
+      12,
+      15
+    ],
+    "description": "Explore Lavaridge Town. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-chimney"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "fallarbor-town": {
+    "native": "FallarborTown",
+    "name": "Fallarbor Town",
+    "kind": "town",
+    "entrance": [
+      15,
+      15
+    ],
+    "description": "Explore Fallarbor Town. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "verdanturf-town": {
+    "native": "VerdanturfTown",
+    "name": "Verdanturf Town",
+    "kind": "town",
+    "entrance": [
+      14,
+      10
+    ],
+    "description": "A safe stop beside Rusturf Tunnel. Route 117 continues east to Mauville City.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-slateport"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "pacifidlog-town": {
+    "native": "PacifidlogTown",
+    "name": "Pacifidlog Town",
+    "kind": "town",
+    "entrance": [
+      8,
+      15
+    ],
+    "description": "Explore Pacifidlog Town. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
   },
   "route-101": {
     "native": "Route101",
@@ -35,45 +402,13 @@
         "Wurmple",
         10
       ]
-    ]
-  },
-  "oldale-town": {
-    "native": "OldaleTown",
-    "name": "Oldale Town",
-    "kind": "town",
-    "entrance": [
-      10,
-      16
     ],
-    "description": "Continue west along Route 102, or explore Route 103 to the north.",
-    "pool": []
-  },
-  "route-103": {
-    "native": "Route103",
-    "name": "Route 103",
-    "kind": "route",
-    "entrance": [
-      10,
-      22
+    "waterPool": [],
+    "requires": [
+      "hoenn-birch"
     ],
-    "description": "Explore the riverbank north of Oldale. Wingull appear among the grassland Pokémon.",
-    "pool": [
-      [
-        261,
-        "Poochyena",
-        40
-      ],
-      [
-        263,
-        "Zigzagoon",
-        40
-      ],
-      [
-        278,
-        "Wingull",
-        20
-      ]
-    ]
+    "classicWater": true,
+    "overview": true
   },
   "route-102": {
     "native": "Route102",
@@ -120,18 +455,73 @@
         "Surskit",
         5
       ]
-    ]
-  },
-  "petalburg-city": {
-    "native": "PetalburgCity",
-    "name": "Petalburg City",
-    "kind": "town",
-    "entrance": [
-      22,
-      20
     ],
-    "description": "Head west to Route 104 and Petalburg Woods. Your PC is available here.",
-    "pool": []
+    "waterPool": [
+      [
+        183,
+        "Marill",
+        99
+      ],
+      [
+        118,
+        "Goldeen",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-rival"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-103": {
+    "native": "Route103",
+    "name": "Route 103",
+    "kind": "route",
+    "entrance": [
+      10,
+      22
+    ],
+    "description": "Explore the riverbank north of Oldale. Wingull appear among the grassland Pokémon.",
+    "pool": [
+      [
+        261,
+        "Poochyena",
+        40
+      ],
+      [
+        263,
+        "Zigzagoon",
+        40
+      ],
+      [
+        278,
+        "Wingull",
+        20
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-birch"
+    ],
+    "classicWater": true,
+    "overview": true
   },
   "route-104": {
     "native": "Route104",
@@ -168,7 +558,5351 @@
         "Wingull",
         5
       ]
-    ]
+    ],
+    "waterPool": [
+      [
+        278,
+        "Wingull",
+        95
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-petalburg"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-105": {
+    "native": "Route105",
+    "name": "Route 105",
+    "kind": "route",
+    "entrance": [
+      9,
+      20
+    ],
+    "description": "Explore Route 105. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-106": {
+    "native": "Route106",
+    "name": "Route 106",
+    "kind": "route",
+    "entrance": [
+      48,
+      16
+    ],
+    "description": "Explore Route 106. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-107": {
+    "native": "Route107",
+    "name": "Route 107",
+    "kind": "route",
+    "entrance": [
+      30,
+      18
+    ],
+    "description": "Explore Route 107. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-108": {
+    "native": "Route108",
+    "name": "Route 108",
+    "kind": "route",
+    "entrance": [
+      29,
+      6
+    ],
+    "description": "Explore Route 108. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-109": {
+    "native": "Route109",
+    "name": "Route 109",
+    "kind": "route",
+    "entrance": [
+      12,
+      5
+    ],
+    "description": "Explore Route 109. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-110": {
+    "native": "Route110",
+    "name": "Route 110",
+    "kind": "route",
+    "entrance": [
+      35,
+      24
+    ],
+    "description": "Explore Route 110. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        261,
+        "Poochyena",
+        20
+      ],
+      [
+        309,
+        "Electrike",
+        30
+      ],
+      [
+        316,
+        "Gulpin",
+        15
+      ],
+      [
+        312,
+        "Minun",
+        15
+      ],
+      [
+        43,
+        "Oddish",
+        10
+      ],
+      [
+        278,
+        "Wingull",
+        8
+      ],
+      [
+        311,
+        "Plusle",
+        2
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-slateport"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-111": {
+    "native": "Route111",
+    "name": "Route 111",
+    "kind": "route",
+    "entrance": [
+      13,
+      113
+    ],
+    "description": "Explore Route 111. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        27,
+        "Sandshrew",
+        35
+      ],
+      [
+        328,
+        "Trapinch",
+        35
+      ],
+      [
+        343,
+        "Baltoy",
+        24
+      ],
+      [
+        331,
+        "Cacnea",
+        6
+      ]
+    ],
+    "waterPool": [
+      [
+        183,
+        "Marill",
+        99
+      ],
+      [
+        118,
+        "Goldeen",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-112": {
+    "native": "Route112",
+    "name": "Route 112",
+    "kind": "route",
+    "entrance": [
+      28,
+      27
+    ],
+    "description": "Explore Route 112. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        322,
+        "Numel",
+        75
+      ],
+      [
+        183,
+        "Marill",
+        25
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-113": {
+    "native": "Route113",
+    "name": "Route 113",
+    "kind": "route",
+    "entrance": [
+      33,
+      5
+    ],
+    "description": "Explore Route 113. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        327,
+        "Spinda",
+        70
+      ],
+      [
+        218,
+        "Slugma",
+        25
+      ],
+      [
+        227,
+        "Skarmory",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-114": {
+    "native": "Route114",
+    "name": "Route 114",
+    "kind": "route",
+    "entrance": [
+      8,
+      63
+    ],
+    "description": "Explore Route 114. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        333,
+        "Swablu",
+        40
+      ],
+      [
+        270,
+        "Lotad",
+        30
+      ],
+      [
+        271,
+        "Lombre",
+        20
+      ],
+      [
+        336,
+        "Seviper",
+        9
+      ],
+      [
+        274,
+        "Nuzleaf",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        183,
+        "Marill",
+        99
+      ],
+      [
+        118,
+        "Goldeen",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-115": {
+    "native": "Route115",
+    "name": "Route 115",
+    "kind": "route",
+    "entrance": [
+      27,
+      37
+    ],
+    "description": "Explore Route 115. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        333,
+        "Swablu",
+        30
+      ],
+      [
+        276,
+        "Taillow",
+        40
+      ],
+      [
+        277,
+        "Swellow",
+        10
+      ],
+      [
+        39,
+        "Jigglypuff",
+        10
+      ],
+      [
+        278,
+        "Wingull",
+        10
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-116": {
+    "native": "Route116",
+    "name": "Route 116",
+    "kind": "route",
+    "entrance": [
+      1,
+      12
+    ],
+    "description": "Nincada and Whismur live along this rocky route. Look for the tunnel entrance at the eastern end.",
+    "pool": [
+      [
+        261,
+        "Poochyena",
+        25
+      ],
+      [
+        263,
+        "Zigzagoon",
+        20
+      ],
+      [
+        276,
+        "Taillow",
+        20
+      ],
+      [
+        290,
+        "Nincada",
+        20
+      ],
+      [
+        293,
+        "Whismur",
+        10
+      ],
+      [
+        300,
+        "Skitty",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-roxanne"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-117": {
+    "native": "Route117",
+    "name": "Route 117",
+    "kind": "route",
+    "entrance": [
+      1,
+      10
+    ],
+    "description": "Flower-filled grassland between Verdanturf and Mauville. Roselia, Volbeat and Illumise can appear.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        30
+      ],
+      [
+        183,
+        "Marill",
+        20
+      ],
+      [
+        315,
+        "Roselia",
+        20
+      ],
+      [
+        263,
+        "Zigzagoon",
+        10
+      ],
+      [
+        313,
+        "Volbeat",
+        10
+      ],
+      [
+        314,
+        "Illumise",
+        10
+      ]
+    ],
+    "waterPool": [
+      [
+        183,
+        "Marill",
+        99
+      ],
+      [
+        118,
+        "Goldeen",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-slateport"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-118": {
+    "native": "Route118",
+    "name": "Route 118",
+    "kind": "route",
+    "entrance": [
+      42,
+      6
+    ],
+    "description": "Explore Route 118. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        263,
+        "Zigzagoon",
+        30
+      ],
+      [
+        309,
+        "Electrike",
+        30
+      ],
+      [
+        264,
+        "Linoone",
+        10
+      ],
+      [
+        310,
+        "Manectric",
+        10
+      ],
+      [
+        278,
+        "Wingull",
+        19
+      ],
+      [
+        352,
+        "Kecleon",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-norman"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-119": {
+    "native": "Route119",
+    "name": "Route 119",
+    "kind": "route",
+    "entrance": [
+      6,
+      32
+    ],
+    "description": "Explore Route 119. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        263,
+        "Zigzagoon",
+        30
+      ],
+      [
+        264,
+        "Linoone",
+        30
+      ],
+      [
+        43,
+        "Oddish",
+        30
+      ],
+      [
+        357,
+        "Tropius",
+        9
+      ],
+      [
+        352,
+        "Kecleon",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-norman"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-120": {
+    "native": "Route120",
+    "name": "Route 120",
+    "kind": "route",
+    "entrance": [
+      7,
+      55
+    ],
+    "description": "Explore Route 120. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        261,
+        "Poochyena",
+        20
+      ],
+      [
+        262,
+        "Mightyena",
+        30
+      ],
+      [
+        43,
+        "Oddish",
+        25
+      ],
+      [
+        183,
+        "Marill",
+        15
+      ],
+      [
+        359,
+        "Absol",
+        8
+      ],
+      [
+        352,
+        "Kecleon",
+        1
+      ],
+      [
+        273,
+        "Seedot",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        183,
+        "Marill",
+        99
+      ],
+      [
+        118,
+        "Goldeen",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-weather"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-121": {
+    "native": "Route121",
+    "name": "Route 121",
+    "kind": "route",
+    "entrance": [
+      37,
+      5
+    ],
+    "description": "Explore Route 121. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        261,
+        "Poochyena",
+        20
+      ],
+      [
+        353,
+        "Shuppet",
+        30
+      ],
+      [
+        262,
+        "Mightyena",
+        20
+      ],
+      [
+        43,
+        "Oddish",
+        15
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ],
+      [
+        278,
+        "Wingull",
+        9
+      ],
+      [
+        352,
+        "Kecleon",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-122": {
+    "native": "Route122",
+    "name": "Route 122",
+    "kind": "route",
+    "entrance": [
+      22,
+      29
+    ],
+    "description": "Explore Route 122. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-123": {
+    "native": "Route123",
+    "name": "Route 123",
+    "kind": "route",
+    "entrance": [
+      22,
+      6
+    ],
+    "description": "Explore Route 123. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        261,
+        "Poochyena",
+        20
+      ],
+      [
+        353,
+        "Shuppet",
+        30
+      ],
+      [
+        262,
+        "Mightyena",
+        20
+      ],
+      [
+        43,
+        "Oddish",
+        15
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ],
+      [
+        278,
+        "Wingull",
+        9
+      ],
+      [
+        352,
+        "Kecleon",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-124": {
+    "native": "Route124",
+    "name": "Route 124",
+    "kind": "route",
+    "entrance": [
+      70,
+      48
+    ],
+    "description": "Explore Route 124. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-125": {
+    "native": "Route125",
+    "name": "Route 125",
+    "kind": "route",
+    "entrance": [
+      22,
+      19
+    ],
+    "description": "Explore Route 125. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-126": {
+    "native": "Route126",
+    "name": "Route 126",
+    "kind": "route",
+    "entrance": [
+      40,
+      78
+    ],
+    "description": "Explore Route 126. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-127": {
+    "native": "Route127",
+    "name": "Route 127",
+    "kind": "route",
+    "entrance": [
+      40,
+      78
+    ],
+    "description": "Explore Route 127. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-128": {
+    "native": "Route128",
+    "name": "Route 128",
+    "kind": "route",
+    "entrance": [
+      60,
+      38
+    ],
+    "description": "Explore Route 128. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-129": {
+    "native": "Route129",
+    "name": "Route 129",
+    "kind": "route",
+    "entrance": [
+      40,
+      38
+    ],
+    "description": "Explore Route 129. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        4
+      ],
+      [
+        321,
+        "Wailord",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-130": {
+    "native": "Route130",
+    "name": "Route 130",
+    "kind": "route",
+    "entrance": [
+      40,
+      38
+    ],
+    "description": "Explore Route 130. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        360,
+        "Wynaut",
+        100
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-131": {
+    "native": "Route131",
+    "name": "Route 131",
+    "kind": "route",
+    "entrance": [
+      36,
+      6
+    ],
+    "description": "Explore Route 131. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true,
+    "layout": "LAYOUT_ROUTE131_SKY_PILLAR"
+  },
+  "route-132": {
+    "native": "Route132",
+    "name": "Route 132",
+    "kind": "route",
+    "entrance": [
+      40,
+      38
+    ],
+    "description": "Explore Route 132. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-133": {
+    "native": "Route133",
+    "name": "Route 133",
+    "kind": "route",
+    "entrance": [
+      40,
+      38
+    ],
+    "description": "Explore Route 133. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "route-134": {
+    "native": "Route134",
+    "name": "Route 134",
+    "kind": "route",
+    "entrance": [
+      40,
+      38
+    ],
+    "description": "Explore Route 134. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        278,
+        "Wingull",
+        35
+      ],
+      [
+        279,
+        "Pelipper",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "underwater-route-124": {
+    "native": "Underwater_Route124",
+    "name": "Underwater · Route 124",
+    "kind": "cave",
+    "entrance": [
+      40,
+      78
+    ],
+    "description": "Explore Underwater · Route 124. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        366,
+        "Clamperl",
+        65
+      ],
+      [
+        170,
+        "Chinchou",
+        30
+      ],
+      [
+        369,
+        "Relicanth",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-126": {
+    "native": "Underwater_Route126",
+    "name": "Underwater · Route 126",
+    "kind": "cave",
+    "entrance": [
+      45,
+      65
+    ],
+    "description": "Explore Underwater · Route 126. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        366,
+        "Clamperl",
+        65
+      ],
+      [
+        170,
+        "Chinchou",
+        30
+      ],
+      [
+        369,
+        "Relicanth",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-127": {
+    "native": "Underwater_Route127",
+    "name": "Underwater · Route 127",
+    "kind": "cave",
+    "entrance": [
+      57,
+      5
+    ],
+    "description": "Explore Underwater · Route 127. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-128": {
+    "native": "Underwater_Route128",
+    "name": "Underwater · Route 128",
+    "kind": "cave",
+    "entrance": [
+      38,
+      26
+    ],
+    "description": "Explore Underwater · Route 128. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-129": {
+    "native": "Underwater_Route129",
+    "name": "Underwater · Route 129",
+    "kind": "cave",
+    "entrance": [
+      26,
+      3
+    ],
+    "description": "Explore Underwater · Route 129. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-105": {
+    "native": "Underwater_Route105",
+    "name": "Underwater · Route 105",
+    "kind": "cave",
+    "entrance": [
+      13,
+      4
+    ],
+    "description": "Explore Underwater · Route 105. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-125": {
+    "native": "Underwater_Route125",
+    "name": "Underwater · Route 125",
+    "kind": "cave",
+    "entrance": [
+      22,
+      10
+    ],
+    "description": "Explore Underwater · Route 125. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "littleroot-town-professor-birchs-lab": {
+    "native": "LittlerootTown_ProfessorBirchsLab",
+    "name": "Littleroot Town · Professor Birchs Lab",
+    "kind": "gate",
+    "entrance": [
+      6,
+      12
+    ],
+    "description": "Explore Littleroot Town · Professor Birchs Lab. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [],
+    "classicWater": true,
+    "overview": false
+  },
+  "rustboro-city-devon-corp-1-f": {
+    "native": "RustboroCity_DevonCorp_1F",
+    "name": "Rustboro City · Devon Corp · 1F",
+    "kind": "gate",
+    "entrance": [
+      5,
+      8
+    ],
+    "description": "Explore Rustboro City · Devon Corp · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-roxanne"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "rustboro-city-devon-corp-2-f": {
+    "native": "RustboroCity_DevonCorp_2F",
+    "name": "Rustboro City · Devon Corp · 2F",
+    "kind": "gate",
+    "entrance": [
+      14,
+      1
+    ],
+    "description": "Explore Rustboro City · Devon Corp · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-roxanne"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "rustboro-city-devon-corp-3-f": {
+    "native": "RustboroCity_DevonCorp_3F",
+    "name": "Rustboro City · Devon Corp · 3F",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore Rustboro City · Devon Corp · 3F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-roxanne"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "slateport-city-oceanic-museum-1-f": {
+    "native": "SlateportCity_OceanicMuseum_1F",
+    "name": "Slateport City · Oceanic Museum · 1F",
+    "kind": "gate",
+    "entrance": [
+      9,
+      8
+    ],
+    "description": "Explore Slateport City · Oceanic Museum · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "slateport-city-oceanic-museum-2-f": {
+    "native": "SlateportCity_OceanicMuseum_2F",
+    "name": "Slateport City · Oceanic Museum · 2F",
+    "kind": "gate",
+    "entrance": [
+      6,
+      1
+    ],
+    "description": "Explore Slateport City · Oceanic Museum · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "slateport-city-harbor": {
+    "native": "SlateportCity_Harbor",
+    "name": "Slateport City · Harbor",
+    "kind": "gate",
+    "entrance": [
+      11,
+      14
+    ],
+    "description": "Explore Slateport City · Harbor. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "lilycove-city-harbor": {
+    "native": "LilycoveCity_Harbor",
+    "name": "Lilycove City · Harbor",
+    "kind": "gate",
+    "entrance": [
+      11,
+      14
+    ],
+    "description": "Explore Lilycove City · Harbor. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mossdeep-city-space-center-1-f": {
+    "native": "MossdeepCity_SpaceCenter_1F",
+    "name": "Mossdeep City · Space Center · 1F",
+    "kind": "gate",
+    "entrance": [
+      7,
+      9
+    ],
+    "description": "Explore Mossdeep City · Space Center · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-tate"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mossdeep-city-space-center-2-f": {
+    "native": "MossdeepCity_SpaceCenter_2F",
+    "name": "Mossdeep City · Space Center · 2F",
+    "kind": "gate",
+    "entrance": [
+      13,
+      1
+    ],
+    "description": "Explore Mossdeep City · Space Center · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-tate"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mossdeep-city-stevens-house": {
+    "native": "MossdeepCity_StevensHouse",
+    "name": "Mossdeep City · Stevens House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      7
+    ],
+    "description": "Explore Mossdeep City · Stevens House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "route-112-cable-car-station": {
+    "native": "Route112_CableCarStation",
+    "name": "Route 112 · Cable Car Station",
+    "kind": "gate",
+    "entrance": [
+      6,
+      11
+    ],
+    "description": "Explore Route 112 · Cable Car Station. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-meteor"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-chimney-cable-car-station": {
+    "native": "MtChimney_CableCarStation",
+    "name": "Mt Chimney · Cable Car Station",
+    "kind": "gate",
+    "entrance": [
+      6,
+      11
+    ],
+    "description": "Explore Mt Chimney · Cable Car Station. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-meteor"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "route-119-weather-institute-1-f": {
+    "native": "Route119_WeatherInstitute_1F",
+    "name": "Route 119 · Weather Institute · 1F",
+    "kind": "gate",
+    "entrance": [
+      9,
+      12
+    ],
+    "description": "Explore Route 119 · Weather Institute · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-norman"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "route-119-weather-institute-2-f": {
+    "native": "Route119_WeatherInstitute_2F",
+    "name": "Route 119 · Weather Institute · 2F",
+    "kind": "gate",
+    "entrance": [
+      17,
+      1
+    ],
+    "description": "Explore Route 119 · Weather Institute · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-norman"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "route-121-safari-zone-entrance": {
+    "native": "Route121_SafariZoneEntrance",
+    "name": "Route 121 · Safari Zone Entrance",
+    "kind": "gate",
+    "entrance": [
+      2,
+      5
+    ],
+    "description": "Explore Route 121 · Safari Zone Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "route-114-fossil-maniacs-house": {
+    "native": "Route114_FossilManiacsHouse",
+    "name": "Route 114 · Fossil Maniacs House",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore Route 114 · Fossil Maniacs House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "route-114-fossil-maniacs-tunnel": {
+    "native": "Route114_FossilManiacsTunnel",
+    "name": "Route 114 · Fossil Maniacs Tunnel",
+    "kind": "gate",
+    "entrance": [
+      6,
+      25
+    ],
+    "description": "Explore Route 114 · Fossil Maniacs Tunnel. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "battle-frontier-outside-west": {
+    "native": "BattleFrontier_OutsideWest",
+    "name": "Battle Frontier · Outside West",
+    "kind": "route",
+    "entrance": [
+      42,
+      27
+    ],
+    "description": "Explore Battle Frontier · Outside West. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "battle-frontier-outside-east": {
+    "native": "BattleFrontier_OutsideEast",
+    "name": "Battle Frontier · Outside East",
+    "kind": "route",
+    "entrance": [
+      16,
+      14
+    ],
+    "description": "Explore Battle Frontier · Outside East. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "battle-frontier-reception-gate": {
+    "native": "BattleFrontier_ReceptionGate",
+    "name": "Battle Frontier · Reception Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      13
+    ],
+    "description": "Explore Battle Frontier · Reception Gate. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "southern-island-exterior": {
+    "native": "SouthernIsland_Exterior",
+    "name": "Southern Island · Exterior",
+    "kind": "route",
+    "entrance": [
+      14,
+      5
+    ],
+    "description": "Explore Southern Island · Exterior. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "southern-island-interior": {
+    "native": "SouthernIsland_Interior",
+    "name": "Southern Island · Interior",
+    "kind": "gate",
+    "entrance": [
+      13,
+      18
+    ],
+    "description": "Explore Southern Island · Interior. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "dewford-town-gym": {
+    "native": "DewfordTown_Gym",
+    "name": "Dewford Town · Gym",
+    "kind": "gate",
+    "entrance": [
+      5,
+      27
+    ],
+    "description": "Explore Dewford Town · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-steven"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "lavaridge-town-gym-1-f": {
+    "native": "LavaridgeTown_Gym_1F",
+    "name": "Lavaridge Town · Gym · 1F",
+    "kind": "gate",
+    "entrance": [
+      13,
+      18
+    ],
+    "description": "Explore Lavaridge Town · Gym · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-chimney"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "lavaridge-town-gym-b1-f": {
+    "native": "LavaridgeTown_Gym_B1F",
+    "name": "Lavaridge Town · Gym · B1F",
+    "kind": "gate",
+    "entrance": [
+      10,
+      18
+    ],
+    "description": "Explore Lavaridge Town · Gym · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-chimney"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "petalburg-city-gym": {
+    "native": "PetalburgCity_Gym",
+    "name": "Petalburg City · Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      111
+    ],
+    "description": "Explore Petalburg City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-flannery"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "mauville-city-gym": {
+    "native": "MauvilleCity_Gym",
+    "name": "Mauville City · Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      20
+    ],
+    "description": "Explore Mauville City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-slateport"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "rustboro-city-gym": {
+    "native": "RustboroCity_Gym",
+    "name": "Rustboro City · Gym",
+    "kind": "gate",
+    "entrance": [
+      5,
+      19
+    ],
+    "description": "Explore Rustboro City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-petalburg"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "fortree-city-gym": {
+    "native": "FortreeCity_Gym",
+    "name": "Fortree City · Gym",
+    "kind": "gate",
+    "entrance": [
+      15,
+      24
+    ],
+    "description": "Explore Fortree City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-scope"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "mossdeep-city-gym": {
+    "native": "MossdeepCity_Gym",
+    "name": "Mossdeep City · Gym",
+    "kind": "gate",
+    "entrance": [
+      6,
+      35
+    ],
+    "description": "Explore Mossdeep City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "sootopolis-city-gym-1-f": {
+    "native": "SootopolisCity_Gym_1F",
+    "name": "Sootopolis City · Gym · 1F",
+    "kind": "gate",
+    "entrance": [
+      8,
+      25
+    ],
+    "description": "Explore Sootopolis City · Gym · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-sky"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "sootopolis-city-gym-b1-f": {
+    "native": "SootopolisCity_Gym_B1F",
+    "name": "Sootopolis City · Gym · B1F",
+    "kind": "gate",
+    "entrance": [
+      11,
+      22
+    ],
+    "description": "Explore Sootopolis City · Gym · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-sky"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "ever-grande-city-sidneys-room": {
+    "native": "EverGrandeCity_SidneysRoom",
+    "name": "Ever Grande City · Sidneys Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      13
+    ],
+    "description": "Explore Ever Grande City · Sidneys Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-victory"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-phoebes-room": {
+    "native": "EverGrandeCity_PhoebesRoom",
+    "name": "Ever Grande City · Phoebes Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      13
+    ],
+    "description": "Explore Ever Grande City · Phoebes Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-sidney"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-glacias-room": {
+    "native": "EverGrandeCity_GlaciasRoom",
+    "name": "Ever Grande City · Glacias Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      13
+    ],
+    "description": "Explore Ever Grande City · Glacias Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-phoebe"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-drakes-room": {
+    "native": "EverGrandeCity_DrakesRoom",
+    "name": "Ever Grande City · Drakes Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      13
+    ],
+    "description": "Explore Ever Grande City · Drakes Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-glacia"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-champions-room": {
+    "native": "EverGrandeCity_ChampionsRoom",
+    "name": "Ever Grande City · Champions Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      12
+    ],
+    "description": "Explore Ever Grande City · Champions Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-drake"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-hall-1": {
+    "native": "EverGrandeCity_Hall1",
+    "name": "Ever Grande City · Hall 1",
+    "kind": "gate",
+    "entrance": [
+      5,
+      12
+    ],
+    "description": "Explore Ever Grande City · Hall 1. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-sidney"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-hall-2": {
+    "native": "EverGrandeCity_Hall2",
+    "name": "Ever Grande City · Hall 2",
+    "kind": "gate",
+    "entrance": [
+      5,
+      12
+    ],
+    "description": "Explore Ever Grande City · Hall 2. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-phoebe"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-hall-3": {
+    "native": "EverGrandeCity_Hall3",
+    "name": "Ever Grande City · Hall 3",
+    "kind": "gate",
+    "entrance": [
+      5,
+      12
+    ],
+    "description": "Explore Ever Grande City · Hall 3. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-glacia"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-hall-4": {
+    "native": "EverGrandeCity_Hall4",
+    "name": "Ever Grande City · Hall 4",
+    "kind": "gate",
+    "entrance": [
+      5,
+      33
+    ],
+    "description": "Explore Ever Grande City · Hall 4. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-drake"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-hall-5": {
+    "native": "EverGrandeCity_Hall5",
+    "name": "Ever Grande City · Hall 5",
+    "kind": "gate",
+    "entrance": [
+      5,
+      12
+    ],
+    "description": "Explore Ever Grande City · Hall 5. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-victory"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-pokemon-league-1-f": {
+    "native": "EverGrandeCity_PokemonLeague_1F",
+    "name": "Ever Grande City · Pokémon League · 1F",
+    "kind": "gate",
+    "entrance": [
+      9,
+      11
+    ],
+    "description": "Explore Ever Grande City · Pokémon League · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-victory"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-hall-of-fame": {
+    "native": "EverGrandeCity_HallOfFame",
+    "name": "Ever Grande City · Hall of Fame",
+    "kind": "gate",
+    "entrance": [
+      7,
+      11
+    ],
+    "description": "Explore Ever Grande City · Hall of Fame. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "ever-grande-city-pokemon-center-1-f": {
+    "native": "EverGrandeCity_PokemonCenter_1F",
+    "name": "Ever Grande City · Pokémon Center · 1F",
+    "kind": "gate",
+    "entrance": [
+      7,
+      8
+    ],
+    "description": "Explore Ever Grande City · Pokémon Center · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-juan"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "meteor-falls-1-f-1-r": {
+    "native": "MeteorFalls_1F_1R",
+    "name": "Meteor Falls · 1F · 1 R",
+    "kind": "cave",
+    "entrance": [
+      27,
+      18
+    ],
+    "description": "Explore Meteor Falls · 1F · 1 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        80
+      ],
+      [
+        338,
+        "Solrock",
+        20
+      ]
+    ],
+    "waterPool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        338,
+        "Solrock",
+        10
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "meteor-falls-1-f-2-r": {
+    "native": "MeteorFalls_1F_2R",
+    "name": "Meteor Falls · 1F · 2 R",
+    "kind": "cave",
+    "entrance": [
+      10,
+      29
+    ],
+    "description": "Explore Meteor Falls · 1F · 2 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        65
+      ],
+      [
+        338,
+        "Solrock",
+        35
+      ]
+    ],
+    "waterPool": [
+      [
+        42,
+        "Golbat",
+        90
+      ],
+      [
+        338,
+        "Solrock",
+        10
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "meteor-falls-b1-f-1-r": {
+    "native": "MeteorFalls_B1F_1R",
+    "name": "Meteor Falls · B1F · 1 R",
+    "kind": "cave",
+    "entrance": [
+      5,
+      6
+    ],
+    "description": "Explore Meteor Falls · B1F · 1 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        65
+      ],
+      [
+        338,
+        "Solrock",
+        35
+      ]
+    ],
+    "waterPool": [
+      [
+        42,
+        "Golbat",
+        90
+      ],
+      [
+        338,
+        "Solrock",
+        10
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "meteor-falls-b1-f-2-r": {
+    "native": "MeteorFalls_B1F_2R",
+    "name": "Meteor Falls · B1F · 2 R",
+    "kind": "cave",
+    "entrance": [
+      5,
+      15
+    ],
+    "description": "Explore Meteor Falls · B1F · 2 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        50
+      ],
+      [
+        371,
+        "Bagon",
+        25
+      ],
+      [
+        338,
+        "Solrock",
+        25
+      ]
+    ],
+    "waterPool": [
+      [
+        42,
+        "Golbat",
+        90
+      ],
+      [
+        338,
+        "Solrock",
+        10
+      ]
+    ],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-sootopolis-city": {
+    "native": "Underwater_SootopolisCity",
+    "name": "Underwater · Sootopolis City",
+    "kind": "cave",
+    "entrance": [
+      9,
+      8
+    ],
+    "description": "Explore Underwater · Sootopolis City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "desert-ruins": {
+    "native": "DesertRuins",
+    "name": "Desert Ruins",
+    "kind": "cave",
+    "entrance": [
+      8,
+      29
+    ],
+    "description": "Explore Desert Ruins. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "granite-cave-1-f": {
+    "native": "GraniteCave_1F",
+    "name": "Granite Cave · 1F",
+    "kind": "cave",
+    "entrance": [
+      37,
+      12
+    ],
+    "description": "Explore Granite Cave · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        296,
+        "Makuhita",
+        50
+      ],
+      [
+        63,
+        "Abra",
+        10
+      ],
+      [
+        74,
+        "Geodude",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "granite-cave-b1-f": {
+    "native": "GraniteCave_B1F",
+    "name": "Granite Cave · B1F",
+    "kind": "cave",
+    "entrance": [
+      25,
+      13
+    ],
+    "description": "Explore Granite Cave · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        304,
+        "Aron",
+        40
+      ],
+      [
+        63,
+        "Abra",
+        10
+      ],
+      [
+        296,
+        "Makuhita",
+        10
+      ],
+      [
+        302,
+        "Sableye",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "granite-cave-b2-f": {
+    "native": "GraniteCave_B2F",
+    "name": "Granite Cave · B2F",
+    "kind": "cave",
+    "entrance": [
+      29,
+      13
+    ],
+    "description": "Explore Granite Cave · B2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        304,
+        "Aron",
+        40
+      ],
+      [
+        63,
+        "Abra",
+        10
+      ],
+      [
+        302,
+        "Sableye",
+        20
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "granite-cave-stevens-room": {
+    "native": "GraniteCave_StevensRoom",
+    "name": "Granite Cave · Stevens Room",
+    "kind": "cave",
+    "entrance": [
+      7,
+      3
+    ],
+    "description": "Explore Granite Cave · Stevens Room. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        296,
+        "Makuhita",
+        50
+      ],
+      [
+        63,
+        "Abra",
+        10
+      ],
+      [
+        304,
+        "Aron",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-devon"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-chimney": {
+    "native": "MtChimney",
+    "name": "Mt Chimney",
+    "kind": "route",
+    "entrance": [
+      17,
+      36
+    ],
+    "description": "Explore Mt Chimney. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-meteor"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "jagged-pass": {
+    "native": "JaggedPass",
+    "name": "Jagged Pass",
+    "kind": "route",
+    "entrance": [
+      14,
+      40
+    ],
+    "description": "Explore Jagged Pass. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        322,
+        "Numel",
+        55
+      ],
+      [
+        66,
+        "Machop",
+        25
+      ],
+      [
+        325,
+        "Spoink",
+        20
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-chimney"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "fiery-path": {
+    "native": "FieryPath",
+    "name": "Fiery Path",
+    "kind": "cave",
+    "entrance": [
+      26,
+      36
+    ],
+    "description": "Explore Fiery Path. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        322,
+        "Numel",
+        30
+      ],
+      [
+        109,
+        "Koffing",
+        25
+      ],
+      [
+        66,
+        "Machop",
+        15
+      ],
+      [
+        324,
+        "Torkoal",
+        18
+      ],
+      [
+        218,
+        "Slugma",
+        10
+      ],
+      [
+        88,
+        "Grimer",
+        2
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-1-f": {
+    "native": "MtPyre_1F",
+    "name": "Mt Pyre · 1F",
+    "kind": "cave",
+    "entrance": [
+      17,
+      18
+    ],
+    "description": "Explore Mt Pyre · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        100
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-2-f": {
+    "native": "MtPyre_2F",
+    "name": "Mt Pyre · 2F",
+    "kind": "cave",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore Mt Pyre · 2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        100
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-3-f": {
+    "native": "MtPyre_3F",
+    "name": "Mt Pyre · 3F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      1
+    ],
+    "description": "Explore Mt Pyre · 3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        100
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-4-f": {
+    "native": "MtPyre_4F",
+    "name": "Mt Pyre · 4F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      1
+    ],
+    "description": "Explore Mt Pyre · 4F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        90
+      ],
+      [
+        355,
+        "Duskull",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-5-f": {
+    "native": "MtPyre_5F",
+    "name": "Mt Pyre · 5F",
+    "kind": "cave",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore Mt Pyre · 5F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        90
+      ],
+      [
+        355,
+        "Duskull",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-6-f": {
+    "native": "MtPyre_6F",
+    "name": "Mt Pyre · 6F",
+    "kind": "cave",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore Mt Pyre · 6F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        90
+      ],
+      [
+        355,
+        "Duskull",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-exterior": {
+    "native": "MtPyre_Exterior",
+    "name": "Mt Pyre · Exterior",
+    "kind": "cave",
+    "entrance": [
+      10,
+      42
+    ],
+    "description": "Explore Mt Pyre · Exterior. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        60
+      ],
+      [
+        37,
+        "Vulpix",
+        30
+      ],
+      [
+        278,
+        "Wingull",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mt-pyre-summit": {
+    "native": "MtPyre_Summit",
+    "name": "Mt Pyre · Summit",
+    "kind": "cave",
+    "entrance": [
+      22,
+      31
+    ],
+    "description": "Explore Mt Pyre · Summit. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        353,
+        "Shuppet",
+        85
+      ],
+      [
+        355,
+        "Duskull",
+        13
+      ],
+      [
+        358,
+        "Chimecho",
+        2
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "aqua-hideout-1-f": {
+    "native": "AquaHideout_1F",
+    "name": "Aqua Hideout · 1F",
+    "kind": "cave",
+    "entrance": [
+      13,
+      27
+    ],
+    "description": "Explore Aqua Hideout · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-magma"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "aqua-hideout-b1-f": {
+    "native": "AquaHideout_B1F",
+    "name": "Aqua Hideout · B1F",
+    "kind": "cave",
+    "entrance": [
+      29,
+      1
+    ],
+    "description": "Explore Aqua Hideout · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-magma"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "aqua-hideout-b2-f": {
+    "native": "AquaHideout_B2F",
+    "name": "Aqua Hideout · B2F",
+    "kind": "cave",
+    "entrance": [
+      18,
+      1
+    ],
+    "description": "Explore Aqua Hideout · B2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-magma"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-seafloor-cavern": {
+    "native": "Underwater_SeafloorCavern",
+    "name": "Underwater · Seafloor Cavern",
+    "kind": "cave",
+    "entrance": [
+      6,
+      7
+    ],
+    "description": "Explore Underwater · Seafloor Cavern. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-entrance": {
+    "native": "SeafloorCavern_Entrance",
+    "name": "Seafloor Cavern · Entrance",
+    "kind": "cave",
+    "entrance": [
+      10,
+      18
+    ],
+    "description": "Explore Seafloor Cavern · Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        41,
+        "Zubat",
+        35
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-1": {
+    "native": "SeafloorCavern_Room1",
+    "name": "Seafloor Cavern · Room 1",
+    "kind": "cave",
+    "entrance": [
+      5,
+      18
+    ],
+    "description": "Explore Seafloor Cavern · Room 1. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-2": {
+    "native": "SeafloorCavern_Room2",
+    "name": "Seafloor Cavern · Room 2",
+    "kind": "cave",
+    "entrance": [
+      10,
+      7
+    ],
+    "description": "Explore Seafloor Cavern · Room 2. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-3": {
+    "native": "SeafloorCavern_Room3",
+    "name": "Seafloor Cavern · Room 3",
+    "kind": "cave",
+    "entrance": [
+      8,
+      1
+    ],
+    "description": "Explore Seafloor Cavern · Room 3. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-4": {
+    "native": "SeafloorCavern_Room4",
+    "name": "Seafloor Cavern · Room 4",
+    "kind": "cave",
+    "entrance": [
+      13,
+      1
+    ],
+    "description": "Explore Seafloor Cavern · Room 4. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-5": {
+    "native": "SeafloorCavern_Room5",
+    "name": "Seafloor Cavern · Room 5",
+    "kind": "cave",
+    "entrance": [
+      4,
+      1
+    ],
+    "description": "Explore Seafloor Cavern · Room 5. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-6": {
+    "native": "SeafloorCavern_Room6",
+    "name": "Seafloor Cavern · Room 6",
+    "kind": "cave",
+    "entrance": [
+      11,
+      21
+    ],
+    "description": "Explore Seafloor Cavern · Room 6. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        41,
+        "Zubat",
+        35
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-7": {
+    "native": "SeafloorCavern_Room7",
+    "name": "Seafloor Cavern · Room 7",
+    "kind": "cave",
+    "entrance": [
+      3,
+      23
+    ],
+    "description": "Explore Seafloor Cavern · Room 7. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        41,
+        "Zubat",
+        35
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-8": {
+    "native": "SeafloorCavern_Room8",
+    "name": "Seafloor Cavern · Room 8",
+    "kind": "cave",
+    "entrance": [
+      5,
+      2
+    ],
+    "description": "Explore Seafloor Cavern · Room 8. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "seafloor-cavern-room-9": {
+    "native": "SeafloorCavern_Room9",
+    "name": "Seafloor Cavern · Room 9",
+    "kind": "cave",
+    "entrance": [
+      5,
+      4
+    ],
+    "description": "Explore Seafloor Cavern · Room 9. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "cave-of-origin-entrance": {
+    "native": "CaveOfOrigin_Entrance",
+    "name": "Cave Of Origin · Entrance",
+    "kind": "cave",
+    "entrance": [
+      9,
+      20
+    ],
+    "description": "Explore Cave Of Origin · Entrance. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        90
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "cave-of-origin-1-f": {
+    "native": "CaveOfOrigin_1F",
+    "name": "Cave Of Origin · 1F",
+    "kind": "cave",
+    "entrance": [
+      11,
+      17
+    ],
+    "description": "Explore Cave Of Origin · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        60
+      ],
+      [
+        302,
+        "Sableye",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "cave-of-origin-b1-f": {
+    "native": "CaveOfOrigin_B1F",
+    "name": "Cave Of Origin · B1F",
+    "kind": "cave",
+    "entrance": [
+      9,
+      3
+    ],
+    "description": "Explore Cave Of Origin · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-space"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "hoenn-victory-road-1-f": {
+    "native": "VictoryRoad_1F",
+    "name": "Victory Road · 1F",
+    "kind": "cave",
+    "entrance": [
+      15,
+      40
+    ],
+    "description": "Explore Victory Road · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        25
+      ],
+      [
+        297,
+        "Hariyama",
+        25
+      ],
+      [
+        305,
+        "Lairon",
+        10
+      ],
+      [
+        294,
+        "Loudred",
+        10
+      ],
+      [
+        41,
+        "Zubat",
+        10
+      ],
+      [
+        296,
+        "Makuhita",
+        10
+      ],
+      [
+        304,
+        "Aron",
+        5
+      ],
+      [
+        293,
+        "Whismur",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-juan"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "hoenn-victory-road-b1-f": {
+    "native": "VictoryRoad_B1F",
+    "name": "Victory Road · B1F",
+    "kind": "cave",
+    "entrance": [
+      30,
+      25
+    ],
+    "description": "Explore Victory Road · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        35
+      ],
+      [
+        297,
+        "Hariyama",
+        35
+      ],
+      [
+        305,
+        "Lairon",
+        25
+      ],
+      [
+        303,
+        "Mawile",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-juan"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "hoenn-victory-road-b2-f": {
+    "native": "VictoryRoad_B2F",
+    "name": "Victory Road · B2F",
+    "kind": "cave",
+    "entrance": [
+      30,
+      25
+    ],
+    "description": "Explore Victory Road · B2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        35
+      ],
+      [
+        302,
+        "Sableye",
+        35
+      ],
+      [
+        305,
+        "Lairon",
+        25
+      ],
+      [
+        303,
+        "Mawile",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        42,
+        "Golbat",
+        100
+      ]
+    ],
+    "requires": [
+      "hoenn-juan"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "shoal-cave-low-tide-entrance-room": {
+    "native": "ShoalCave_LowTideEntranceRoom",
+    "name": "Shoal Cave · Low Tide Entrance Room",
+    "kind": "cave",
+    "entrance": [
+      20,
+      30
+    ],
+    "description": "Explore Shoal Cave · Low Tide Entrance Room. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        45
+      ],
+      [
+        363,
+        "Spheal",
+        50
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        363,
+        "Spheal",
+        10
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "shoal-cave-low-tide-inner-room": {
+    "native": "ShoalCave_LowTideInnerRoom",
+    "name": "Shoal Cave · Low Tide Inner Room",
+    "kind": "cave",
+    "entrance": [
+      34,
+      29
+    ],
+    "description": "Explore Shoal Cave · Low Tide Inner Room. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        45
+      ],
+      [
+        363,
+        "Spheal",
+        50
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        363,
+        "Spheal",
+        10
+      ]
+    ],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "shoal-cave-low-tide-stairs-room": {
+    "native": "ShoalCave_LowTideStairsRoom",
+    "name": "Shoal Cave · Low Tide Stairs Room",
+    "kind": "cave",
+    "entrance": [
+      3,
+      12
+    ],
+    "description": "Explore Shoal Cave · Low Tide Stairs Room. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        45
+      ],
+      [
+        363,
+        "Spheal",
+        50
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "shoal-cave-low-tide-lower-room": {
+    "native": "ShoalCave_LowTideLowerRoom",
+    "name": "Shoal Cave · Low Tide Lower Room",
+    "kind": "cave",
+    "entrance": [
+      7,
+      2
+    ],
+    "description": "Explore Shoal Cave · Low Tide Lower Room. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        45
+      ],
+      [
+        363,
+        "Spheal",
+        50
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "shoal-cave-high-tide-entrance-room": {
+    "native": "ShoalCave_HighTideEntranceRoom",
+    "name": "Shoal Cave · High Tide Entrance Room",
+    "kind": "cave",
+    "entrance": [
+      17,
+      33
+    ],
+    "description": "Explore Shoal Cave · High Tide Entrance Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "shoal-cave-high-tide-inner-room": {
+    "native": "ShoalCave_HighTideInnerRoom",
+    "name": "Shoal Cave · High Tide Inner Room",
+    "kind": "cave",
+    "entrance": [
+      23,
+      36
+    ],
+    "description": "Explore Shoal Cave · High Tide Inner Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "new-mauville-entrance": {
+    "native": "NewMauville_Entrance",
+    "name": "New Mauville · Entrance",
+    "kind": "cave",
+    "entrance": [
+      4,
+      6
+    ],
+    "description": "Explore New Mauville · Entrance. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        100,
+        "Voltorb",
+        50
+      ],
+      [
+        81,
+        "Magnemite",
+        50
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-norman"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "new-mauville-inside": {
+    "native": "NewMauville_Inside",
+    "name": "New Mauville · Inside",
+    "kind": "cave",
+    "entrance": [
+      32,
+      33
+    ],
+    "description": "Explore New Mauville · Inside. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        100,
+        "Voltorb",
+        49
+      ],
+      [
+        81,
+        "Magnemite",
+        49
+      ],
+      [
+        101,
+        "Electrode",
+        1
+      ],
+      [
+        82,
+        "Magneton",
+        1
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-norman"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-deck": {
+    "native": "AbandonedShip_Deck",
+    "name": "Abandoned Ship · Deck",
+    "kind": "cave",
+    "entrance": [
+      13,
+      15
+    ],
+    "description": "Explore Abandoned Ship · Deck. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-corridors-1-f": {
+    "native": "AbandonedShip_Corridors_1F",
+    "name": "Abandoned Ship · Corridors · 1F",
+    "kind": "cave",
+    "entrance": [
+      9,
+      11
+    ],
+    "description": "Explore Abandoned Ship · Corridors · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-rooms-1-f": {
+    "native": "AbandonedShip_Rooms_1F",
+    "name": "Abandoned Ship · Rooms · 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      16
+    ],
+    "description": "Explore Abandoned Ship · Rooms · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-corridors-b1-f": {
+    "native": "AbandonedShip_Corridors_B1F",
+    "name": "Abandoned Ship · Corridors · B1F",
+    "kind": "cave",
+    "entrance": [
+      6,
+      4
+    ],
+    "description": "Explore Abandoned Ship · Corridors · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-rooms-b1-f": {
+    "native": "AbandonedShip_Rooms_B1F",
+    "name": "Abandoned Ship · Rooms · B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      1
+    ],
+    "description": "Explore Abandoned Ship · Rooms · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        99
+      ],
+      [
+        73,
+        "Tentacruel",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-rooms-2-b1-f": {
+    "native": "AbandonedShip_Rooms2_B1F",
+    "name": "Abandoned Ship · Rooms 2 · B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore Abandoned Ship · Rooms 2 · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-underwater-1": {
+    "native": "AbandonedShip_Underwater1",
+    "name": "Abandoned Ship · Underwater 1",
+    "kind": "cave",
+    "entrance": [
+      3,
+      7
+    ],
+    "description": "Explore Abandoned Ship · Underwater 1. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-room-b1-f": {
+    "native": "AbandonedShip_Room_B1F",
+    "name": "Abandoned Ship · Room · B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore Abandoned Ship · Room · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-rooms-2-1-f": {
+    "native": "AbandonedShip_Rooms2_1F",
+    "name": "Abandoned Ship · Rooms 2 · 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      16
+    ],
+    "description": "Explore Abandoned Ship · Rooms 2 · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-captains-office": {
+    "native": "AbandonedShip_CaptainsOffice",
+    "name": "Abandoned Ship · Captains Office",
+    "kind": "cave",
+    "entrance": [
+      7,
+      6
+    ],
+    "description": "Explore Abandoned Ship · Captains Office. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-underwater-2": {
+    "native": "AbandonedShip_Underwater2",
+    "name": "Abandoned Ship · Underwater 2",
+    "kind": "cave",
+    "entrance": [
+      3,
+      1
+    ],
+    "description": "Explore Abandoned Ship · Underwater 2. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-hidden-floor-corridors": {
+    "native": "AbandonedShip_HiddenFloorCorridors",
+    "name": "Abandoned Ship · Hidden Floor Corridors",
+    "kind": "cave",
+    "entrance": [
+      3,
+      8
+    ],
+    "description": "Explore Abandoned Ship · Hidden Floor Corridors. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        99
+      ],
+      [
+        73,
+        "Tentacruel",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "abandoned-ship-hidden-floor-rooms": {
+    "native": "AbandonedShip_HiddenFloorRooms",
+    "name": "Abandoned Ship · Hidden Floor Rooms",
+    "kind": "cave",
+    "entrance": [
+      6,
+      14
+    ],
+    "description": "Explore Abandoned Ship · Hidden Floor Rooms. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "island-cave": {
+    "native": "IslandCave",
+    "name": "Island Cave",
+    "kind": "cave",
+    "entrance": [
+      8,
+      29
+    ],
+    "description": "Explore Island Cave. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "ancient-tomb": {
+    "native": "AncientTomb",
+    "name": "Ancient Tomb",
+    "kind": "cave",
+    "entrance": [
+      8,
+      29
+    ],
+    "description": "Explore Ancient Tomb. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-route-134": {
+    "native": "Underwater_Route134",
+    "name": "Underwater · Route 134",
+    "kind": "cave",
+    "entrance": [
+      8,
+      8
+    ],
+    "description": "Explore Underwater · Route 134. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-sealed-chamber": {
+    "native": "Underwater_SealedChamber",
+    "name": "Underwater · Sealed Chamber",
+    "kind": "cave",
+    "entrance": [
+      7,
+      1
+    ],
+    "description": "Explore Underwater · Sealed Chamber. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "sealed-chamber-outer-room": {
+    "native": "SealedChamber_OuterRoom",
+    "name": "Sealed Chamber · Outer Room",
+    "kind": "cave",
+    "entrance": [
+      10,
+      2
+    ],
+    "description": "Explore Sealed Chamber · Outer Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "sealed-chamber-inner-room": {
+    "native": "SealedChamber_InnerRoom",
+    "name": "Sealed Chamber · Inner Room",
+    "kind": "cave",
+    "entrance": [
+      10,
+      19
+    ],
+    "description": "Explore Sealed Chamber · Inner Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "scorched-slab": {
+    "native": "ScorchedSlab",
+    "name": "Scorched Slab",
+    "kind": "cave",
+    "entrance": [
+      7,
+      16
+    ],
+    "description": "Explore Scorched Slab. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-birch"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "sky-pillar-entrance": {
+    "native": "SkyPillar_Entrance",
+    "name": "Sky Pillar · Entrance",
+    "kind": "cave",
+    "entrance": [
+      6,
+      16
+    ],
+    "description": "Explore Sky Pillar · Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "sky-pillar-outside": {
+    "native": "SkyPillar_Outside",
+    "name": "Sky Pillar · Outside",
+    "kind": "cave",
+    "entrance": [
+      17,
+      13
+    ],
+    "description": "Explore Sky Pillar · Outside. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true
+  },
+  "sky-pillar-1-f": {
+    "native": "SkyPillar_1F",
+    "name": "Sky Pillar · 1F",
+    "kind": "cave",
+    "entrance": [
+      6,
+      13
+    ],
+    "description": "Explore Sky Pillar · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        302,
+        "Sableye",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        30
+      ],
+      [
+        344,
+        "Claydol",
+        25
+      ],
+      [
+        354,
+        "Banette",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true,
+    "layout": "LAYOUT_SKY_PILLAR_1F_CLEAN"
+  },
+  "sky-pillar-2-f": {
+    "native": "SkyPillar_2F",
+    "name": "Sky Pillar · 2F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      1
+    ],
+    "description": "Explore Sky Pillar · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true,
+    "layout": "LAYOUT_SKY_PILLAR_2F_CLEAN"
+  },
+  "sky-pillar-3-f": {
+    "native": "SkyPillar_3F",
+    "name": "Sky Pillar · 3F",
+    "kind": "cave",
+    "entrance": [
+      3,
+      1
+    ],
+    "description": "Explore Sky Pillar · 3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        302,
+        "Sableye",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        30
+      ],
+      [
+        344,
+        "Claydol",
+        25
+      ],
+      [
+        354,
+        "Banette",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true,
+    "layout": "LAYOUT_SKY_PILLAR_3F_CLEAN"
+  },
+  "sky-pillar-4-f": {
+    "native": "SkyPillar_4F",
+    "name": "Sky Pillar · 4F",
+    "kind": "cave",
+    "entrance": [
+      11,
+      1
+    ],
+    "description": "Explore Sky Pillar · 4F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true,
+    "layout": "LAYOUT_SKY_PILLAR_4F_CLEAN"
+  },
+  "shoal-cave-low-tide-ice-room": {
+    "native": "ShoalCave_LowTideIceRoom",
+    "name": "Shoal Cave · Low Tide Ice Room",
+    "kind": "cave",
+    "entrance": [
+      17,
+      10
+    ],
+    "description": "Explore Shoal Cave · Low Tide Ice Room. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        40
+      ],
+      [
+        363,
+        "Spheal",
+        45
+      ],
+      [
+        361,
+        "Snorunt",
+        10
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "sky-pillar-5-f": {
+    "native": "SkyPillar_5F",
+    "name": "Sky Pillar · 5F",
+    "kind": "cave",
+    "entrance": [
+      3,
+      1
+    ],
+    "description": "Explore Sky Pillar · 5F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        302,
+        "Sableye",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        30
+      ],
+      [
+        344,
+        "Claydol",
+        19
+      ],
+      [
+        354,
+        "Banette",
+        15
+      ],
+      [
+        334,
+        "Altaria",
+        6
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true,
+    "layout": "LAYOUT_SKY_PILLAR_5F_CLEAN"
+  },
+  "sky-pillar-top": {
+    "native": "SkyPillar_Top",
+    "name": "Sky Pillar · Top",
+    "kind": "cave",
+    "entrance": [
+      16,
+      14
+    ],
+    "description": "Explore Sky Pillar · Top. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-origin"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "scriptedDoorways": true,
+    "walkingConveyors": true,
+    "layout": "LAYOUT_SKY_PILLAR_TOP_CLEAN"
+  },
+  "magma-hideout-1-f": {
+    "native": "MagmaHideout_1F",
+    "name": "Magma Hideout · 1F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      34
+    ],
+    "description": "Explore Magma Hideout · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-2-f-1-r": {
+    "native": "MagmaHideout_2F_1R",
+    "name": "Magma Hideout · 2F · 1 R",
+    "kind": "cave",
+    "entrance": [
+      11,
+      23
+    ],
+    "description": "Explore Magma Hideout · 2F · 1 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-2-f-2-r": {
+    "native": "MagmaHideout_2F_2R",
+    "name": "Magma Hideout · 2F · 2 R",
+    "kind": "cave",
+    "entrance": [
+      10,
+      22
+    ],
+    "description": "Explore Magma Hideout · 2F · 2 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-3-f-1-r": {
+    "native": "MagmaHideout_3F_1R",
+    "name": "Magma Hideout · 3F · 1 R",
+    "kind": "cave",
+    "entrance": [
+      7,
+      21
+    ],
+    "description": "Explore Magma Hideout · 3F · 1 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-3-f-2-r": {
+    "native": "MagmaHideout_3F_2R",
+    "name": "Magma Hideout · 3F · 2 R",
+    "kind": "cave",
+    "entrance": [
+      12,
+      15
+    ],
+    "description": "Explore Magma Hideout · 3F · 2 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-4-f": {
+    "native": "MagmaHideout_4F",
+    "name": "Magma Hideout · 4F",
+    "kind": "cave",
+    "entrance": [
+      46,
+      7
+    ],
+    "description": "Explore Magma Hideout · 4F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-3-f-3-r": {
+    "native": "MagmaHideout_3F_3R",
+    "name": "Magma Hideout · 3F · 3 R",
+    "kind": "cave",
+    "entrance": [
+      16,
+      1
+    ],
+    "description": "Explore Magma Hideout · 3F · 3 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "magma-hideout-2-f-3-r": {
+    "native": "MagmaHideout_2F_3R",
+    "name": "Magma Hideout · 2F · 3 R",
+    "kind": "cave",
+    "entrance": [
+      16,
+      1
+    ],
+    "description": "Explore Magma Hideout · 2F · 3 R. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        55
+      ],
+      [
+        324,
+        "Torkoal",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        15
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mirage-tower-1-f": {
+    "native": "MirageTower_1F",
+    "name": "Mirage Tower · 1F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      14
+    ],
+    "description": "Explore Mirage Tower · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        27,
+        "Sandshrew",
+        50
+      ],
+      [
+        328,
+        "Trapinch",
+        50
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mirage-tower-2-f": {
+    "native": "MirageTower_2F",
+    "name": "Mirage Tower · 2F",
+    "kind": "cave",
+    "entrance": [
+      18,
+      12
+    ],
+    "description": "Explore Mirage Tower · 2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        27,
+        "Sandshrew",
+        50
+      ],
+      [
+        328,
+        "Trapinch",
+        50
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mirage-tower-3-f": {
+    "native": "MirageTower_3F",
+    "name": "Mirage Tower · 3F",
+    "kind": "cave",
+    "entrance": [
+      18,
+      12
+    ],
+    "description": "Explore Mirage Tower · 3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        27,
+        "Sandshrew",
+        50
+      ],
+      [
+        328,
+        "Trapinch",
+        50
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "mirage-tower-4-f": {
+    "native": "MirageTower_4F",
+    "name": "Mirage Tower · 4F",
+    "kind": "cave",
+    "entrance": [
+      1,
+      4
+    ],
+    "description": "Explore Mirage Tower · 4F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        27,
+        "Sandshrew",
+        50
+      ],
+      [
+        328,
+        "Trapinch",
+        50
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "desert-underpass": {
+    "native": "DesertUnderpass",
+    "name": "Desert Underpass",
+    "kind": "cave",
+    "entrance": [
+      10,
+      12
+    ],
+    "description": "Explore Desert Underpass. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        132,
+        "Ditto",
+        50
+      ],
+      [
+        293,
+        "Whismur",
+        34
+      ],
+      [
+        294,
+        "Loudred",
+        16
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "underwater-marine-cave": {
+    "native": "Underwater_MarineCave",
+    "name": "Underwater · Marine Cave",
+    "kind": "cave",
+    "entrance": [
+      9,
+      8
+    ],
+    "description": "Explore Underwater · Marine Cave. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "landmark": "route-129"
+  },
+  "marine-cave-entrance": {
+    "native": "MarineCave_Entrance",
+    "name": "Marine Cave · Entrance",
+    "kind": "cave",
+    "entrance": [
+      14,
+      1
+    ],
+    "description": "Explore Marine Cave · Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "landmark": "route-129"
+  },
+  "marine-cave-end": {
+    "native": "MarineCave_End",
+    "name": "Marine Cave · End",
+    "kind": "cave",
+    "entrance": [
+      20,
+      4
+    ],
+    "description": "Explore Marine Cave · End. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "landmark": "route-129"
+  },
+  "terra-cave-entrance": {
+    "native": "TerraCave_Entrance",
+    "name": "Terra Cave · Entrance",
+    "kind": "cave",
+    "entrance": [
+      8,
+      18
+    ],
+    "description": "Explore Terra Cave · Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "landmark": "route-114"
+  },
+  "terra-cave-end": {
+    "native": "TerraCave_End",
+    "name": "Terra Cave · End",
+    "kind": "cave",
+    "entrance": [
+      5,
+      4
+    ],
+    "description": "Explore Terra Cave · End. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-champion"
+    ],
+    "classicWater": true,
+    "overview": false,
+    "landmark": "route-114"
+  },
+  "meteor-falls-stevens-cave": {
+    "native": "MeteorFalls_StevensCave",
+    "name": "Meteor Falls · Stevens Cave",
+    "kind": "cave",
+    "entrance": [
+      10,
+      29
+    ],
+    "description": "Explore Meteor Falls · Stevens Cave. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        65
+      ],
+      [
+        338,
+        "Solrock",
+        35
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "hoenn-safari-zone-northwest": {
+    "native": "SafariZone_Northwest",
+    "name": "Safari Zone · Northwest",
+    "kind": "forest",
+    "entrance": [
+      20,
+      38
+    ],
+    "description": "Explore Safari Zone · Northwest. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        111,
+        "Rhyhorn",
+        30
+      ],
+      [
+        43,
+        "Oddish",
+        30
+      ],
+      [
+        84,
+        "Doduo",
+        15
+      ],
+      [
+        44,
+        "Gloom",
+        15
+      ],
+      [
+        85,
+        "Dodrio",
+        5
+      ],
+      [
+        127,
+        "Pinsir",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        95
+      ],
+      [
+        55,
+        "Golduck",
+        5
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "hoenn-safari-zone-north": {
+    "native": "SafariZone_North",
+    "name": "Safari Zone · North",
+    "kind": "forest",
+    "entrance": [
+      20,
+      38
+    ],
+    "description": "Explore Safari Zone · North. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        231,
+        "Phanpy",
+        30
+      ],
+      [
+        43,
+        "Oddish",
+        30
+      ],
+      [
+        177,
+        "Natu",
+        15
+      ],
+      [
+        44,
+        "Gloom",
+        15
+      ],
+      [
+        178,
+        "Xatu",
+        5
+      ],
+      [
+        214,
+        "Heracross",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "hoenn-safari-zone-southwest": {
+    "native": "SafariZone_Southwest",
+    "name": "Safari Zone · Southwest",
+    "kind": "forest",
+    "entrance": [
+      29,
+      7
+    ],
+    "description": "Explore Safari Zone · Southwest. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        40
+      ],
+      [
+        203,
+        "Girafarig",
+        20
+      ],
+      [
+        177,
+        "Natu",
+        10
+      ],
+      [
+        84,
+        "Doduo",
+        10
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ],
+      [
+        202,
+        "Wobbuffet",
+        10
+      ],
+      [
+        25,
+        "Pikachu",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "hoenn-safari-zone-south": {
+    "native": "SafariZone_South",
+    "name": "Safari Zone · South",
+    "kind": "forest",
+    "entrance": [
+      32,
+      33
+    ],
+    "description": "Explore Safari Zone · South. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        40
+      ],
+      [
+        203,
+        "Girafarig",
+        20
+      ],
+      [
+        177,
+        "Natu",
+        10
+      ],
+      [
+        84,
+        "Doduo",
+        10
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ],
+      [
+        202,
+        "Wobbuffet",
+        10
+      ],
+      [
+        25,
+        "Pikachu",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "hoenn-safari-zone-rest-house": {
+    "native": "SafariZone_RestHouse",
+    "name": "Safari Zone · Rest House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      8
+    ],
+    "description": "Explore Safari Zone · Rest House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": false
+  },
+  "hoenn-safari-zone-northeast": {
+    "native": "SafariZone_Northeast",
+    "name": "Safari Zone · Northeast",
+    "kind": "forest",
+    "entrance": [
+      20,
+      38
+    ],
+    "description": "Explore Safari Zone · Northeast. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        190,
+        "Aipom",
+        30
+      ],
+      [
+        216,
+        "Teddiursa",
+        30
+      ],
+      [
+        191,
+        "Sunkern",
+        10
+      ],
+      [
+        165,
+        "Ledyba",
+        10
+      ],
+      [
+        163,
+        "Hoothoot",
+        5
+      ],
+      [
+        204,
+        "Pineco",
+        5
+      ],
+      [
+        228,
+        "Houndour",
+        5
+      ],
+      [
+        241,
+        "Miltank",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "hoenn-safari-zone-southeast": {
+    "native": "SafariZone_Southeast",
+    "name": "Safari Zone · Southeast",
+    "kind": "forest",
+    "entrance": [
+      20,
+      38
+    ],
+    "description": "Explore Safari Zone · Southeast. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        191,
+        "Sunkern",
+        30
+      ],
+      [
+        179,
+        "Mareep",
+        30
+      ],
+      [
+        190,
+        "Aipom",
+        10
+      ],
+      [
+        167,
+        "Spinarak",
+        10
+      ],
+      [
+        163,
+        "Hoothoot",
+        5
+      ],
+      [
+        209,
+        "Snubbull",
+        5
+      ],
+      [
+        234,
+        "Stantler",
+        5
+      ],
+      [
+        207,
+        "Gligar",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        194,
+        "Wooper",
+        60
+      ],
+      [
+        183,
+        "Marill",
+        39
+      ],
+      [
+        195,
+        "Quagsire",
+        1
+      ]
+    ],
+    "requires": [
+      "hoenn-winona"
+    ],
+    "classicWater": true,
+    "overview": true
+  },
+  "rusturf-tunnel": {
+    "native": "RusturfTunnel",
+    "name": "Rusturf Tunnel",
+    "kind": "cave",
+    "entrance": [
+      6,
+      13
+    ],
+    "description": "Whismur inhabit this quiet tunnel linking Rustboro's outskirts with Verdanturf Town.",
+    "pool": [
+      [
+        293,
+        "Whismur",
+        100
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hoenn-roxanne"
+    ],
+    "classicWater": true,
+    "overview": false
   },
   "petalburg-woods": {
     "native": "PetalburgWoods",
@@ -215,140 +5949,12 @@
         "Slakoth",
         5
       ]
-    ]
-  },
-  "rustboro-city": {
-    "native": "RustboroCity",
-    "name": "Rustboro City",
-    "kind": "town",
-    "entrance": [
-      16,
-      36
     ],
-    "description": "Route 116 leads east toward Rusturf Tunnel and Verdanturf Town.",
-    "pool": []
-  },
-  "route-116": {
-    "native": "Route116",
-    "name": "Route 116",
-    "kind": "route",
-    "entrance": [
-      1,
-      12
+    "waterPool": [],
+    "requires": [
+      "hoenn-petalburg"
     ],
-    "description": "Nincada and Whismur live along this rocky route. Look for the tunnel entrance at the eastern end.",
-    "pool": [
-      [
-        261,
-        "Poochyena",
-        25
-      ],
-      [
-        263,
-        "Zigzagoon",
-        20
-      ],
-      [
-        276,
-        "Taillow",
-        20
-      ],
-      [
-        290,
-        "Nincada",
-        20
-      ],
-      [
-        293,
-        "Whismur",
-        10
-      ],
-      [
-        300,
-        "Skitty",
-        5
-      ]
-    ]
-  },
-  "rusturf-tunnel": {
-    "native": "RusturfTunnel",
-    "name": "Rusturf Tunnel",
-    "kind": "cave",
-    "entrance": [
-      6,
-      13
-    ],
-    "description": "Whismur inhabit this quiet tunnel linking Rustboro's outskirts with Verdanturf Town.",
-    "pool": [
-      [
-        293,
-        "Whismur",
-        100
-      ]
-    ]
-  },
-  "verdanturf-town": {
-    "native": "VerdanturfTown",
-    "name": "Verdanturf Town",
-    "kind": "town",
-    "entrance": [
-      14,
-      10
-    ],
-    "description": "A safe stop beside Rusturf Tunnel. Route 117 continues east to Mauville City.",
-    "pool": []
-  },
-  "route-117": {
-    "native": "Route117",
-    "name": "Route 117",
-    "kind": "route",
-    "entrance": [
-      1,
-      10
-    ],
-    "description": "Flower-filled grassland between Verdanturf and Mauville. Roselia, Volbeat and Illumise can appear.",
-    "pool": [
-      [
-        43,
-        "Oddish",
-        30
-      ],
-      [
-        183,
-        "Marill",
-        20
-      ],
-      [
-        315,
-        "Roselia",
-        20
-      ],
-      [
-        263,
-        "Zigzagoon",
-        10
-      ],
-      [
-        313,
-        "Volbeat",
-        10
-      ],
-      [
-        314,
-        "Illumise",
-        10
-      ]
-    ]
-  },
-  "mauville-city": {
-    "native": "MauvilleCity",
-    "name": "Mauville City",
-    "kind": "town",
-    "entrance": [
-      2,
-      12
-    ],
-    "description": "The final town in this first Hoenn journey. Visit your PC or return to a place you've explored.",
-    "pool": []
+    "classicWater": true,
+    "overview": false
   }
 }

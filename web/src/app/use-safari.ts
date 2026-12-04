@@ -1,6 +1,6 @@
 import { createBag, useBagItem, type BagItemId } from "../features/safari/bag-model";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { visibleSafariPokemonId, changeSafariRegion, changeSafariZone, checkHoneyTree, recordSafariReply, walkSafari, saveExploration, interactWithWild, setAdventureMode, startAdventureTask } from "../features/safari/model";
+import { visibleSafariPokemonId, changeSafariRegion, changeSafariZone, checkHoneyTree, recordSafariReply, walkSafari, saveExploration, interactWithWild, setAdventureMode, startAdventureTask, traverseClassic, setExplorationMode, enterSafariDoor } from "../features/safari/model";
 import { adventureObjective, inAdventure, recordAdventureWin, type AdventureProgress } from "../features/safari/adventure";
 import type { AdventureTask } from "../shared/pokemon/activity";
 import { finishTutorial, skipTutorial, startTutorialWalk } from "../features/safari/tutorial";
@@ -20,10 +20,12 @@ const ICE_STEP_MS = 75;
 interface State { session: SafariSession; phase: SafariPhase; slideMs: number; results: QueryResult[]; message: string; error: string }
 interface EncounterRoll { pick: number; id: string; fleeAfter: SafariFleeLimit; trainerDays: number; shinyRoll: number }
 type Action =
+  | { type: "surf"; id: string }
+  | { type: "door"; at: { x: number; y: number }; snapshot: NonNullable<SafariSession["exploration"]>; steps: number }
   | { type: "tutorial"; action: "start" | "skip" }
   | { type: "adventure"; active: boolean }
   | { type: "task"; task: AdventureTask; starterId?: number }
-  | { type: "progress"; progress: Pick<AdventureProgress, "completed" | "starterId"> }
+  | { type: "progress"; progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId"> }
   | ({ type: "move"; direction: Direction; chance: number; date: string } & EncounterRoll)
   | ({ type: "honey-tree"; zoneId: ZoneId } & EncounterRoll)
   | { type: "zone"; id: ZoneId }
@@ -58,7 +60,7 @@ function reducer(state: State, action: Action): State {
       const previous = state.session.adventure;
       if (!previous) return state;
       const session = finishTutorial({ ...state.session, adventure: { ...previous, ...action.progress } });
-      if (JSON.stringify({ completed: previous.completed, starterId: previous.starterId }) === JSON.stringify(action.progress) && session.tutorial === state.session.tutorial) return state;
+      if (JSON.stringify({ completed: previous.completed, starterId: previous.starterId, hoennStarterId: previous.hoennStarterId }) === JSON.stringify(action.progress) && session.tutorial === state.session.tutorial) return state;
       return { ...state, session };
     }
     case "obstacle": {
@@ -68,12 +70,13 @@ function reducer(state: State, action: Action): State {
       const result = applyObstacleCommand(saved, action.command);
       return { ...state, ...result, error: "" };
     }
-    case "smooth-mode": return state.phase !== "roaming" ? state : { ...state, session: { ...state.session, exploration: {
-      mapId: state.session.zoneId, x: state.session.position.x, y: state.session.position.y, mode: "walking", direction: state.session.direction,
-      autoSurf: state.session.exploration?.autoSurf ?? false,
-      ...(state.session.exploration?.enabled ? state.session.exploration : {}),
-      enabled: action.enabled, generation: (state.session.exploration?.generation ?? 0) + 1,
-    } } };
+    case "surf": {
+      if (state.phase !== "roaming" || state.slideMs) return state;
+      const session = traverseClassic(state.session, action.id);
+      return { ...state, session, phase: session.encounter ? "entering" : "roaming", message: session === state.session ? "Face a shoreline to Surf or land." : "", error: "" };
+    }
+    case "door": return state.phase !== "roaming" ? state : { ...state, session: enterSafariDoor(state.session, action.at, action.snapshot, action.steps), message: "", error: "" };
+    case "smooth-mode": return state.phase !== "roaming" ? state : { ...state, session: setExplorationMode(state.session, action.enabled) };
     case "exploration": return state.phase !== "roaming" || !state.session.exploration?.enabled ? state : { ...state, session: saveExploration(state.session, action.snapshot, action.steps) };
     case "wild": {
       if (state.phase !== "roaming" || !state.session.exploration?.enabled) return state;
@@ -148,7 +151,7 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
   const [saveError, setSaveError] = useState(false);
   const checking = useRef(false);
   const restoreCatch = useCallback((caught: SafariCatch, shiny: boolean) => dispatch({ type: "restore-catch", caught, shiny }), []);
-  const syncProgress = useCallback((progress: Pick<AdventureProgress, "completed" | "starterId">) => dispatch({ type: "progress", progress }), []);
+  const syncProgress = useCallback((progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId">) => dispatch({ type: "progress", progress }), []);
   useEffect(() => { if (!writeLocal("safari", state.session)) setSaveError(true); }, [state.session]);
   useEffect(() => {
     if (!state.slideMs) return;
@@ -193,6 +196,8 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
     obstacle: (command: ObstacleCommand, snapshot?: NonNullable<SafariSession["exploration"]>, steps = 0) => {
       if (!checking.current) dispatch({ type: "obstacle", command, snapshot, steps });
     },
+    surf: () => { if (!checking.current) dispatch({ type: "surf", id: crypto.randomUUID() }); },
+    door: (at: { x: number; y: number }, snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => { if (!checking.current) dispatch({ type: "door", at, snapshot, steps }); },
     setSmooth: (enabled: boolean) => { if (!checking.current) dispatch({ type: "smooth-mode", enabled }); },
     saveExploration: (snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => { if (!checking.current) dispatch({ type: "exploration", snapshot, steps }); },
     interact: (pokemonId: number, entityId: string, aquatic: boolean, snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => {

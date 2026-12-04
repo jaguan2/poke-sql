@@ -72,7 +72,8 @@ test('a pending neighbor is shared across travel and background loading stays lo
     await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
     await expect(page.locator('.safari-world-ground')).toHaveAttribute('data-ready', 'true');
     await expect.poll(() => neighborRequests).toBe(1);
-    expect([...maps].sort()).toEqual(['pallet-town.tmj', 'route-1.tmj']);
+    // Pallet now has both its northern route and the southern Surf coast.
+    expect([...maps].sort()).toEqual(['pallet-town.tmj', 'route-1.tmj', 'route-21-north.tmj']);
     await page.getByRole('group', { name: 'Pallet Town exploration map' }).focus();
     await page.keyboard.press('ArrowUp');
     await expect(page.getByRole('group', { name: 'Route 1 exploration map' })).toBeVisible();

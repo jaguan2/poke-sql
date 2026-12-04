@@ -9,6 +9,7 @@ import { safariAssignment } from "./assignments";
 import { isFieldAssignment } from "./field-assignments";
 import type { TrainerId } from "../../shared/trainer/profile";
 import { SafariMap } from "./SafariMap";
+import worldManifest from "./world-assets.json" with { type: "json" };
 import { SmoothOverworld } from "./world/SmoothOverworld";
 import { SafariSounds } from "./SafariSounds";
 import { SafariFieldGuide, WaterFieldGuide } from "./SafariFieldGuide";
@@ -28,24 +29,28 @@ import { FlightScene } from "./FlightScene";
 import { obstacleZone } from "./obstacles";
 import type { ObstacleCommand } from "./obstacle-model";
 import { AdventurePanel, AdventureObjective, AdventureSqlHelp } from "./AdventurePanel";
-import { activitySpecies, adventureAccess, adventureTaskFor, inAdventure, isAdventureAssignment, taskDetails } from "./adventure";
+import { adventureChapter, activitySpecies, adventureAccess, adventureTaskFor, inAdventure, isAdventureAssignment, taskDetails } from "./adventure";
 import { adventureRoute } from "./adventure-route";
 import type { AdventureTask } from "../../shared/pokemon/activity";
 import { TutorialSqlGuide, TutorialWorld } from "./SafariTutorial";
+import { HallOfFame } from "./HallOfFame";
+import type { HallOfFameMember } from "../../shared/pokemon/activity";
 import { tutorialActive } from "./tutorial";
 
-export function SafariZone({ session, phase, slideMs, today, busy, saveError, fleeAfter, results, error, message, editor, musicLink, onMove, onZone, onRegion, onHoneyTree, onPreview, onSubmit, onStop, onLeave, onBag, onPokedex, onPc, registeredIds, ballTheme, trainer, onSmooth, onExplorationSave, onWild, onObstacle, flightRequested, onFlightOpened, adventureReady = true, onAdventure, onTask, onTutorial, onExample }: {
+export function SafariZone({ session, phase, slideMs, today, busy, saveError, fleeAfter, results, error, message, editor, musicLink, onMove, onSurf, onDoor, onZone, onRegion, onHoneyTree, onPreview, onSubmit, onStop, onLeave, onBag, onPokedex, onPc, registeredIds, ballTheme, trainer, onSmooth, onExplorationSave, onWild, onObstacle, flightRequested, onFlightOpened, hallOfFame, adventureReady = true, onAdventure, onTask, onTutorial, onExample }: {
   session: SafariSession; phase: SafariPhase; slideMs: number; today: string; busy: boolean; saveError: boolean; fleeAfter: SafariFleeLimit; registeredIds: readonly number[]; ballTheme: string; trainer: TrainerId;
   results: QueryResult[]; error: string; message: string; editor: (controls: ReactNode) => ReactNode; musicLink?: ReactNode;
   onMove: (direction: Direction) => void; onZone: (id: ZoneId) => void; onPreview: () => void; onSubmit: () => void;
   onRegion: (id: RegionId) => void;
   onHoneyTree: () => void;
   onBag: () => void; onStop: () => void; onLeave: () => void; onPokedex: () => void; onPc: () => void;
+  onSurf: () => void; onDoor: (at: { x: number; y: number }, snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => void;
   onSmooth: (enabled: boolean) => void;
   onExplorationSave: (snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => void;
   onWild: (pokemonId: number, id: string, aquatic: boolean, snapshot: NonNullable<SafariSession["exploration"]>, steps: number) => void;
   flightRequested?: boolean; onFlightOpened?: () => void;
   onObstacle: (command: ObstacleCommand, snapshot?: NonNullable<SafariSession["exploration"]>, steps?: number) => void;
+  hallOfFame?: readonly HallOfFameMember[];
   adventureReady?: boolean; onAdventure: (active: boolean) => void; onTask: (task: AdventureTask, starterId?: number) => void;
   onTutorial: (action: "start" | "skip") => void; onExample: (sql: string) => void;
 }) {
@@ -91,6 +96,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
     } else scene.current?.scrollIntoView({ block: phase === "catching" ? "center" : "nearest" });
   }, [phase]);
   const gameplay = roaming && !flight.plan ? <>
+    {session.zoneId === adventureChapter(session).hall && session.adventure?.completed.includes(adventureChapter(session).champion) && <HallOfFame region={adventureChapter(session).name as "Kanto" | "Hoenn"} party={hallOfFame} />}
     <TutorialWorld session={session} disabled={actionsDisabled || !adventureReady} onAction={onTutorial} />
     <AdventurePanel key={`${session.zoneId}:${session.adventure?.active}:${session.adventure?.completed.join(",")}`} session={session} disabled={actionsDisabled || !adventureReady} onTask={onTask} />
   </> : null;
@@ -107,7 +113,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
     {flight.error && <p className="notice" role="alert">{flight.error}</p>}
     {flight.plan && <FlightScene plan={flight.plan} stage={flight.stage} reduced={flight.reduced} trainer={trainer} onCancel={flight.cancel} onSkip={flight.skip} />}
     {roaming && <div className="overworld-mode"><label>Movement <select aria-label="Exploration movement" value={session.exploration?.enabled ? "smooth" : "classic"}
-      onChange={e => onSmooth(e.target.value === "smooth")}><option value="classic">Classic</option><option value="smooth">Smooth overworld</option></select></label>
+      onChange={e => onSmooth(e.target.value === "smooth")}><option value="classic">Classic</option><option value="smooth" disabled={!Object.prototype.hasOwnProperty.call(worldManifest.maps, session.zoneId)}>Smooth overworld</option></select></label>
       {session.exploration?.enabled && <span>Choose a visible Pokémon. Correct SQL guarantees capture; retries are unlimited.</span>}</div>}
     <details className="safari-area-picker" ref={areas}><summary><strong>{region ? "Safari habitats" : `${zone.icon} ${zone.name}`}</strong><span>Choose from {SAFARI_ZONES.length} habitats</span></summary><nav className="safari-zones" aria-label="Safari areas">{SAFARI_ZONES.map(area => <button key={area.id} aria-pressed={area.id === session.zoneId} disabled={actionsDisabled || !adventureAccess(session, area.id)} onClick={() => { onZone(area.id); if (areas.current) { areas.current.open = false; areas.current.querySelector("summary")?.focus(); } }}><span>{area.icon}</span><strong>{area.name}</strong><small>{!adventureAccess(session, area.id) ? "Earn the Cascade Badge" : area.id === featured ? "★ Featured today" : "Open to explore"}</small></button>)}</nav></details>
     {!region && <div className="safari-day-note">Today's featured area: <strong>{zoneById(featured).name}</strong><span>{today} · UTC</span></div>}
@@ -119,11 +125,11 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
         {exploring && !region && <SafariEvents date={today} disabled={actionsDisabled} previousId={session.lastCatch?.pokemon.id} registeredIds={registeredIds} onZone={onZone} />}
         {exploring ? <div className="safari-field">
       {route && <p className="adventure-route" role="status">{route.instruction}</p>}
-      {session.exploration?.enabled ? <SmoothOverworld session={session} trainer={trainer} date={today} registeredIds={registeredIds} onSave={onExplorationSave} onInteract={onWild} onPokedex={onPokedex} onObstacle={onObstacle} airborne={flight.airborne} gameplay={gameplay} />
-        : <SafariMap questExit={route} trainer={trainer} zone={obstacleZone(zone, session.fieldObstacles)} session={session} active={roaming && !busy} slideMs={slideMs} rustling={phase === "rustling"} weather={weather} date={today} onMove={onMove} onHoneyTree={onHoneyTree} onSmooth={() => onSmooth(true)} onObstacle={onObstacle} airborne={flight.airborne} gameplay={gameplay} />}
+      {session.exploration?.enabled ? <SmoothOverworld onDoor={onDoor} session={session} trainer={trainer} date={today} registeredIds={registeredIds} onSave={onExplorationSave} onInteract={onWild} onPokedex={onPokedex} onObstacle={onObstacle} airborne={flight.airborne} gameplay={gameplay} />
+        : <SafariMap onSmooth={() => onSmooth(true)} onSurf={onSurf} questExit={route} trainer={trainer} zone={obstacleZone(zone, session.fieldObstacles)} session={session} active={roaming && !busy} slideMs={slideMs} rustling={phase === "rustling"} weather={weather} date={today} onMove={onMove} onHoneyTree={onHoneyTree} onObstacle={onObstacle} airborne={flight.airborne} gameplay={gameplay} />}
       {hasIce(zone) && <p className="safari-ice-help">On slick ice, you slide straight ahead until you reach firm ground or an obstacle.</p>}
       <div className="safari-ranger-note"><span aria-hidden="true">{safe ? "↕" : "✦"}</span><p>{session.exploration?.enabled ? "Approach a visible Pokémon and choose Interact. Use Surf / Land at a shoreline; open Region map to travel elsewhere." : bag.repelSteps > 0 ? "Repel keeps walking encounters away. Open your Bag to check the remaining steps." : region ? safe ? "Walk through a marked exit to continue your journey. Open Region map to find your way." : regionalRoute(zone.id)?.kind === "cave" ? "Pokémon appear while walking through the cave. Follow marked exits to continue." : zone.encounterTerrain === "snow" ? "Search the snowdrifts for Pokémon. Follow marked exits to continue." : zone.encounterTerrain === "sand" ? "Search the rough sand for Pokémon. Follow marked exits to continue." : "Walk into tall grass to encounter Pokémon. Follow marked exits to reach the next town or route." : "Walk onto the sparkle for a guaranteed encounter. Talk to the ranger near the trailhead for a rare sighting. Open Route map to find both."}</p></div>
-          {safe && <RegionTown zoneId={zone.id} smooth={session.exploration?.enabled} onPc={onPc} onPokedex={onPokedex} />}
+          {safe && <RegionTown zoneId={zone.id} smooth={session.exploration?.enabled || session.fieldMode === "surfing"} onPc={onPc} onPokedex={onPokedex} />}
         </div> : species && assignment && encounter ? <>
       {tutorialActive(session) && session.tutorial?.step === "sql" && phase === "battle" && !showQuery && <p className="tutorial-game-tip">Choose Catch to open your first SQL task beside the game.</p>}
       <SafariBattleScene trainer={trainer} ref={scene} key={encounter.id} species={species} zone={zone} phase={phase} encounter={encounter} registered={registeredIds.includes(species.id)} ballTheme={ballTheme}
@@ -132,7 +138,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
           {phase === "caught" && <div className="safari-catch-summary" ref={caughtSummary} tabIndex={-1} role="region" aria-label="Caught Pokémon details"><SafariPokedexEntry pokemon={session.lastCatch!.pokemon} shiny={encounter.shiny} /><p>{message || `${species.name} is registered in your collection.`} Completed in {encounter.attempts} {encounter.attempts === 1 ? "query" : "queries"}.</p>{task && <p className="adventure-reward">{taskDetails[task].reward}</p>}<div><button className="btn btn-primary" onClick={onLeave}>Keep exploring</button><button className="btn" onClick={onPokedex}>View Pokédex</button><button className="btn" onClick={onPc}>Open PC Boxes</button></div></div>}
         </> : null}
       </section>
-      {exploring ? session.exploration?.enabled && session.exploration.mode === "surfing" ? <WaterFieldGuide registeredIds={registeredIds} zone={zone} />
+      {exploring ? (session.exploration?.enabled && session.exploration.mode === "surfing" || session.fieldMode === "surfing") ? <WaterFieldGuide registeredIds={registeredIds} zone={zone} />
         : safe ? <aside className="safari-field-guide"><h3>SQL field notes</h3><p>Choose an encounter in the game window to open its SQL task here.</p><p>Use Schema &amp; guide to look up tables and columns.</p></aside>
         : <SafariFieldGuide visible={session.exploration?.enabled} shinyOdds={shinyOdds(bag, session.catches)} zone={zone} registeredIds={registeredIds} weather={weather} previousId={session.exploration?.enabled ? undefined : session.lastCatch?.pokemon.id} date={today} />
         : phase === "fled" && species && assignment && encounter ? <SafariFledSummary name={visibleSafariPokemonId(encounter, phase) === undefined ? undefined : species.name} attempts={encounter.attempts} assignment={assignment} draft={session.draft} feedback={message} results={results} />

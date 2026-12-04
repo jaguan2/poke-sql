@@ -6,8 +6,8 @@
     "height": 144,
     "revision": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
     "sha256": "99f74dc5e85fb828c63b6fcb02d9d1e9adb1f0abc2d0bb66f665ce4d967632f2",
-    "recipeSha256": "e0a31e33ae2e384a2c75cedf9350e39d423a42fc1fded3a729a00fc6bd872ae6",
-    "pointsSha256": "28f0691ef3830512dfd305ba7397e53a46193692d2a8b3c91779b9975ee19311",
+    "recipeSha256": "8271391b3299fd8a4a9b1edb9d57070dcba3dc092135e95d93a9dc3c0f90bc71",
+    "pointsSha256": "89c732825d1df3ef27c03243509b2ce0b33a09a7fb1d45663c5388c611a8f99d",
     "sources": {
       "graphics/region_map/region_map.png": "7c402c5461d5547191cbfefb279727964e19c6dd60d33f5b0bb052ea20545184",
       "graphics/region_map/region_map.pal": "9151a87908033522cf4c3ae2b54cf65f77f7609c353ac73ceae402a386245bc8",
@@ -19,16 +19,152 @@
       "data/maps/ViridianCity/map.json": "5ce922b65f76335556ace9a047feeb1968854b604c8469c39cbbd60985f61bc1",
       "data/maps/Route22/map.json": "3d77705fd405402183c292d15d47d698f96cd9cdf2e4e7534c2833032b6e7951",
       "data/maps/Route2/map.json": "2562e3736b600c95b8c0a4c2a1bb3fb062f5c50208bebc43cd4303328ccda7ea",
-      "data/maps/Route2_ViridianForest_SouthEntrance/map.json": "e00af0f21d008868ed5b9b183e38d86e8b516c0d4d632abe527b5bb96a32d655",
       "data/maps/ViridianForest/map.json": "6d6f082604d3c220eeb2c72cb6a606403330df44c58d9ed2523cd81c53fdaba2",
-      "data/maps/Route2_ViridianForest_NorthEntrance/map.json": "8404cb80094b615571abb1332e65fa9b88f7331810b8d317b268b5f53caaf008",
       "data/maps/PewterCity/map.json": "3ac96ddc080696a68ee46babc5db239aef29b45147614470f085f8ba72a5809d",
       "data/maps/Route3/map.json": "7a5ca63e9f21f0a3beaab0e5970f84ebaa70f55fe9928b0105207886eb3c3815",
       "data/maps/Route4/map.json": "5b0b84cb73ecc6597470d01d5933ca36d5e4410cdda53dddb72922689e5653ac",
       "data/maps/MtMoon_1F/map.json": "312b2de23d9942d3326da9fe9597b25ef7c3537bcedfcafa7922d5c8b8e8d8fc",
-      "data/maps/MtMoon_B1F/map.json": "f654d2cbc3983a0e0d161f7d4505d855aa7f06f7f614cdcc116ba029e275d36d",
-      "data/maps/MtMoon_B2F/map.json": "451a05df92c5df570c121affa75c846996d3561c12e7e5d67d91814482a37ff3",
-      "data/maps/CeruleanCity/map.json": "0aac1538194aad4cbe4fd605ef025529557d6c2e6b2305b0c21784eedec31c9b"
+      "data/maps/CeruleanCity/map.json": "0aac1538194aad4cbe4fd605ef025529557d6c2e6b2305b0c21784eedec31c9b",
+      "data/maps/LavenderTown/map.json": "04e22f2d03b5823e1a517491167cff7f4792406c9907401fde33fe392a5df122",
+      "data/maps/VermilionCity/map.json": "b109631c9791cd330d4073ab183a283380ec25e9145c5e6e591b8111a38f1f4c",
+      "data/maps/CeladonCity/map.json": "5d1891d99fdb71875373dbfaec5f3fce8840acb7e8c93beab93bd6baed0fe71c",
+      "data/maps/FuchsiaCity/map.json": "a13226ab375e13f781c4cf08dff498cce0e43c2c47fd6e6406bfc97ccc1b01a3",
+      "data/maps/CinnabarIsland/map.json": "8afe411bd471c797da763d606cd7d7fd68191201c0c00924f32b8dd258e07b73",
+      "data/maps/IndigoPlateau_Exterior/map.json": "f619c99de846ca45fce180d7d27d16637b33ef2349bb06429e39878622a82147",
+      "data/maps/SaffronCity/map.json": "91eca619ed54685dc8d940688dd30ccdc2590d920b5ca8e23d96dbb6c7fcf661",
+      "data/maps/Route5_SouthEntrance/map.json": "94b0384b5a76614515134afd56af1c81f2b33d190267b3c631009af812858e96",
+      "data/maps/Route6_NorthEntrance/map.json": "918f996bbe0c77cab076aa4fd7d3d94defeec40008cfe96cc149d4c97d7cb0f7",
+      "data/maps/Route7_EastEntrance/map.json": "9b89389ffe5074fa9dd3f9022dff0a4d3d6a6f2989e2e65408e44b37b725a26e",
+      "data/maps/Route8_WestEntrance/map.json": "fd23c74dee6c47d0df07c28c6b0362dff4d7684a2dc80abd5ec5ead47614061b",
+      "data/maps/Route11_EastEntrance_1F/map.json": "83f039a9264897da1a69c654d19f99d89727c8da48f04ad64643eaf1075e3c7e",
+      "data/maps/Route12_NorthEntrance_1F/map.json": "8592442ec19d882c9ccd3ed431761af5fdb146a1efb8a265be54510d1f88266b",
+      "data/maps/Route15_WestEntrance_1F/map.json": "52fab830e76f7f2b3ed368db476d79e9d8fa2fe20df2a57d663a7ce7c868804f",
+      "data/maps/Route16_NorthEntrance_1F/map.json": "3d67f5e367e86eaacf29b7350db39bc6d679e8b588a23e4213332cade10d5e89",
+      "data/maps/Route18_EastEntrance_1F/map.json": "357707a7e94a7e3ca860e1b06c46d29e1c84ec390ad56dae33cd677bd7109a8f",
+      "data/maps/Route22_NorthEntrance/map.json": "f40d76ae1ab199e7a3ea7105a782b1cdde05de50cb89243bb967e3201db6560a",
+      "data/maps/Route25_SeaCottage/map.json": "7ca1ad221cad25ede8a81d78d300bdac2a6b0bd6c35b80aebeaa91a1f23c08b4",
+      "data/maps/IndigoPlateau_PokemonCenter_1F/map.json": "f65a06b840b4a3601474ec1614ef44d89f6de0e32267cbe7b540a03677ed7d1e",
+      "data/maps/CeladonCity_GameCorner/map.json": "e0924467ae57d2fce051f3959bf1526bcb0befce6a6c39a51162aa2089f555ee",
+      "data/maps/FuchsiaCity_SafariZone_Entrance/map.json": "b63632f187dd8202a59dcf306fb1d20d9d85bc937da6676c1fd16ba4cf96c08f",
+      "data/maps/PewterCity_Gym/map.json": "097c4a35212ef28a7fae2974ee4ce5e3d87dbc1f9ad7c3b1aceacacaed65ad10",
+      "data/maps/CeruleanCity_Gym/map.json": "9f3810130c8ebb39285389f53f23c2c6f5d71d34ee2438beffa9cb9a2d230495",
+      "data/maps/VermilionCity_Gym/map.json": "01d27c5e20de5459f676ed56cf85d1b8a3aac995ea7c330cf3ed065a476f9576",
+      "data/maps/CeladonCity_Gym/map.json": "eb9eb76fef8c1c6544b3846908a04b6ed7bd21785335b46b08f8aa3c7bca4a5d",
+      "data/maps/FuchsiaCity_Gym/map.json": "f78970bdcb6d46797cc85354fbe085a4bad591eb1b77a10e0f26fd91880b4f6a",
+      "data/maps/SaffronCity_Gym/map.json": "4d6acadeb367361febd096e568db251bfa6d6b08eaf6821732040bdf60738fa5",
+      "data/maps/CinnabarIsland_Gym/map.json": "2c74a5355d854c67203b2430e0140399ca32154518616db5ad5e8286a15ecac6",
+      "data/maps/ViridianCity_Gym/map.json": "dfcf38b622c0f6bdacfbd3ed9f16b995586206e37ee6a9969ae57814e9d505e3",
+      "data/maps/Route5/map.json": "741445d5c51691b6bce421326f5fe21d01b1cf88e3a92340ca3a865dac94b70a",
+      "data/maps/Route6/map.json": "7c16394fc3ed6474aa7d11340f4b5bff96b6c596937401949ee08932887d42cc",
+      "data/maps/Route7/map.json": "d0d7fd8960fa4c16527a07a490370329af5c53ef0f86b320f70d68bf5e63d1da",
+      "data/maps/Route8/map.json": "414c45024763d0eecdd4f1e4d25c2ee093f312dc30b40e1260e6e15ea4df6c4c",
+      "data/maps/Route9/map.json": "0a8b7cfd3028e15d59903f3f5dfc503f98712e5592d8d6a99a26cddc430d5270",
+      "data/maps/Route10/map.json": "2a150cbfeb76e832d6b3d7f0c5f2023efb3e6df5084f445863dc7bf6e679e7ee",
+      "data/maps/Route11/map.json": "9626c6641d153831486cec66e04e91e846f66982aab569fed1e23269475cf826",
+      "data/maps/Route12/map.json": "86372c00db4ef7616d129e41b2ee512764a8b5b4ced4cef19e60453e8813f3a7",
+      "data/maps/Route13/map.json": "c03c1ca9a198b9abbd9bb92477e148350c3521d1311de0c46fa447b2f3033d7a",
+      "data/maps/Route14/map.json": "b95b47919b7a39ad82acf47c7a2d633d47cd960e093c291ae1188f77ac2f8199",
+      "data/maps/Route15/map.json": "3bf1bf214171aac3e9caf32c521f1405323aceabec2be117a46fb43f13c37207",
+      "data/maps/Route16/map.json": "40b6d9e1ce68a55b44dfd91e2915e3a12d2a2582b141556cfb90c71214b014d3",
+      "data/maps/Route17/map.json": "e55dfcfe88655df1a1e13ce89faea218f868889d788dc4c3314f8992cab467cd",
+      "data/maps/Route18/map.json": "77a644ccd811a90ef1b122db3461df7c4a6012a5381292bf94e42918ad8af057",
+      "data/maps/Route19/map.json": "993d8e5b7b1d39f5492347743092fe23d2e35a95421eeabd8ddfebe757151159",
+      "data/maps/Route20/map.json": "65a43cfd83957c1521b6cdff9abe1146396be119552a68bfc572c85cde57e27f",
+      "data/maps/Route21_North/map.json": "0b5c53b1ba5849fc9a6a836f99064ac0043d2c6e2eb1af2fdd5523658793e54b",
+      "data/maps/Route21_South/map.json": "74ea53367d3420d9b5d8560e8d1b945f27383c6f8c6c3212e07df619f80e2d88",
+      "data/maps/Route23/map.json": "cdcca456f3bbf7c5b591815b21611fddde631e55829ae588883f55627ed9cfe4",
+      "data/maps/Route24/map.json": "f844a16ec16a9aa725bcabf8862ec7b08be16b511f10664ef6e15f2448dd90a8",
+      "data/maps/Route25/map.json": "a4b412784121ae753cb88e5a1be6db1b5575e77946ba3c6b87aca8087b1dfcb6",
+      "data/maps/SSAnne_Exterior/map.json": "b61c2239d951708715a265802796df7c18adaeff8a277e90db1fe341d7c1c543",
+      "data/maps/SSAnne_1F_Corridor/map.json": "5e38eb169c99c7cf0bc571702fc761a93e9e9475c5a1d2774ca98e3bed443940",
+      "data/maps/SSAnne_2F_Corridor/map.json": "f01af2f316a184b89145a21e0fbb4d31b9222279c95f55a84cfc05a296313bb7",
+      "data/maps/SSAnne_3F_Corridor/map.json": "5abe650c1c590ced0e5a8336a70f82e2327ace45a62c246319d616e3a6c6ca6a",
+      "data/maps/SSAnne_B1F_Corridor/map.json": "d461b347e81b72229e2869fcc6122c4fe2cb9880d79a2dc548450a4e77201797",
+      "data/maps/SSAnne_Deck/map.json": "f73efcf1ae6de12e4c0a5c9c704c8274b485bf0232b45e06cbe69b6468d04be1",
+      "data/maps/SSAnne_Kitchen/map.json": "30e2de2146a0009c7dfb6d1f0140ee67f9aead914c0988bd6887e50528a41726",
+      "data/maps/SSAnne_CaptainsOffice/map.json": "aaf2356e01c1f2f5cdf79d6309513cbcd07a627cb442eb7aac2a5a782fdc9970",
+      "data/maps/SSAnne_1F_Room1/map.json": "73b8d0c04f3015ff4e01d2ad59484913a17ae63af9977bdb8c190bc112eb5ea7",
+      "data/maps/SSAnne_1F_Room2/map.json": "c2711d8c2de8213e5fd8d6fcb89ccb9875a878529f4a29b0b5f31d941a7576c3",
+      "data/maps/SSAnne_1F_Room3/map.json": "c61e4204a41797fb2a75dfe22601ae1dd253b0b25572a91c268d4f1c79c8d308",
+      "data/maps/SSAnne_1F_Room4/map.json": "875debfa9a9f3b689829a5985f3cb90c86220bb9bb5657dd4340173d1841262b",
+      "data/maps/SSAnne_1F_Room5/map.json": "60fd6f0adc2f7907611713b511f0607d7e69afb39523343110b7e34bccfc8471",
+      "data/maps/SSAnne_1F_Room7/map.json": "d52c89114d37af0877b74b6a09f5c48d8632d0cc14601ef467af9be33273b0b2",
+      "data/maps/SSAnne_2F_Room1/map.json": "dc549fa707c381bed030d207fc0be18c9fe461cfed0fb7346d0ddffd0f24c7f0",
+      "data/maps/SSAnne_2F_Room2/map.json": "0006381f503e0ad2e3f62a40b6a4cf5c15ebc4625c80e25d0c1676a9362cabd2",
+      "data/maps/SSAnne_2F_Room3/map.json": "54402e0926fc1ef63c8955944a4c7643f7ec9e33d7e2c8ce73a478aca3330dd1",
+      "data/maps/SSAnne_2F_Room4/map.json": "d2ff41a019082575957a94df125fdeea787872d3cf2bacbcbb5a9e71d4e3f49a",
+      "data/maps/SSAnne_2F_Room5/map.json": "d19834601be2c5c81632af5f0adf8e88743d1e1ef2d2f03f4fd450a845f77569",
+      "data/maps/SSAnne_2F_Room6/map.json": "74e8f753087458b9a8307d5f115c79b7e460500e218f472bbf80401129093a02",
+      "data/maps/SSAnne_B1F_Room1/map.json": "7b2e8e622aafe5fe6f2ff78df98cf6bf01e0c96f4d8ae3a0131be9699c94344b",
+      "data/maps/SSAnne_B1F_Room2/map.json": "63224893d6625b292254bf5de4d61772ecb48f43e95738abf51aed11fe54a823",
+      "data/maps/SSAnne_B1F_Room3/map.json": "dac6bc49a289fd673f555d540f7498ee87d962a660cdac8ccb66302cdf89ddfc",
+      "data/maps/SSAnne_B1F_Room4/map.json": "628c81e6abe7f7ffc270fbdc42b6cc3d65b8af95a18475cb413a57404c613e29",
+      "data/maps/SSAnne_B1F_Room5/map.json": "5dedef6a108304fc0c9bb510d8357b0aea55e8f5c96b270abec1e8ae22a8ad86",
+      "data/maps/SSAnne_1F_Room6/map.json": "0315f7aa57c6e7b20dc0cbd4c7f588f502554b3c8b674629540223de142a9d62",
+      "data/maps/UndergroundPath_NorthEntrance/map.json": "731e37960c93513faf06382d8764e5f5dd080d9f5529aa7c68bc14949959116d",
+      "data/maps/UndergroundPath_NorthSouthTunnel/map.json": "113f18e16ecca84b244ed0dd108e17b5be1ea3dde88d66cb6be41ad4549e2962",
+      "data/maps/UndergroundPath_SouthEntrance/map.json": "a2e4c30c2713596f4725378d98251b09fa26deef6442c2ea834b1a24115ff225",
+      "data/maps/UndergroundPath_WestEntrance/map.json": "80e80da762403fa0da59beeb86a8e85e713ead8831b6fcca42de35c7679841b3",
+      "data/maps/UndergroundPath_EastWestTunnel/map.json": "8c386780d2c6bd30cfa02a02f586c9b05edb134fa4fff0fc5f9a83471dc4d025",
+      "data/maps/UndergroundPath_EastEntrance/map.json": "6858c815bb83fc9d16a371e335519c992cf1af6c8a9f0328b2263371112b4f95",
+      "data/maps/DiglettsCave_NorthEntrance/map.json": "6e7a37b76da2a80c95b0c69e5a286f725f9a0314ad17e366627c919ecaa25674",
+      "data/maps/DiglettsCave_B1F/map.json": "329777a717cccb8a139dd74e7a6b4eb2b508dd0f181e09471a8f9557e7d4c5b5",
+      "data/maps/DiglettsCave_SouthEntrance/map.json": "4e4c942bc48ac11bb7f1737f1436c5a837edae0a11d2df7b7764df81a28d1e85",
+      "data/maps/VictoryRoad_1F/map.json": "3885d2cac79afe4ce663b776dca2b4b758a680a49c8c23dbb69bfcf9d9951d2e",
+      "data/maps/VictoryRoad_2F/map.json": "4fc48795f3cf7a945e46bb0358dba23c50a6ede35c2875210f75b2195cc450d2",
+      "data/maps/VictoryRoad_3F/map.json": "99d3c7bbcdd381ff3ce756cb0c6012ecde1d407ad436d1255f2348b83d95d03a",
+      "data/maps/RocketHideout_B1F/map.json": "29ba997e9bc1a96276c8988c14a3d51f7746ca1ed7b202f360b7d61ac9cd4f59",
+      "data/maps/RocketHideout_B2F/map.json": "752bd46e5ba811b3051936c7459341f68f1b1e28334da9a68bf82e884b82994f",
+      "data/maps/RocketHideout_B3F/map.json": "bab8e306f05ad3a7ef46050e05f20dc593581b9d99d1652e77a3e060b7c4bef4",
+      "data/maps/RocketHideout_B4F/map.json": "2a40922d464585b7fdf3d6bfaaf54458586488ade634303953a8339168148235",
+      "data/maps/SilphCo_1F/map.json": "65a659d9d28b7ff09cd4a30bfc7858b2f9ce90b2977749327ff44bf5bfaafbb5",
+      "data/maps/SilphCo_2F/map.json": "9351a47d3569cd858c3eb3d80e24c7e8fd0a06aa1e1893fcfd547b2051ede6b1",
+      "data/maps/SilphCo_3F/map.json": "7d57a23b7dfeadb66571ebf7e5d1418f25476c30d7145d236bdc5d82af8eca8e",
+      "data/maps/SilphCo_4F/map.json": "2cb1fc75d1979bc26d16d35de2a7b0933a6325fcb1c9ae6783b4dab164515ae5",
+      "data/maps/SilphCo_5F/map.json": "e9570461cb5efd30022a6b2645637dafc7ea39021718cff7c0aea1c508504fc4",
+      "data/maps/SilphCo_6F/map.json": "c0663bfddabda69315c48f7a1945641aa61f18d0d84db215f3e1d10f5ab78659",
+      "data/maps/SilphCo_7F/map.json": "827925311231f67dd5cafbd5fd970672c92bf5b0aa5cfd9e0875757733f65252",
+      "data/maps/SilphCo_8F/map.json": "3a5a5354b589664c1b2de9d4fa9d08b165ebea91f18656102003c58b73940435",
+      "data/maps/SilphCo_9F/map.json": "90c4e8711d3c757f1b586e44df03e0aa94ebd457b83d8df439a2357805d92bc7",
+      "data/maps/SilphCo_10F/map.json": "8fc43eb2b395065f3c08d3b10c664fbc9abcfa02dab0a6c6460c7722ea70f8b5",
+      "data/maps/SilphCo_11F/map.json": "04b6985ab83eb0d0cd98a4c325a75e27bb1b1b67ded28e99b607aced72ccac69",
+      "data/maps/PokemonMansion_1F/map.json": "96788cd5e8758bbd19423cd153a2034e1b89b2f66b5463acb4a28e90d3cde019",
+      "data/maps/PokemonMansion_2F/map.json": "5dd26a290a4a605e280049c57c41d72d4043063234fea346c143fcdd9b3f48ce",
+      "data/maps/PokemonMansion_3F/map.json": "fcea30babbe644b0e71b3cda5ce34a4359719c15564a4350a5df40de9dec0ff4",
+      "data/maps/PokemonMansion_B1F/map.json": "4c4c7322e422d1a1fcf39d0bd86e10c0ee01eb6ea1e02f32c3c7824860fab1e2",
+      "data/maps/SafariZone_Center/map.json": "03ca14271cb2f59a14dafaa82d198398fe6567754e83a9a6730b92417c2ec41b",
+      "data/maps/SafariZone_East/map.json": "36ac6653707e5452c5eda9921f3577d0bb3d89164a0cb2a7d79bfc87bc475873",
+      "data/maps/SafariZone_North/map.json": "2bbf67fc842382dbe2fe88467f0824be955c99c3b4315a356173ce2384b3849c",
+      "data/maps/SafariZone_West/map.json": "6d386dbe03990c3fa57c1f67149841dd629f5258567408f8d3d456f4168cf328",
+      "data/maps/SafariZone_Center_RestHouse/map.json": "2a5ff23bc0261b8697390f969f5d49bf334d950fbba2a3e3aa8a9640e0bf72a8",
+      "data/maps/SafariZone_East_RestHouse/map.json": "84d46b906470815c5acf8f8881af341006d44bb7221dcdcf21d0dd4ea00c9b9d",
+      "data/maps/SafariZone_North_RestHouse/map.json": "a20c0a0d836ce8bad0aa7d7dab5742447863bd3346c6ec834c3e59f24f238109",
+      "data/maps/SafariZone_West_RestHouse/map.json": "297b2852d7ab57390f55812397643bf4ebc80304a269d9251e6759c4722e69f2",
+      "data/maps/SafariZone_SecretHouse/map.json": "808c21e155dbff4fbfa3bdca9664b1a3022d799579a0ed60ec1623f434667e5e",
+      "data/maps/CeruleanCave_1F/map.json": "42a7d49479544125aa08209126948e3f57ff6040a2f6c1b5289e498de39d4e5c",
+      "data/maps/CeruleanCave_2F/map.json": "2c6e7f32daefb68be4a39c7219682c3bb7b8c8ddb079db21226de4afa556f6ae",
+      "data/maps/CeruleanCave_B1F/map.json": "771c69cd177d040c0048fc9a4729525141d1844e18460448d48e1a1af405986a",
+      "data/maps/PokemonLeague_LoreleisRoom/map.json": "a2b8bb4b9cce0e3b3315e9349effdee63dca9ad122ede73747ec8d7ca0085706",
+      "data/maps/PokemonLeague_BrunosRoom/map.json": "0525e368548dbb1c44f581761aa261265230f9dd2f00144dc9f9bb3d3e3450f6",
+      "data/maps/PokemonLeague_AgathasRoom/map.json": "683f62a5c0380c831bbcda362e24600bd53a8403aa8716cec12c94c530a42e3c",
+      "data/maps/PokemonLeague_LancesRoom/map.json": "866bbf1d4635541c2c83794af4948f0383bf4cef639225b0383be3f079254575",
+      "data/maps/PokemonLeague_ChampionsRoom/map.json": "71e69e9d2a2b3f9e93d950dcf169f7e14849201b9065eb51fa872f302738dd67",
+      "data/maps/PokemonLeague_HallOfFame/map.json": "2ba33310b9e31c305bef45421a65486cb46ed3e0bc43e2623f811319df12d753",
+      "data/maps/RockTunnel_1F/map.json": "bf89c9e78f7373691783428c0143b6ecaa52be67edf508859ec175c79701a468",
+      "data/maps/RockTunnel_B1F/map.json": "668c7ede675ec83008984303faafef1d0b4d6ec5f11bcfb852e73a6280ad3cb8",
+      "data/maps/SeafoamIslands_1F/map.json": "76786fb01119319edbff73be801d687106b0a73e31815b51e9eb12a56552d7f4",
+      "data/maps/SeafoamIslands_B1F/map.json": "222fb2c418959a1a7c7530ec2d32eb1d3765f18eb5b095521b9f66346b9b5946",
+      "data/maps/SeafoamIslands_B2F/map.json": "155cbdbd34193d1d8cd9cbc6a0aeb2e117e12159a5c6a86991a971c0a3ed2b52",
+      "data/maps/SeafoamIslands_B3F/map.json": "804c345bc4567176ebfc14f5bbaba324b955989316388f08f32865406695bd0b",
+      "data/maps/SeafoamIslands_B4F/map.json": "34d63e32310a54b52f0e188f0c06a05e5a57f6e57a46598e24137d16af30df71",
+      "data/maps/PokemonTower_1F/map.json": "c4b52c52ec9232d9fa05dcc2735d41ab186f0b5e0d6ad8835a863596ac5720f9",
+      "data/maps/PokemonTower_2F/map.json": "6247fdef34a71ce450d97af0d2ca854c6dee7573f46a112ec2287977ed2f66ab",
+      "data/maps/PokemonTower_3F/map.json": "1f00493afb6cd414d753bd05a49357cd2acb08dc3f78e579d57e3ab884284835",
+      "data/maps/PokemonTower_4F/map.json": "db07e0e9f3498875dd82e4d7a2258fe25704c7e079b4c0bc4843bf111cd5f051",
+      "data/maps/PokemonTower_5F/map.json": "6a7c648e7afbac0ec863e42622588871b5705fc93750841a15e922984f30ce52",
+      "data/maps/PokemonTower_6F/map.json": "ed2db6909d066de716c74286527e59a17c0c9487eb689044f9f918b84f46a34e",
+      "data/maps/PokemonTower_7F/map.json": "f58f5339a3acf0cafe66162f500093fed33c6a8e395260e3f4580a77f2340a55",
+      "data/maps/PowerPlant/map.json": "2a33bb77406ca5fefc99b9adc48ef640f4143d990e9b02c4ba2e96f17be0a8cb"
     },
     "points": {
       "pallet-town": {
@@ -90,6 +226,566 @@
       "cerulean-city": {
         "x": 124,
         "y": 44
+      },
+      "lavender-town": {
+        "x": 156,
+        "y": 68
+      },
+      "vermilion-city": {
+        "x": 124,
+        "y": 92
+      },
+      "celadon-city": {
+        "x": 100,
+        "y": 68
+      },
+      "fuchsia-city": {
+        "x": 108,
+        "y": 116
+      },
+      "cinnabar-island": {
+        "x": 44,
+        "y": 132
+      },
+      "indigo-plateau": {
+        "x": 28,
+        "y": 44
+      },
+      "saffron-city": {
+        "x": 124,
+        "y": 68
+      },
+      "route-5-south-entrance": {
+        "x": 124,
+        "y": 56
+      },
+      "route-6-north-entrance": {
+        "x": 124,
+        "y": 80
+      },
+      "route-7-east-entrance": {
+        "x": 112,
+        "y": 68
+      },
+      "route-8-west-entrance": {
+        "x": 140,
+        "y": 68
+      },
+      "route-11-east-entrance-1-f": {
+        "x": 140,
+        "y": 92
+      },
+      "route-12-north-entrance-1-f": {
+        "x": 156,
+        "y": 92
+      },
+      "route-15-west-entrance-1-f": {
+        "x": 120,
+        "y": 116
+      },
+      "route-16-north-entrance-1-f": {
+        "x": 80,
+        "y": 68
+      },
+      "route-18-east-entrance-1-f": {
+        "x": 84,
+        "y": 116
+      },
+      "route-22-north-entrance": {
+        "x": 32,
+        "y": 84
+      },
+      "sea-cottage": {
+        "x": 136,
+        "y": 28
+      },
+      "indigo-plateau-pokemon-center-1-f": {
+        "x": 28,
+        "y": 44
+      },
+      "celadon-city-game-corner": {
+        "x": 100,
+        "y": 68
+      },
+      "kanto-safari-entrance": {
+        "x": 108,
+        "y": 116
+      },
+      "pewter-gym": {
+        "x": 44,
+        "y": 52
+      },
+      "cerulean-gym": {
+        "x": 124,
+        "y": 44
+      },
+      "vermilion-gym": {
+        "x": 124,
+        "y": 92
+      },
+      "celadon-gym": {
+        "x": 100,
+        "y": 68
+      },
+      "fuchsia-gym": {
+        "x": 108,
+        "y": 116
+      },
+      "saffron-gym": {
+        "x": 124,
+        "y": 68
+      },
+      "cinnabar-gym": {
+        "x": 44,
+        "y": 132
+      },
+      "viridian-gym": {
+        "x": 44,
+        "y": 84
+      },
+      "route-5": {
+        "x": 124,
+        "y": 56
+      },
+      "route-6": {
+        "x": 124,
+        "y": 80
+      },
+      "route-7": {
+        "x": 112,
+        "y": 68
+      },
+      "route-8": {
+        "x": 140,
+        "y": 68
+      },
+      "route-9": {
+        "x": 140,
+        "y": 44
+      },
+      "route-10": {
+        "x": 156,
+        "y": 52
+      },
+      "route-11": {
+        "x": 140,
+        "y": 92
+      },
+      "route-12": {
+        "x": 156,
+        "y": 92
+      },
+      "route-13": {
+        "x": 144,
+        "y": 108
+      },
+      "route-14": {
+        "x": 132,
+        "y": 112
+      },
+      "route-15": {
+        "x": 120,
+        "y": 116
+      },
+      "route-16": {
+        "x": 80,
+        "y": 68
+      },
+      "route-17": {
+        "x": 68,
+        "y": 92
+      },
+      "route-18": {
+        "x": 84,
+        "y": 116
+      },
+      "route-19": {
+        "x": 108,
+        "y": 128
+      },
+      "route-20": {
+        "x": 76,
+        "y": 132
+      },
+      "route-21-north": {
+        "x": 44,
+        "y": 120
+      },
+      "route-21-south": {
+        "x": 44,
+        "y": 120
+      },
+      "route-23": {
+        "x": 28,
+        "y": 64
+      },
+      "route-24": {
+        "x": 124,
+        "y": 32
+      },
+      "route-25": {
+        "x": 136,
+        "y": 28
+      },
+      "ssanne-exterior": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-corridor": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-corridor": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-3-f-corridor": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-b1-f-corridor": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-deck": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-kitchen": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-captains-office": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-1": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-2": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-3": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-4": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-5": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-7": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-room-1": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-room-2": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-room-3": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-room-4": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-room-5": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-2-f-room-6": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-b1-f-room-1": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-b1-f-room-2": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-b1-f-room-3": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-b1-f-room-4": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-b1-f-room-5": {
+        "x": 12,
+        "y": 20
+      },
+      "ssanne-1-f-room-6": {
+        "x": 12,
+        "y": 20
+      },
+      "underground-path-north-entrance": {
+        "x": 12,
+        "y": 20
+      },
+      "underground-path-north-south-tunnel": {
+        "x": 12,
+        "y": 20
+      },
+      "underground-path-south-entrance": {
+        "x": 12,
+        "y": 20
+      },
+      "underground-path-west-entrance": {
+        "x": 12,
+        "y": 20
+      },
+      "underground-path-east-west-tunnel": {
+        "x": 12,
+        "y": 20
+      },
+      "underground-path-east-entrance": {
+        "x": 12,
+        "y": 20
+      },
+      "digletts-cave-north-entrance": {
+        "x": 44,
+        "y": 60
+      },
+      "digletts-cave-b1-f": {
+        "x": 44,
+        "y": 60
+      },
+      "digletts-cave-south-entrance": {
+        "x": 44,
+        "y": 60
+      },
+      "victory-road-1-f": {
+        "x": 28,
+        "y": 52
+      },
+      "victory-road-2-f": {
+        "x": 28,
+        "y": 52
+      },
+      "victory-road-3-f": {
+        "x": 28,
+        "y": 52
+      },
+      "rocket-hideout-b1-f": {
+        "x": 12,
+        "y": 20
+      },
+      "rocket-hideout-b2-f": {
+        "x": 12,
+        "y": 20
+      },
+      "rocket-hideout-b3-f": {
+        "x": 12,
+        "y": 20
+      },
+      "rocket-hideout-b4-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-1-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-2-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-3-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-4-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-5-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-6-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-7-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-8-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-9-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-10-f": {
+        "x": 12,
+        "y": 20
+      },
+      "silph-co-11-f": {
+        "x": 12,
+        "y": 20
+      },
+      "pokemon-mansion-1-f": {
+        "x": 44,
+        "y": 132
+      },
+      "pokemon-mansion-2-f": {
+        "x": 44,
+        "y": 132
+      },
+      "pokemon-mansion-3-f": {
+        "x": 44,
+        "y": 132
+      },
+      "pokemon-mansion-b1-f": {
+        "x": 44,
+        "y": 132
+      },
+      "safari-zone-center": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-east": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-north": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-west": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-center-rest-house": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-east-rest-house": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-north-rest-house": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-west-rest-house": {
+        "x": 108,
+        "y": 116
+      },
+      "safari-zone-secret-house": {
+        "x": 108,
+        "y": 116
+      },
+      "cerulean-cave-1-f": {
+        "x": 124,
+        "y": 44
+      },
+      "cerulean-cave-2-f": {
+        "x": 124,
+        "y": 44
+      },
+      "cerulean-cave-b1-f": {
+        "x": 124,
+        "y": 44
+      },
+      "pokemon-league-loreleis-room": {
+        "x": 12,
+        "y": 20
+      },
+      "pokemon-league-brunos-room": {
+        "x": 12,
+        "y": 20
+      },
+      "pokemon-league-agathas-room": {
+        "x": 12,
+        "y": 20
+      },
+      "pokemon-league-lances-room": {
+        "x": 12,
+        "y": 20
+      },
+      "pokemon-league-champions-room": {
+        "x": 12,
+        "y": 20
+      },
+      "hall-of-fame": {
+        "x": 12,
+        "y": 20
+      },
+      "rock-tunnel-1-f": {
+        "x": 156,
+        "y": 44
+      },
+      "rock-tunnel-b1-f": {
+        "x": 156,
+        "y": 44
+      },
+      "seafoam-islands-1-f": {
+        "x": 76,
+        "y": 132
+      },
+      "seafoam-islands-b1-f": {
+        "x": 76,
+        "y": 132
+      },
+      "seafoam-islands-b2-f": {
+        "x": 76,
+        "y": 132
+      },
+      "seafoam-islands-b3-f": {
+        "x": 76,
+        "y": 132
+      },
+      "seafoam-islands-b4-f": {
+        "x": 76,
+        "y": 132
+      },
+      "pokemon-tower-1-f": {
+        "x": 156,
+        "y": 68
+      },
+      "pokemon-tower-2-f": {
+        "x": 156,
+        "y": 68
+      },
+      "pokemon-tower-3-f": {
+        "x": 156,
+        "y": 68
+      },
+      "pokemon-tower-4-f": {
+        "x": 156,
+        "y": 68
+      },
+      "pokemon-tower-5-f": {
+        "x": 156,
+        "y": 68
+      },
+      "pokemon-tower-6-f": {
+        "x": 156,
+        "y": 68
+      },
+      "pokemon-tower-7-f": {
+        "x": 156,
+        "y": 68
+      },
+      "power-plant": {
+        "x": 156,
+        "y": 52
       }
     },
     "markers": [
@@ -97,12 +793,40 @@
       "viridian-city",
       "pewter-city",
       "cerulean-city",
+      "lavender-town",
+      "vermilion-city",
+      "celadon-city",
+      "fuchsia-city",
+      "cinnabar-island",
+      "indigo-plateau",
+      "saffron-city",
       "viridian-forest",
       "mt-moon-1f",
+      "digletts-cave-north-entrance",
+      "power-plant",
       "route-1",
       "route-22",
       "route-3",
-      "route-4"
+      "route-4",
+      "route-5",
+      "route-6",
+      "route-7",
+      "route-8",
+      "route-9",
+      "route-11",
+      "route-12",
+      "route-13",
+      "route-14",
+      "route-15",
+      "route-16",
+      "route-17",
+      "route-18",
+      "route-19",
+      "route-20",
+      "route-21-north",
+      "route-23",
+      "route-24",
+      "route-25"
     ]
   },
   "johto": {
@@ -213,99 +937,1110 @@
     "height": 160,
     "revision": "9103e529c2fbdd7add4a1ff3350c6c1f92112c42",
     "sha256": "ef0787893fb3e84c3ca9d037077161d513f8e33dd26bca29ba98ca00e1c25a38",
-    "recipeSha256": "fcd0df06154cb6e0c96164b279a6a887f39ddd17edcd6e050fa3722cd4044f04",
-    "pointsSha256": "18914f01768c26a784199e45357ab1d18d596b9a66839cdeebcbd8ca891d5600",
+    "recipeSha256": "916937022d90250068f8755cd72b86a607995f6811a120785684668140b5534e",
+    "pointsSha256": "c2ab308c30e2d239de733a8137c60a1fad7a3b3ccf8bfa910ef4c8ff64bf5c00",
     "sources": {
       "graphics/pokenav/region_map/map.png": "c297c624313f1421c0ed5e4dd460b61720da00adeaac25a799dad94ce24051ab",
       "graphics/pokenav/region_map/map.pal": "0a6136b38937c87d39e732709d854333f2c63df0dfd21880d861487d79e03686",
       "graphics/pokenav/region_map/map.bin": "dcf3d464dad11083ece52687184c89ab069c108340ecf5540eb0f14c6d8c8096",
       "src/data/region_map/region_map_sections.json": "3a5f8c07c85c17f05cec06d049305962e9a9a1d2bd6eae935f3887866a4ad491",
-      "data/maps/LittlerootTown/map.json": "5bdd4157ca532864c0ba4bc8d0246e4b9e55c82e52b4d373d58270836ae9330f",
-      "data/maps/Route101/map.json": "d66cd8eeed6b6f164ed28060de85262476e016b668a6d9b26cf434efdb1d69f9",
-      "data/maps/OldaleTown/map.json": "8521b74ceafe0a85c637205db2e9afb04746bfb1f7531ab8e71147e767e95996",
-      "data/maps/Route103/map.json": "bd478d1cb62d54fe14f1f8d0c41e5809b208e953fba097afd2b9f1629e5d653c",
-      "data/maps/Route102/map.json": "b5dee9994c80f4983c997121d05fe408141e97a022915d3c867a541514348f50",
       "data/maps/PetalburgCity/map.json": "0018ee193173c55b295f46a11a82dad9db0f37e7717a18261efc587c71d7d20e",
-      "data/maps/Route104/map.json": "a508508e63e83ad350d6dec54ce5ddba8305e51215f477bb035d21a532994d9a",
-      "data/maps/PetalburgWoods/map.json": "31038be29e39c493a1e3cdf74a7cccaae7f9d024e55112973528813b5d24b45a",
+      "data/maps/SlateportCity/map.json": "09e84e6a32f1ab831eef187356c2fc3ef4ba6e196f44753d59c04eca957b38cd",
+      "data/maps/MauvilleCity/map.json": "086e31cb9a0f80ca10c58faf92738f1746581a0943632e976cf48fa392104eca",
       "data/maps/RustboroCity/map.json": "72db80f88de45b45dec9d2e589510ebe716e32c6470852d6a9993aa0b3fc2186",
-      "data/maps/Route116/map.json": "1b5dfe9feb2f098cd73e272510b89896c71ddecefe38e575cca71818531715f6",
-      "data/maps/RusturfTunnel/map.json": "ade833d8a4f0809628ab2f1ab4f17506880fb6fc27ce3dda5fb1524aea366d37",
+      "data/maps/FortreeCity/map.json": "05c2f36faa50184b34ba2314ccc5026599e9d39d52077b1d5c2428cf26bef241",
+      "data/maps/LilycoveCity/map.json": "66023f4f76ef25110320c6d9deded15941e168d286daaf3aaa9da2a8b582794e",
+      "data/maps/MossdeepCity/map.json": "fda5544ee758bd5cec94849632f7ad759d341c6fda8651e6d9867326254ca502",
+      "data/maps/SootopolisCity/map.json": "a52d1e949c4960259b58f8934e6764add6951000ba41ce1442a677359a6c9e00",
+      "data/maps/EverGrandeCity/map.json": "ae120c94d4f0d2d211805c9c311f988d62623784f3eaeae5214360c05b57cdbd",
+      "data/maps/LittlerootTown/map.json": "5bdd4157ca532864c0ba4bc8d0246e4b9e55c82e52b4d373d58270836ae9330f",
+      "data/maps/OldaleTown/map.json": "8521b74ceafe0a85c637205db2e9afb04746bfb1f7531ab8e71147e767e95996",
+      "data/maps/DewfordTown/map.json": "8220ac4088ddebb37b3f6a695d42f99f7117c239a4b28cfa0931267c0f1c7f25",
+      "data/maps/LavaridgeTown/map.json": "9d81860e58517e6f7860f09bddea8b9134852c1bebfa1917411293a4ef247f4c",
+      "data/maps/FallarborTown/map.json": "1e2f213e0aa88abbe229763ec86f8d1022121319daaea67d866ae2983cbca5d9",
       "data/maps/VerdanturfTown/map.json": "d6c989eb9341629f0f50efbd5741bd6918e4a75bca524070b2836cf54d6d39d3",
+      "data/maps/PacifidlogTown/map.json": "f6c02a6c4debc102f6a3d83abf88b8a56179b2f15f97223443cfc303365fea93",
+      "data/maps/Route101/map.json": "d66cd8eeed6b6f164ed28060de85262476e016b668a6d9b26cf434efdb1d69f9",
+      "data/maps/Route102/map.json": "b5dee9994c80f4983c997121d05fe408141e97a022915d3c867a541514348f50",
+      "data/maps/Route103/map.json": "bd478d1cb62d54fe14f1f8d0c41e5809b208e953fba097afd2b9f1629e5d653c",
+      "data/maps/Route104/map.json": "a508508e63e83ad350d6dec54ce5ddba8305e51215f477bb035d21a532994d9a",
+      "data/maps/Route105/map.json": "ec12cf349f7c958dcfb6d7f932b2025ece5ed37bf6893172e5e8920329c1a2f4",
+      "data/maps/Route106/map.json": "6236f72add4c53f0c674b9c9fd8a1d22c5aa468fab70820442f2179da98aed01",
+      "data/maps/Route107/map.json": "1838b650ea57ac2f9fae5f5a9cc0602d3859503ba3ad3f9877fccc11a59899b3",
+      "data/maps/Route108/map.json": "b2ecb8b34fa602bcd215c563bb7e422738c9c3c7091704ba858a79486b3d84f9",
+      "data/maps/Route109/map.json": "491911e4fac7cf4b31ba9ec43e3986dbe7d7657230a133b3ce8586509cab34ad",
+      "data/maps/Route110/map.json": "9db58a604f4b1d2ff29cefd71dc64bbc9fdcf2111ced099f2e09be29bd804534",
+      "data/maps/Route111/map.json": "b67f107c8b1d2a893d8b9be5d7df5e3a57ee9b4b2db6bc9a63e5f11e67db400c",
+      "data/maps/Route112/map.json": "5e933051643357fce46bb380a4dec683be1da527dc355cb8570dca53dcda5008",
+      "data/maps/Route113/map.json": "61f8187babe350821ad8c165226fb8ff3688dc885f1e39e6cd970c56854fac4d",
+      "data/maps/Route114/map.json": "33d58b138f17894ca603d5f67ed2829cb9f5ae9eda73bb0619857aadd7f93230",
+      "data/maps/Route115/map.json": "ba9968d8ae79bc999d5c2b807c6bf70e388524bc9e364ee38783572036ebbce6",
+      "data/maps/Route116/map.json": "1b5dfe9feb2f098cd73e272510b89896c71ddecefe38e575cca71818531715f6",
       "data/maps/Route117/map.json": "17ac8608077d307cd12fd59eead5362021d92a8642cad9d3c17a72636ae3815d",
-      "data/maps/MauvilleCity/map.json": "086e31cb9a0f80ca10c58faf92738f1746581a0943632e976cf48fa392104eca"
+      "data/maps/Route118/map.json": "d01e13a672111a8074fd9220d66bdebe97fedd4e25281c970d73ea8bb983c117",
+      "data/maps/Route119/map.json": "9650ad4b2284dd2b48894818b21ad91acc27647f4d3ec2ed6de6d62516a1faac",
+      "data/maps/Route120/map.json": "8c46d32905904c3c0e37fb8b768e4c496c6894a46e06a31b547c977ee1f21883",
+      "data/maps/Route121/map.json": "b28f7d5a1193144e24e568f500b3bfa34f3c1e3fd99eddc6d98f02ec73ff5d04",
+      "data/maps/Route122/map.json": "8d0ffc43e90ff62f63320d7f92b92fd6eb75871faf5d74f2035ff31f69bf3154",
+      "data/maps/Route123/map.json": "84de2f7830e408d5fefb08ac63582e440d5d8b8d9826ccc9c58db766af8dd804",
+      "data/maps/Route124/map.json": "f181ec372af206de25c2d971f5dfce80eee6c2de15ef13ef777e98b4df6b925a",
+      "data/maps/Route125/map.json": "f0acb746ca0b5544cf2cdea9a7ef24bedb83e4d28331902e349ff56612558c8f",
+      "data/maps/Route126/map.json": "6ac4550f4d24869abce87d434d4140e0c95e6dc703ae4b968b179f6dbeff52a9",
+      "data/maps/Route127/map.json": "dd97b00a67b3bc852359997223a2a30787de18b41e1652dfa911bb661b789168",
+      "data/maps/Route128/map.json": "d24ca27ff9e0103afb8d0a9829019097f6fcfea0e8884e2fffb89cfcc71b9d5d",
+      "data/maps/Route129/map.json": "cc3794ed331aee68511fc4ee741afa98b04f1441e53ba8464ac16093212d5bf7",
+      "data/maps/Route130/map.json": "1a3dff7b4f3ac3d9fa7d80edfa5793aab1e298e0a37b58fbd678690f88bd662b",
+      "data/maps/Route131/map.json": "913932c86c127e1fe069b3a7e32002bb2a0224ab5d57535423ea92d472d6aac6",
+      "data/maps/Route132/map.json": "bb5c6072f7ba4ef570748887deaa199cbe0ef3bb7e43bc35ca5f49eeb240b6bd",
+      "data/maps/Route133/map.json": "69f0dd46ecf65505679ed64eccdb5cd4cc79abd38255e14d0d5fc8f8cbab3456",
+      "data/maps/Route134/map.json": "fc6b9f8055daa23484e5d7afb3455a66dce06f0138f1b6f72dfe5afbb406e61f",
+      "data/maps/Underwater_Route124/map.json": "fff10274ccf738b881727873972da8aba83ee633a855f617e2b87ad6382b903d",
+      "data/maps/Underwater_Route126/map.json": "1941db48638f3ee7fe58e41e2637e9ed133936b2901bbc61ad98a1afd28846c2",
+      "data/maps/Underwater_Route127/map.json": "fa22cee31403278ee1bded961d77646276ea32bc5e8779c97718ce0fa2bc8a09",
+      "data/maps/Underwater_Route128/map.json": "597775b990d3434f57c6799fdb1be32abcbc67a19e928715a84ef6670b126c38",
+      "data/maps/Underwater_Route129/map.json": "42508acbfde2cfe1fce91bbf14ad174b3858d4871f3ab2f028e5524354f41c3b",
+      "data/maps/Underwater_Route105/map.json": "e53bcc1dd480f670b618d838dd9ace9b5dfe4352d235ebc2066c8f56adeb6705",
+      "data/maps/Underwater_Route125/map.json": "89d83594b0d263501e373165f7bc63c3cc6f8a730399419e34371d906c8d96bf",
+      "data/maps/LittlerootTown_ProfessorBirchsLab/map.json": "13a03483c8fac9a7a6b169ce70bcdc389d86f652529e2b2bfb9cf29e306c5984",
+      "data/maps/RustboroCity_DevonCorp_1F/map.json": "c6e155e276a99d63856feb211682331cfc89a409fe566f860615d2773cd5b193",
+      "data/maps/RustboroCity_DevonCorp_2F/map.json": "8fccc0122798e97175808ee923a19b2be63388aa953d00e6ca8231f971486238",
+      "data/maps/RustboroCity_DevonCorp_3F/map.json": "71023ec30790fb8ff43db6fadc7180fb2ffcb50ffb8ed9b0107895d0f3b93846",
+      "data/maps/SlateportCity_OceanicMuseum_1F/map.json": "9a70cc7e080012523517e2e4a125d14d1212bc6b9f663f2a9c831e3e81af6b32",
+      "data/maps/SlateportCity_OceanicMuseum_2F/map.json": "e284a946fca97ba0e50e6c24457274be6d79d47365fd0b07c5e5a5cffebf2c78",
+      "data/maps/SlateportCity_Harbor/map.json": "d593e1587e5389366b64bbecdd5f05f2994d0ad0bab12dc338c3ccd45accfd7d",
+      "data/maps/LilycoveCity_Harbor/map.json": "7f0b783d0b4c975cb8e2fc17c508a67b1c0567dde93415fbb67ab26d1d488a62",
+      "data/maps/MossdeepCity_SpaceCenter_1F/map.json": "ca6143783caffcc6e5a61a5d8e0ef39d73961c7267f83a010fadf3a92919d7f8",
+      "data/maps/MossdeepCity_SpaceCenter_2F/map.json": "e25a9329986617e3349ff603b1e508ff3dff715a584962a5a39b1a0948e39929",
+      "data/maps/MossdeepCity_StevensHouse/map.json": "a99b1a2f8d5c404839e9889cd717b4d12c8d846de5e42749926beeeb9abeb247",
+      "data/maps/Route112_CableCarStation/map.json": "fa11fc67696cbd70373c56f85c57045a688b18d52caceb86e3c8b2d7a90f482a",
+      "data/maps/MtChimney_CableCarStation/map.json": "5609025c4e1544e5019c60b014a7de8391f4cfc0ecd7bec32901b2eef8b578d9",
+      "data/maps/Route119_WeatherInstitute_1F/map.json": "5806d1cba91cfcea58253d369d041de049c10dd7d5a658d82800d2a5ec28799f",
+      "data/maps/Route119_WeatherInstitute_2F/map.json": "74df71f200b2d2408abaafff1e33286e6fbb2301998a86a1813b66805663ad76",
+      "data/maps/Route121_SafariZoneEntrance/map.json": "c847b4770b709bd04ff48a56b2f6483ca44be71e40b726b132af8f91476ebe04",
+      "data/maps/Route114_FossilManiacsHouse/map.json": "c47ef81fec3786dcc56781eeb867acfc2d424afaf06623c3b22a860d87d5ab30",
+      "data/maps/Route114_FossilManiacsTunnel/map.json": "b279a0324c4695fc1d6318642fa929b51ba7f7d12e6785a80986e5351d2e4c08",
+      "data/maps/BattleFrontier_OutsideWest/map.json": "1c1774eff96153b098dfdb6967e7ed2809fd30f2d836b3018b3724ca488ce5da",
+      "data/maps/BattleFrontier_OutsideEast/map.json": "5b5bf1dbe63d26e0ae838addca8c26b899c0788242ee4d4ccde4aeaca964d900",
+      "data/maps/BattleFrontier_ReceptionGate/map.json": "8ba4771b19d1b4c84e58150c48a97581ddb7282ce312869591438b2a2c54c2a6",
+      "data/maps/SouthernIsland_Exterior/map.json": "f0222789ba17d17e7e98dd8eea1fd59378a2bdbe914340d5661c71c89a4c3978",
+      "data/maps/SouthernIsland_Interior/map.json": "5891d4bc75d7a3770456925da2d76ad26f590f1d8567fe23e1be803bd4a31ebd",
+      "data/maps/DewfordTown_Gym/map.json": "2bf127803b6b5a856ba848cd7f36922a89a719cdf3ddeee67855ffb41f218a80",
+      "data/maps/LavaridgeTown_Gym_1F/map.json": "cbf2b1d344279b5fd9f43ad350df899eec2e15a52960ee48023941867834aaac",
+      "data/maps/LavaridgeTown_Gym_B1F/map.json": "821e9c60b4a23d24abddd0e7ed7e9805215090845cf4a109dae8aae62bbb127a",
+      "data/maps/PetalburgCity_Gym/map.json": "a99a35b91e701a64e70f59a988a97816f57b6b4c4c6fd1705d67cfec37fb015e",
+      "data/maps/MauvilleCity_Gym/map.json": "7af7b1b03dcb9f6a988bfd9a784d3e275e7f0924d0e6f6f9935b286dcf3434e6",
+      "data/maps/RustboroCity_Gym/map.json": "1dab794623cf0d1eecd07abf2e4836071cd5386eb3daeb71bb6aac2f4b234fcf",
+      "data/maps/FortreeCity_Gym/map.json": "3e01027ebdc02779667b52d39315c47f436a0d2bc7aa3d15a19c52f53a449452",
+      "data/maps/MossdeepCity_Gym/map.json": "b3befcab8e8f232b83e71a159de9265289222e196bd2ecae9f73fa95720d98a3",
+      "data/maps/SootopolisCity_Gym_1F/map.json": "1aed3ac263e26614fe73ea346fe112a7c36e2c16afb4b0ac4207bca99692a132",
+      "data/maps/SootopolisCity_Gym_B1F/map.json": "f935f01408fd9d9bc06dd5432b8eb42bcf81d02287444ef4eac7da923bc4b015",
+      "data/maps/EverGrandeCity_SidneysRoom/map.json": "47ef3cefeeffb24a9381e2fc82b6513182681d08adb00c01e616fc2e9e10de49",
+      "data/maps/EverGrandeCity_PhoebesRoom/map.json": "e2abba89ba6c50a777d02276b1d61632f962f00419069c9070f2691abebb8f59",
+      "data/maps/EverGrandeCity_GlaciasRoom/map.json": "31f92c77fb8d15f2ec1f2500189b8203b1ec08e7b6775d7bdff19381c33804f5",
+      "data/maps/EverGrandeCity_DrakesRoom/map.json": "906cdfa8c4f50e7ac7fe37f47aca37b88f79c5ab8d7131f560086e0896715965",
+      "data/maps/EverGrandeCity_ChampionsRoom/map.json": "c29d97cba606a5b3651ebdad5d41be46fd0d05fd0cce6407e9c2f31c6d5bad2a",
+      "data/maps/EverGrandeCity_Hall1/map.json": "d61b51933873822ea822524e630a214668275eac2e53e651e867884f2c385f62",
+      "data/maps/EverGrandeCity_Hall2/map.json": "17808751af8dbb6661c334ca52489ad0dabe4580198e17c36aff648870b0bbb0",
+      "data/maps/EverGrandeCity_Hall3/map.json": "0d9c733a28efc0f2b3e11c9b9f878e83765f64fe30a831f67f046b083a37a57f",
+      "data/maps/EverGrandeCity_Hall4/map.json": "f357d69faeb8449050e32e5c540147b6b58d0354f8ae24c0b488db661b67117b",
+      "data/maps/EverGrandeCity_Hall5/map.json": "60cb6b198c7d561a584cc0aa8a9d04430590e9d272fb4a268a065559ccfafe13",
+      "data/maps/EverGrandeCity_PokemonLeague_1F/map.json": "6d8a027fac0ccf299b8d9dacde7709a8f7841e0f4ea5d862fcbe8724af9315a2",
+      "data/maps/EverGrandeCity_HallOfFame/map.json": "d3b869a7509c3727b6250cd68f8cea7dad0210eb99a782a60577a607169d533a",
+      "data/maps/EverGrandeCity_PokemonCenter_1F/map.json": "cee3baa5640ce68ef1d3b7fb62540e04b8adc831aa51cd08f71c289c40f2ae91",
+      "data/maps/MeteorFalls_1F_1R/map.json": "5d4282c12fd25b687019314dabbb221b60d23894907ef37bdd64caa99ec7e698",
+      "data/maps/MeteorFalls_1F_2R/map.json": "68e089e2c264c06e805e9bc99fe6e1d5033658b6905741b4ed17337a53495f05",
+      "data/maps/MeteorFalls_B1F_1R/map.json": "15efb012118930919a39f78a60edd5df7d0f54c6cdb4e77c9dd28d899b8bbf25",
+      "data/maps/MeteorFalls_B1F_2R/map.json": "e1f24b70f5c1ae107ec2263ab7800b96038b6c1dccb9599c6861e2e6a2a49033",
+      "data/maps/Underwater_SootopolisCity/map.json": "98ae2acb2bbf5d593c571e2815059768919bb74f242edeca43dbb1d68452137f",
+      "data/maps/DesertRuins/map.json": "a41f4e249ff1e5e02ff59641adfdd08db7ae19c28aec4590af94fcbec60c1bfb",
+      "data/maps/GraniteCave_1F/map.json": "5ad0450ea4d4ae781d7df801fde9bac05087d1d6dfe468afaaaf263615a2a6c4",
+      "data/maps/GraniteCave_B1F/map.json": "2e3b75f8923a3a31eb7aadb58a26f211dbb5043ae1765bf35afebb3024144b5b",
+      "data/maps/GraniteCave_B2F/map.json": "afafb57b22e5c74242fc8115885f41f643df001bd59500adaff631e6518b5203",
+      "data/maps/GraniteCave_StevensRoom/map.json": "1966f8fb9181e43e697e4950dd0060fd5418c5c3f6cc6ab8c1f167a631a90abe",
+      "data/maps/MtChimney/map.json": "7c1580368584d9db9c82839b5792ebd6cd38503189981ad6d49312993f178e32",
+      "data/maps/JaggedPass/map.json": "b204228bbc7d1ace64ba9eed17defba2dcc5f3fed188b5049c0f27aba14883aa",
+      "data/maps/FieryPath/map.json": "bf653cd692bbbed0515763be02f2107c7f96e783f43a90a289b92d5a89ff9cc2",
+      "data/maps/MtPyre_1F/map.json": "0f87133fd376306abb94e5513a1493a2e1747f42c388b77d3b9122d3cd537f31",
+      "data/maps/MtPyre_2F/map.json": "31005e9680811e8c53b1a67560ba41ddd443cbe32890c5f4b1ec597dd9900517",
+      "data/maps/MtPyre_3F/map.json": "488e276fe8b9bb3048ff17a8020bc1a0697eeb2e1e4df246f1cfba3b8cc9db86",
+      "data/maps/MtPyre_4F/map.json": "4fbad13a9f00a705701ff609900439eaae2b517fcfe26f8f3412b405b224a737",
+      "data/maps/MtPyre_5F/map.json": "67f5496801898e428df13c7ae7598811afde1c797788df0850e2d57acba6c4cc",
+      "data/maps/MtPyre_6F/map.json": "dd85eb14c84850bf5dfad01f92e21291148c28452ac521a048b17b9c34c88924",
+      "data/maps/MtPyre_Exterior/map.json": "c56a6200164a680d8ccac875b5a01e734316f7cc6c531059046c397b3ae64814",
+      "data/maps/MtPyre_Summit/map.json": "f5cfc34eae2a67d044f630a01b444485817de96f648b12499dba123ff172965b",
+      "data/maps/AquaHideout_1F/map.json": "6ec246c578ea536393362ae1eddc232d7188b5ad324cd353cb4a468cab0fcef5",
+      "data/maps/AquaHideout_B1F/map.json": "48a1f2f36c407070ec4ce1d52a838010848838cb4d31816f7ee119fe781b58f8",
+      "data/maps/AquaHideout_B2F/map.json": "3f4b53943739589979f38f50921bf7f1285f87e24f715356d0748d341d429cf3",
+      "data/maps/Underwater_SeafloorCavern/map.json": "27be93d8764cc3d4e8f767b4c689365045fd9dfb85f65b2bfd7f1ee8f8ef14a7",
+      "data/maps/SeafloorCavern_Entrance/map.json": "b97df1a9e30a2cfb9a738e05f6269eab7311940dea1f1e1c698597bd190a37f3",
+      "data/maps/SeafloorCavern_Room1/map.json": "bb475b8a9859cc171aac8d9c31b2527eee3dbbc7085eed8e07b65b1cf6a120ac",
+      "data/maps/SeafloorCavern_Room2/map.json": "37ba895486e86e4447a754e6bfefbcdadf7aff87c1ebb022867de435e1ab9c6b",
+      "data/maps/SeafloorCavern_Room3/map.json": "5f5720d4dd65905cd84dc51266e560c51dad7b4e0a797e29acef8f8b208a01ff",
+      "data/maps/SeafloorCavern_Room4/map.json": "182431fee7ff180f831aacf5f10f54a4b30d0b1dc406f5042ee4dba8aa3a3d65",
+      "data/maps/SeafloorCavern_Room5/map.json": "2793bbe2865dbbc368226de142b5dcfaed00f7e6ebadb3364ad34561482282db",
+      "data/maps/SeafloorCavern_Room6/map.json": "285e315c5dc76ebd1b00202d6b290648b3b0c03d4abcf11bfb252993ea249a3d",
+      "data/maps/SeafloorCavern_Room7/map.json": "28b6c0bd63e08d758cb341538ff88b5055a15a872221280884269183871fe72a",
+      "data/maps/SeafloorCavern_Room8/map.json": "8bb03fe262d3211f62c5868b1d866ff74821a68ff2cdd3b34ac3760f5af01c1c",
+      "data/maps/SeafloorCavern_Room9/map.json": "07edf45587afb5c4dab4a1c688e0ebe898391ed09c15b79a6371241f6cb1c9ac",
+      "data/maps/CaveOfOrigin_Entrance/map.json": "c1ad15c416c36f5e8caecd592814acf77bc0decdc6c1f3be0d6c4dccf3b375a0",
+      "data/maps/CaveOfOrigin_1F/map.json": "8e97b5684167fbca5bb6633c0ea6757f75507fb7414cb51d7583f19b619edb6a",
+      "data/maps/CaveOfOrigin_B1F/map.json": "e03dabccf192b6cf20d3972e135349a18d8b087346a987405124ae1921d49383",
+      "data/maps/VictoryRoad_1F/map.json": "8d0e5656222769b6944b5bcc3eeac6b212015d2743d86f0b1e8a4b6b2c05a982",
+      "data/maps/VictoryRoad_B1F/map.json": "f7fc13a3be1dc9c0a38c44cd7f5856bd578404091717327a19c357b60c3b0fdf",
+      "data/maps/VictoryRoad_B2F/map.json": "fc0e3ab323da7961396e543badb684dd001f95511934bbcdce25aa9c90e199f8",
+      "data/maps/ShoalCave_LowTideEntranceRoom/map.json": "9b353a19d5cadfdbbfbcb9a5b26dc7aa35f0ce0789098ec8be3afb8f39ea675a",
+      "data/maps/ShoalCave_LowTideInnerRoom/map.json": "1792933073f5f3313195feda36a3d9fbd9d066f06dc8d9b7a5e0eea5a017838e",
+      "data/maps/ShoalCave_LowTideStairsRoom/map.json": "d32f5c86c5ff2985021af7299916d4f4a84de45b01a3b044ab16f1afb66a4b8b",
+      "data/maps/ShoalCave_LowTideLowerRoom/map.json": "f93e773ba387ea046d6194e22ff416a7c2716bc580e7df4e23cb0ef7d13cf321",
+      "data/maps/ShoalCave_HighTideEntranceRoom/map.json": "85f9833d69f03057fcc07014c057a1de197c053ee479d42f7d83e7755e851672",
+      "data/maps/ShoalCave_HighTideInnerRoom/map.json": "7799fdffc076aaa477062bc4a5d1a0d5a023ec38e2cfbb44338b1501b4c42e10",
+      "data/maps/NewMauville_Entrance/map.json": "c9136f5855a677d06be1fdf15337bba770c2ff51bc687fbbed786bea794ef05f",
+      "data/maps/NewMauville_Inside/map.json": "9b9d08ee4fe6b30e948397d7e0d3341d1323907e030c8b12eb6f0489dfb28da8",
+      "data/maps/AbandonedShip_Deck/map.json": "9a360c317104066b17a35e8723325657bd746edd4ed4f3f5088510b3a99f6c6d",
+      "data/maps/AbandonedShip_Corridors_1F/map.json": "27795991ce8559ee3e515504579d0120478ff780e8386c8023bbb41bc010fd2d",
+      "data/maps/AbandonedShip_Rooms_1F/map.json": "bba0e5a88e924e85a236864c9b09bd95d1def75acc7f1b4fd4771d60750f6072",
+      "data/maps/AbandonedShip_Corridors_B1F/map.json": "d7a64d74acb735a3f4e344dc7a918793d91eb4f8262bcac8987fde5c078e0204",
+      "data/maps/AbandonedShip_Rooms_B1F/map.json": "5cde8ede340f5d4b324b2ae34a8e8e924c7adf3840adfebd3f406643e35a74ba",
+      "data/maps/AbandonedShip_Rooms2_B1F/map.json": "f9563c04a18de358f2b4590965059f758c028e7d752b1f6a9585da06238321e6",
+      "data/maps/AbandonedShip_Underwater1/map.json": "7d8511374c8de52680a871193e276481160c5db682e27c8bc932a2ddbc6149da",
+      "data/maps/AbandonedShip_Room_B1F/map.json": "a029041cac48ee911a8dabb61187d619e2bbf52602f52c03e68d143f514761b5",
+      "data/maps/AbandonedShip_Rooms2_1F/map.json": "a82c13ef343b37456101fc136d92a44cbc887565a0db2b54df3564bf027300ff",
+      "data/maps/AbandonedShip_CaptainsOffice/map.json": "10b644925b47ac8236afb5437c51a90ce99cf92c2badb784c24b0757059273e9",
+      "data/maps/AbandonedShip_Underwater2/map.json": "4a5c52a51a05b3731a4b739e72b9f0e35d8058b7d4749a4c14f0ff6715578205",
+      "data/maps/AbandonedShip_HiddenFloorCorridors/map.json": "79b717a5c5c52bcfad3cb561d5770e406e3fbe984d681afb3d237fefe6f97bb8",
+      "data/maps/AbandonedShip_HiddenFloorRooms/map.json": "9a6a405ee47cd7015f8564dc41d867046fe4668d54b35ae52885904eb999023a",
+      "data/maps/IslandCave/map.json": "8f09a8bbb70ffa6a165550dbbe878050805924e3394a9cacf9894161690f8254",
+      "data/maps/AncientTomb/map.json": "6364af498f2cf074818c662dda6a2f9795aa0d46911eef835dee14d9e8e57c95",
+      "data/maps/Underwater_Route134/map.json": "2cc4ae43859ee2ba1b5532ab90d3a10b361d49c79dc1d8ef768b4c59bc124dea",
+      "data/maps/Underwater_SealedChamber/map.json": "97d5464267b01119c598d751a2d7f2df5654d2489f65b93b0bccad5962449804",
+      "data/maps/SealedChamber_OuterRoom/map.json": "ebce0f8e6664992f28cab37b9a3dec7a7776bf211617fd4e590e54ef2543b994",
+      "data/maps/SealedChamber_InnerRoom/map.json": "fb2bc1294ba4b49822a8a9f45aa10789a2ddde7c8528667194eaf05e44b40afa",
+      "data/maps/ScorchedSlab/map.json": "1edcc0fcc914a002564e1f2f1caf459ecfb98ba3c0b56a7983f4439b3a0b5f67",
+      "data/maps/SkyPillar_Entrance/map.json": "cbca52fb2c5312e9ffb039e318f2e591fccb9bcb173dfdda6a05c142ae6b9605",
+      "data/maps/SkyPillar_Outside/map.json": "e16284813dddefd3061afbb31a777755f240a1e16298f7d1d462f530b73b045c",
+      "data/maps/SkyPillar_1F/map.json": "f61d51d2831fbfebca9d425c5e73c08555284e8929de2f5cb38b4f9dbb5b20d3",
+      "data/maps/SkyPillar_2F/map.json": "e598159536161a0150e0a13feb32f78a61254e938ba89667c798930f727dbd12",
+      "data/maps/SkyPillar_3F/map.json": "e6229a5c4b8be72a131f8379ac5848bb88b0b1fa3b1f969f65279d5c2b043520",
+      "data/maps/SkyPillar_4F/map.json": "ed37f6a455365e024f11138ec2f6fcf116d6470714723771586b6cf6b8916135",
+      "data/maps/ShoalCave_LowTideIceRoom/map.json": "1ccb5030d22f42e5d6dbe5b89879c8561e0c5a455e56ce11f9e68f0b96153b81",
+      "data/maps/SkyPillar_5F/map.json": "81c4b25c9fda2808181e680bf177bdf148f5fd87dbe73dfad148e738adaa5c79",
+      "data/maps/SkyPillar_Top/map.json": "56153e4a61ec170596cf37a58ff9665dda4e21511ff7e7d09f5968ff572cd878",
+      "data/maps/MagmaHideout_1F/map.json": "9ee0a44d0178f2603fd56b899a11a2f21f893a0c11cbe780df3204a0f11c3118",
+      "data/maps/MagmaHideout_2F_1R/map.json": "c8a05bf571632bc47b6f5be6b4bd686b09ab9a69f678eb66172329d2f0bcad73",
+      "data/maps/MagmaHideout_2F_2R/map.json": "4af7d8669d824fa7cd725dc83b6ef6ed69ddbae102a8348f79302ed3e7c8eefa",
+      "data/maps/MagmaHideout_3F_1R/map.json": "a0bfa55f01a63a423f5858d65e0e4ef8ef4ffc99b936cd1693a21db958d5658a",
+      "data/maps/MagmaHideout_3F_2R/map.json": "157c0420627acc19ca475a56bf28ec4a7536e8c2cee89bfec918437c61291fbb",
+      "data/maps/MagmaHideout_4F/map.json": "fd4ecac64e535427f1acb27088e7cb55df107d0694ce469f93922024b7abe8d6",
+      "data/maps/MagmaHideout_3F_3R/map.json": "dbf85827ed081e7567a765da7e378201b287775ba43c8eafee50bfaf17a86f6d",
+      "data/maps/MagmaHideout_2F_3R/map.json": "3fcc126c112a6b0709cf8e712d7f21f16a7892f4d5cf383973f2faadf753ddd4",
+      "data/maps/MirageTower_1F/map.json": "c89733cde9ae4890707ef92615e66061a2dfdb42cb6bddf43e65c9baa529eccb",
+      "data/maps/MirageTower_2F/map.json": "4b90b7084b5efe362b6d8cfac011f52c4da375e900c1a0d1d123c656bbaf45ce",
+      "data/maps/MirageTower_3F/map.json": "b0cdac31e8e8317948ac2509b74b3fdb5d7e4aee18ba709e6179913933a894ee",
+      "data/maps/MirageTower_4F/map.json": "a1a10aad4812b87ba1ecd7036a61dcd953099eebe42f31f6ae6e0ff5c591aafa",
+      "data/maps/DesertUnderpass/map.json": "21a9eb52878ba946f60e8253cb7e3a36f7ce02cc8f1baafba5171ff7b6d60853",
+      "data/maps/MeteorFalls_StevensCave/map.json": "3cf54c86a0a1b2a73a65c256e70c407d46e8d5d0e4fa61c8e8e338c0e745ca0f",
+      "data/maps/SafariZone_Northwest/map.json": "5d9bd9a441d1669ea11beb183c17ece2a5b0456b24d51215d1b12bc8ff071657",
+      "data/maps/SafariZone_North/map.json": "54d1a97748edc067a90c6cb506506f51091c175260cfab1133baa92aac8177e1",
+      "data/maps/SafariZone_Southwest/map.json": "f3de18ea838756e08401eb137d71788f954f6bdefb3fc0f50290e1f3a4c2004c",
+      "data/maps/SafariZone_South/map.json": "915de548b8b5f0dddd5224455ac174ed18334b4dbd135c23424650bd48fa5d35",
+      "data/maps/SafariZone_RestHouse/map.json": "7d606d7e75c320553aed5788e0d9c6a5c079173317faa6b62452e5a0edf46e46",
+      "data/maps/SafariZone_Northeast/map.json": "bc6d2d499b6a55d7d734c4806a0f1f2b5437b4c0b1707e5e92ea8841a757e321",
+      "data/maps/SafariZone_Southeast/map.json": "4435408c3ab764b130ec22f17a511ce44d7982a2687cb25375573a7f6153146e",
+      "data/maps/RusturfTunnel/map.json": "ade833d8a4f0809628ab2f1ab4f17506880fb6fc27ce3dda5fb1524aea366d37",
+      "data/maps/PetalburgWoods/map.json": "31038be29e39c493a1e3cdf74a7cccaae7f9d024e55112973528813b5d24b45a"
     },
     "points": {
+      "petalburg-city": {
+        "x": 20,
+        "y": 92
+      },
+      "slateport-city": {
+        "x": 76,
+        "y": 104
+      },
+      "mauville-city": {
+        "x": 80,
+        "y": 68
+      },
+      "rustboro-city": {
+        "x": 12,
+        "y": 64
+      },
+      "fortree-city": {
+        "x": 108,
+        "y": 20
+      },
+      "lilycove-city": {
+        "x": 160,
+        "y": 44
+      },
+      "mossdeep-city": {
+        "x": 208,
+        "y": 60
+      },
+      "sootopolis-city": {
+        "x": 180,
+        "y": 76
+      },
+      "ever-grande-city": {
+        "x": 228,
+        "y": 88
+      },
       "littleroot-town": {
         "x": 44,
         "y": 108
+      },
+      "oldale-town": {
+        "x": 44,
+        "y": 92
+      },
+      "dewford-town": {
+        "x": 28,
+        "y": 132
+      },
+      "lavaridge-town": {
+        "x": 52,
+        "y": 44
+      },
+      "fallarbor-town": {
+        "x": 36,
+        "y": 20
+      },
+      "verdanturf-town": {
+        "x": 44,
+        "y": 68
+      },
+      "pacifidlog-town": {
+        "x": 148,
+        "y": 100
       },
       "route-101": {
         "x": 44,
         "y": 100
       },
-      "oldale-town": {
-        "x": 44,
+      "route-102": {
+        "x": 32,
         "y": 92
       },
       "route-103": {
         "x": 56,
         "y": 84
       },
-      "route-102": {
-        "x": 32,
-        "y": 92
-      },
-      "petalburg-city": {
-        "x": 20,
-        "y": 92
-      },
       "route-104": {
         "x": 12,
         "y": 84
       },
-      "petalburg-woods": {
+      "route-105": {
         "x": 12,
+        "y": 108
+      },
+      "route-106": {
+        "x": 16,
+        "y": 124
+      },
+      "route-107": {
+        "x": 44,
+        "y": 132
+      },
+      "route-108": {
+        "x": 64,
+        "y": 132
+      },
+      "route-109": {
+        "x": 76,
+        "y": 124
+      },
+      "route-110": {
+        "x": 76,
         "y": 84
       },
-      "rustboro-city": {
+      "route-111": {
+        "x": 76,
+        "y": 40
+      },
+      "route-112": {
+        "x": 64,
+        "y": 44
+      },
+      "route-113": {
+        "x": 56,
+        "y": 20
+      },
+      "route-114": {
+        "x": 24,
+        "y": 28
+      },
+      "route-115": {
         "x": 12,
-        "y": 64
+        "y": 44
       },
       "route-116": {
         "x": 32,
         "y": 60
       },
-      "rusturf-tunnel": {
-        "x": 28,
-        "y": 60
-      },
-      "verdanturf-town": {
-        "x": 44,
-        "y": 68
-      },
       "route-117": {
         "x": 60,
         "y": 68
       },
-      "mauville-city": {
+      "route-118": {
+        "x": 96,
+        "y": 68
+      },
+      "route-119": {
+        "x": 100,
+        "y": 40
+      },
+      "route-120": {
+        "x": 116,
+        "y": 32
+      },
+      "route-121": {
+        "x": 136,
+        "y": 44
+      },
+      "route-122": {
+        "x": 140,
+        "y": 56
+      },
+      "route-123": {
+        "x": 124,
+        "y": 68
+      },
+      "route-124": {
+        "x": 184,
+        "y": 52
+      },
+      "route-125": {
+        "x": 208,
+        "y": 48
+      },
+      "route-126": {
+        "x": 180,
+        "y": 76
+      },
+      "route-127": {
+        "x": 204,
+        "y": 76
+      },
+      "route-128": {
+        "x": 208,
+        "y": 92
+      },
+      "route-129": {
+        "x": 208,
+        "y": 100
+      },
+      "route-130": {
+        "x": 188,
+        "y": 100
+      },
+      "route-131": {
+        "x": 164,
+        "y": 100
+      },
+      "route-132": {
+        "x": 136,
+        "y": 100
+      },
+      "route-133": {
+        "x": 116,
+        "y": 100
+      },
+      "route-134": {
+        "x": 92,
+        "y": 100
+      },
+      "underwater-route-124": {
+        "x": 184,
+        "y": 52
+      },
+      "underwater-route-126": {
+        "x": 180,
+        "y": 76
+      },
+      "underwater-route-127": {
+        "x": 204,
+        "y": 76
+      },
+      "underwater-route-128": {
+        "x": 208,
+        "y": 92
+      },
+      "underwater-route-129": {
+        "x": 208,
+        "y": 100
+      },
+      "underwater-route-105": {
+        "x": 12,
+        "y": 108
+      },
+      "underwater-route-125": {
+        "x": 208,
+        "y": 48
+      },
+      "littleroot-town-professor-birchs-lab": {
+        "x": 44,
+        "y": 108
+      },
+      "rustboro-city-devon-corp-1-f": {
+        "x": 12,
+        "y": 64
+      },
+      "rustboro-city-devon-corp-2-f": {
+        "x": 12,
+        "y": 64
+      },
+      "rustboro-city-devon-corp-3-f": {
+        "x": 12,
+        "y": 64
+      },
+      "slateport-city-oceanic-museum-1-f": {
+        "x": 76,
+        "y": 104
+      },
+      "slateport-city-oceanic-museum-2-f": {
+        "x": 76,
+        "y": 104
+      },
+      "slateport-city-harbor": {
+        "x": 76,
+        "y": 104
+      },
+      "lilycove-city-harbor": {
+        "x": 160,
+        "y": 44
+      },
+      "mossdeep-city-space-center-1-f": {
+        "x": 208,
+        "y": 60
+      },
+      "mossdeep-city-space-center-2-f": {
+        "x": 208,
+        "y": 60
+      },
+      "mossdeep-city-stevens-house": {
+        "x": 208,
+        "y": 60
+      },
+      "route-112-cable-car-station": {
+        "x": 64,
+        "y": 44
+      },
+      "mt-chimney-cable-car-station": {
+        "x": 60,
+        "y": 36
+      },
+      "route-119-weather-institute-1-f": {
+        "x": 100,
+        "y": 40
+      },
+      "route-119-weather-institute-2-f": {
+        "x": 100,
+        "y": 40
+      },
+      "route-121-safari-zone-entrance": {
+        "x": 136,
+        "y": 44
+      },
+      "route-114-fossil-maniacs-house": {
+        "x": 24,
+        "y": 28
+      },
+      "route-114-fossil-maniacs-tunnel": {
+        "x": 24,
+        "y": 28
+      },
+      "battle-frontier-outside-west": {
+        "x": 188,
+        "y": 116
+      },
+      "battle-frontier-outside-east": {
+        "x": 188,
+        "y": 116
+      },
+      "battle-frontier-reception-gate": {
+        "x": 188,
+        "y": 116
+      },
+      "southern-island-exterior": {
+        "x": 108,
+        "y": 132
+      },
+      "southern-island-interior": {
+        "x": 108,
+        "y": 132
+      },
+      "dewford-town-gym": {
+        "x": 28,
+        "y": 132
+      },
+      "lavaridge-town-gym-1-f": {
+        "x": 52,
+        "y": 44
+      },
+      "lavaridge-town-gym-b1-f": {
+        "x": 52,
+        "y": 44
+      },
+      "petalburg-city-gym": {
+        "x": 20,
+        "y": 92
+      },
+      "mauville-city-gym": {
         "x": 80,
         "y": 68
+      },
+      "rustboro-city-gym": {
+        "x": 12,
+        "y": 64
+      },
+      "fortree-city-gym": {
+        "x": 108,
+        "y": 20
+      },
+      "mossdeep-city-gym": {
+        "x": 208,
+        "y": 60
+      },
+      "sootopolis-city-gym-1-f": {
+        "x": 180,
+        "y": 76
+      },
+      "sootopolis-city-gym-b1-f": {
+        "x": 180,
+        "y": 76
+      },
+      "ever-grande-city-sidneys-room": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-phoebes-room": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-glacias-room": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-drakes-room": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-champions-room": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-hall-1": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-hall-2": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-hall-3": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-hall-4": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-hall-5": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-pokemon-league-1-f": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-hall-of-fame": {
+        "x": 228,
+        "y": 88
+      },
+      "ever-grande-city-pokemon-center-1-f": {
+        "x": 228,
+        "y": 88
+      },
+      "meteor-falls-1-f-1-r": {
+        "x": 12,
+        "y": 44
+      },
+      "meteor-falls-1-f-2-r": {
+        "x": 12,
+        "y": 44
+      },
+      "meteor-falls-b1-f-1-r": {
+        "x": 12,
+        "y": 44
+      },
+      "meteor-falls-b1-f-2-r": {
+        "x": 12,
+        "y": 44
+      },
+      "underwater-sootopolis-city": {
+        "x": 180,
+        "y": 76
+      },
+      "desert-ruins": {
+        "x": 76,
+        "y": 44
+      },
+      "granite-cave-1-f": {
+        "x": 20,
+        "y": 124
+      },
+      "granite-cave-b1-f": {
+        "x": 20,
+        "y": 124
+      },
+      "granite-cave-b2-f": {
+        "x": 20,
+        "y": 124
+      },
+      "granite-cave-stevens-room": {
+        "x": 20,
+        "y": 124
+      },
+      "mt-chimney": {
+        "x": 60,
+        "y": 36
+      },
+      "jagged-pass": {
+        "x": 60,
+        "y": 44
+      },
+      "fiery-path": {
+        "x": 60,
+        "y": 44
+      },
+      "mt-pyre-1-f": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-2-f": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-3-f": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-4-f": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-5-f": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-6-f": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-exterior": {
+        "x": 140,
+        "y": 52
+      },
+      "mt-pyre-summit": {
+        "x": 140,
+        "y": 52
+      },
+      "aqua-hideout-1-f": {
+        "x": 164,
+        "y": 44
+      },
+      "aqua-hideout-b1-f": {
+        "x": 164,
+        "y": 44
+      },
+      "aqua-hideout-b2-f": {
+        "x": 164,
+        "y": 44
+      },
+      "underwater-seafloor-cavern": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-entrance": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-1": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-2": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-3": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-4": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-5": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-6": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-7": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-8": {
+        "x": 204,
+        "y": 92
+      },
+      "seafloor-cavern-room-9": {
+        "x": 204,
+        "y": 92
+      },
+      "cave-of-origin-entrance": {
+        "x": 180,
+        "y": 76
+      },
+      "cave-of-origin-1-f": {
+        "x": 180,
+        "y": 76
+      },
+      "cave-of-origin-b1-f": {
+        "x": 180,
+        "y": 76
+      },
+      "hoenn-victory-road-1-f": {
+        "x": 228,
+        "y": 92
+      },
+      "hoenn-victory-road-b1-f": {
+        "x": 228,
+        "y": 92
+      },
+      "hoenn-victory-road-b2-f": {
+        "x": 228,
+        "y": 92
+      },
+      "shoal-cave-low-tide-entrance-room": {
+        "x": 204,
+        "y": 52
+      },
+      "shoal-cave-low-tide-inner-room": {
+        "x": 204,
+        "y": 52
+      },
+      "shoal-cave-low-tide-stairs-room": {
+        "x": 204,
+        "y": 52
+      },
+      "shoal-cave-low-tide-lower-room": {
+        "x": 204,
+        "y": 52
+      },
+      "shoal-cave-high-tide-entrance-room": {
+        "x": 204,
+        "y": 52
+      },
+      "shoal-cave-high-tide-inner-room": {
+        "x": 204,
+        "y": 52
+      },
+      "new-mauville-entrance": {
+        "x": 76,
+        "y": 76
+      },
+      "new-mauville-inside": {
+        "x": 76,
+        "y": 76
+      },
+      "abandoned-ship-deck": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-corridors-1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-rooms-1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-corridors-b1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-rooms-b1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-rooms-2-b1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-underwater-1": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-room-b1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-rooms-2-1-f": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-captains-office": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-underwater-2": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-hidden-floor-corridors": {
+        "x": 60,
+        "y": 132
+      },
+      "abandoned-ship-hidden-floor-rooms": {
+        "x": 60,
+        "y": 132
+      },
+      "island-cave": {
+        "x": 12,
+        "y": 100
+      },
+      "ancient-tomb": {
+        "x": 116,
+        "y": 36
+      },
+      "underwater-route-134": {
+        "x": 100,
+        "y": 100
+      },
+      "underwater-sealed-chamber": {
+        "x": 100,
+        "y": 100
+      },
+      "sealed-chamber-outer-room": {
+        "x": 100,
+        "y": 100
+      },
+      "sealed-chamber-inner-room": {
+        "x": 100,
+        "y": 100
+      },
+      "scorched-slab": {
+        "x": 116,
+        "y": 20
+      },
+      "sky-pillar-entrance": {
+        "x": 164,
+        "y": 100
+      },
+      "sky-pillar-outside": {
+        "x": 164,
+        "y": 100
+      },
+      "sky-pillar-1-f": {
+        "x": 164,
+        "y": 100
+      },
+      "sky-pillar-2-f": {
+        "x": 164,
+        "y": 100
+      },
+      "sky-pillar-3-f": {
+        "x": 164,
+        "y": 100
+      },
+      "sky-pillar-4-f": {
+        "x": 164,
+        "y": 100
+      },
+      "shoal-cave-low-tide-ice-room": {
+        "x": 204,
+        "y": 52
+      },
+      "sky-pillar-5-f": {
+        "x": 164,
+        "y": 100
+      },
+      "sky-pillar-top": {
+        "x": 164,
+        "y": 100
+      },
+      "magma-hideout-1-f": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-2-f-1-r": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-2-f-2-r": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-3-f-1-r": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-3-f-2-r": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-4-f": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-3-f-3-r": {
+        "x": 60,
+        "y": 44
+      },
+      "magma-hideout-2-f-3-r": {
+        "x": 60,
+        "y": 44
+      },
+      "mirage-tower-1-f": {
+        "x": 76,
+        "y": 36
+      },
+      "mirage-tower-2-f": {
+        "x": 76,
+        "y": 36
+      },
+      "mirage-tower-3-f": {
+        "x": 76,
+        "y": 36
+      },
+      "mirage-tower-4-f": {
+        "x": 76,
+        "y": 36
+      },
+      "desert-underpass": {
+        "x": 28,
+        "y": 20
+      },
+      "underwater-marine-cave": {
+        "x": 208,
+        "y": 100
+      },
+      "marine-cave-entrance": {
+        "x": 208,
+        "y": 100
+      },
+      "marine-cave-end": {
+        "x": 208,
+        "y": 100
+      },
+      "terra-cave-entrance": {
+        "x": 24,
+        "y": 28
+      },
+      "terra-cave-end": {
+        "x": 24,
+        "y": 28
+      },
+      "meteor-falls-stevens-cave": {
+        "x": 12,
+        "y": 44
+      },
+      "hoenn-safari-zone-northwest": {
+        "x": 140,
+        "y": 36
+      },
+      "hoenn-safari-zone-north": {
+        "x": 140,
+        "y": 36
+      },
+      "hoenn-safari-zone-southwest": {
+        "x": 140,
+        "y": 36
+      },
+      "hoenn-safari-zone-south": {
+        "x": 140,
+        "y": 36
+      },
+      "hoenn-safari-zone-rest-house": {
+        "x": 140,
+        "y": 36
+      },
+      "hoenn-safari-zone-northeast": {
+        "x": 140,
+        "y": 36
+      },
+      "hoenn-safari-zone-southeast": {
+        "x": 140,
+        "y": 36
+      },
+      "rusturf-tunnel": {
+        "x": 28,
+        "y": 60
+      },
+      "petalburg-woods": {
+        "x": 12,
+        "y": 84
       }
     },
     "markers": [
+      "petalburg-city",
+      "slateport-city",
+      "mauville-city",
+      "rustboro-city",
+      "fortree-city",
+      "lilycove-city",
+      "mossdeep-city",
+      "sootopolis-city",
+      "ever-grande-city",
       "littleroot-town",
       "oldale-town",
-      "petalburg-city",
-      "rustboro-city",
+      "dewford-town",
+      "lavaridge-town",
+      "fallarbor-town",
       "verdanturf-town",
-      "mauville-city",
-      "petalburg-woods",
-      "rusturf-tunnel",
+      "pacifidlog-town",
+      "hoenn-safari-zone-northwest",
       "route-101",
-      "route-103",
       "route-102",
-      "route-117"
+      "route-103",
+      "route-104",
+      "route-105",
+      "route-106",
+      "route-107",
+      "route-108",
+      "route-109",
+      "route-110",
+      "route-111",
+      "route-112",
+      "route-113",
+      "route-114",
+      "route-115",
+      "route-116",
+      "route-117",
+      "route-118",
+      "route-119",
+      "route-120",
+      "route-121",
+      "route-122",
+      "route-123",
+      "route-124",
+      "route-125",
+      "route-127",
+      "route-128",
+      "route-129",
+      "route-130",
+      "route-131",
+      "route-132",
+      "route-133",
+      "route-134",
+      "battle-frontier-outside-west",
+      "southern-island-exterior",
+      "mt-chimney"
     ]
   }
 }

@@ -139,7 +139,7 @@ def export(region, ids=None, source_root=None):
         inputs["data/layouts/layouts.json"] = digest(load("data/layouts/layouts.json").read_bytes())
         recipe, runtime = recipes[id], runtime_maps[id]
         data = read(f"data/maps/{recipe['native']}/map.json")
-        layout = layouts[data["layout"]]
+        layout = layouts[recipe.get("layout", data["layout"])]
         width, height = layout["width"], layout["height"]
         if (width, height) != (len(runtime["rows"][0]), len(runtime["rows"])):
             raise ValueError(f"{id}: native and runtime map dimensions differ")

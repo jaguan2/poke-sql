@@ -30,6 +30,7 @@ export interface SafariSession {
   tutorialBackup?: unknown;
   layoutRevision?: number;
   bag?: BagState; // Additive item effects; older expeditions start without an active effect.
+  fieldMode?: "surfing";
   fieldObstacles?: FieldObstacleState;
   fieldObstaclesBackup?: unknown;
   retiredUnova?: unknown; // Original expedition archived when Unova world references are removed.

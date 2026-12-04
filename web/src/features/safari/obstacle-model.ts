@@ -13,7 +13,7 @@ export function obstaclePlayer(session: SafariSession) {
   const snapshot = session.exploration;
   return snapshot?.enabled && snapshot.mapId === session.zoneId
     ? { x: snapshot.x, y: snapshot.y, direction: snapshot.direction, surfing: snapshot.mode === "surfing", smooth: true }
-    : { ...session.position, direction: session.direction, surfing: false, smooth: false };
+    : { ...session.position, direction: session.direction, surfing: session.fieldMode === "surfing", smooth: false };
 }
 export function playerOverlapsObstacle(session: SafariSession): boolean {
   const p = obstaclePlayer(session), radius = p.smooth ? .71 : .5;

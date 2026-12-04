@@ -66,7 +66,8 @@ def gba_points(game, recipes, region):
                 dungeons.setdefault(section, (i % 22, i // 22))
     points = {}
     for id, recipe in recipes.items():
-        data = json.loads(game.text(f"data/maps/{recipe['native']}/map.json"))
+        anchor = recipes[recipe.get("landmark", id)]
+        data = json.loads(game.text(f"data/maps/{anchor['native']}/map.json"))
         section_id = data["region_map_section"]
         section = sections[section_id]
         x, y = dungeons.get(section_id, (section["x"] + (section["width"] - 1) / 2, section["y"] + (section["height"] - 1) / 2))

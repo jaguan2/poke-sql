@@ -2,88 +2,1258 @@
   "revision": "9103e529c2fbdd7add4a1ff3350c6c1f92112c42",
   "assets": [
     {
-      "file": "littleroot-town.png",
-      "sha256": "207fe04b77d5a18e1e6c574b3b0681eb31be4a2ff0a10ded91a6d569353e3811",
-      "recipeSha256": "8d6dcb22183244ea5efd417c4f7a5fafd8dd345e57044e090dc16207c6a2513e",
-      "layoutSha256": "107ddd2939a2060c0d056ffd2ecd3e694233d019e9f34554255473f623032d47"
-    },
-    {
-      "file": "route-101.png",
-      "sha256": "93d63b236a1e71602d803bbf4185899bb6cc20c5f3b8ba4078fab998c1ef1cbb",
-      "recipeSha256": "9217758b6c95d56709a77c70a8e4a0f866bd22ea6011d9c8ad0fa9da3217a5e8",
-      "layoutSha256": "7a2b2ea989c1d34f85657ac6f2c9e6ddd6235d03e3c1e191a6a6319f0eefe384"
-    },
-    {
-      "file": "oldale-town.png",
-      "sha256": "91c88175518c8b836b48717fafe980bce863877852269da0a21c1e5526a6d723",
-      "recipeSha256": "7ef53f83e448c06f6d8e328aa4979464e69c7a7362e304c3d702395bdde813d2",
-      "layoutSha256": "e3ae21cc926a0a7dc7edeac1e65a69bc655dbb1a5a5371a2bbc5aee20f89a4ce"
-    },
-    {
-      "file": "route-103.png",
-      "sha256": "bee0c85d34042e28a42ed600f99812c14b0dae88ef883e55750e613b25e35eeb",
-      "recipeSha256": "e36f6f2feda228711716bc0dbcec94104a4fc9eb938000d9cb6f860dd7bc471d",
-      "layoutSha256": "16bcb2d27d685aca3785815b2c3d6fd976e8c8d006ad2d62a857bca6ebaed90d"
-    },
-    {
-      "file": "route-102.png",
-      "sha256": "e6877f17411b66f452771d4d52eb54d7aaba24cebec5a4e975d7dc89cb2ae46c",
-      "recipeSha256": "2d7b7166fca0c306a39e87a9a85444a8f593ff89d2f758e9a3fee39ed370f574",
-      "layoutSha256": "649091a71b30eaacd5740dd54e03f07c46bd51f555de4db39a6bedba967ccb7d"
-    },
-    {
       "file": "petalburg-city.png",
       "sha256": "5141b05e0d58ca12b37e9486fd6c28bc96bc151c9df4bd5ad053e9934ecd645d",
-      "recipeSha256": "483ceb3339be55509eeefd7bb741f54619841ba926168f948caf08e88320a38b",
-      "layoutSha256": "085e92f6b8cc14ad7d2db05044e2093fd173a9dc71219a01a967fdaa7fdd7180"
+      "recipeSha256": "5be37531b296dd7bc160fd6434d045264aaa1816cbf397f1ea494e746b2b0da1",
+      "layoutSha256": "36d7560de56b241bc9c2544fa1f2f0bb9c5081f0caafb8024a7a3da906359f1e"
     },
     {
-      "file": "route-104.png",
-      "sha256": "e0f89fce4b5eaad323b513b0bb0c65f2bd6d8da358b7019f0e41dac8760361d7",
-      "recipeSha256": "06769d7dd33e25bb3d626fd4cb6a0db828bd9db1c0b333153c5554febc76411b",
-      "layoutSha256": "00eb586c6b0459d8e9ee1d61b1b543ccacdf79d973d7f349ff16d2b64624839b"
-    },
-    {
-      "file": "petalburg-woods.png",
-      "sha256": "6aa2408bf0419f85f59f37db5bf423e7d92782c5629ddaa2a38385f18a3fbcd5",
-      "recipeSha256": "8562aabde063de1ac15656e0e411ba5c193e7536a2e8373bb1028e23a06e5309",
-      "layoutSha256": "66e19c887906adfd9af8c0ec1477c9e2e61589d0072b00b6327c34daff4fdd08"
-    },
-    {
-      "file": "rustboro-city.png",
-      "sha256": "c5fe12d4208af2cbb1b0d2e713eafa1ffea12a5d2472686bed2fe015389083b6",
-      "recipeSha256": "b10cd33c009c22e3019c67ad6489dd05cd7ba5f82a47210063c9fabd06fe3351",
-      "layoutSha256": "75ea55e40ee0a32469f35637fad175bc0e1ef350fa833f32011d970653529b10"
-    },
-    {
-      "file": "route-116.png",
-      "sha256": "3d8224ff93b0cab08c33d19a518b76d952ede21abe7b69e95d6db0bffa865a46",
-      "recipeSha256": "24b28cb5a9e5e058bc74a67fd567eb59431f08128f91b2b30ec0dadfb8a86fa9",
-      "layoutSha256": "81677185434597205f5a95b0ead7c4365f5b04b5b619c6dd14dd2ac3776c7110"
-    },
-    {
-      "file": "rusturf-tunnel.png",
-      "sha256": "38fc4cd85c0b3f9cc13113becc0ed21e1366bce08dbe87ede8eb53bd70fc2439",
-      "recipeSha256": "0c07f691f8f7491f33b83ca6397faeca59291f97e58840ce09b0d07156a5f156",
-      "layoutSha256": "e18b5ea242efa3cea5f261800edfb47db43e7cbe65fc8e4ee0be9657f694f754"
-    },
-    {
-      "file": "verdanturf-town.png",
-      "sha256": "6ecf0e1534838f6dc102035785f05792d02e09894946f1b32d7d40f9895bb3d8",
-      "recipeSha256": "a8999ac57737e2ed63526268486de33d27278e67287451fc845bf575d61657a1",
-      "layoutSha256": "c60f9be4fe3f753b4bbfc62859f0cb5f0f1b3e4a275f70b7e3f22d11022d2980"
-    },
-    {
-      "file": "route-117.png",
-      "sha256": "2680cf23d34ed30645d7940e2d247cf3f5a9c03c72e048f0621450542aff7f38",
-      "recipeSha256": "b9f9f2526a3eab93c00df3eacd074f3e956b0d97523d084f3067a1ab5ac15b9f",
-      "layoutSha256": "049839b51c7366d922c5045761e0d35055f78b4e1ad84adffdf69613aa75f2b3"
+      "file": "slateport-city.png",
+      "sha256": "a8aa789dda71860a64a91df2eb5db40b56315659ec9013e64fbb7bd9170cc6d9",
+      "recipeSha256": "6809b2711d35f63822b26235fe236c59f87096184a1a43276d5d5839eafafc65",
+      "layoutSha256": "302c08723343307f3cc703038c48bbc414c25a1ff2d6f5238c2d5f637d261600"
     },
     {
       "file": "mauville-city.png",
       "sha256": "77029b25616455645d7a67a104674efcdec22e7eaf3e30cded3e19a704a93ccb",
-      "recipeSha256": "9e0bae796fa8e0e0c892949e8b65129318a7b997c56dbf419cc39ce9c7cb5d44",
-      "layoutSha256": "90c03bbf0510db14b90d2f477e62fb58734160fdf2f14ddc15b8fd017a4427de"
+      "recipeSha256": "28f517468df84a1888006aa4d062baaba1908ed09147eb8f01a2827de39155a6",
+      "layoutSha256": "efe6b92c4e48b817febbafbfb928a4349bf15321a233feace0da678d158e588f"
+    },
+    {
+      "file": "rustboro-city.png",
+      "sha256": "c5fe12d4208af2cbb1b0d2e713eafa1ffea12a5d2472686bed2fe015389083b6",
+      "recipeSha256": "4737d897e8e708671534fe73b145f1e090f9980b9331df8e07e43278e3c06e1c",
+      "layoutSha256": "115a1cf1fb971688cbd4cc1657193320905ccf60bf4685d9d1709c8e1ecc85cb"
+    },
+    {
+      "file": "fortree-city.png",
+      "sha256": "d1142471b00611a4732090020f51fd34e57809403ce594df26cc7e8e40400d36",
+      "recipeSha256": "b4b469e631d6cfcd02561b8603e494b15edcbfb9ae172313cd19cc79bbd77fbc",
+      "layoutSha256": "3033d01b1775c0c01d7712b7632e05fda5a49ecbf16d8fe009be14a1bc2190bb"
+    },
+    {
+      "file": "lilycove-city.png",
+      "sha256": "ab457288ec088430e2a89ad87b61ea21b727df0abb890023dcc6c58966195814",
+      "recipeSha256": "4d23a52369d7ee134cfb26cf743784e14716e81e474dd0b343599927eb7f068c",
+      "layoutSha256": "c67c2bdfc0aed2c87b556e15d2934c081ac469592e83da81172057a9be362158"
+    },
+    {
+      "file": "mossdeep-city.png",
+      "sha256": "763a5bd80a87e54ccebb945a64f7a29f8fdc5b4e1cbc2a7e0c36493d06b54cee",
+      "recipeSha256": "a23b19dc07a552363224cc44a53af02cd228d5086914c8105810b8e2a3e0c630",
+      "layoutSha256": "269eb7775cc4334dbd848063d77c65ea4330a3578aefb09e4abbff7b71eff44b"
+    },
+    {
+      "file": "sootopolis-city.png",
+      "sha256": "8684af996afae4f4693779ba9cd5fb3b1873cd4dac427218f076c53f22093ab9",
+      "recipeSha256": "3aa3e634a370d86874788207d9e0e12f99c094000c3b088e24f34e89b54f1c2f",
+      "layoutSha256": "3b24e096c59fc641638422054c9a01506c2da11a95eb7b2b8026f99d4ae49ae7"
+    },
+    {
+      "file": "ever-grande-city.png",
+      "sha256": "77af6182c3d4d7d3857b603db41c1acaed6dffc839f3ce37ba287a48c901fbc5",
+      "recipeSha256": "29c5ae65c1c2e480c6e95c776fdb07e9ca3e865bb24b2b3e917b1a4355c8ee8b",
+      "layoutSha256": "d7aa6b2944461709f791ac774931f44885ae19eec45635411a471663a954ef9f"
+    },
+    {
+      "file": "littleroot-town.png",
+      "sha256": "207fe04b77d5a18e1e6c574b3b0681eb31be4a2ff0a10ded91a6d569353e3811",
+      "recipeSha256": "6c038e4addc2b873cbf48d861ad9ecf39b2c790eb146ecc173b10be9e5556a96",
+      "layoutSha256": "43b722e0a08a41a7a112eeea61e47c6606d51ca5cc39a54da6b65ccb177243dc"
+    },
+    {
+      "file": "oldale-town.png",
+      "sha256": "91c88175518c8b836b48717fafe980bce863877852269da0a21c1e5526a6d723",
+      "recipeSha256": "5bc725308a5fb36823c6e2b782d6c4bda582428f91f962b0e6126ad8bcb54282",
+      "layoutSha256": "e3ae21cc926a0a7dc7edeac1e65a69bc655dbb1a5a5371a2bbc5aee20f89a4ce"
+    },
+    {
+      "file": "dewford-town.png",
+      "sha256": "d38cb0dc1c29efd3fb748c611349ca15be07a25738e11eabb5d631334c7f85ab",
+      "recipeSha256": "0114d3125108b6b575808def9e32562b392b3aac35fe91873687932a1ad5283a",
+      "layoutSha256": "e71022a211035962e97cab27384500154a281a40b6351d0d94c0b75b40fadc2b"
+    },
+    {
+      "file": "lavaridge-town.png",
+      "sha256": "e39eb660a126634857d1e30f53f085614621babf22704c61e5bcc6ed9add4c48",
+      "recipeSha256": "f7b1f05e9bcaf982dce9f24b10f56efff353ae570a85cda5c0d83c5451867a89",
+      "layoutSha256": "255547abd7a8ac6ff4f6f2401b4836a4a1974d6b01abe976fd686446083f55c6"
+    },
+    {
+      "file": "fallarbor-town.png",
+      "sha256": "801dd716926fdacc5bdeb6460c1b134ae5621a47ae4e512dffb1a644a8082044",
+      "recipeSha256": "6f8ebd961df017fa988dbb561f2c5b0505efa887eea5d91311886009b4203209",
+      "layoutSha256": "c14b7fb1c84cafc0cc803d89b0ae34eff3bf9dec1c2cf248f1c10c423b6736ad"
+    },
+    {
+      "file": "verdanturf-town.png",
+      "sha256": "6ecf0e1534838f6dc102035785f05792d02e09894946f1b32d7d40f9895bb3d8",
+      "recipeSha256": "a402ebacf7c23271264b4fd14862f2be9c15a29a3b09a3f0d2e3169b47c6fa6b",
+      "layoutSha256": "c60f9be4fe3f753b4bbfc62859f0cb5f0f1b3e4a275f70b7e3f22d11022d2980"
+    },
+    {
+      "file": "pacifidlog-town.png",
+      "sha256": "5a6535cf86ae334a88753230846c9d83e08eba69fa32c7b5c7511ec4acbcffb1",
+      "recipeSha256": "b94bfcb0035de7b4627382355a58a38842aae588758b91527466c3821dd77974",
+      "layoutSha256": "d6c792f65e92a57ebea40ddc8a46112f25e346954281ea3f440ba90c2b49b5c5"
+    },
+    {
+      "file": "route-101.png",
+      "sha256": "93d63b236a1e71602d803bbf4185899bb6cc20c5f3b8ba4078fab998c1ef1cbb",
+      "recipeSha256": "9d69fd360dcfc609fedc662a5c7737f854be1959f61efaaccb960440cb5af6d9",
+      "layoutSha256": "7a2b2ea989c1d34f85657ac6f2c9e6ddd6235d03e3c1e191a6a6319f0eefe384"
+    },
+    {
+      "file": "route-102.png",
+      "sha256": "e6877f17411b66f452771d4d52eb54d7aaba24cebec5a4e975d7dc89cb2ae46c",
+      "recipeSha256": "bc1f4fc833c8c6ebbe6f7964125e955596c350e992cf8bd669eda95301422a86",
+      "layoutSha256": "2380b551e3042244d19fce188859eb2400983c0b6a9cbfde878a71cda7c0f822"
+    },
+    {
+      "file": "route-103.png",
+      "sha256": "bee0c85d34042e28a42ed600f99812c14b0dae88ef883e55750e613b25e35eeb",
+      "recipeSha256": "d0b8b48fde381c47d099ebf19579c64c73a14d96647dd8051df07007880e0184",
+      "layoutSha256": "a85995921958e3b34cef516f67c6c7f3b11c5301669680b603aecd956ef7f95e"
+    },
+    {
+      "file": "route-104.png",
+      "sha256": "e0f89fce4b5eaad323b513b0bb0c65f2bd6d8da358b7019f0e41dac8760361d7",
+      "recipeSha256": "7b50609cf487ab1af477420f8f632b684bacf3fc5413192a7a9b058bccfcece9",
+      "layoutSha256": "aa0b96f13d51a5420b649f8b2f6dd52bbb9d72a522e04ce5ef4f700b7c1144bf"
+    },
+    {
+      "file": "route-105.png",
+      "sha256": "844e3aca2127ab0170584f505e01d0ffc3ebda4b2e48dd602e4a1c9811cb95c6",
+      "recipeSha256": "056c37f326b798538e2d8aed386506a8e2f1de06428e0071fc4de1196340c6fc",
+      "layoutSha256": "c8a6dc5615c8037cba4e96b3cc3b2e48c870655b1e066d260ccf0e9b4af72381"
+    },
+    {
+      "file": "route-106.png",
+      "sha256": "e9f5468e729f59f5fa19582b5789d5449ead95f013add794a0f74262d03bea0a",
+      "recipeSha256": "3ea6a8afb3fa4ff031bc96f157633ef4ad10ac496ef96a4b9bbdf71a969b37d7",
+      "layoutSha256": "05b857d813890efdeff20e918bf92dae588caa5b41300e7d30dd2e5a49933ee4"
+    },
+    {
+      "file": "route-107.png",
+      "sha256": "cca4b0e56033694f78ea9362e98b9c66c74c77e8bd144f4a8793fe89ebeab4c3",
+      "recipeSha256": "f8e6bf9cc2d777fbaf370e236d6e01ec4bd91779e7de0819cf48eb95c799769d",
+      "layoutSha256": "4c6f09f93062264ac161039aea800a7eaf1ef1fb1e72e55c07b2a40a7b19cd7b"
+    },
+    {
+      "file": "route-108.png",
+      "sha256": "7c65302e04490fc975f0d791b130d617d0744a8d2b3bb9b3e8bb5b50b3dd2a72",
+      "recipeSha256": "ac97062a2245b9545ca49491632744bc5995fffe2b929c8adf0dad6bf7c4e32f",
+      "layoutSha256": "eb3b4444a49f1ee3bdfa6d41161e75bc802264b5750460a4c3d17888f27c16a6"
+    },
+    {
+      "file": "route-109.png",
+      "sha256": "fd0d01cff0f208192219a0dd092e9e51ce9f242bb36da3f7138e631390ddee21",
+      "recipeSha256": "7f536b20fab46bd655220b8bcf99058382c2371aad1a8d5c4d2324e900637332",
+      "layoutSha256": "7ad40dbfc86f7ca8606954e617ddf5f7b994b3146fdfa00db827c491af341e58"
+    },
+    {
+      "file": "route-110.png",
+      "sha256": "dd11e60e8e9f088fe944615f4a8d9ff5a7ac1de6d835ef6e4db89df1b0fe0287",
+      "recipeSha256": "cb192b826eef0abadc237076422eb8ee6a1b1170d698ce2fc9913cbfe04c6736",
+      "layoutSha256": "aca59d9d53caec7a10b74c1d545f3d910a148687cb5096f630066c0e9d59b01e"
+    },
+    {
+      "file": "route-111.png",
+      "sha256": "b07a522a8d5208526e598b472b3309e58e5f5f5fe4d7fb95624c0cc27cc8c88e",
+      "recipeSha256": "ecbc0f62f59fc5878c7112a76e2aa2a3bf07d9b24f0ff6baa507d4ba9e7dd70c",
+      "layoutSha256": "ecc30e4b09e046e5bfa83efcfcc2b158cecad0df74baf044f5a5b52f45658064"
+    },
+    {
+      "file": "route-112.png",
+      "sha256": "560cc40710459092f2d4c59fd6b47a617634978eefb132a2881efc08cafa38cc",
+      "recipeSha256": "50c4b67b1c99288f1e87dac48e83981a688392863c30612d4a7498d9e8c86e82",
+      "layoutSha256": "2877612824301e76a4aa1be03401c861e014e6972eb0e81744ca68543ae6c12c"
+    },
+    {
+      "file": "route-113.png",
+      "sha256": "82114f45a88f8af98c0027d96faa3c41b601ccc2ca0c7a17e3db0d9132474ff2",
+      "recipeSha256": "11817a92a23cb8fb155660bc16e80bd41cad6f8eaa4f64b69b11fa88c7c2bf16",
+      "layoutSha256": "3d135e915af93c3f5e70fe08a66c3fe4a2295c499b85399f76e09ff6af45d9d0"
+    },
+    {
+      "file": "route-114.png",
+      "sha256": "37c3eca061f09818d1751a1798fac10e5c6d54a8e09a07e92349c16e8810f68a",
+      "recipeSha256": "b24358287446aae4a5bbd00e50ff2de4f4037b0dd7cff653a099e510579c98d0",
+      "layoutSha256": "e3f22e951150ec4e613a609ca5986c128c647ed8f739a4aac252243df624f718"
+    },
+    {
+      "file": "route-115.png",
+      "sha256": "6cce01b902d31a8abc9ab5dbd89bb91e298ea157ceac0581f4047fc29bce22e9",
+      "recipeSha256": "5635eedd3a5c9dda99783d891760773dfed78cc3a17229d5a4e734add77c97bf",
+      "layoutSha256": "5b69560ef26f10f3d4b907e70ce2ddf7b876a2d75d2f5db6c9cf4fdeef5d7ce7"
+    },
+    {
+      "file": "route-116.png",
+      "sha256": "3d8224ff93b0cab08c33d19a518b76d952ede21abe7b69e95d6db0bffa865a46",
+      "recipeSha256": "5bdf77a92d566323bbc41c220eca1198336b0efb9453154fa09d04e2ac22a23b",
+      "layoutSha256": "d1195a0f05c187e5fe0f1a0a4e56b2df41e71a378aa9cdd29883ccf0df96d16e"
+    },
+    {
+      "file": "route-117.png",
+      "sha256": "2680cf23d34ed30645d7940e2d247cf3f5a9c03c72e048f0621450542aff7f38",
+      "recipeSha256": "39460fad7e4cb9d8e0630ea80041f67fe91a28883c8e80e22c1fa664d03cc0b9",
+      "layoutSha256": "8d035151254df6d519621b71fff93c097798523e8f9120f1b2ca684b7860d538"
+    },
+    {
+      "file": "route-118.png",
+      "sha256": "48bcc3cabaea8e97e110fcd4e1b4ebd0f541648880a54f81f77b0def0b0fe8d0",
+      "recipeSha256": "9eca6829d3a27e222e863d16b731363536fe69d9b4651c8ddfcad20a69edc579",
+      "layoutSha256": "02b9776465e81eb56c21bf91cdc3556cdeadc8694478de59b6b6eb02c2752062"
+    },
+    {
+      "file": "route-119.png",
+      "sha256": "b178e889fc9a92487e288ec435012631bb9efd95118a3e3e62582b7462cba3d2",
+      "recipeSha256": "7a80f1547fa6ffe4643ee0968971fcb9233d090fafe866dd5ff2d25cbdca1097",
+      "layoutSha256": "bb9cee34761f9b0e064b9297e38cab1300387d80f54382d3be0d2f82638321ce"
+    },
+    {
+      "file": "route-120.png",
+      "sha256": "3c34d0d8f0a4bafe9e5c7dde88cbf086aa2eec38e72738debbe84175c43db4c0",
+      "recipeSha256": "6804c804928a59b18562df52896c13c7eac13a9ea3cdea2d45e50cc0fdeb2ade",
+      "layoutSha256": "4369980d1a0a7994ef9cab06c5d2b536f025fa08310e54411afc40a6cd6df603"
+    },
+    {
+      "file": "route-121.png",
+      "sha256": "6327cff0586b224eed53658f174c0bec17aae2ee8faf5f8381d925350286f716",
+      "recipeSha256": "a37f26933ec490646fcebabc0d21b718f3f43e373d831d325ef18ae54736eba0",
+      "layoutSha256": "459b1792ba7ad8e8d207530cbfec62c7cd0b9495ddcff64af9ebe9e3e7a2d1b3"
+    },
+    {
+      "file": "route-122.png",
+      "sha256": "24ea08befa5ecf8f6de9f3b1da490d6970c3586599a036f3cfd6cbe82d31657e",
+      "recipeSha256": "4a0a1b2fc9be6a15bb8ee3cab0993195f29380b2a31c908799deadb2981481f5",
+      "layoutSha256": "9f752911ee52bee15c72b81f898249cff74a36b1094302ed6cdc405a34abbfd6"
+    },
+    {
+      "file": "route-123.png",
+      "sha256": "75e5dced6276c0780a08c8077c41ae4c4b35bbaab7adad1e87e9942b452650d9",
+      "recipeSha256": "15b5daf9c16a075a4ac4cafadca353da0505aa0bfe32b4c300f81b112175cd3d",
+      "layoutSha256": "d9746d8605c90e7fe010008a5d68eccff0f45bbb321c675c55d4172b00ef94eb"
+    },
+    {
+      "file": "route-124.png",
+      "sha256": "3d8b43926d67b8ad752a9232983bd9e3f0e690602572ff9c6d133e860911e300",
+      "recipeSha256": "42467cfb634c19ff5f89b39eafff51dcfae4639668f0d1941768473afd8bdc98",
+      "layoutSha256": "b4011030c04d9e78ef0f284a997a75a9c1a5d021d4acf83dbebc000a4369b2bc"
+    },
+    {
+      "file": "route-125.png",
+      "sha256": "ec859947572da5ac656185df04d222a879120b4d699b1f27d316330735c2d5e7",
+      "recipeSha256": "85b694d1c39ae8ef3bc5b2a0e299a35c41ecbd5390af5059fda74d3e1cbafa41",
+      "layoutSha256": "69f23d93219250eea7bdbe9301291a0dadc065fc6edd746c3492c0fd9201a95c"
+    },
+    {
+      "file": "route-126.png",
+      "sha256": "2c74a9d968d66dbe9ff9eccda7378edf3030ed3821afe5f26b88c9a1ba2680bc",
+      "recipeSha256": "f4bd00aa840e6027884ec0a8cd875ce2d5cb08566f77ed42bd270c45c319a3ff",
+      "layoutSha256": "436b919d571adccd180953d23807c7a726e836def354f83176147f22e6ba268d"
+    },
+    {
+      "file": "route-127.png",
+      "sha256": "0b3014d4e217e4297746b1a0d9e106592a4caa023882dd10fa6e0aa658daaba9",
+      "recipeSha256": "be366d800ac6f125af2d704a0c06544bc41f57dcfbd673320d2a20415c4563de",
+      "layoutSha256": "f2ce0f01f9ab5ddc6797faf27f3c863b138c73fff486be46c670f954070d00f9"
+    },
+    {
+      "file": "route-128.png",
+      "sha256": "712ddee7062ba40623e2bea32e9703b89acdfd984d65dd7875e813e396c11128",
+      "recipeSha256": "55171dc90fcb64f806706045b5edf77ca769a363cba7d6ee45e3d2075dd4d1ce",
+      "layoutSha256": "6feae1ffd9f8ea4b2a4105c4e9aab6afb866d2ca9e78416d7271753d27d85cb4"
+    },
+    {
+      "file": "route-129.png",
+      "sha256": "785376734dbcf404ea115c91853076c4cb956070b3684a522d4ea0185a07c268",
+      "recipeSha256": "06ca0c58582687088401a924409ea429bc9f67433a1cd0e5292434b6377ea158",
+      "layoutSha256": "95cc847dd7bef843d011d6cfa8307953983218bf2c8bc27e728a6747ca085854"
+    },
+    {
+      "file": "route-130.png",
+      "sha256": "e8d92d6fae028f9d18df77649ea30b39c0907026fb570e601326592c10223af2",
+      "recipeSha256": "9d06a8a3a59c01bca193bf5dfe8ed59a016e21453b9ee5f7035b7b7f9233e2dd",
+      "layoutSha256": "fb4a006194946b5a0db338e77303bc7522531a5880186a9c57b8a7e4c8f297e5"
+    },
+    {
+      "file": "route-131.png",
+      "sha256": "2b69896ec5679ad0db65cb6755f26c9483b048096a5a4397e40dc39351b020bc",
+      "recipeSha256": "f69955c4c5ea47d4f57b094ef6c94a9d1550ae5fbf3185f7aa8827216f98a0f8",
+      "layoutSha256": "cecf02e361bd0061a1a39da50f386ea38f2f78c9c77b599ff8b4133c5f493bb0"
+    },
+    {
+      "file": "route-132.png",
+      "sha256": "f2fcabf355743ce59f46f4c1e75a78e4280143002e91584134193730cb5e7115",
+      "recipeSha256": "725486d221958f5acf2602226bddcee2094de3bed708e9de8d652c5c68cfec01",
+      "layoutSha256": "35345b04bbee7feaa881470ad75d0e44693e45d46f18cbfaa74dadf958376a16"
+    },
+    {
+      "file": "route-133.png",
+      "sha256": "a7276683c46fb8a5c936d892d41aa372ca7c4137dff2841682d30d64a6d138fc",
+      "recipeSha256": "546a43201ee25b09151bbbb4b447b7925c56e490e5ef6201b05399fd4adfbffb",
+      "layoutSha256": "d05b7ddd4c732dfef32bf06825fd15687d038d6aa5764025b65fff87a72755e9"
+    },
+    {
+      "file": "route-134.png",
+      "sha256": "3eb3efe79a49f169e33d56f84465a935b0ad718e200839e23f9c8face1f47b5b",
+      "recipeSha256": "c23d2cec76d546ea5dd661552b9ef45038d4c8f41f457d26b7efa5e3e6997d1f",
+      "layoutSha256": "7cd2d64959f6972557133856b4e06b0cdf2c06400cacd1c24b947fd017245b28"
+    },
+    {
+      "file": "underwater-route-124.png",
+      "sha256": "2da07a1fd1f1506d3887fa8d1613de1d00acca4c9340e552f3ecb6488ae17afe",
+      "recipeSha256": "9cf661f34306b5ab2396be1c8f786f340c8ef8186d17cf841a77fb043f861d20",
+      "layoutSha256": "7f45f1a185fb1525c11f751cfeb907cd1114978b05150204980f047974859b07"
+    },
+    {
+      "file": "underwater-route-126.png",
+      "sha256": "f6e69d18bd092986b26ba096443179b63a319cdd123d8982886c08ecbc22222e",
+      "recipeSha256": "1b2393404bc7c886b72b1d08cbc4ca133607de9ba18761691b3d3f5aba8f95f9",
+      "layoutSha256": "a742e149e48a62ece8b9f42746f784edee135fd6bbff89387ba50c41b9d6ad30"
+    },
+    {
+      "file": "underwater-route-127.png",
+      "sha256": "a13c7d54cc9f52629e416bd649ef8c4748f99a252af6fb73150a345eed136276",
+      "recipeSha256": "2d56fdc8c90017f87d32279ea35c13245b9cbcef38e33f3ae4c635c7b8c7a86d",
+      "layoutSha256": "cf8591a753db75fb1e71dc391d2db049b1c506c4afefd426f374c28f03c001d1"
+    },
+    {
+      "file": "underwater-route-128.png",
+      "sha256": "f2b09ead89f9a9064f97483cbcd04d0b4ad55220098c918418acd5df21a7019a",
+      "recipeSha256": "66cbeba092fddc64c872e869b8f972e630c448ddc83f88018e3cfca03a55639a",
+      "layoutSha256": "0e5108720f1e7850c6c7ebf07d9205d6a0983ff527d608351baf81dc31e69a8e"
+    },
+    {
+      "file": "underwater-route-129.png",
+      "sha256": "4e6364b53b4b8701e1c6ef84913ffa3a6086a3ec3f394988e086ea102b09dbb2",
+      "recipeSha256": "1a8a748f86a332e5634a19923d689c68caea1e1c2bc695b77eaad1118ffd9394",
+      "layoutSha256": "df882886602ec3467fc854eb33348ebc0e23669a4ab3e95c5e509a057dd1e82f"
+    },
+    {
+      "file": "underwater-route-105.png",
+      "sha256": "f63739291674242083bd4c1ba6fba148f38921aa52545e575a8881fe8036c1d0",
+      "recipeSha256": "87e2c4f215492b071e177066f915d034a2dd97b668ca1f02a151bdf9add66e29",
+      "layoutSha256": "6b066450ea9996cc88e072759b60646059e5f94b85f02e228fede41f4fefd51e"
+    },
+    {
+      "file": "underwater-route-125.png",
+      "sha256": "f688fe7d652713d2d58b98d22770d39bf4561cfaa8593047ceaa1c2420c936e4",
+      "recipeSha256": "8168153619edca380c0b0563455a0d17450aca66be4faff665e5a6461cd39867",
+      "layoutSha256": "4018982194baed3bb9def41042565d72c741509ed6f3008d5ca618b41870bda6"
+    },
+    {
+      "file": "littleroot-town-professor-birchs-lab.png",
+      "sha256": "bac3c48c761af7fe378abc29ed7921abc4cdc88257bb349e3a355b8c0ced493a",
+      "recipeSha256": "d7257b443f4c8b28eb1441c421edd9493053266a9420db34efb801e92051c06f",
+      "layoutSha256": "8333b556d19c61a4204c80b208967a34a1af7b34d3567473e9fd591dfa89f083"
+    },
+    {
+      "file": "rustboro-city-devon-corp-1-f.png",
+      "sha256": "165d8a9921bd2c973fafd2d079c5ac01766b76101ddb9e5e30e4dadaba1e3267",
+      "recipeSha256": "02de9ca1ee293e8f855f3cb2a0d735b3c86d0b0dd4dc8d9267b02dd5f17e26b5",
+      "layoutSha256": "7ef4ecedf775406c57449bd1243ec372de371519f7f5da8b171ed202f3e1a8f4"
+    },
+    {
+      "file": "rustboro-city-devon-corp-2-f.png",
+      "sha256": "fd3ff11356a45030a3da5f5420e7d4ce101e253a525ba93d60481484aefe420f",
+      "recipeSha256": "2932459d44932f031975694de0f9df5234d69656a7d352270571bb427cfadfff",
+      "layoutSha256": "1bd800567711053459560638198af85c7bbc20d37c94d6d63377993aa87411f1"
+    },
+    {
+      "file": "rustboro-city-devon-corp-3-f.png",
+      "sha256": "dc17a08a2d73bca3ead3ca1eeea4bdf6a0460e4170ca3757102c566132126c66",
+      "recipeSha256": "7b2a1c0d09970542e7901fc0b3b89dbef4f3fb43fe1461d903583238930f014b",
+      "layoutSha256": "4e09e6608f4e797cd0073ab78bf008f44f825a52eb477733fa9b33ae3ab59e6f"
+    },
+    {
+      "file": "slateport-city-oceanic-museum-1-f.png",
+      "sha256": "b95aef387005dd8a6dd540ff379bdf9f9fb5036601fd61ed49328d18fda03128",
+      "recipeSha256": "83fa3fc9e42244c5616bc32cc615479e97a1d439ae25725dcf277a62d5ea0c2a",
+      "layoutSha256": "8a9940f483b60f414d10597367783565da6c9b5dd315d550ca23ae05ae61989a"
+    },
+    {
+      "file": "slateport-city-oceanic-museum-2-f.png",
+      "sha256": "ff3c556c9e76e57265234c89ba7b09b6e38a69cc0417a852bd17dcb4c27efd21",
+      "recipeSha256": "772da56bd4a915fc3cc42c11d55382d4fc8c7d242dc444c108769820383b2ab7",
+      "layoutSha256": "1e2305ea459e6d96a677cc3f1d9ef74e144fe855506d637dc97b165301499bdd"
+    },
+    {
+      "file": "slateport-city-harbor.png",
+      "sha256": "56db18498d8baf6b892a1ee1df4d2aa8da4ff6d482f7d1cab3d88284bcc8b302",
+      "recipeSha256": "4a3c235db02cc9493686d9da178605bb3f6dd7a50f4cc4804abaaae9c13ebfd3",
+      "layoutSha256": "c6eab8024885b1f76e3eb2f2fc372db528a1785e9bce4ee29b62db2ae158ae01"
+    },
+    {
+      "file": "lilycove-city-harbor.png",
+      "sha256": "56db18498d8baf6b892a1ee1df4d2aa8da4ff6d482f7d1cab3d88284bcc8b302",
+      "recipeSha256": "4df7048df168d996a2a77ec486b28444c4a4cf22d4005b7bbedd389c367f855d",
+      "layoutSha256": "8bc9474e793cc5257270fe78bbfdca1488d1d32b94ad7f7f1455c45171662033"
+    },
+    {
+      "file": "mossdeep-city-space-center-1-f.png",
+      "sha256": "7faf7ac4443bbd3d3668e4b468697cc1643b515f57a257ecfcb0f637d4c98458",
+      "recipeSha256": "b8d25a9e4b539b9631a599b15a700ae99056346d949570146a7791fdbab05b7b",
+      "layoutSha256": "3bbc9194c0be36e112e13cca09c844d70fae6dd1d5d6978588106d90ad4b1a51"
+    },
+    {
+      "file": "mossdeep-city-space-center-2-f.png",
+      "sha256": "212f7c843c9cda95962bf6c02af0f1705bbb8c979c0f0778c9d6d2a2d43da457",
+      "recipeSha256": "2018a9bff77946c45d2a3a260a10deb278fc3b84eb72b2d9e074ad63fd934291",
+      "layoutSha256": "cc719f20859b33241c5f7bea13b13c0d9472049fafd70d342593d77771456662"
+    },
+    {
+      "file": "mossdeep-city-stevens-house.png",
+      "sha256": "fcb359d8d25040b9ad609842428ee004d36fe09105fecc73a57ac885edbff34d",
+      "recipeSha256": "a637289cddf21f62bb07d7b2cf2694f5963c27226c06040d29c5178fe18967ab",
+      "layoutSha256": "0c52fde16c518563871f3c2babf7d93b1eeedf255d8a990c84e8ba56a0627a1b"
+    },
+    {
+      "file": "route-112-cable-car-station.png",
+      "sha256": "ae1703dc40a2061e880800a01acad3a026a361110affc8088d090c7bc8984fca",
+      "recipeSha256": "fbf82d756432688bf33882edd4124132dddb77017ec8e2d357809bc13c093363",
+      "layoutSha256": "f91f58f9c9dccc978821cfbe60a7541c8efb8170dfa7004ffd2ae4fb78562551"
+    },
+    {
+      "file": "mt-chimney-cable-car-station.png",
+      "sha256": "ae1703dc40a2061e880800a01acad3a026a361110affc8088d090c7bc8984fca",
+      "recipeSha256": "4181cfa5406f5c8a01ba8aa581c633e04788b9882b86f0ff2cd9fbaf99e28265",
+      "layoutSha256": "b2dd36de934ba67b190eb60763bf99662d130713a7e2aa29ac4c033490700b03"
+    },
+    {
+      "file": "route-119-weather-institute-1-f.png",
+      "sha256": "721f0c54d4c090831a920d8ae9f3a70520926b190743779a4fad7fb51aa73858",
+      "recipeSha256": "024dbbe6a5d598290905e53c6d9a0291b8b39027ec629462a01b39edcad6880c",
+      "layoutSha256": "2d991df3c14b2489dc6651ad5e03be1fefd1aece3de28aabb563d73af9f6f9ce"
+    },
+    {
+      "file": "route-119-weather-institute-2-f.png",
+      "sha256": "6572f770c130c4af003db51bfa14fc86910d76edbcf8758135162809e921897a",
+      "recipeSha256": "e0ce08c8685db176c80f7eba37f428a28b199efaa7267788d836999f439bff0a",
+      "layoutSha256": "a6e06322d1e93729e31efb9e041e7d4caf923484cc1b9a946817e0e65099cd4d"
+    },
+    {
+      "file": "route-121-safari-zone-entrance.png",
+      "sha256": "fe799e7b03517c287c07255df158e60f0065219507ccf7ec5c229622c3f3f467",
+      "recipeSha256": "d56647619998750eccd15a2c02456e97c81efdd1af39d3e61b596ec063bc4770",
+      "layoutSha256": "36421a2e99938ed3249d85f1ec38dba20a3f312587cf4231c69a8140f7f6a5a7"
+    },
+    {
+      "file": "route-114-fossil-maniacs-house.png",
+      "sha256": "0b912fcae780eb9a840087804f68fc709cad457eb46232b4a7fe15cb36777635",
+      "recipeSha256": "bb4b988943cd3246450dec52bacf8b2c2dbcafece960093f2fbbd66f13ecd66a",
+      "layoutSha256": "5550733655c8a871c8f843bc32459db26f6d9750380a1594ed4a4c454faa7939"
+    },
+    {
+      "file": "route-114-fossil-maniacs-tunnel.png",
+      "sha256": "57b85729182bda0cc4f2e2b05d3ea11e37df30d65404262be995da084fbea2c1",
+      "recipeSha256": "8eba2af6528ab607ec5b33b88e6aa31460eed6c83d431fbf6796a8013f7bd5dd",
+      "layoutSha256": "25e8522d183a9680825723f2990679ebf5ec5339df24689f72f24165ce1d225e"
+    },
+    {
+      "file": "battle-frontier-outside-west.png",
+      "sha256": "87bb5c3b6916684592f857653b83a5dfc55c283a6d8c03a1eb930f7643dfb50c",
+      "recipeSha256": "8515f4fd8e1d89f182af9c8c413ab2e8c9251a057bb169ceba7705bc7d9de65c",
+      "layoutSha256": "02e93baf195dd704a509a7a929f53ff9cd76d415dba7a02d57b00c6bfd759fb9"
+    },
+    {
+      "file": "battle-frontier-outside-east.png",
+      "sha256": "84232cda453ff69b02ac61400669ed462abbc2ba76c97df064a301ff6244e311",
+      "recipeSha256": "1a7b447a40cfabec3c68c3577ed87d69dec1db5de6526470691237abc9a4cca7",
+      "layoutSha256": "0d45a088dd8b88112affb00367c24ebddca4aa58d8a4bcfe0982f5e375e8ec04"
+    },
+    {
+      "file": "battle-frontier-reception-gate.png",
+      "sha256": "0efc57103f6d9863d655e073720ec8c741af1b872fccdb2b3cec413dc8c5b611",
+      "recipeSha256": "a8317eeb154dc0abbff07205ce3fff715c53bb65516cef76a04b1fa60f93e70b",
+      "layoutSha256": "a9e6a86325f2f42a8d5dc62a0ec055622a1e7b182e2f00fb7ece73568c651c09"
+    },
+    {
+      "file": "southern-island-exterior.png",
+      "sha256": "a75926c0de6634fcaadbbc6d7a1d7409665c647c72d5663c4710a7e9812c8f99",
+      "recipeSha256": "fc258dc8c5622930efb29a1fddf8f0ea5fca2e7497a1a59606bf36cad579653a",
+      "layoutSha256": "946859c2c8a31bc824f3325652d41e38f2e321461ee05356e00042f516e4ddc9"
+    },
+    {
+      "file": "southern-island-interior.png",
+      "sha256": "24feeff55692724e5d90d7da6eb949829fc005ce58d519d6ba9126c1e22321d0",
+      "recipeSha256": "080a61b843113c9ffe3ddc4ec45b81b5e2400f1f89deec164b7e31a9caa02b48",
+      "layoutSha256": "9f012f367adf362309af00096e61ac9d4e94aaef1ac56ddd9ab5d93c1753ccaa"
+    },
+    {
+      "file": "dewford-town-gym.png",
+      "sha256": "246d97a3528515060df2634a8920c8c9665636f7e3ad54881147ab7f3c4f332c",
+      "recipeSha256": "0e118a97c2b7e0e7aabd281496fa81813f969b5eca669695b2cc14ebbda1ad01",
+      "layoutSha256": "977f7ee0f0c38323a8542eeee6cf1136d79d4d3a382091233e07a3a93fc8d691"
+    },
+    {
+      "file": "lavaridge-town-gym-1-f.png",
+      "sha256": "c927e9bbd42dedd8063957c6592377640a5995183ce8bf7e80d0c40af7b2f0a5",
+      "recipeSha256": "09861f1367c501b44468e6cd260968e7545978e1e8aa29fa3f004038f30e2f5a",
+      "layoutSha256": "456b394a309cec661be75aab7b07cb0d7a0f87ef134a0c65d516b848da8d9df5"
+    },
+    {
+      "file": "lavaridge-town-gym-b1-f.png",
+      "sha256": "2559e2f2124f6f5b13ae4b0225e92ba414a32208f66d6e620cf6aee440df796b",
+      "recipeSha256": "d32d0d571440a383b815fafe14babaf8c5d6ef502cdc546a68d76ad713b4d3c1",
+      "layoutSha256": "2953e257b63116ba3d1683be41af21d4573afa8a3022e2b94bb49c49cd8ab664"
+    },
+    {
+      "file": "petalburg-city-gym.png",
+      "sha256": "5dd4a9c36160735ecdb0048da3cfb0370a78004d646d032d2229439f38261771",
+      "recipeSha256": "97e464b38e28dcb568a94011fe6fbbdb46a76452cc3bbd44933a36033da861e2",
+      "layoutSha256": "11fef2d32492afa4656aff025c5c46087fd3131033c439a3f3ca7d1eda9f6e92"
+    },
+    {
+      "file": "mauville-city-gym.png",
+      "sha256": "9e57d6adf9f241a5ef9fb23d1fc407ffc6f035fa7c5f1100692a6b517295ecd1",
+      "recipeSha256": "5c3b398ddeeeb8d49ea21a7129ae44fdc27b596101937fdbb1ecde779e2b0f78",
+      "layoutSha256": "4aa16936f659b09e42dba1adff71aa47f35d120f78e863809a16172c679d419d"
+    },
+    {
+      "file": "rustboro-city-gym.png",
+      "sha256": "6baee3eba485be7af206400bbb374ab7cb6e27cfc053af3c56c1b2f69e607abc",
+      "recipeSha256": "f081769ec5568a0a7517cb378716ea7019417bbbbd90f0be61e6e87301a31cd6",
+      "layoutSha256": "c745ff4cd8d956fed4a19e9f6e7c17727bd66f7255f35df61a74ef32f12b6d76"
+    },
+    {
+      "file": "fortree-city-gym.png",
+      "sha256": "3a92774e05a4161eb22264cd273f54cc95e69e77d6e8dabe796acfac1702889e",
+      "recipeSha256": "09e009cb8767431423666c241c4dcf124dd73a49ab6bca13ff88331f3528c3b3",
+      "layoutSha256": "06ea23bb1d93b33341cc4cff2ecc99b8e66c105d4bf34c62de03a353ea9ca3d8"
+    },
+    {
+      "file": "mossdeep-city-gym.png",
+      "sha256": "ef0f3d30da70bb92dba078f60be28c768dfa55e5fcc9d0ec7400eace2671ba93",
+      "recipeSha256": "561abe048d0716e4940088ea853ebf40cbcf8708edac6d85707ec5c0fd37ffdb",
+      "layoutSha256": "2958f33ed543a15ee371756667385f6ea78589e472eb21778b481b3079ae3264"
+    },
+    {
+      "file": "sootopolis-city-gym-1-f.png",
+      "sha256": "ed234f357c3e311b3288a72ab2d4fc48c0fc4e20adf68e18853b197711b79b8e",
+      "recipeSha256": "246bfd8084aed26ab1ad5126adae26ffa98269b3aa829782c179063e455ec217",
+      "layoutSha256": "d5b52afa416fe2989b36cb0b4d964f80f3208cd18b4036de96b4d66c2874ce3f"
+    },
+    {
+      "file": "sootopolis-city-gym-b1-f.png",
+      "sha256": "a75086c6395a5c12196378fa2c27bad7b0206a5b073c66af039ec0a459bcddb8",
+      "recipeSha256": "baffafd4e4b373a42801d73a572709f1a4e34af9e1e56ffb697e657270d43299",
+      "layoutSha256": "de9650f2de4403b07dd017cafdde4fe3ba55604d4c1c4aafb939483721817101"
+    },
+    {
+      "file": "ever-grande-city-sidneys-room.png",
+      "sha256": "5d7a941b8215e08e84d7926b891c44ed61753215bc08247606649675154ea1e4",
+      "recipeSha256": "554a917ec92c49196f739fb6b517de5f8ffa0f711b1699f3e7b2c24a0ca938e5",
+      "layoutSha256": "c940d05fbfb99fd4b59e823f13766f1830258af0245de4bcf8c0c60e9172e66d"
+    },
+    {
+      "file": "ever-grande-city-phoebes-room.png",
+      "sha256": "c413c972337bde6df27d4809300615d541309a713eee2630fc09e0d81fcf9541",
+      "recipeSha256": "1128977d40870b17b6df13b9d416dc35d963fcf541da5fdb51e207e9eb5b1f0a",
+      "layoutSha256": "946ab998196fc76e2490d021ff0e4fff2cc6dec482574a791d50290ffe9be07f"
+    },
+    {
+      "file": "ever-grande-city-glacias-room.png",
+      "sha256": "40f5a9b762b0f64c192c8d4323b2d9cf7fc456fdc5e35719d7e188e6026e3ba8",
+      "recipeSha256": "f35e62cec7abdbce361769190d4f729614eff779735cf77e13057e9613f5b116",
+      "layoutSha256": "af42bb47bd90fdcc648af57540ece19183f8a8a4deed03220a623bf78539b9dc"
+    },
+    {
+      "file": "ever-grande-city-drakes-room.png",
+      "sha256": "ffc4388a126e0fe65854a32fd7c7ea994e7eb18a5168c20476d8473326053c89",
+      "recipeSha256": "d0a19fe13f7f4e9afcd2c1a31d3119c328d3e2bbd75d5d695a40f4327e8d37a6",
+      "layoutSha256": "39a6ae61776095d59d8ef63d4af353e168aba8461632c2e658c14e025f82b2cc"
+    },
+    {
+      "file": "ever-grande-city-champions-room.png",
+      "sha256": "3db699adc51f8b0f781d4992d5cf7ddbe68903a1443f38118ba169ae93a37bab",
+      "recipeSha256": "3eb4447a9bd5b5d5822eb4f3792f066b2799d59feabb715f0c738854d8e9e3d0",
+      "layoutSha256": "7ee48b66aa3b5402eaa741e5a67d278628cdb523100fe5435b9510a875db3908"
+    },
+    {
+      "file": "ever-grande-city-hall-1.png",
+      "sha256": "593b57c8f8856aa70c56449f918abaa351a08e7a293850e0b83a03a95d5fc587",
+      "recipeSha256": "dd10cb30c2d47e33ff2422d4c6423796aa5b5f17f53da55fa366c46fc024194e",
+      "layoutSha256": "b87bd0aef864adc853638f8521aca393e25cddfd225f944c9c0556896cb88801"
+    },
+    {
+      "file": "ever-grande-city-hall-2.png",
+      "sha256": "593b57c8f8856aa70c56449f918abaa351a08e7a293850e0b83a03a95d5fc587",
+      "recipeSha256": "00594fb71e3b57f0f7a5a74defbd1eb268512b297917d515634a11a68c302bbe",
+      "layoutSha256": "984332f894edba4c12d9dbf2954ec15134bc4a139d8062d1e2c5e1e417a185ec"
+    },
+    {
+      "file": "ever-grande-city-hall-3.png",
+      "sha256": "593b57c8f8856aa70c56449f918abaa351a08e7a293850e0b83a03a95d5fc587",
+      "recipeSha256": "44876cf33a6d28f19fbd0c84f72447ebf30343d55edbf13134e8561227c712c7",
+      "layoutSha256": "37349a302e9e7e855d8cc5c0a44bd714c98a01aec95618a6b5e5e9801347aae7"
+    },
+    {
+      "file": "ever-grande-city-hall-4.png",
+      "sha256": "0a8b679732c977f3f444da961780e552ae84872610762a8dadc97bb61c7d09a0",
+      "recipeSha256": "a85a0c8ca5a3009bd9854ebd58c10b1c74ced1132004e90ea33e230a13237acd",
+      "layoutSha256": "4e9f1008f9d6759c55e74cc851d0414f4f3b052730f283d7242b4c4aea2da1eb"
+    },
+    {
+      "file": "ever-grande-city-hall-5.png",
+      "sha256": "593b57c8f8856aa70c56449f918abaa351a08e7a293850e0b83a03a95d5fc587",
+      "recipeSha256": "c8ec9fbc9f7189a3330c5a9e85a150e4ed0e228d9780936994fb0582c6fd9be5",
+      "layoutSha256": "c66d19075bb2dbd379f344f916ee8837f8af1855ff5d95e12448e772e4b062ae"
+    },
+    {
+      "file": "ever-grande-city-pokemon-league-1-f.png",
+      "sha256": "479736dc86141558bf26f90aae997881cd8be435e46990d04706da6be21022c8",
+      "recipeSha256": "22a84dc45c05964269b38f046b73cbc76b9cc79153479e0659da713c75f5664c",
+      "layoutSha256": "8ec89e152ba07aa8e29b52dd1c9e27696f8e48aa4dde9237a855f9c9d8cddf93"
+    },
+    {
+      "file": "ever-grande-city-hall-of-fame.png",
+      "sha256": "9c89e19ca72a25bc346d6cf4e93e4ffbe0e455ff393d5560450eaf42b4140485",
+      "recipeSha256": "aeb87f6d447ee36b06f013d0d6bf1877ccf00d943c5775db5bb2a4239866c59f",
+      "layoutSha256": "a6bc258fb03122716bf9a0059285fba16380f93d2b0e3c644a691808a833a751"
+    },
+    {
+      "file": "ever-grande-city-pokemon-center-1-f.png",
+      "sha256": "3a92e2b5d939a9d768a872b6d0c541f4d8f98a371f08577477f5cfc1fa332661",
+      "recipeSha256": "8e3c52d10c1da74da9c481df5a97692327b7127f7c1534c94b998697d7b52211",
+      "layoutSha256": "43e70d0c0947115d1ea51e8d8a2b963c4fd716c0b1c940e4ca04c627734d648d"
+    },
+    {
+      "file": "meteor-falls-1-f-1-r.png",
+      "sha256": "2041747983c85993149f29e8957ccc36a57d7811f7dcc77d41dc25fba2f75382",
+      "recipeSha256": "effd0fb253c63a63ebc1fd9373e965cb0720d2a7d421a27bbe7b7375b6e9185c",
+      "layoutSha256": "db03a412e18d9668a3c4fa57afa4bc1a4806f1f9f3286d3589bae15d5aedc58c"
+    },
+    {
+      "file": "meteor-falls-1-f-2-r.png",
+      "sha256": "2f7bb49d333f276a5b703c44c58c4d7aeb4d183bc784c1d3aa9aceb733ed282c",
+      "recipeSha256": "9d909c072e51cae267aae4305b37acc86f262e10c9cdb3b149e7804ba01e38f9",
+      "layoutSha256": "ac67f450f9400ce8b350af44550b1fa03c94e12a31d6c86dbcb7ce9a27fc0b31"
+    },
+    {
+      "file": "meteor-falls-b1-f-1-r.png",
+      "sha256": "863ca7049d3e8abb88bf0050f84251ddea42328bebbc466d9feafbf4b0b8ab0c",
+      "recipeSha256": "5d12fe1c4f54b10e4a4c1b2d10b94226e37db144583a52867d33b51cb0a784fa",
+      "layoutSha256": "5dcd5ce839ec03b5be0e0e18a1817b0d0d7e64017049f596b752f0d602095320"
+    },
+    {
+      "file": "meteor-falls-b1-f-2-r.png",
+      "sha256": "dc2ba980af153451b3d3a0ac12aa3d50582cf98db4f38ee2d4c33945c75aca4a",
+      "recipeSha256": "6bd8ba664be64e188da0cebc1eaf6bde91900e23fa771eb528021e5d7160b0b7",
+      "layoutSha256": "68af62a84135d3ec1cd41224632791704ed778045cdfe9cd4af75745ad3542d3"
+    },
+    {
+      "file": "underwater-sootopolis-city.png",
+      "sha256": "a527012ab541645bac80e0ae8bb0f35761de89f3bc466c126983b878155472f5",
+      "recipeSha256": "d10f818f6af183087d9753de553cc095b5d0aef10c6543f7832c14fcdf025d32",
+      "layoutSha256": "61cd2e78090db523c8fb97bee574f1fd53a8361290b01498ea7fe2c50cbf7dff"
+    },
+    {
+      "file": "desert-ruins.png",
+      "sha256": "bf979211a2d2277f7cc8bca0eb1ce1c7329b24f044ab25fd986f6d3dcf10cfb0",
+      "recipeSha256": "d589cbb395ef447d3aa3580d9fdd06682c02ff4052c9609ee770322db9fd4964",
+      "layoutSha256": "2c22cc307a0cb2b5ea98ec9b1fe47ce86b68b11a50deeb6769b54ccae2570eee"
+    },
+    {
+      "file": "granite-cave-1-f.png",
+      "sha256": "b6a457c36340cff58b4aaa354216ea8899fa2769654951b95d303f510e792be1",
+      "recipeSha256": "afbba77e095f6000122b88940279d496a4d754feda7d2db78abba018a6be9d4e",
+      "layoutSha256": "96b6b645c22305b20003023a4b70eda24bfcd5e4b2e517bf75b7a86a650db5dd"
+    },
+    {
+      "file": "granite-cave-b1-f.png",
+      "sha256": "f6e394d95c17aa10ca4abbf190b72ee864a3033b993fbf7d776c941cab2f27b4",
+      "recipeSha256": "a6bc7dd743a921994c90ebaebac836876e9d3879ccb287ae2a1e6663fb51e775",
+      "layoutSha256": "7ce67e8f355500487fb90f564472fdd7ab75984db8b29ca2eb966f1756313aa0"
+    },
+    {
+      "file": "granite-cave-b2-f.png",
+      "sha256": "228da22af6bdc0a5a76abbbb2472f678e0e4cca6fff5c222101a5213f2ad151f",
+      "recipeSha256": "40c159cce29e15e00caf49e7fbda238c35d0ff6b7d831fafff46ab5d92bec70b",
+      "layoutSha256": "375ed0a74882a3f7775b4004c365a0c6f276016a8ad6d220cf0802b4e0514f3a"
+    },
+    {
+      "file": "granite-cave-stevens-room.png",
+      "sha256": "5bcc65770ea5889f9d2cf19393f5446e015ba66e3c794b4664ed2ab4c7aebb1a",
+      "recipeSha256": "29fc250e8d582df615464067fc3bd0e75843f031ca26ae518f4c196c66c01cb0",
+      "layoutSha256": "8fa944b55668c9b48ea2dc9c24527c9bf0a512ca371eb496bcd5573ed8c6d554"
+    },
+    {
+      "file": "mt-chimney.png",
+      "sha256": "3e469c43bee36fb0abc195bebedbd0c93fad16a448b53a588c7b363ef0612b37",
+      "recipeSha256": "100ed642cb28a8f3087365a8bb7a6507e2d5d46bdf121742c914456a64ca04e4",
+      "layoutSha256": "2e0051f24db1f727089caf6964d1b053fe8fd968f69c22082eda3be9195c192c"
+    },
+    {
+      "file": "jagged-pass.png",
+      "sha256": "98b29e04dbb13f639f56353f77a8b145c40721ec787375bd837937c15f9c6a8f",
+      "recipeSha256": "6b7075e42c5f791014f4482ea1fcec0a3216ec7b5d560ecfaa73ccaa5db79872",
+      "layoutSha256": "78579922b44ba7afdd987e0a147e142dccbdb547e8e2879f77f2a26530500f93"
+    },
+    {
+      "file": "fiery-path.png",
+      "sha256": "b07fa92830d1b01a42768f86058e9f1c22e090b147eafc6913e8488a2171fac2",
+      "recipeSha256": "0de456fa744e01c3dc3a2c47544a849ca94cfcb303d62547916e584018d669d0",
+      "layoutSha256": "6a17619d0f36f4e62e1625b4ef8af8f5a316fb126363b5c009dcda08b0590e3d"
+    },
+    {
+      "file": "mt-pyre-1-f.png",
+      "sha256": "02737644858dc797f11f7320ef099d85fd2521358e73e85f7689580037bf3673",
+      "recipeSha256": "e6493ec9c8a987a36b4db4324ff3b23864be1e6af1de62a0ab55b50fc812a9de",
+      "layoutSha256": "60f7952a92c2501b03c0d6a7567f018f9b034d93f85ba238ae52845d32ff0545"
+    },
+    {
+      "file": "mt-pyre-2-f.png",
+      "sha256": "8aebf43778e5432a22a5bb2ed6b885546355bdd89d6d1319570b7d4f4af40ab9",
+      "recipeSha256": "be6208fcd6016e1cc9e142e117ff785362874e8174b40a856321dd5fc36c74bb",
+      "layoutSha256": "98a98ceb85603456a5c40fa2869476f003ab081b35708716c1a195da49828b9d"
+    },
+    {
+      "file": "mt-pyre-3-f.png",
+      "sha256": "bb97d7d49982388e457d431a78cd0a560e605ee68a095b190215d6f43df4c85d",
+      "recipeSha256": "c3598eb3a804b4689f7a00f904d2bab7d946e2ab5f84b5dac81c2c03c2e766f7",
+      "layoutSha256": "4528a740382d9006e18019e816d2b4068f6374d8f2d9d49f1aee28f3baf51c83"
+    },
+    {
+      "file": "mt-pyre-4-f.png",
+      "sha256": "623d9e2f000177ae7059e6d9ec581a55aa880c2bc75ce42456c09ae22d051d63",
+      "recipeSha256": "193357d8342c33d9de957b8246b3d9807c938fa7162e737b41fda24e8a318cb9",
+      "layoutSha256": "91df5aeeea839a4c981c89e0205484a8efbba4c91d228365502835bc45d61e63"
+    },
+    {
+      "file": "mt-pyre-5-f.png",
+      "sha256": "e86acb39ad2bfb37a6bd9b073cc778f38b2f3e4556aca3ace9fe51907f79202e",
+      "recipeSha256": "adb8db4cd98c2ca388099207c823efee2c8866efe6789c0fae21950c7e3e0c9e",
+      "layoutSha256": "11d7b5d33f3be01e459ad1f221d6165f30a86d6610d95bf9e2a612caaf86f37b"
+    },
+    {
+      "file": "mt-pyre-6-f.png",
+      "sha256": "c31ea81599b2e9691770a1a3e3caaab1d076afb075d1450fa2b08c23c58ec2b3",
+      "recipeSha256": "be1eb277087922c3f4f05a171a1ba3bbfb1561bd22f403d42814a932b69f4ef1",
+      "layoutSha256": "9353727bab0e6f0a3e0e5b020b4af94ccbe992729d90902acce9876cb2be78fa"
+    },
+    {
+      "file": "mt-pyre-exterior.png",
+      "sha256": "9a63a648d89687c105b51b32b3553270f64bfde0a26e615b2cf48ac997be6ef5",
+      "recipeSha256": "8d9cf3bbd3ead44baf1d465c6a0fa12dfe9b3517a8cf4ee690959364cafe6961",
+      "layoutSha256": "f48817dc7474063794097e1e79eb62d32ffce021255ddfe705cebd5c07a742f3"
+    },
+    {
+      "file": "mt-pyre-summit.png",
+      "sha256": "0bf4a23381ac903b8aac6bf12069975d34448f5bea13119a8175869ecb5b551e",
+      "recipeSha256": "8b57e55539f63cf4c3b04783e5329070025a9dcbaa527c69a8d2392dd47cb884",
+      "layoutSha256": "f912c4597ee607dd25ad8ce0c1c0d04b7a1f2168ea8e71e5b4a9a4b1e5635242"
+    },
+    {
+      "file": "aqua-hideout-1-f.png",
+      "sha256": "f280c0afbab1837327aadf9bb497e9cf87d36d3c716501ef646de5058617e033",
+      "recipeSha256": "83c8cb86703055641bb2aff9efe31b094c2dae9e1d14738f20063aa41416f046",
+      "layoutSha256": "13747d9439d1bae4ef6fbc1e3b60ac4500507e916ed1062a51903ed820e64f86"
+    },
+    {
+      "file": "aqua-hideout-b1-f.png",
+      "sha256": "e6a73bf9ed7c8b84d51061f45f615f6bbfa5c341b3fc3cea54e2f3b05c86233e",
+      "recipeSha256": "8d4cd2735e7fc135e79c6a5eb132f718a9b4a418f168180c71bac4556a5ec55f",
+      "layoutSha256": "b2a808e40b5967f0665cbc7ced8ac6cdd057f3a691bfb56e2d3ffd7f26b3423d"
+    },
+    {
+      "file": "aqua-hideout-b2-f.png",
+      "sha256": "e8662d776844ef30a38a75c0a20cf75046d5ba0f1df4131066e53115ca6d326c",
+      "recipeSha256": "f1e93652c9c2143016f4cfcd3630a8f499c95dc9a99151ad049c57a0f8c74af5",
+      "layoutSha256": "4e3e4a53f302b02074f6aaea2d0a918f9511bc1a95b3aee917635adb1bd8aa68"
+    },
+    {
+      "file": "underwater-seafloor-cavern.png",
+      "sha256": "160a5a3edc1118058009d96ae83f1f1900a0f06df8715499ea8dc1025ac07721",
+      "recipeSha256": "4154fde4688be39d7aa5328fe7f824d5ab504abe34bdd8ba22111cad2c8ac1b8",
+      "layoutSha256": "b3179ab05d585a959be40d0736727b6761e037a381504eed17589055121d3741"
+    },
+    {
+      "file": "seafloor-cavern-entrance.png",
+      "sha256": "7946a2e6870aaa046713c5a9ebb387c02f3d8835fbd1af7e88f7cd9d9bd9463a",
+      "recipeSha256": "c96166cfbe91476bab7d855c0e03a6fb388704ce4928f34bd79c088097636a8b",
+      "layoutSha256": "adcb93429e6d4316dd4bd378e520f0b133227b03574b7765c3f3ab6a51ee3d15"
+    },
+    {
+      "file": "seafloor-cavern-room-1.png",
+      "sha256": "7589eee99d7288047210be0f8016b716aaf82f842dfd80bc0e74b6739c702455",
+      "recipeSha256": "95c3370bcf58a8084d67fde2114d53d6e72c99c4562e7af5046799e369e3859d",
+      "layoutSha256": "f0a605a12ac2aa72c9880105cd57dc3eafa2257b64106cfa9fb107a2c6e85035"
+    },
+    {
+      "file": "seafloor-cavern-room-2.png",
+      "sha256": "0841c9f810445f263792cd1941ec9ca5be59e51e63408e3a9eb38b48c84a3680",
+      "recipeSha256": "729dd2ce322e9ff069c51b9f537fe2fc1e1adf5303ab0c82f1c014a41a00b78b",
+      "layoutSha256": "a40ba269819c20c05de833b4bad9b9e2a65dfc7f18d893f85b49d0c8017fbd6e"
+    },
+    {
+      "file": "seafloor-cavern-room-3.png",
+      "sha256": "6812e662ecf751663594a643d98420af19cd3bec6e3c25722b10347104d221e1",
+      "recipeSha256": "6d136c8361f78a284d8e8ee8a8faa89373eb4b9cfe9600afde1e3e1c95c818f3",
+      "layoutSha256": "fc436bf13b0df8afb727e62bf6ee1bb84228a554c157b7776071587c77a79dee"
+    },
+    {
+      "file": "seafloor-cavern-room-4.png",
+      "sha256": "8fff869145546feeddfc4352aed43e7dabd6904b604dcf0262e523ee4ecf4fcb",
+      "recipeSha256": "b106b078ffa12e3fdbac7b86103c854578ce5f93074c888f2ebddf4b1a82eee6",
+      "layoutSha256": "1ad57aa48a3925ed9b1dc1e274962517ff65c3a02f5059f843ff37c6f2f79296"
+    },
+    {
+      "file": "seafloor-cavern-room-5.png",
+      "sha256": "901f066b44624f1e432201857d88c74de13fc374662b344cff0c4d76e4f2d6dd",
+      "recipeSha256": "3a78b10248d3c3f8a828de9a1cc548c1023ecc54fef19ed5daf2bfd2b92d76b1",
+      "layoutSha256": "4c7d3031e79f237457d282b823ea0d196b7c58462487c8f27af5f527a587bae1"
+    },
+    {
+      "file": "seafloor-cavern-room-6.png",
+      "sha256": "c4493e3402c1d563140c72caee53b6557eb2bd858ed134d20c6bfffc3306b7c3",
+      "recipeSha256": "371f6465ac6dc2e320da6b913f6c8b6d909c036428cdb2627fea80fd8c834b3e",
+      "layoutSha256": "14dc5d42f65d4d1590ad46b73d92c3887c0a66cd4ec5ccbd2e352ed6ae083593"
+    },
+    {
+      "file": "seafloor-cavern-room-7.png",
+      "sha256": "6e5a381e913e90d2c52489baec45b1dbc6f736811a12a714cc7bc42338a12deb",
+      "recipeSha256": "6906932a7b0f316bbf003a70769166b15f58a34f684392cffd37b30f7d9e6685",
+      "layoutSha256": "b15178bdcc4f7fb42b5fc64aad28458ab2819f710a999d7cebe7436fbd645aee"
+    },
+    {
+      "file": "seafloor-cavern-room-8.png",
+      "sha256": "f9bd76274250e379d70550642918187fa79dff9ce69d959c8bc60a12b58e9d4c",
+      "recipeSha256": "ecc7a4c89d5ce05429311da284dc14ae0fd789c6562b7b9919ea0d158c8f6dad",
+      "layoutSha256": "6809e3f895fc73fc3aec7d9203fe90b203182b91d4863844b649a615ccd19db8"
+    },
+    {
+      "file": "seafloor-cavern-room-9.png",
+      "sha256": "75bd71f622b65246dd2eae63720496a752c876dbc22416d4872a84d04bd4ec90",
+      "recipeSha256": "c1d52271d2c29b56fe0e84ac0e45ee957274ec9cab8f91329f2b003a92d4fd4d",
+      "layoutSha256": "b1d8f64b51b97bbf4f92f6c98aab364a3ea62eb71009f49ecc4dec6379af354e"
+    },
+    {
+      "file": "cave-of-origin-entrance.png",
+      "sha256": "36712cfc55f1dd28ff9090583c118610a48ec16b5d3cd839f1c8bff19b8cfc52",
+      "recipeSha256": "667d2ecdc8532621113e14c1cfbfab2c2eebf991ae5f5590f6ef7822fc351517",
+      "layoutSha256": "e68f4b69ea693f0717645018c284cc451d8df91ae3d9ea1991147b095b1b0c73"
+    },
+    {
+      "file": "cave-of-origin-1-f.png",
+      "sha256": "b42e4fae4c761c4b6f022dc4e37bfadec41b066169e80284d18bf995b7582af5",
+      "recipeSha256": "09314b75daf46b704ad93a85d27097beb4386648460cf768fd98474dea594148",
+      "layoutSha256": "728aa065f914de1f2f04962e375b8661b9ef0829b50396a7ace00a8aedc356c1"
+    },
+    {
+      "file": "cave-of-origin-b1-f.png",
+      "sha256": "6ab6019f25fa3e601920142fd82b537235e6dad9fc22da7b8e60e0024bbd8821",
+      "recipeSha256": "b222b76baec7575b224f89019723f2821126cfea3e82890fc3e674ab4db99431",
+      "layoutSha256": "35a88f3c57d80f1558cf290026bd24a4a6f107410cbb11761a4f0567e839ecb3"
+    },
+    {
+      "file": "hoenn-victory-road-1-f.png",
+      "sha256": "6fca2196a08691f11b6b2f3e82c07e2588ff1801cbdb929ddfc0cdd39b32b60e",
+      "recipeSha256": "f5982d55743db9c34a80b9b2b487be5ec510803afe5febf8c0652d044b5f2197",
+      "layoutSha256": "af3ba91f2ec61cca01ba69832b8273f9f5aec9f3bcbc17302fda3610714968fb"
+    },
+    {
+      "file": "hoenn-victory-road-b1-f.png",
+      "sha256": "84875df0aa355af329f23fb7a65023474e2f2dc4bbf0537607835fb66802c3a2",
+      "recipeSha256": "5bedfbae70aeb12fd88a858350300f79a0023f75b9f0035a260292730fb2ac89",
+      "layoutSha256": "4cf161730ea355fb376b81661d961f744c54130b15677252d039c67b2939e866"
+    },
+    {
+      "file": "hoenn-victory-road-b2-f.png",
+      "sha256": "10664b2388fb53e472d3d9acf4085c4814ece873df8bdbe43ba756a296b4f29d",
+      "recipeSha256": "1e3b644420c44f978bbbbe671cb1e8d0f62a4ac7e2deaebfa31084b7abb73bb2",
+      "layoutSha256": "00efca86540855374be35f10cd361ece6b50d015523d681ae1d710fae03395cd"
+    },
+    {
+      "file": "shoal-cave-low-tide-entrance-room.png",
+      "sha256": "5a65c0ba7c20f3990a795523ac9e72f01dcd77fe8ebf5f947354e2889fd6d697",
+      "recipeSha256": "9e6e6026bf4f526f3df04da5b2c006252ac33c02dbaade51f349c5e5b762ca57",
+      "layoutSha256": "99578cfcb412bda703b52fa6646995a1a1c79886ab2dc8cb13da7e97fc0cdb35"
+    },
+    {
+      "file": "shoal-cave-low-tide-inner-room.png",
+      "sha256": "60c315003182e7c9ccc4e1e4f7a1e273f81b69accfad398ce9de6750babdbff5",
+      "recipeSha256": "9846a787aea42df23e10b9492baec8ea58d539dadcdb51af854e3fbb7ae1bf32",
+      "layoutSha256": "518bf025ffcbf997202d8fb00ee5ce6417256abcd6798b6c4e282ed0c0d75851"
+    },
+    {
+      "file": "shoal-cave-low-tide-stairs-room.png",
+      "sha256": "ddea415c62d42d753527a44ac2359c4ec141f124a78e09cabca21064d9b2bcfa",
+      "recipeSha256": "19679dfd137233b504066adf19554ee44afc782146b09e84ca81799e4eeb1ff8",
+      "layoutSha256": "40ef559ce438078332bb33e974fcd6dcde5e26e36abaf2f29afa6b0732e4865b"
+    },
+    {
+      "file": "shoal-cave-low-tide-lower-room.png",
+      "sha256": "52539403d86c5c50612f462e3ae1d6c4abc7963505e479507a7647ea42071c56",
+      "recipeSha256": "1e6af90dfee7cb6551a97e3c1d0483624fdd5e40e8ff7df4ec2f44d37970a6b6",
+      "layoutSha256": "7b648e4f37c53f1bd323dacd9efeab9ec908add828b6fc29cfad6c36d2dbf496"
+    },
+    {
+      "file": "shoal-cave-high-tide-entrance-room.png",
+      "sha256": "f6d7f74ce176880beb736389617f23fc8d9af545e0029e8a13bbd3c629d0bdff",
+      "recipeSha256": "d8fc16c0400f13d75a08380a652a9db36030474ad1f080e2263158778b8493b9",
+      "layoutSha256": "d3fb3194094acf2cbe51609adad8c56c6dd0db35e140fb282913910c4bae7612"
+    },
+    {
+      "file": "shoal-cave-high-tide-inner-room.png",
+      "sha256": "64e3225a0c43987b551561b7254248f9323cb8006808a188584225ce2fdad4f5",
+      "recipeSha256": "7d2c15f0641b8e4420cce0423234dc1620c9246feb6c2d59d9c12ccbebf57f06",
+      "layoutSha256": "e6e92653ada30079e5da7a6a972132f72f081c1838dacf6db0ef02dc09482bc4"
+    },
+    {
+      "file": "new-mauville-entrance.png",
+      "sha256": "32519a67e01f23c272aff8739ef2b02eaece91f8c803c5ccdd2bc74611493397",
+      "recipeSha256": "6971b76b845ebd1bd946725ca11895954aed7d58fb9bf23148e296152ccb0478",
+      "layoutSha256": "c75a954084305c394d5be7b6ab9ff88d58af8588ae94e77f31c553d7dc0b68d6"
+    },
+    {
+      "file": "new-mauville-inside.png",
+      "sha256": "1a22ab5437391c219b40a07fa5312fa52ba6562e1617a4a0cf23d20507278eff",
+      "recipeSha256": "f3e183ad235b92d701554d60729d3395d45d7eb30d05d35a4b87fcebf564495c",
+      "layoutSha256": "6419354ecbe406d7b0ad8e42f81a38f135085d46d9bcbcc0b5415e0eed113943"
+    },
+    {
+      "file": "abandoned-ship-deck.png",
+      "sha256": "d8c7620e3c8d02536b17ad05a0735a609be5042921858b347f00f3c1fdc5155e",
+      "recipeSha256": "dcd87cefbb099607c83cb0cbf9699934415f7ae818a2e677c98e2bdfea6c73d7",
+      "layoutSha256": "e023011fc3e56ffa153d0f22738d9b393e8fb1b062216f3b545a7c3b2c519ec9"
+    },
+    {
+      "file": "abandoned-ship-corridors-1-f.png",
+      "sha256": "642e3fd7eb586eea2fd1ff39a485017047c39650af08c6d2913a873bc1fa543c",
+      "recipeSha256": "490b5bb09fe410988990c4c3a99df1f7922480c34dc6dcd05353e77d93808f19",
+      "layoutSha256": "7634d609c4aa8ada1bf9ef953f6349858f293533320bf7c704df1f61681a1c9c"
+    },
+    {
+      "file": "abandoned-ship-rooms-1-f.png",
+      "sha256": "ca675e238cb5b6a0b9de218e0115ec6daab40aea72f42c44be52b506f198d3d8",
+      "recipeSha256": "204d4c5941000eea72467e1838900114b5badc15d5b97765838671457f01665d",
+      "layoutSha256": "9fd7a0e5c99638d609b660fe3077a4675ad2e93397b2bb49af1e202184f2474a"
+    },
+    {
+      "file": "abandoned-ship-corridors-b1-f.png",
+      "sha256": "46f5033d56c530a9643e83f4030a938b8b9ff62e14c497a0e6e14aff61e22663",
+      "recipeSha256": "b5ef048b4f71bfda0b59f50bfe29b6e5b6043c23cd27bd2cf6d62c694fcd575e",
+      "layoutSha256": "252efc6da21869bffbb4c9c65dc4af6ad9dfe84296600950ef6b86f1073e9e06"
+    },
+    {
+      "file": "abandoned-ship-rooms-b1-f.png",
+      "sha256": "9bef6111ac2177a0bd3214e8f053617d194f6652afd0fc06fd8d81367bf85cf7",
+      "recipeSha256": "c96dff2a41a98e238628b15b4f30f0165405e7f4f570a287342c9c6cb02ce28c",
+      "layoutSha256": "e87299b9df4fe68ad42eaf8687adac06d7577d9130842272696ff94c8f525703"
+    },
+    {
+      "file": "abandoned-ship-rooms-2-b1-f.png",
+      "sha256": "189873317496abaa3b648a9567d4e7a59d58edd70fc390bb1a0bc2c2cab482bc",
+      "recipeSha256": "cf0fb9ecbc79a1eb035d62011de1d477b8005566161a3e543a830b55e74ad37f",
+      "layoutSha256": "e90c87a18682f0b599f7852a74bb56594083d130db4ef557efb5b820845b0080"
+    },
+    {
+      "file": "abandoned-ship-underwater-1.png",
+      "sha256": "03e65d0e18c8dacb9ca37ba64bf1708a1d277a0de8f917606d55d6bc04d11138",
+      "recipeSha256": "cd7f0a61ce92c12e4be070794f64565e52f172ef74ccf1539fac93e6d879ee0d",
+      "layoutSha256": "ed4a5da58aec2e02ae763fe63c92a9d87311dfaa1a2208664df2a34d449d20e0"
+    },
+    {
+      "file": "abandoned-ship-room-b1-f.png",
+      "sha256": "17dd635479c9b7f97e2c6e5b5d880c289332352dc8e87cac5f8c7de6f60537c8",
+      "recipeSha256": "f88aaba38cfcb7c1cc854ef24615b23aa7402afa4ac305fc49ff05b34da68b14",
+      "layoutSha256": "897577f18a3a984d204d164822a648fb009a3003ba0acf6dbca914b3d40edb8a"
+    },
+    {
+      "file": "abandoned-ship-rooms-2-1-f.png",
+      "sha256": "7433423aba18f10e8fb3fc67ecf273e89c9325dcd0fb37a2fa88e71790e08659",
+      "recipeSha256": "82b103ebc14e382c422bf77895f513bd364a2ec0514612b3105f68f14988ae12",
+      "layoutSha256": "2c199fb9c53a581d06cf666bbcd75eac957ad62206947ebd3ec103e1780611d7"
+    },
+    {
+      "file": "abandoned-ship-captains-office.png",
+      "sha256": "f7318da89842b42b735403628f9be954decf4032cb4e8b67f129354ff9b1360a",
+      "recipeSha256": "c398a2cec2493fbff50614dbcc56c02feb1c9423548107d0ce9a021fb367cd3d",
+      "layoutSha256": "de9934cec6d7f5d88bbdc7a1243968c5244725aca75a4d8e723ff7b2fdf0c6b7"
+    },
+    {
+      "file": "abandoned-ship-underwater-2.png",
+      "sha256": "e99fa4af958d6816cf9a77736840ec67b3d3d91e715ed5d60330061051068051",
+      "recipeSha256": "c480aa77e08943e3072cd8d40356cc73813488c6cbb43c17a6f40ced22f53194",
+      "layoutSha256": "fa8db5c54f77b84c11462a7769ea41b543838f8e703cd962bf668d9248036f28"
+    },
+    {
+      "file": "abandoned-ship-hidden-floor-corridors.png",
+      "sha256": "79c355b902db6e8532f8edd8b9e09baf0343c91c423d86146e2dc0ae8b5a616f",
+      "recipeSha256": "ae23055cca4e0b6bfa7ce4b372cf954de3339ddff5f88aa6295a43e29c87aa12",
+      "layoutSha256": "8e4241c1f8e70c92bf45d1596a3ed4170aaa1dafef609f6194c6777844cb0e86"
+    },
+    {
+      "file": "abandoned-ship-hidden-floor-rooms.png",
+      "sha256": "06c6f9a5cfd84d17ba9850155aae91a11810b85913eaa81ac058402d98ae67ca",
+      "recipeSha256": "9946d304edf584ba210fb027efdb03c770e0ae23a72fc877c9001fddeb8eb635",
+      "layoutSha256": "862da7940c2337222d9427aad48faf23af69aacc14255573935d79673b4069d3"
+    },
+    {
+      "file": "island-cave.png",
+      "sha256": "d42bfa9d9123481bc1777db204f53999d6aedae7aed094217d3ab604c59a55d4",
+      "recipeSha256": "95f69e78ef5599b204d9d1c513d988ce778bb772d77fa69e9a69b86f4ce4ee64",
+      "layoutSha256": "6a2347f065f3f8e61bc6681cdaec6612af2f41e6066b26a5eb6aed677906aa0f"
+    },
+    {
+      "file": "ancient-tomb.png",
+      "sha256": "bf979211a2d2277f7cc8bca0eb1ce1c7329b24f044ab25fd986f6d3dcf10cfb0",
+      "recipeSha256": "0e9ea18b7573930fda8a9f54ef9e1273f88f6ae953f95e32892ce3bea1cf4911",
+      "layoutSha256": "a5a953d692b17428954ac1734962371fdc8aa25a10a9cac3f8157c3564ad9ae6"
+    },
+    {
+      "file": "underwater-route-134.png",
+      "sha256": "6189c41e9de207f8d4b095f826f684317dffd3fd5d1dfe3b8197f3f670029969",
+      "recipeSha256": "b6a179fb23132d67fd441c3f0a75297d9ebfc4f64016fc2d9be3e62fa1f0fd1d",
+      "layoutSha256": "5b32e52a138f87efd192d67753abf203702cc8ab68bc8b3cf085e9489a4f82f5"
+    },
+    {
+      "file": "underwater-sealed-chamber.png",
+      "sha256": "c59635d14f6768ad3bdab9e04b4adcd9b90fc1db13fa7521fa2eb63c6ba85f8b",
+      "recipeSha256": "e7d57ae3ee6c9b64703dfa665d0a919d801288ecec2e954208c39ebb5816b5ee",
+      "layoutSha256": "59a4f12d3b12998dd154dc113ed419fe474e3cfcac94f1fcd945f960f1de0621"
+    },
+    {
+      "file": "sealed-chamber-outer-room.png",
+      "sha256": "594d8e6a4358cfae826cdb726dd2632a3076c9ff4c3e3d8c616325a89ea6c51d",
+      "recipeSha256": "9f82b977c3729d64478af70e753631ed90aa83d9d13db91f287069decb6dd60c",
+      "layoutSha256": "6f276ae1b0d8e1bf9fdcbfc317e65d1ab54b861d08de287d8feb58d56ff1e1d3"
+    },
+    {
+      "file": "sealed-chamber-inner-room.png",
+      "sha256": "333570e847b63f7e6a5b7a042a3d4409f7958d8a2df8882665117b03088dd3b4",
+      "recipeSha256": "884fe20473f8d97be5a691c6526859deac941a6738ad3259b0bc7acd3b9542b0",
+      "layoutSha256": "3624d5faaac4fa39d51cb274d5055bef8d459fc0a1301b0eff6dc9761cf9ce3b"
+    },
+    {
+      "file": "scorched-slab.png",
+      "sha256": "0a557671ba6d57031240ca3d5c7618f89c83aa6337d46d6926e47433891d6b0f",
+      "recipeSha256": "27e5777ef1a83e38f2c1ebbea5e7066868ff3d39b3862a6f3c3a1ba5412fbd43",
+      "layoutSha256": "732506edd9e357af9ff13c2b4157983d221a2f0e53e2d8ee4ddb755068574c55"
+    },
+    {
+      "file": "sky-pillar-entrance.png",
+      "sha256": "c341d351863b4b7e46d93714f2315b47c9adf15c7832af1ed092a8229874cc76",
+      "recipeSha256": "4130c6689fcdbd5a07af6032fe9e82a6be71b49365271b8cb188a46daf052e69",
+      "layoutSha256": "2b989ee1fb952a524e746816ab5bd42ceb360c2f51943ed4edcf578ad6997849"
+    },
+    {
+      "file": "sky-pillar-outside.png",
+      "sha256": "8f682d59bca0f97f14a4ce3a2efcf3877c69324a0b918bd03fad0aabbf43b7c2",
+      "recipeSha256": "ef315018da79d3429c06beedf313333c2c0ed80b36ca7632ce48336044c43e94",
+      "layoutSha256": "360d5258ab0ed9b379c14c2146ce071cc8ac0bd59fafc6bc577c96985d8ff6ba"
+    },
+    {
+      "file": "sky-pillar-1-f.png",
+      "sha256": "b05d462496f7c715a59a59aef1a2fe76893dc992bdfc23ddf5561ab78fd2e4cd",
+      "recipeSha256": "ce7c2ffc5396dc956c5fc7c23e76575bb8610431d533ac9280dbf5fe8d62f2b9",
+      "layoutSha256": "4e8960e63fdaa6649758532300c5e0108cf01f38dd1d3d371dde7f6a672d0679"
+    },
+    {
+      "file": "sky-pillar-2-f.png",
+      "sha256": "6bd2a5a71d1903358d6801abb8cb3e87784938e67a20bcaf5e3444f521e0ac86",
+      "recipeSha256": "30f286d88aec98e4dd16ec88e2c1dce255a9d5376b4dec8bf7d7182afca491ce",
+      "layoutSha256": "ab4de3ec58a4b6062cad6466bc58198b4aba5331762604fb28f40e1cf10f5ffb"
+    },
+    {
+      "file": "sky-pillar-3-f.png",
+      "sha256": "309b5d7dcbbb4eebd986e654666afb630c31968546291afa822c62afea39e01c",
+      "recipeSha256": "587156c8b23ca9c9425215715b16f6b7f9e06039597011f9cef9f4ceb4d85f41",
+      "layoutSha256": "a8f858ec7f93dad57468e8466d2bd849fff1fac7b1034f1182748216a673a7ca"
+    },
+    {
+      "file": "sky-pillar-4-f.png",
+      "sha256": "ea4ef3560a18b6722f05f51a59f1d44c7ceb67679889306bc8fbfc2b39d7fe15",
+      "recipeSha256": "42e345677ed811cce27cbe602890551268c0b6f823e9b696f59b98765b3b946f",
+      "layoutSha256": "b54c81b218260ac51e4361f08d415032c023bcd9774abe3709b3b3878b456f60"
+    },
+    {
+      "file": "shoal-cave-low-tide-ice-room.png",
+      "sha256": "fce56aa4a368736b8b813d74bfc1a95f8d7bdbee8c333a3d25388a531a27dd33",
+      "recipeSha256": "0ef3c88bce89073f80978990ccbcc676d97f563d39207f5a4b7e00e5a08c79c6",
+      "layoutSha256": "47180fd5fb676e09c0a1f7b7019a572bda4892ddb32bf608a9b540685c1412a1"
+    },
+    {
+      "file": "sky-pillar-5-f.png",
+      "sha256": "fb7027dc9314a0ac4db7e2317b83319fe185b7e191ebd871a5f4618ab164e2a5",
+      "recipeSha256": "7f51099207333ff38531e3a26a95a2aab2470f2be2a7ba7de56450f1a169541b",
+      "layoutSha256": "e0bd3187fafa406afe85d764df02e068ebc41735fd429a94277b2fc91e2c6cd9"
+    },
+    {
+      "file": "sky-pillar-top.png",
+      "sha256": "8eedbc454dca009103604097556932c400c4de20b28bdd5977afbca52065e965",
+      "recipeSha256": "daeceea16a4dcb7a1ac7d2b6cfc1f84f19c8a7cad65b96c83c89fbf596f16b4e",
+      "layoutSha256": "12a7d5de08a36df37549b702ecde69b8252a03ac089a6550c46d16d17a6acf1d"
+    },
+    {
+      "file": "magma-hideout-1-f.png",
+      "sha256": "9afaf6473443947bc3c3801bfadedccd0a5c4a736d7ee81db345053c9d27ab10",
+      "recipeSha256": "09d505d2af149dbc4bd67ed2f0fbd7f0707d717b1f768160624852ad23c08274",
+      "layoutSha256": "fd32f9697bcfebc44bd1cb62c1cfda0ec8dcd1a054e18d4f51c541f4e1f2851a"
+    },
+    {
+      "file": "magma-hideout-2-f-1-r.png",
+      "sha256": "37738c81301334b8f6385731c6a69f2bc1cfaba5372d22784e35ad09c28bb6ef",
+      "recipeSha256": "6288dcb45fc6b34b777dc773f459705a59e676e61431d7f007827baa08281be1",
+      "layoutSha256": "b9fb80f6d2dbf89ccb5ffd5e23ecaefb529b594f6e10c6d10dbcf61b932a36ae"
+    },
+    {
+      "file": "magma-hideout-2-f-2-r.png",
+      "sha256": "d78c108f7e22ab5cab7cd48654eeadb8d2a9197601fb539f1795c297f2152c07",
+      "recipeSha256": "6131a422db5cc9b7c1099b1deba06c4a65f3affc81ea536cdc1f3e034f1666e2",
+      "layoutSha256": "8661e0a11aa6aaeb49e7b63f842f338c24eff0f16643d8828ba92b47eba4c542"
+    },
+    {
+      "file": "magma-hideout-3-f-1-r.png",
+      "sha256": "49f8225dc664ec025fe48c4bc33f8c32fed2c3e1b641c2fc26987cabe1a9a0d5",
+      "recipeSha256": "124b43387d52f2797ffc8d9ec138198e4d35e28d9a113af42a476edc88e2551b",
+      "layoutSha256": "a929cd7452e1e71ac6dc0d876df5d4dcd35c1c6248be741710d284994c1832d4"
+    },
+    {
+      "file": "magma-hideout-3-f-2-r.png",
+      "sha256": "eaecb60bc08a6c344cd1f1d7c041fa938361ecd60c5fe4db6ce407cf1a1559be",
+      "recipeSha256": "6d22b8022d0f7cec84bce0aaa76cd7ca592ce23eae020c66babdca84beadf539",
+      "layoutSha256": "b9893d019ab855951f8ba0accfd3138cafdaa1b32fb7a9db4f69c454d7e33b7f"
+    },
+    {
+      "file": "magma-hideout-4-f.png",
+      "sha256": "5b14834b0100e662d570983a2cd0cad160a43bfee08441a070555682e6e51e91",
+      "recipeSha256": "cae137817f09a865b43c4144db57304c4ec4d466af8477d53b02052065ed89fd",
+      "layoutSha256": "dbb418ec0bb69dc57233eca2aa71ba5a580989f07a104a05e1dd2a564cf31af8"
+    },
+    {
+      "file": "magma-hideout-3-f-3-r.png",
+      "sha256": "f0ab35e1057ad2bbb80f1d4a012e66765a8fd8409e4de395a80a60e9b75b1207",
+      "recipeSha256": "099e23cc6c983aa94c12fcf41dc157973d70da9c809b5d86079b6cba431ffa84",
+      "layoutSha256": "12a2c10e511899867382775ab4f2e1deb862bea00876af83f53621982bee804a"
+    },
+    {
+      "file": "magma-hideout-2-f-3-r.png",
+      "sha256": "39f991feb80820d95480e58dcb40aadb106a3edd4f846893721814267bbb9990",
+      "recipeSha256": "b8e449d2eae580a8067815c29ed67d76f9ada89fb3a3550a6ce5cdb4aac78e0c",
+      "layoutSha256": "af46e66129341e4eb2d3f6f6ba2fd43f1eeb3a64327bb7031606c605e559a45a"
+    },
+    {
+      "file": "mirage-tower-1-f.png",
+      "sha256": "683fb9133b6c09110344bcf2c0504f872b2270b2a385e3bdda93967ee49debf2",
+      "recipeSha256": "7443836af7309cf8ed7636ce2a396d09658a72f54eade78b88f6df64fc939102",
+      "layoutSha256": "2d5a7b84071da31865b137ef693ca4d42c11c262e91e974e2db7db3bae9671c4"
+    },
+    {
+      "file": "mirage-tower-2-f.png",
+      "sha256": "a336ff25e3a95f25ee1120d13bd95c63af694cc9788bbb47d6e656a11c18a633",
+      "recipeSha256": "31e4091f8c3c2c2599b35e9278d764015cb4686339c98793054d6514f3baa8a1",
+      "layoutSha256": "291ec906cc7a45d4d2103d371d32fa5ba2853cce95399efdd21529a2ec39a74c"
+    },
+    {
+      "file": "mirage-tower-3-f.png",
+      "sha256": "718050f98070c14c9a980c537f113aa2e0c0884cb726dfaa9c916f187b94315d",
+      "recipeSha256": "45cef5d96ce4bc2842602c4b5b01420220e6553010a685be87d040b130920e0f",
+      "layoutSha256": "3cdb3dc1021e142b22a6e8e5bd448d86deaca2fe82680b140e4a37a159a23076"
+    },
+    {
+      "file": "mirage-tower-4-f.png",
+      "sha256": "e6711047bb5bf75a79b036c4d274c0bb8df9964e7661395a3a623200d2ddbb64",
+      "recipeSha256": "c5e5b291fb0de48b9a5a649c2d880f594ffa630eccae5b757178ff2c4b489098",
+      "layoutSha256": "e1870b7b5c8cc8261f33379c9bc0cfccb89a21eed7e7e54950792b89398e2a33"
+    },
+    {
+      "file": "desert-underpass.png",
+      "sha256": "5d7af3a2f92c9d0723789866dd09f5b25085a0b28bf9d1aa885d0f0b4dc2c3ab",
+      "recipeSha256": "d57f7cff9df911dec3f9bb53f1bbb5cc328158f2994d16664c699c316a355f7a",
+      "layoutSha256": "d37ef55e0aba17105fda4d71e1721d1357fe29c154754192e2fd50bcab364663"
+    },
+    {
+      "file": "underwater-marine-cave.png",
+      "sha256": "30677b824d5e81095d50c5bc00a2ec8494acd616c876c234795f12ce00335fcf",
+      "recipeSha256": "0bc88e75599869fc78e240311bb56ce622ef05276582bb37af0733b315ae9d55",
+      "layoutSha256": "90e9a16c236ff0b738b38bd0043956105fabeedecababac80331b8e8eecf8621"
+    },
+    {
+      "file": "marine-cave-entrance.png",
+      "sha256": "6b4f5800e5a614f5f095a9e40fe0607212fcf1258eb2247698090ecf46c7326d",
+      "recipeSha256": "c45e357f191564452ef6f2f5d5ad904e4709cbef65356dbc44c25806de3af2af",
+      "layoutSha256": "f4469d3813a6e19be691411a54de88a0914249036450a7d24e4001a957171994"
+    },
+    {
+      "file": "marine-cave-end.png",
+      "sha256": "6b00f795171606bcfbf6d9e770e5639464a518fb8e66e591c0b4f9e1f545c63a",
+      "recipeSha256": "8dd28d657db350fb54ea4017a446d9b22abe8bed4ee26f39c1252256aa97ceee",
+      "layoutSha256": "6c9596663d16cb70832967ad9c0762cfc004dae5d28085e1733997c075bee435"
+    },
+    {
+      "file": "terra-cave-entrance.png",
+      "sha256": "9dc7c67c94bf747989a07241f8e32a2015b1684844b060e7bbb3f41124067d20",
+      "recipeSha256": "1e203a872f7633e84fbb62a5cacba3850a0d2b1dec8fda6c0eff2eba0bebc764",
+      "layoutSha256": "4f02c8acb636b145b9753223505fa6ecb9a34906c4297d34d9fd68b46304fa40"
+    },
+    {
+      "file": "terra-cave-end.png",
+      "sha256": "49f3710b1da2f8a2071ba03f6e0b4d8d4d159dc43ca7fd4ca524f2963c349779",
+      "recipeSha256": "3502b65d9d6b2132cf398f6bef95ca6e4d0b415b67143bd7e9c7841e29f7508e",
+      "layoutSha256": "518ec44f195cb5a71566897e72acdcdf2d101f59271fdc7bdc1361c3f5316b1d"
+    },
+    {
+      "file": "meteor-falls-stevens-cave.png",
+      "sha256": "b21fc3886d17807884d3bb52eb2d786b120fcfb1efb92d474312aa6305dbfbb1",
+      "recipeSha256": "729534a506fc8869a7fe95c85424a5d8f4c9c38391c033751d6ab49db9a5b6bb",
+      "layoutSha256": "35711f92a57a1abb4ce6f159ff66031f2cdc3667babb8d1622ee0fada481ba82"
+    },
+    {
+      "file": "hoenn-safari-zone-northwest.png",
+      "sha256": "2fc2f376c1aafe09ca7b8b676dfb2af45be672b23b083633dc1330125f7cb194",
+      "recipeSha256": "43fac64b4966c547856cf12e48f688d06a65d5f51ba5d5ee05fc3918ac6fe215",
+      "layoutSha256": "35eea7a980d2dc2c99a0d3fac3491be9bc780b5b6f2b600e58d0b976dc45058c"
+    },
+    {
+      "file": "hoenn-safari-zone-north.png",
+      "sha256": "60e42011d26e08ce4079cf176ff25e6b484aaec4b1f6d40d2fc214119c7da3f3",
+      "recipeSha256": "af5eb34ba0d0bfa1ba65f2626ba64e360b3bab34959cfa5b9246c83bfd7ef0e3",
+      "layoutSha256": "0c249fef49bc81a16eeeb2b487b252a02fd8aab52ae5d811b562bab67fd76877"
+    },
+    {
+      "file": "hoenn-safari-zone-southwest.png",
+      "sha256": "ca15b65057be7f91c5f5ca94b3f4287a3bb31fdac253f7759cd2dc6120d02e13",
+      "recipeSha256": "9e755c5abd560935326e2dd8d83cb01de340a0975d3b334cbd3ada660f99d659",
+      "layoutSha256": "0540caeb00eb2b7f46b53481d23b5f96c4c88525305bfcb37d95dfe0a93250de"
+    },
+    {
+      "file": "hoenn-safari-zone-south.png",
+      "sha256": "2e0ea2ad62dae86095a0e4dbdee45448adee04e2650e870afc6e73a376534de6",
+      "recipeSha256": "08f7f9b2848ba68ac66ecee4566654892f40a21a9cd00ba61760f49a5cf0299b",
+      "layoutSha256": "4977d600bab55f17ea780f227210c2796efc06fed60083b1062790bb68ab2376"
+    },
+    {
+      "file": "hoenn-safari-zone-rest-house.png",
+      "sha256": "2f3ec1ce7149f230176609ad714c8d963c0821ee5fc89a8c5ff648bb4e31ae84",
+      "recipeSha256": "9c139254dc298c5ecb447c994cf4e89a53cb309b628d8c0cf74a51bd3f6e1bcf",
+      "layoutSha256": "7d2280144a33522f91b06a15bf4cbabeac111ac46ca24c2ec4ebc87ad10541ba"
+    },
+    {
+      "file": "hoenn-safari-zone-northeast.png",
+      "sha256": "1bed9980b95e284dda50ae9eaaaa9871eab1769d7d747234cee3dadfe866236f",
+      "recipeSha256": "cd9777c3b277436c838ac9da183956fe9d56d39db81988861ab57e6ed161f651",
+      "layoutSha256": "b3f50987379d2d648ffd267bf7286f451bc742b7ecba6adb7885333803036220"
+    },
+    {
+      "file": "hoenn-safari-zone-southeast.png",
+      "sha256": "8089081609ab525a7e9e02bd81e64f9d60f14c0fb823aa7a7afa8b59f0ae9f21",
+      "recipeSha256": "c239da539b35f6c66e349c87a73008ab8b7f51e3d233abca0891a2fd17a5f955",
+      "layoutSha256": "4457e394ba7845dd3608c8cbf00c448abb1e22511536b2167c24e4fd70bd4f4d"
+    },
+    {
+      "file": "rusturf-tunnel.png",
+      "sha256": "38fc4cd85c0b3f9cc13113becc0ed21e1366bce08dbe87ede8eb53bd70fc2439",
+      "recipeSha256": "aa6e2b2bc70428a33ec5b6143e91abbbcf7b5c642bf85d6b0651ee3ef0fd8409",
+      "layoutSha256": "e18b5ea242efa3cea5f261800edfb47db43e7cbe65fc8e4ee0be9657f694f754"
+    },
+    {
+      "file": "petalburg-woods.png",
+      "sha256": "6aa2408bf0419f85f59f37db5bf423e7d92782c5629ddaa2a38385f18a3fbcd5",
+      "recipeSha256": "1466a812d81dbf1e74d430efdb6fffba5e730911bbbd9839367eb261e7378943",
+      "layoutSha256": "66e19c887906adfd9af8c0ec1477c9e2e61589d0072b00b6327c34daff4fdd08"
     }
   ]
 }

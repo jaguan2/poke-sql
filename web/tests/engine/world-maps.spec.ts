@@ -10,7 +10,7 @@ const sample = () => JSON.parse(readFileSync('public/safari/worlds/kanto/pallet-
 test('every existing Kanto and Hoenn outdoor location has a compatible layered export', () => {
   const expected = Object.entries({ ...kanto, ...hoenn }).filter(([, recipe]) => ['town', 'route', 'forest'].includes(recipe.kind)).map(([id]) => id);
   expect(Object.keys(manifest.maps).sort()).toEqual(expected.sort());
-  expect(expected).toHaveLength(23);
+  expect(expected).toHaveLength(104);
   for (const entry of Object.values(manifest.maps)) {
     const value = JSON.parse(readFileSync(`public/safari/${entry.tilemap}`, 'utf8'));
     expect(parseWorldTilemap(value, entry.width, entry.height).layers).toHaveLength(3);

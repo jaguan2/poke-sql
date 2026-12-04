@@ -1,0 +1,578 @@
+{
+  "bill": {
+    "location": "sea-cottage",
+    "pokemon": {
+      "id": 63,
+      "name": "Abra"
+    },
+    "title": "Bill’s Sea Cottage",
+    "label": "Help Bill · S.S. Ticket",
+    "talk": "Help Bill",
+    "action": "Help Bill",
+    "dialogue": "Help Bill catalogue Abra, Kadabra and Alakazam (63,64,65). Return name and evolution_stage, ordered by stage then id.",
+    "objective": "Follow Routes 24 and 25 north of Cerulean to Bill’s Sea Cottage.",
+    "reward": "S.S. Ticket received. Go south via Route 5, the Underground Path and Route 6 to Vermilion. Board the S.S. Anne.",
+    "topic": "ORDER BY · evolution stages",
+    "lesson": "Filter the three Abra-family IDs, then sort by evolution_stage and id.",
+    "sql": "SELECT name, evolution_stage FROM pokedex WHERE id IN (63,64,65) ORDER BY evolution_stage,id;",
+    "prompt": "Help Bill catalogue Abra, Kadabra and Alakazam (63,64,65). Return name and evolution_stage, ordered by stage then id. Return only the requested columns in their listed order.",
+    "hint": "Filter the three Abra-family IDs, then sort by evolution_stage and id.",
+    "level": 15,
+    "requires": [
+      "cerulean"
+    ],
+    "optional": false
+  },
+  "captain": {
+    "location": "ssanne-captains-office",
+    "pokemon": {
+      "id": 52,
+      "name": "Meowth"
+    },
+    "title": "S.S. Anne captain",
+    "label": "S.S. Anne · captain’s report",
+    "talk": "Help the captain",
+    "action": "Help the captain",
+    "dialogue": "Group the crew’s Pokémon (16,19,21,52,54) by primary type. Return type1 and COUNT(*) for groups of at least two species, ordered by type1.",
+    "objective": "Board the S.S. Anne in Vermilion and find the captain on the upper deck.",
+    "reward": "Captain’s report complete. Face the Cut tree outside Vermilion Gym, clear it and challenge Lt. Surge.",
+    "topic": "GROUP BY · HAVING",
+    "lesson": "WHERE selects the crew’s species before GROUP BY. HAVING filters the resulting groups.",
+    "sql": "SELECT type1, COUNT(*) FROM pokedex WHERE id IN (16,19,21,52,54) GROUP BY type1 HAVING COUNT(*)>=2 ORDER BY type1;",
+    "prompt": "Group the crew’s Pokémon (16,19,21,52,54) by primary type. Return type1 and COUNT(*) for groups of at least two species, ordered by type1. Return only the requested columns in their listed order.",
+    "hint": "WHERE selects the crew’s species before GROUP BY. HAVING filters the resulting groups.",
+    "level": 18,
+    "requires": [
+      "bill"
+    ],
+    "optional": false
+  },
+  "surge": {
+    "location": "vermilion-gym",
+    "pokemon": {
+      "id": 26,
+      "name": "Raichu"
+    },
+    "title": "Vermilion Gym · Lt. Surge",
+    "label": "Thunder Badge",
+    "talk": "Challenge Lt. Surge",
+    "action": "Challenge Lt. Surge",
+    "dialogue": "Find types super-effective against Electric. Return attacking type name and damage_factor, ordered by attacking type name.",
+    "objective": "Enter Vermilion Gym and challenge Lt. Surge.",
+    "reward": "Thunder Badge earned. Head east from Cerulean on Routes 9 and 10, then enter Rock Tunnel.",
+    "topic": "JOIN · super-effective types",
+    "lesson": "Join types as attacker and defender. Filter the defender to electric and damage_factor > 1.",
+    "sql": "SELECT a.name,m.damage_factor FROM type_matchups m JOIN types a ON a.id=m.attacking_type_id JOIN types d ON d.id=m.defending_type_id WHERE d.name='electric' AND m.damage_factor>1 ORDER BY a.name;",
+    "prompt": "Find types super-effective against Electric. Return attacking type name and damage_factor, ordered by attacking type name. Return only the requested columns in their listed order.",
+    "hint": "Join types as attacker and defender. Filter the defender to electric and damage_factor > 1.",
+    "level": 24,
+    "requires": [
+      "captain"
+    ],
+    "optional": false
+  },
+  "rock-tunnel": {
+    "location": "rock-tunnel-b1-f",
+    "pokemon": {
+      "id": 66,
+      "name": "Machop"
+    },
+    "title": "Rock Tunnel guide",
+    "label": "Cross Rock Tunnel",
+    "talk": "Help the tunnel guide",
+    "action": "Help the tunnel guide",
+    "dialogue": "Record Machop’s abilities. Return Pokémon name, ability name and is_hidden; sort by is_hidden then ability name.",
+    "objective": "Cross Routes 9 and 10. Meet the guide on Rock Tunnel B1F.",
+    "reward": "Rock Tunnel surveyed. Take the southern exit toward Lavender Town, then Route 8 and the Underground Path west to Celadon.",
+    "topic": "JOIN · hidden abilities",
+    "lesson": "Join pokemon to pokemon_abilities and abilities. Keep both normal and hidden abilities.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=66 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Record Machop’s abilities. Return Pokémon name, ability name and is_hidden; sort by is_hidden then ability name. Return only the requested columns in their listed order.",
+    "hint": "Join pokemon to pokemon_abilities and abilities. Keep both normal and hidden abilities.",
+    "level": 25,
+    "requires": [
+      "surge"
+    ],
+    "optional": false
+  },
+  "celadon": {
+    "location": "celadon-gym",
+    "pokemon": {
+      "id": 45,
+      "name": "Vileplume"
+    },
+    "title": "Celadon Gym · Erika",
+    "label": "Rainbow Badge",
+    "talk": "Challenge Erika",
+    "action": "Challenge Erika",
+    "dialogue": "Survey Erika’s plant families (43,44,45,69,70,71). Return type name and the number of species with that type for counts of at least three, ordered by type name. Include both type slots.",
+    "objective": "Reach Celadon via Lavender, Route 8 and the Underground Path. Challenge Erika in the Gym.",
+    "reward": "Rainbow Badge earned. Investigate the Game Corner and descend into the Rocket Hideout.",
+    "topic": "JOIN · GROUP BY · HAVING",
+    "lesson": "Join pokemon_types to types, filter the six species, group by type name and keep counts of at least three.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (43,44,45,69,70,71) GROUP BY t.name HAVING COUNT(*)>=3 ORDER BY t.name;",
+    "prompt": "Survey Erika’s plant families (43,44,45,69,70,71). Return type name and the number of species with that type for counts of at least three, ordered by type name. Include both type slots. Return only the requested columns in their listed order.",
+    "hint": "Join pokemon_types to types, filter the six species, group by type name and keep counts of at least three.",
+    "level": 29,
+    "requires": [
+      "rock-tunnel"
+    ],
+    "optional": false
+  },
+  "hideout": {
+    "location": "rocket-hideout-b4-f",
+    "pokemon": {
+      "id": 53,
+      "name": "Persian"
+    },
+    "title": "Rocket Hideout · Giovanni",
+    "label": "Rocket Hideout · Silph Scope",
+    "talk": "Confront Giovanni",
+    "action": "Confront Giovanni",
+    "dialogue": "List the distinct ability names of these Rocket Pokémon: 19,20,23,24,52,53. Return one column, ordered by ability name.",
+    "objective": "Descend from Celadon’s Game Corner to Rocket Hideout B4F.",
+    "reward": "Silph Scope recovered. Return to Lavender and climb Pokémon Tower to rescue Mr. Fuji.",
+    "topic": "DISTINCT · many-to-many joins",
+    "lesson": "Abilities can be shared by several Pokémon. DISTINCT keeps each ability name once.",
+    "sql": "SELECT DISTINCT a.name FROM pokemon_abilities pa JOIN abilities a ON a.id=pa.ability_id WHERE pa.pokemon_id IN (19,20,23,24,52,53) ORDER BY a.name;",
+    "prompt": "List the distinct ability names of these Rocket Pokémon: 19,20,23,24,52,53. Return one column, ordered by ability name. Return only the requested columns in their listed order.",
+    "hint": "Abilities can be shared by several Pokémon. DISTINCT keeps each ability name once.",
+    "level": 30,
+    "requires": [
+      "celadon"
+    ],
+    "optional": false
+  },
+  "tower": {
+    "location": "pokemon-tower-7-f",
+    "pokemon": {
+      "id": 104,
+      "name": "Cubone"
+    },
+    "title": "Pokémon Tower · Mr. Fuji",
+    "label": "Rescue Mr. Fuji · Poké Flute",
+    "talk": "Rescue Mr. Fuji",
+    "action": "Rescue Mr. Fuji",
+    "dialogue": "Find evolution endpoints among Gastly, Haunter, Gengar, Cubone and Marowak (92,93,94,104,105). Return name, ordered by id.",
+    "objective": "Use the Silph Scope to climb Pokémon Tower in Lavender. Find Mr. Fuji on 7F.",
+    "reward": "Mr. Fuji is safe. Poké Flute received; the roads south to Fuchsia are open. Challenge Koga there.",
+    "topic": "NOT EXISTS · evolution endpoints",
+    "lesson": "A correlated NOT EXISTS keeps a species only when no other species evolves from it.",
+    "sql": "SELECT p.name FROM pokemon p WHERE p.id IN (92,93,94,104,105) AND NOT EXISTS (SELECT 1 FROM pokemon e WHERE e.evolves_from_id=p.id) ORDER BY p.id;",
+    "prompt": "Find evolution endpoints among Gastly, Haunter, Gengar, Cubone and Marowak (92,93,94,104,105). Return name, ordered by id. Return only the requested columns in their listed order.",
+    "hint": "A correlated NOT EXISTS keeps a species only when no other species evolves from it.",
+    "level": 30,
+    "requires": [
+      "hideout"
+    ],
+    "optional": false
+  },
+  "fuchsia": {
+    "location": "fuchsia-gym",
+    "pokemon": {
+      "id": 110,
+      "name": "Weezing"
+    },
+    "title": "Fuchsia Gym · Koga",
+    "label": "Soul Badge",
+    "talk": "Challenge Koga",
+    "action": "Challenge Koga",
+    "dialogue": "From Pokémon 23,24,88,89,109,110, return name and speed for species faster than that group’s average. Sort by speed descending, then id ascending.",
+    "objective": "Follow the southern roads to Fuchsia City and challenge Koga in the Gym.",
+    "reward": "Soul Badge earned. Visit the Safari Zone and find the Secret House in its western area.",
+    "topic": "Subquery · AVG",
+    "lesson": "Use a subquery to find this group’s average speed. Compare each species against that average.",
+    "sql": "SELECT name,speed FROM pokemon WHERE id IN (23,24,88,89,109,110) AND speed>(SELECT AVG(speed) FROM pokemon WHERE id IN (23,24,88,89,109,110)) ORDER BY speed DESC,id;",
+    "prompt": "From Pokémon 23,24,88,89,109,110, return name and speed for species faster than that group’s average. Sort by speed descending, then id ascending. Return only the requested columns in their listed order.",
+    "hint": "Use a subquery to find this group’s average speed. Compare each species against that average.",
+    "level": 39,
+    "requires": [
+      "tower"
+    ],
+    "optional": false
+  },
+  "safari": {
+    "location": "safari-zone-secret-house",
+    "pokemon": {
+      "id": 147,
+      "name": "Dratini"
+    },
+    "title": "Safari Zone · Secret House",
+    "label": "Reach the Safari Secret House",
+    "talk": "Complete the Safari survey",
+    "action": "Complete the Safari survey",
+    "dialogue": "Combine the sightings of Kangaskhan and Tauros (115,128) with Kangaskhan and Dratini (115,147). Return each distinct name once, ordered by name.",
+    "objective": "Enter Fuchsia’s Safari Zone and reach the Secret House through the western area.",
+    "reward": "Safari survey complete. The southern sea routes are open. Return north to Saffron and rescue Silph Co.",
+    "topic": "UNION · duplicates",
+    "lesson": "UNION combines two lists and removes duplicate rows. ORDER BY applies to the combined result.",
+    "sql": "SELECT name FROM pokemon WHERE id IN (115,128) UNION SELECT name FROM pokemon WHERE id IN (115,147) ORDER BY name;",
+    "prompt": "Combine the sightings of Kangaskhan and Tauros (115,128) with Kangaskhan and Dratini (115,147). Return each distinct name once, ordered by name. Return only the requested columns in their listed order.",
+    "hint": "UNION combines two lists and removes duplicate rows. ORDER BY applies to the combined result.",
+    "level": 30,
+    "requires": [
+      "fuchsia"
+    ],
+    "optional": false
+  },
+  "silph": {
+    "location": "silph-co-11-f",
+    "pokemon": {
+      "id": 131,
+      "name": "Lapras"
+    },
+    "title": "Silph Co. · rescue",
+    "label": "Rescue Silph Co.",
+    "talk": "Rescue Silph Co.",
+    "action": "Rescue Silph Co.",
+    "dialogue": "For Chansey, Lapras and Snorlax (113,131,143), return name and hp+defense+special_defense as bulk. Sort by bulk descending, then name.",
+    "objective": "Enter Saffron and climb Silph Co. to the president’s office on 11F.",
+    "reward": "Silph Co. rescued. Lapras joins your collection. Saffron Gym is now open for Sabrina’s challenge.",
+    "topic": "WITH · calculated columns",
+    "lesson": "A CTE names the selected rescue team. Calculate bulk by adding hp, defense and special_defense.",
+    "sql": "WITH rescued AS (SELECT name,hp,defense,special_defense FROM pokemon WHERE id IN (113,131,143)) SELECT name,hp+defense+special_defense AS bulk FROM rescued ORDER BY bulk DESC,name;",
+    "prompt": "For Chansey, Lapras and Snorlax (113,131,143), return name and hp+defense+special_defense as bulk. Sort by bulk descending, then name. Return only the requested columns in their listed order.",
+    "hint": "A CTE names the selected rescue team. Calculate bulk by adding hp, defense and special_defense.",
+    "level": 35,
+    "requires": [
+      "safari"
+    ],
+    "optional": false
+  },
+  "saffron": {
+    "location": "saffron-gym",
+    "pokemon": {
+      "id": 65,
+      "name": "Alakazam"
+    },
+    "title": "Saffron Gym · Sabrina",
+    "label": "Marsh Badge",
+    "talk": "Challenge Sabrina",
+    "action": "Challenge Sabrina",
+    "dialogue": "Rank Pokémon 63,64,65,96,97,122 by special_attack descending, breaking ties by id ascending. Return name, special_attack and the row-number rank.",
+    "objective": "With Silph Co. safe, enter Saffron Gym and challenge Sabrina.",
+    "reward": "Marsh Badge earned. Surf south to Cinnabar and explore the Pokémon Mansion for the Secret Key.",
+    "topic": "ROW_NUMBER · window functions",
+    "lesson": "ROW_NUMBER assigns a distinct rank. Put the full tie-break order in OVER, then sort the final result by rank.",
+    "sql": "SELECT name,special_attack,ROW_NUMBER() OVER (ORDER BY special_attack DESC,id) AS rank FROM pokemon WHERE id IN (63,64,65,96,97,122) ORDER BY rank;",
+    "prompt": "Rank Pokémon 63,64,65,96,97,122 by special_attack descending, breaking ties by id ascending. Return name, special_attack and the row-number rank. Return only the requested columns in their listed order.",
+    "hint": "ROW_NUMBER assigns a distinct rank. Put the full tie-break order in OVER, then sort the final result by rank.",
+    "level": 43,
+    "requires": [
+      "silph"
+    ],
+    "optional": false
+  },
+  "mansion": {
+    "location": "pokemon-mansion-b1-f",
+    "pokemon": {
+      "id": 132,
+      "name": "Ditto"
+    },
+    "title": "Pokémon Mansion · Secret Key",
+    "label": "Find the Secret Key",
+    "talk": "Find the Secret Key",
+    "action": "Find the Secret Key",
+    "dialogue": "Return names of Generation I Pokémon whose primary type is fire and which cannot evolve. Use the intersection of those sets; order by name.",
+    "objective": "Surf to Cinnabar and search the Pokémon Mansion basement for the Secret Key.",
+    "reward": "Secret Key found. Cinnabar Gym is open; challenge Blaine.",
+    "topic": "INTERSECT · set operations",
+    "lesson": "INTERSECT keeps names present in both result sets. Each SELECT must return compatible columns.",
+    "sql": "SELECT name FROM pokedex WHERE generation_id=1 AND type1='fire' INTERSECT SELECT name FROM pokedex WHERE can_evolve=0 ORDER BY name;",
+    "prompt": "Return names of Generation I Pokémon whose primary type is fire and which cannot evolve. Use the intersection of those sets; order by name. Return only the requested columns in their listed order.",
+    "hint": "INTERSECT keeps names present in both result sets. Each SELECT must return compatible columns.",
+    "level": 35,
+    "requires": [
+      "saffron"
+    ],
+    "optional": false
+  },
+  "cinnabar": {
+    "location": "cinnabar-gym",
+    "pokemon": {
+      "id": 59,
+      "name": "Arcanine"
+    },
+    "title": "Cinnabar Gym · Blaine",
+    "label": "Volcano Badge",
+    "talk": "Challenge Blaine",
+    "action": "Challenge Blaine",
+    "dialogue": "For Ninetales, Arcanine, Rapidash and Magmar (38,59,78,126), return name, attack, special_attack and preference: physical, special or equal. Order by id.",
+    "objective": "Use the Secret Key to enter Cinnabar Gym and challenge Blaine.",
+    "reward": "Volcano Badge earned. Return to Viridian City for the final Gym challenge.",
+    "topic": "CASE · stat comparisons",
+    "lesson": "CASE chooses a label from each row’s two attack stats. Keep a separate label for a tie.",
+    "sql": "SELECT name,attack,special_attack,CASE WHEN attack>special_attack THEN 'physical' WHEN attack<special_attack THEN 'special' ELSE 'equal' END AS preference FROM pokemon WHERE id IN (38,59,78,126) ORDER BY id;",
+    "prompt": "For Ninetales, Arcanine, Rapidash and Magmar (38,59,78,126), return name, attack, special_attack and preference: physical, special or equal. Order by id. Return only the requested columns in their listed order.",
+    "hint": "CASE chooses a label from each row’s two attack stats. Keep a separate label for a tie.",
+    "level": 47,
+    "requires": [
+      "mansion"
+    ],
+    "optional": false
+  },
+  "earth": {
+    "location": "viridian-gym",
+    "pokemon": {
+      "id": 112,
+      "name": "Rhydon"
+    },
+    "title": "Viridian Gym · Giovanni",
+    "label": "Earth Badge",
+    "talk": "Challenge Giovanni",
+    "action": "Challenge Giovanni",
+    "dialogue": "Find attacking types super-effective against both Ground and Rock. Return type name and the smaller damage_factor across those defenders, ordered by type name.",
+    "objective": "Return to Viridian Gym and challenge Giovanni for the eighth badge.",
+    "reward": "Earth Badge earned. All eight badges are yours. Follow Route 22 through the League gate and Route 23 to Victory Road.",
+    "topic": "JOIN · HAVING · MIN",
+    "lesson": "Group by attacking type. HAVING MIN(damage_factor)>1 keeps types strong against both defenders.",
+    "sql": "SELECT a.name,MIN(m.damage_factor) FROM type_matchups m JOIN types a ON a.id=m.attacking_type_id JOIN types d ON d.id=m.defending_type_id WHERE d.name IN ('ground','rock') GROUP BY a.name HAVING MIN(m.damage_factor)>1 ORDER BY a.name;",
+    "prompt": "Find attacking types super-effective against both Ground and Rock. Return type name and the smaller damage_factor across those defenders, ordered by type name. Return only the requested columns in their listed order.",
+    "hint": "Group by attacking type. HAVING MIN(damage_factor)>1 keeps types strong against both defenders.",
+    "level": 50,
+    "requires": [
+      "cinnabar"
+    ],
+    "optional": false
+  },
+  "victory": {
+    "location": "victory-road-3-f",
+    "pokemon": {
+      "id": 67,
+      "name": "Machoke"
+    },
+    "title": "Victory Road · final preparation",
+    "label": "Cross Victory Road",
+    "talk": "Complete League preparation",
+    "action": "Complete League preparation",
+    "dialogue": "Rank this preparation roster (6,9,65,68,112,130) by total_stats descending, breaking ties by id. Return name, total_stats and rank for the top three.",
+    "objective": "Follow Route 23 into Victory Road. Reach the guide on 3F before continuing to Indigo Plateau.",
+    "reward": "Victory Road preparation complete. Continue to Indigo Plateau and enter the Pokémon League.",
+    "topic": "CTE · ranking",
+    "lesson": "Build a roster with a CTE, rank by total_stats with an id tie-break, then keep the top three.",
+    "sql": "WITH roster AS (SELECT id,name,total_stats FROM pokemon WHERE id IN (6,9,65,68,112,130)), ranked AS (SELECT name,total_stats,ROW_NUMBER() OVER (ORDER BY total_stats DESC,id) AS rank FROM roster) SELECT name,total_stats,rank FROM ranked WHERE rank<=3 ORDER BY rank;",
+    "prompt": "Rank this preparation roster (6,9,65,68,112,130) by total_stats descending, breaking ties by id. Return name, total_stats and rank for the top three. Return only the requested columns in their listed order.",
+    "hint": "Build a roster with a CTE, rank by total_stats with an id tie-break, then keep the top three.",
+    "level": 45,
+    "requires": [
+      "earth"
+    ],
+    "optional": false
+  },
+  "lorelei": {
+    "location": "pokemon-league-loreleis-room",
+    "pokemon": {
+      "id": 131,
+      "name": "Lapras"
+    },
+    "title": "Elite Four · Lorelei",
+    "label": "Defeat Lorelei",
+    "talk": "Challenge Lorelei",
+    "action": "Challenge Lorelei",
+    "dialogue": "Return attacking type name and damage_factor for every type super-effective against Ice, ordered by attacking type name.",
+    "objective": "Enter the League at Indigo Plateau. Lorelei is your first Elite Four challenge.",
+    "reward": "Lorelei’s challenge complete. Continue through the northern door to Bruno.",
+    "topic": "JOIN · type effectiveness",
+    "lesson": "Join the attacking and defending type names to type_matchups, then filter for Ice weaknesses.",
+    "sql": "SELECT a.name,m.damage_factor FROM type_matchups m JOIN types a ON a.id=m.attacking_type_id JOIN types d ON d.id=m.defending_type_id WHERE d.name='ice' AND m.damage_factor>1 ORDER BY a.name;",
+    "prompt": "Return attacking type name and damage_factor for every type super-effective against Ice, ordered by attacking type name. Return only the requested columns in their listed order.",
+    "hint": "Join the attacking and defending type names to type_matchups, then filter for Ice weaknesses.",
+    "level": 54,
+    "requires": [
+      "victory"
+    ],
+    "optional": false
+  },
+  "bruno": {
+    "location": "pokemon-league-brunos-room",
+    "pokemon": {
+      "id": 68,
+      "name": "Machamp"
+    },
+    "title": "Elite Four · Bruno",
+    "label": "Defeat Bruno",
+    "talk": "Challenge Bruno",
+    "action": "Challenge Bruno",
+    "dialogue": "Return attacking type name and damage_factor for every type super-effective against Fighting, ordered by attacking type name.",
+    "objective": "Continue to Bruno’s room for the second Elite Four challenge.",
+    "reward": "Bruno’s challenge complete. Continue north to Agatha.",
+    "topic": "JOIN · type effectiveness",
+    "lesson": "Use distinct aliases for attacking and defending types, and filter the defender to Fighting.",
+    "sql": "SELECT a.name,m.damage_factor FROM type_matchups m JOIN types a ON a.id=m.attacking_type_id JOIN types d ON d.id=m.defending_type_id WHERE d.name='fighting' AND m.damage_factor>1 ORDER BY a.name;",
+    "prompt": "Return attacking type name and damage_factor for every type super-effective against Fighting, ordered by attacking type name. Return only the requested columns in their listed order.",
+    "hint": "Use distinct aliases for attacking and defending types, and filter the defender to Fighting.",
+    "level": 56,
+    "requires": [
+      "lorelei"
+    ],
+    "optional": false
+  },
+  "agatha": {
+    "location": "pokemon-league-agathas-room",
+    "pokemon": {
+      "id": 94,
+      "name": "Gengar"
+    },
+    "title": "Elite Four · Agatha",
+    "label": "Defeat Agatha",
+    "talk": "Challenge Agatha",
+    "action": "Challenge Agatha",
+    "dialogue": "Return each Gastly-family name (92,93,94) and its next evolution name. Replace a missing evolution with Final evolution. Sort by species id, then evolution id.",
+    "objective": "Continue north to Agatha’s room for the third Elite Four challenge.",
+    "reward": "Agatha’s challenge complete. Continue north to Lance.",
+    "topic": "LEFT JOIN · COALESCE",
+    "lesson": "LEFT JOIN keeps the endpoint. COALESCE replaces a missing evolution name with the requested label.",
+    "sql": "SELECT p.name,COALESCE(e.name,'Final evolution') FROM pokemon p LEFT JOIN pokemon e ON e.evolves_from_id=p.id WHERE p.id IN (92,93,94) ORDER BY p.id,e.id;",
+    "prompt": "Return each Gastly-family name (92,93,94) and its next evolution name. Replace a missing evolution with Final evolution. Sort by species id, then evolution id. Return only the requested columns in their listed order.",
+    "hint": "LEFT JOIN keeps the endpoint. COALESCE replaces a missing evolution name with the requested label.",
+    "level": 58,
+    "requires": [
+      "bruno"
+    ],
+    "optional": false
+  },
+  "lance": {
+    "location": "pokemon-league-lances-room",
+    "pokemon": {
+      "id": 149,
+      "name": "Dragonite"
+    },
+    "title": "Elite Four · Lance",
+    "label": "Defeat Lance",
+    "talk": "Challenge Lance",
+    "action": "Challenge Lance",
+    "dialogue": "Starting with Dratini (147), return every name in its evolution chain and a zero-based stage. Order by stage then id.",
+    "objective": "Continue north to Lance for the final Elite Four challenge.",
+    "reward": "Elite Four complete. Continue to the Champion’s room for your final SQL challenge.",
+    "topic": "WITH RECURSIVE · evolution chains",
+    "lesson": "Start at Dratini. UNION ALL follows evolves_from_id to each next species until no further row exists.",
+    "sql": "WITH RECURSIVE family(id,name,stage) AS (SELECT id,name,0 FROM pokemon WHERE id=147 UNION ALL SELECT p.id,p.name,f.stage+1 FROM pokemon p JOIN family f ON p.evolves_from_id=f.id) SELECT name,stage FROM family ORDER BY stage,id;",
+    "prompt": "Starting with Dratini (147), return every name in its evolution chain and a zero-based stage. Order by stage then id. Return only the requested columns in their listed order.",
+    "hint": "Start at Dratini. UNION ALL follows evolves_from_id to each next species until no further row exists.",
+    "level": 60,
+    "requires": [
+      "agatha"
+    ],
+    "optional": false
+  },
+  "champion": {
+    "location": "pokemon-league-champions-room",
+    "pokemon": {
+      "id": 18,
+      "name": "Pidgeot"
+    },
+    "title": "Pokémon League · Champion",
+    "label": "Become Kanto Champion",
+    "talk": "Challenge the Champion",
+    "action": "Challenge the Champion",
+    "dialogue": "Rank the Champion’s roster (18,65,112,59,130,6) by total_stats descending with id as tie-break. Return name, total_stats and rank for all six species.",
+    "objective": "Enter the Champion’s room beyond Lance for the final challenge.",
+    "reward": "You are the Kanto Champion! Enter the Hall of Fame through the northern door to celebrate with your party. Legendary research is now available.",
+    "topic": "CTE · window ranking",
+    "lesson": "Name the six-species roster, rank it by total_stats and id, then return the full ordered ranking.",
+    "sql": "WITH roster AS (SELECT id,name,total_stats FROM pokemon WHERE id IN (18,65,112,59,130,6)) SELECT name,total_stats,ROW_NUMBER() OVER (ORDER BY total_stats DESC,id) AS rank FROM roster ORDER BY rank;",
+    "prompt": "Rank the Champion’s roster (18,65,112,59,130,6) by total_stats descending with id as tie-break. Return name, total_stats and rank for all six species. Return only the requested columns in their listed order.",
+    "hint": "Name the six-species roster, rank it by total_stats and id, then return the full ordered ranking.",
+    "level": 65,
+    "requires": [
+      "lance"
+    ],
+    "optional": false
+  },
+  "articuno": {
+    "location": "seafoam-islands-b4-f",
+    "pokemon": {
+      "id": 144,
+      "name": "Articuno"
+    },
+    "title": "Articuno research",
+    "label": "Optional · Articuno",
+    "talk": "Research Articuno",
+    "action": "Research Articuno",
+    "dialogue": "Research Articuno. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name.",
+    "objective": "Seek Articuno after becoming Champion.",
+    "reward": "Articuno research complete. Your Champion record remains saved.",
+    "topic": "JOIN · abilities",
+    "lesson": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=144 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Research Articuno. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name. Return only the requested columns in their listed order.",
+    "hint": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "level": 70,
+    "requires": [
+      "champion"
+    ],
+    "optional": true
+  },
+  "zapdos": {
+    "location": "power-plant",
+    "pokemon": {
+      "id": 145,
+      "name": "Zapdos"
+    },
+    "title": "Zapdos research",
+    "label": "Optional · Zapdos",
+    "talk": "Research Zapdos",
+    "action": "Research Zapdos",
+    "dialogue": "Research Zapdos. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name.",
+    "objective": "Seek Zapdos after becoming Champion.",
+    "reward": "Zapdos research complete. Your Champion record remains saved.",
+    "topic": "JOIN · abilities",
+    "lesson": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=145 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Research Zapdos. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name. Return only the requested columns in their listed order.",
+    "hint": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "level": 70,
+    "requires": [
+      "champion"
+    ],
+    "optional": true
+  },
+  "moltres": {
+    "location": "victory-road-2-f",
+    "pokemon": {
+      "id": 146,
+      "name": "Moltres"
+    },
+    "title": "Moltres research",
+    "label": "Optional · Moltres",
+    "talk": "Research Moltres",
+    "action": "Research Moltres",
+    "dialogue": "Research Moltres. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name.",
+    "objective": "Seek Moltres after becoming Champion.",
+    "reward": "Moltres research complete. Your Champion record remains saved.",
+    "topic": "JOIN · abilities",
+    "lesson": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=146 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Research Moltres. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name. Return only the requested columns in their listed order.",
+    "hint": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "level": 70,
+    "requires": [
+      "champion"
+    ],
+    "optional": true
+  },
+  "mewtwo": {
+    "location": "cerulean-cave-b1-f",
+    "pokemon": {
+      "id": 150,
+      "name": "Mewtwo"
+    },
+    "title": "Mewtwo research",
+    "label": "Optional · Mewtwo",
+    "talk": "Research Mewtwo",
+    "action": "Research Mewtwo",
+    "dialogue": "Research Mewtwo. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name.",
+    "objective": "Seek Mewtwo after becoming Champion.",
+    "reward": "Mewtwo research complete. Your Champion record remains saved.",
+    "topic": "JOIN · abilities",
+    "lesson": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=150 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Research Mewtwo. Return Pokémon name, ability name and is_hidden for every ability, ordered by is_hidden then ability name. Return only the requested columns in their listed order.",
+    "hint": "Join pokemon, pokemon_abilities and abilities. Include normal and hidden abilities; order by is_hidden, then name.",
+    "level": 70,
+    "requires": [
+      "champion"
+    ],
+    "optional": true
+  }
+}

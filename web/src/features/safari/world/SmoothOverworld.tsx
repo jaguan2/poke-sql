@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { SafariSession } from "../types";
+import { regionPortals } from "../regions";
 import { isZoneId, zoneById } from "../zones";
 import type { TrainerId } from "../../../shared/trainer/profile";
 import { worldAssets, hasWorldMap, type WorldAsset } from "./assets";
@@ -19,6 +20,7 @@ import "./overworld.css";
 type Snapshot = NonNullable<SafariSession["exploration"]>;
 interface Props {
   session: SafariSession; trainer: TrainerId; date: string; registeredIds: readonly number[];
+  onDoor: (at: { x: number; y: number }, snapshot: Snapshot, steps: number) => void;
   onSave: (snapshot: Snapshot, steps: number) => void;
   onInteract: (pokemonId: number, id: string, aquatic: boolean, snapshot: Snapshot, steps: number) => void;
   onPokedex: () => void;
@@ -112,6 +114,13 @@ export function SmoothOverworld(props: Props) {
             : object.kind === "smash" ? "This cracked rock can be broken. Use Rock Smash?" : "Push this boulder one tile with Strength?",
             obstacle: { type: object.kind === "strength" ? "push" : "clear", mapId: player.mapId, id: object.id, at: { x: object.x, y: object.y }, direction: player.direction } });
           return;
+        }
+        const facing = facingTile(player.position, player.direction);
+        const cell = { x: Math.floor(player.position.x + .5), y: Math.floor(player.position.y + .5) };
+        const door = regionPortals(player.mapId).find(p => p.x >= 0 && p.y >= 0 && p.x < map.width && p.y < map.height && (p.x === facing.x && p.y === facing.y || p.x === cell.x && p.y === cell.y));
+        if (door) {
+          if (!adventureAccess(current.current.session, door.to)) { setFeedback(adventureObjective(current.current.session)); return; }
+          clear(); locking = true; current.current.onDoor({ x: door.x, y: door.y }, ...snapshot()); return;
         }
         const message = fieldMessage(zoneById(player.mapId), player.position, player.direction, map.signs ?? [], true, player.elevation, current.current.session);
         if (message) { clear(); fieldOpen = true; setDialogue(message); return; }

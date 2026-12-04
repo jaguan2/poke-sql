@@ -1,0 +1,984 @@
+{
+  "hoenn-birch": {
+    "location": "littleroot-town",
+    "pokemon": {
+      "id": 252,
+      "name": "Treecko"
+    },
+    "title": "Professor Birch",
+    "label": "Choose your Hoenn partner",
+    "talk": "Talk to Professor Birch",
+    "action": "Choose your Hoenn partner",
+    "dialogue": "Choose Treecko, Torchic or Mudkip as your Hoenn partner. Return id, name and type1 for the chosen species.",
+    "objective": "Meet Professor Birch in Littleroot Town.",
+    "reward": "Partner caught. Follow Route 101 north, then meet the researcher on Route 103.",
+    "topic": "SELECT · WHERE",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT id,name,type1 FROM pokedex WHERE id=252;",
+    "prompt": "Choose Treecko, Torchic or Mudkip as your Hoenn partner. Return id, name and type1 for the chosen species. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 5,
+    "requires": [],
+    "optional": false
+  },
+  "hoenn-rival": {
+    "location": "route-103",
+    "pokemon": {
+      "id": 278,
+      "name": "Wingull"
+    },
+    "title": "Route 103 field survey",
+    "label": "Complete the Route 103 survey",
+    "talk": "Talk to Route 103 field survey",
+    "action": "Complete the Route 103 survey",
+    "dialogue": "Compare Wingull and Pelipper (278,279). Return id, name and speed ordered by id.",
+    "objective": "Meet the researcher on Route 103, north of Oldale.",
+    "reward": "Follow Route 102 west to Petalburg. Help Wally identify his partner.",
+    "topic": "WHERE · IN",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT id,name,speed FROM pokedex WHERE id IN (278,279) ORDER BY id;",
+    "prompt": "Compare Wingull and Pelipper (278,279). Return id, name and speed ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 7,
+    "requires": [
+      "hoenn-birch"
+    ],
+    "optional": false
+  },
+  "hoenn-petalburg": {
+    "location": "petalburg-city",
+    "pokemon": {
+      "id": 280,
+      "name": "Ralts"
+    },
+    "title": "Wally’s first partner",
+    "label": "Help Wally",
+    "talk": "Talk to Wally’s first partner",
+    "action": "Help Wally",
+    "dialogue": "Return id, name and type2 for Ralts and Zigzagoon (280,263), ordered by id. Preserve missing types as NULL.",
+    "objective": "Meet Wally in Petalburg City.",
+    "reward": "Continue north through Route 104 and Petalburg Woods.",
+    "topic": "NULL · OR",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT id,name,type2 FROM pokedex WHERE id IN (280,263) ORDER BY id;",
+    "prompt": "Return id, name and type2 for Ralts and Zigzagoon (280,263), ordered by id. Preserve missing types as NULL. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 8,
+    "requires": [
+      "hoenn-rival"
+    ],
+    "optional": false
+  },
+  "hoenn-woods": {
+    "location": "petalburg-woods",
+    "pokemon": {
+      "id": 285,
+      "name": "Shroomish"
+    },
+    "title": "Petalburg Woods researcher",
+    "label": "Survey Petalburg Woods",
+    "talk": "Talk to Petalburg Woods researcher",
+    "action": "Survey Petalburg Woods",
+    "dialogue": "Survey Wurmple, Shroomish and Taillow (265,285,276). Return type1 and species count for each primary type, ordered by type1.",
+    "objective": "Find the researcher in Petalburg Woods.",
+    "reward": "The forest survey is complete. Head north to Rustboro Gym.",
+    "topic": "GROUP BY · COUNT",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT type1,COUNT(*) FROM pokedex WHERE id IN (265,285,276) GROUP BY type1 ORDER BY type1;",
+    "prompt": "Survey Wurmple, Shroomish and Taillow (265,285,276). Return type1 and species count for each primary type, ordered by type1. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 10,
+    "requires": [
+      "hoenn-petalburg"
+    ],
+    "optional": false
+  },
+  "hoenn-roxanne": {
+    "location": "rustboro-city-gym",
+    "pokemon": {
+      "id": 299,
+      "name": "Nosepass"
+    },
+    "title": "Rustboro Gym · Roxanne",
+    "label": "Stone Badge",
+    "talk": "Talk to Rustboro Gym · Roxanne",
+    "action": "Challenge Roxanne",
+    "dialogue": "Return attacking type name and damage_factor for types super-effective against Rock, ordered by attacking name.",
+    "objective": "Challenge Roxanne in Rustboro Gym.",
+    "reward": "Stone Badge earned. Investigate the stolen Devon goods in Rusturf Tunnel.",
+    "topic": "JOIN · effectiveness",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT a.name,m.damage_factor FROM type_matchups m JOIN types a ON a.id=m.attacking_type_id JOIN types d ON d.id=m.defending_type_id WHERE d.name='rock' AND m.damage_factor>1 ORDER BY a.name;",
+    "prompt": "Return attacking type name and damage_factor for types super-effective against Rock, ordered by attacking name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 15,
+    "requires": [
+      "hoenn-woods"
+    ],
+    "optional": false
+  },
+  "hoenn-devon": {
+    "location": "rusturf-tunnel",
+    "pokemon": {
+      "id": 261,
+      "name": "Poochyena"
+    },
+    "title": "Devon recovery",
+    "label": "Recover the Devon goods",
+    "talk": "Talk to Devon recovery",
+    "action": "Recover the Devon goods",
+    "dialogue": "From Poochyena, Zigzagoon and Whismur (261,263,293), return id, name and attack for the strongest attacker. Break ties by id.",
+    "objective": "Follow Route 116 east to Rusturf Tunnel. Recover the Devon goods.",
+    "reward": "Goods recovered. Surf south from Route 104 via Route 105 to Dewford and deliver Steven’s research in Granite Cave.",
+    "topic": "ORDER BY · LIMIT",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT id,name,attack FROM pokedex WHERE id IN (261,263,293) ORDER BY attack DESC,id LIMIT 1;",
+    "prompt": "From Poochyena, Zigzagoon and Whismur (261,263,293), return id, name and attack for the strongest attacker. Break ties by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 12,
+    "requires": [
+      "hoenn-roxanne"
+    ],
+    "optional": false
+  },
+  "hoenn-steven": {
+    "location": "granite-cave-stevens-room",
+    "pokemon": {
+      "id": 304,
+      "name": "Aron"
+    },
+    "title": "Steven’s Granite Cave study",
+    "label": "Deliver Steven’s research",
+    "talk": "Talk to Steven’s Granite Cave study",
+    "action": "Deliver Steven’s research",
+    "dialogue": "Return each Aron-family name and its next evolution name for IDs 304,305,306. Keep terminal forms as NULL; order by original id then evolution id.",
+    "objective": "Reach Dewford, then Granite Cave via Route 106. Find Steven’s room.",
+    "reward": "Research delivered. Challenge Brawly in Dewford Gym.",
+    "topic": "LEFT JOIN · evolutions",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT p.name,e.name FROM pokemon p LEFT JOIN pokemon e ON e.evolves_from_id=p.id WHERE p.id IN (304,305,306) ORDER BY p.id,e.id;",
+    "prompt": "Return each Aron-family name and its next evolution name for IDs 304,305,306. Keep terminal forms as NULL; order by original id then evolution id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 15,
+    "requires": [
+      "hoenn-devon"
+    ],
+    "optional": false
+  },
+  "hoenn-brawly": {
+    "location": "dewford-town-gym",
+    "pokemon": {
+      "id": 296,
+      "name": "Makuhita"
+    },
+    "title": "Dewford Gym · Brawly",
+    "label": "Knuckle Badge",
+    "talk": "Talk to Dewford Gym · Brawly",
+    "action": "Challenge Brawly",
+    "dialogue": "Return Pokémon name, type name and slot for Makuhita and Hariyama (296,297), ordered by Pokémon id and slot.",
+    "objective": "Challenge Brawly in Dewford Gym.",
+    "reward": "Knuckle Badge earned. Follow the sea east through Routes 107–109 to Slateport’s Oceanic Museum.",
+    "topic": "JOIN · type slots",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id IN (296,297) ORDER BY p.id,pt.slot;",
+    "prompt": "Return Pokémon name, type name and slot for Makuhita and Hariyama (296,297), ordered by Pokémon id and slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 19,
+    "requires": [
+      "hoenn-steven"
+    ],
+    "optional": false
+  },
+  "hoenn-slateport": {
+    "location": "slateport-city-oceanic-museum-2-f",
+    "pokemon": {
+      "id": 318,
+      "name": "Carvanha"
+    },
+    "title": "Captain Stern’s delivery",
+    "label": "Deliver the Devon goods",
+    "talk": "Talk to Captain Stern’s delivery",
+    "action": "Deliver the Devon goods",
+    "dialogue": "Return Carvanha’s name, ability name and is_hidden for every ability, ordered by is_hidden then ability name.",
+    "objective": "Find Captain Stern on Oceanic Museum 2F in Slateport.",
+    "reward": "Delivery complete. Take Route 110 north to Mauville Gym.",
+    "topic": "JOIN · abilities",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=318 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Return Carvanha’s name, ability name and is_hidden for every ability, ordered by is_hidden then ability name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 20,
+    "requires": [
+      "hoenn-brawly"
+    ],
+    "optional": false
+  },
+  "hoenn-wattson": {
+    "location": "mauville-city-gym",
+    "pokemon": {
+      "id": 310,
+      "name": "Manectric"
+    },
+    "title": "Mauville Gym · Wattson",
+    "label": "Dynamo Badge",
+    "talk": "Talk to Mauville Gym · Wattson",
+    "action": "Challenge Wattson",
+    "dialogue": "Survey Magnemite, Voltorb and Electrike (81,100,309). Return type1 and the sum of their speed, ordered by type1.",
+    "objective": "Challenge Wattson in Mauville Gym.",
+    "reward": "Dynamo Badge earned. Head north via Route 111, Route 112 and Fiery Path, then west through Fallarbor to Meteor Falls.",
+    "topic": "GROUP BY · SUM",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT type1,SUM(speed) FROM pokedex WHERE id IN (81,100,309) GROUP BY type1 ORDER BY type1;",
+    "prompt": "Survey Magnemite, Voltorb and Electrike (81,100,309). Return type1 and the sum of their speed, ordered by type1. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 24,
+    "requires": [
+      "hoenn-slateport"
+    ],
+    "optional": false
+  },
+  "hoenn-meteor": {
+    "location": "meteor-falls-1-f-1-r",
+    "pokemon": {
+      "id": 337,
+      "name": "Lunatone"
+    },
+    "title": "Meteor Falls expedition",
+    "label": "Investigate the meteorite",
+    "talk": "Talk to Meteor Falls expedition",
+    "action": "Investigate the meteorite",
+    "dialogue": "Return distinct type names for Lunatone and Solrock (337,338), ordered by name.",
+    "objective": "Find the researcher in Meteor Falls via Routes 114 or 115.",
+    "reward": "Meteorite located. Return to Route 112’s cable-car station and travel to Mt. Chimney.",
+    "topic": "DISTINCT · normalized types",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT DISTINCT t.name FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (337,338) ORDER BY t.name;",
+    "prompt": "Return distinct type names for Lunatone and Solrock (337,338), ordered by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 23,
+    "requires": [
+      "hoenn-wattson"
+    ],
+    "optional": false
+  },
+  "hoenn-chimney": {
+    "location": "mt-chimney",
+    "pokemon": {
+      "id": 322,
+      "name": "Numel"
+    },
+    "title": "Mt. Chimney summit",
+    "label": "Recover the meteorite",
+    "talk": "Talk to Mt. Chimney summit",
+    "action": "Recover the meteorite",
+    "dialogue": "For Numel and Camerupt (322,323), return type name and team-member count for types shared by both, ordered by name.",
+    "objective": "Take the marked cable-car passage from Route 112 to Mt. Chimney.",
+    "reward": "Meteorite recovered. Descend Jagged Pass to Lavaridge Gym.",
+    "topic": "HAVING · COUNT",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (322,323) GROUP BY t.name HAVING COUNT(*)=2 ORDER BY t.name;",
+    "prompt": "For Numel and Camerupt (322,323), return type name and team-member count for types shared by both, ordered by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 25,
+    "requires": [
+      "hoenn-meteor"
+    ],
+    "optional": false
+  },
+  "hoenn-flannery": {
+    "location": "lavaridge-town-gym-1-f",
+    "pokemon": {
+      "id": 324,
+      "name": "Torkoal"
+    },
+    "title": "Lavaridge Gym · Flannery",
+    "label": "Heat Badge",
+    "talk": "Talk to Lavaridge Gym · Flannery",
+    "action": "Challenge Flannery",
+    "dialogue": "From Numel, Camerupt and Torkoal (322,323,324), return name and defense for species whose defense exceeds that team’s average. Order by id.",
+    "objective": "Challenge Flannery in Lavaridge Gym.",
+    "reward": "Heat Badge earned. Return to Petalburg Gym to challenge Norman.",
+    "topic": "Subquery · AVG",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name,defense FROM pokedex WHERE id IN (322,323,324) AND defense>(SELECT AVG(defense) FROM pokedex WHERE id IN (322,323,324)) ORDER BY id;",
+    "prompt": "From Numel, Camerupt and Torkoal (322,323,324), return name and defense for species whose defense exceeds that team’s average. Order by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 29,
+    "requires": [
+      "hoenn-chimney"
+    ],
+    "optional": false
+  },
+  "hoenn-norman": {
+    "location": "petalburg-city-gym",
+    "pokemon": {
+      "id": 289,
+      "name": "Slaking"
+    },
+    "title": "Petalburg Gym · Norman",
+    "label": "Balance Badge",
+    "talk": "Talk to Petalburg Gym · Norman",
+    "action": "Challenge Norman",
+    "dialogue": "Return name and a category for Slakoth, Vigoroth and Slaking (287,288,289): attack of at least 100 is high, otherwise low. Order by id.",
+    "objective": "Return to Petalburg and challenge Norman.",
+    "reward": "Balance Badge earned. Cross the sea east of Mauville on Route 118, then follow Route 119 to the Weather Institute.",
+    "topic": "CASE · categories",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name,CASE WHEN attack>=100 THEN 'high' ELSE 'low' END FROM pokedex WHERE id IN (287,288,289) ORDER BY id;",
+    "prompt": "Return name and a category for Slakoth, Vigoroth and Slaking (287,288,289): attack of at least 100 is high, otherwise low. Order by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 31,
+    "requires": [
+      "hoenn-flannery"
+    ],
+    "optional": false
+  },
+  "hoenn-weather": {
+    "location": "route-119-weather-institute-2-f",
+    "pokemon": {
+      "id": 351,
+      "name": "Castform"
+    },
+    "title": "Weather Institute rescue",
+    "label": "Help the Weather Institute",
+    "talk": "Talk to Weather Institute rescue",
+    "action": "Help the Weather Institute",
+    "dialogue": "Return name and secondary type for Castform, Wingull and Pelipper (351,278,279), replacing missing secondary types with none. Order by id.",
+    "objective": "Reach Weather Institute 2F on Route 119.",
+    "reward": "Institute rescued. Continue through Fortree to Route 120 and meet Steven.",
+    "topic": "NULL · COALESCE",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name,COALESCE(type2,'none') FROM pokedex WHERE id IN (351,278,279) ORDER BY id;",
+    "prompt": "Return name and secondary type for Castform, Wingull and Pelipper (351,278,279), replacing missing secondary types with none. Order by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 30,
+    "requires": [
+      "hoenn-norman"
+    ],
+    "optional": false
+  },
+  "hoenn-scope": {
+    "location": "route-120",
+    "pokemon": {
+      "id": 352,
+      "name": "Kecleon"
+    },
+    "title": "Steven’s Devon Scope",
+    "label": "Use the Devon Scope",
+    "talk": "Talk to Steven’s Devon Scope",
+    "action": "Use the Devon Scope",
+    "dialogue": "From Kecleon, Wingull and Pelipper (352,278,279), return id and name for species with no Flying type in either slot, ordered by id.",
+    "objective": "Find Steven on Route 120, east of Fortree.",
+    "reward": "Devon Scope received. Fortree Gym is ready for your challenge.",
+    "topic": "NOT EXISTS",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT p.id,p.name FROM pokemon p WHERE p.id IN (352,278,279) AND NOT EXISTS (SELECT 1 FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id=p.id AND t.name='flying') ORDER BY p.id;",
+    "prompt": "From Kecleon, Wingull and Pelipper (352,278,279), return id and name for species with no Flying type in either slot, ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 30,
+    "requires": [
+      "hoenn-weather"
+    ],
+    "optional": false
+  },
+  "hoenn-winona": {
+    "location": "fortree-city-gym",
+    "pokemon": {
+      "id": 334,
+      "name": "Altaria"
+    },
+    "title": "Fortree Gym · Winona",
+    "label": "Feather Badge",
+    "talk": "Talk to Fortree Gym · Winona",
+    "action": "Challenge Winona",
+    "dialogue": "Return attacking type name and combined effectiveness against Altaria’s Dragon/Flying types. Include every attacking type; order by name.",
+    "objective": "Challenge Winona in Fortree Gym.",
+    "reward": "Feather Badge earned. Follow Routes 121 and 122 to Mt. Pyre’s summit.",
+    "topic": "JOIN · multiplicative matchups",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT a.name,m.damage_factor*n.damage_factor FROM types a JOIN type_matchups m ON m.attacking_type_id=a.id JOIN types d ON d.id=m.defending_type_id AND d.name='dragon' JOIN type_matchups n ON n.attacking_type_id=a.id JOIN types f ON f.id=n.defending_type_id AND f.name='flying' ORDER BY a.name;",
+    "prompt": "Return attacking type name and combined effectiveness against Altaria’s Dragon/Flying types. Include every attacking type; order by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 33,
+    "requires": [
+      "hoenn-scope"
+    ],
+    "optional": false
+  },
+  "hoenn-pyre": {
+    "location": "mt-pyre-summit",
+    "pokemon": {
+      "id": 355,
+      "name": "Duskull"
+    },
+    "title": "Mt. Pyre summit",
+    "label": "Investigate the stolen orbs",
+    "talk": "Talk to Mt. Pyre summit",
+    "action": "Investigate the stolen orbs",
+    "dialogue": "Return the names of Duskull (355) and Shuppet (353) using UNION, sorted by name.",
+    "objective": "Climb Mt. Pyre from Route 122 and investigate the summit.",
+    "reward": "Magma Emblem received. Return to Jagged Pass and enter Magma Hideout.",
+    "topic": "UNION",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name FROM pokedex WHERE id=355 UNION SELECT name FROM pokedex WHERE id=353 ORDER BY name;",
+    "prompt": "Return the names of Duskull (355) and Shuppet (353) using UNION, sorted by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 32,
+    "requires": [
+      "hoenn-winona"
+    ],
+    "optional": false
+  },
+  "hoenn-magma": {
+    "location": "magma-hideout-4-f",
+    "pokemon": {
+      "id": 323,
+      "name": "Camerupt"
+    },
+    "title": "Magma Hideout",
+    "label": "Investigate Magma Hideout",
+    "talk": "Talk to Magma Hideout",
+    "action": "Investigate Magma Hideout",
+    "dialogue": "Using a CTE of Mightyena, Crobat and Camerupt (262,169,323), return species count and average total_stats.",
+    "objective": "Find the deepest chamber of Magma Hideout via Jagged Pass.",
+    "reward": "Magma research complete. Head to Lilycove and investigate Aqua Hideout on the coast.",
+    "topic": "CTE · team summaries",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "WITH team AS (SELECT * FROM pokedex WHERE id IN (262,169,323)) SELECT COUNT(*),AVG(total_stats) FROM team;",
+    "prompt": "Using a CTE of Mightyena, Crobat and Camerupt (262,169,323), return species count and average total_stats. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 35,
+    "requires": [
+      "hoenn-pyre"
+    ],
+    "optional": false
+  },
+  "hoenn-aqua": {
+    "location": "aqua-hideout-b2-f",
+    "pokemon": {
+      "id": 319,
+      "name": "Sharpedo"
+    },
+    "title": "Aqua Hideout",
+    "label": "Investigate Aqua Hideout",
+    "talk": "Talk to Aqua Hideout",
+    "action": "Investigate Aqua Hideout",
+    "dialogue": "Return type names shared by Carvanha and Sharpedo (318,319), using INTERSECT, sorted by name.",
+    "objective": "Enter Aqua Hideout from Lilycove’s coast and reach B2F.",
+    "reward": "The eastern sea is open. Surf Route 124 to Mossdeep Gym.",
+    "topic": "INTERSECT",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT t.name FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id=318 INTERSECT SELECT t.name FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id=319 ORDER BY name;",
+    "prompt": "Return type names shared by Carvanha and Sharpedo (318,319), using INTERSECT, sorted by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 37,
+    "requires": [
+      "hoenn-magma"
+    ],
+    "optional": false
+  },
+  "hoenn-tate": {
+    "location": "mossdeep-city-gym",
+    "pokemon": {
+      "id": 338,
+      "name": "Solrock"
+    },
+    "title": "Mossdeep Gym · Tate & Liza",
+    "label": "Mind Badge",
+    "talk": "Talk to Mossdeep Gym · Tate & Liza",
+    "action": "Challenge Tate & Liza",
+    "dialogue": "For Lunatone, Solrock, Claydol and Xatu (337,338,344,178), return type name and member count for types found on at least two members. Order by name.",
+    "objective": "Challenge Tate and Liza in Mossdeep Gym.",
+    "reward": "Mind Badge earned. Help Steven on Mossdeep Space Center 2F.",
+    "topic": "HAVING · type counts",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (337,338,344,178) GROUP BY t.name HAVING COUNT(*)>=2 ORDER BY t.name;",
+    "prompt": "For Lunatone, Solrock, Claydol and Xatu (337,338,344,178), return type name and member count for types found on at least two members. Order by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 42,
+    "requires": [
+      "hoenn-aqua"
+    ],
+    "optional": false
+  },
+  "hoenn-space": {
+    "location": "mossdeep-city-space-center-2-f",
+    "pokemon": {
+      "id": 375,
+      "name": "Metang"
+    },
+    "title": "Mossdeep Space Center",
+    "label": "Help Steven at the Space Center",
+    "talk": "Talk to Mossdeep Space Center",
+    "action": "Help Steven at the Space Center",
+    "dialogue": "Rank Beldum, Metang and Metagross (374,375,376) by total_stats descending, then id. Return name, total_stats and row number in that order.",
+    "objective": "Find Steven on Space Center 2F in Mossdeep.",
+    "reward": "Dive research unlocked. Follow marked Dive passages on Route 128 to Seafloor Cavern.",
+    "topic": "Window function · ranking",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name,total_stats,ROW_NUMBER() OVER (ORDER BY total_stats DESC,id) FROM pokedex WHERE id IN (374,375,376) ORDER BY total_stats DESC,id;",
+    "prompt": "Rank Beldum, Metang and Metagross (374,375,376) by total_stats descending, then id. Return name, total_stats and row number in that order. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 40,
+    "requires": [
+      "hoenn-tate"
+    ],
+    "optional": false
+  },
+  "hoenn-seafloor": {
+    "location": "seafloor-cavern-room-9",
+    "pokemon": {
+      "id": 342,
+      "name": "Crawdaunt"
+    },
+    "title": "Seafloor Cavern",
+    "label": "Investigate Seafloor Cavern",
+    "talk": "Talk to Seafloor Cavern",
+    "action": "Investigate Seafloor Cavern",
+    "dialogue": "Among Carvanha, Sharpedo, Corphish and Crawdaunt (318,319,341,342), return name and attack for every species tied for maximum attack. Order by id.",
+    "objective": "Dive on Route 128, enter Seafloor Cavern and reach Room 9.",
+    "reward": "Head to Sootopolis using the marked Dive passage via Route 126. Meet Wallace in Cave of Origin.",
+    "topic": "Subquery · maximum",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name,attack FROM pokedex WHERE id IN (318,319,341,342) AND attack=(SELECT MAX(attack) FROM pokedex WHERE id IN (318,319,341,342)) ORDER BY id;",
+    "prompt": "Among Carvanha, Sharpedo, Corphish and Crawdaunt (318,319,341,342), return name and attack for every species tied for maximum attack. Order by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 43,
+    "requires": [
+      "hoenn-space"
+    ],
+    "optional": false
+  },
+  "hoenn-origin": {
+    "location": "cave-of-origin-b1-f",
+    "pokemon": {
+      "id": 340,
+      "name": "Whiscash"
+    },
+    "title": "Cave of Origin · Wallace",
+    "label": "Meet Wallace",
+    "talk": "Talk to Cave of Origin · Wallace",
+    "action": "Meet Wallace",
+    "dialogue": "Starting with Barboach (339), recursively follow pokemon.evolves_from_id. Return id, name and depth from 0, ordered by depth then id.",
+    "objective": "Enter Sootopolis’s Cave of Origin and find Wallace on B1F.",
+    "reward": "Travel to Sky Pillar from Route 131 and climb to the summit.",
+    "topic": "Recursive CTE · evolution",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "WITH RECURSIVE family(id,name,depth) AS (SELECT id,name,0 FROM pokemon WHERE id=339 UNION ALL SELECT p.id,p.name,f.depth+1 FROM pokemon p JOIN family f ON p.evolves_from_id=f.id) SELECT id,name,depth FROM family ORDER BY depth,id;",
+    "prompt": "Starting with Barboach (339), recursively follow pokemon.evolves_from_id. Return id, name and depth from 0, ordered by depth then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 43,
+    "requires": [
+      "hoenn-seafloor"
+    ],
+    "optional": false
+  },
+  "hoenn-sky": {
+    "location": "sky-pillar-top",
+    "pokemon": {
+      "id": 371,
+      "name": "Bagon"
+    },
+    "title": "Sky Pillar summit",
+    "label": "Restore the balance",
+    "talk": "Talk to Sky Pillar summit",
+    "action": "Restore the balance",
+    "dialogue": "For Bagon, Shelgon and Salamence (371,372,373), return name, evolution_stage and total_stats, ordered by stage then id.",
+    "objective": "Climb Sky Pillar from Route 131 and complete the summit study.",
+    "reward": "Balance restored. Fly back to Sootopolis with the Region map. Its Gym is open for Juan’s challenge. Rayquaza research becomes available after the League.",
+    "topic": "CTE · evolution stages",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "WITH family AS (SELECT * FROM pokedex WHERE id IN (371,372,373)) SELECT name,evolution_stage,total_stats FROM family ORDER BY evolution_stage,id;",
+    "prompt": "For Bagon, Shelgon and Salamence (371,372,373), return name, evolution_stage and total_stats, ordered by stage then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 45,
+    "requires": [
+      "hoenn-origin"
+    ],
+    "optional": false
+  },
+  "hoenn-juan": {
+    "location": "sootopolis-city-gym-1-f",
+    "pokemon": {
+      "id": 230,
+      "name": "Kingdra"
+    },
+    "title": "Sootopolis Gym · Juan",
+    "label": "Rain Badge",
+    "talk": "Talk to Sootopolis Gym · Juan",
+    "action": "Challenge Juan",
+    "dialogue": "For Horsea, Seadra and Kingdra (116,117,230), return name and number of types, ordered by Pokémon id.",
+    "objective": "Return to Sootopolis and challenge Juan.",
+    "reward": "Rain Badge earned. Surf Route 128 east to Ever Grande and traverse Victory Road.",
+    "topic": "LEFT JOIN · aggregate",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT p.name,COUNT(pt.type_id) FROM pokemon p LEFT JOIN pokemon_types pt ON pt.pokemon_id=p.id WHERE p.id IN (116,117,230) GROUP BY p.id ORDER BY p.id;",
+    "prompt": "For Horsea, Seadra and Kingdra (116,117,230), return name and number of types, ordered by Pokémon id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 46,
+    "requires": [
+      "hoenn-sky"
+    ],
+    "optional": false
+  },
+  "hoenn-victory": {
+    "location": "hoenn-victory-road-b2-f",
+    "pokemon": {
+      "id": 297,
+      "name": "Hariyama"
+    },
+    "title": "Hoenn Victory Road",
+    "label": "Complete the League trial",
+    "talk": "Talk to Hoenn Victory Road",
+    "action": "Complete the League trial",
+    "dialogue": "From Hariyama, Gardevoir and Aggron (297,282,306), return names of species that are not Psychic-type, using EXCEPT. Sort by name.",
+    "objective": "Reach Ever Grande via Route 128 and complete the trial on Victory Road B2F.",
+    "reward": "League trial complete. Exit Victory Road, enter the League and challenge Sidney.",
+    "topic": "EXCEPT",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name FROM pokemon WHERE id IN (297,282,306) EXCEPT SELECT p.name FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id IN (297,282,306) AND t.name='psychic' ORDER BY name;",
+    "prompt": "From Hariyama, Gardevoir and Aggron (297,282,306), return names of species that are not Psychic-type, using EXCEPT. Sort by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 46,
+    "requires": [
+      "hoenn-juan"
+    ],
+    "optional": false
+  },
+  "hoenn-sidney": {
+    "location": "ever-grande-city-sidneys-room",
+    "pokemon": {
+      "id": 359,
+      "name": "Absol"
+    },
+    "title": "Elite Four · Sidney",
+    "label": "Defeat Sidney",
+    "talk": "Talk to Elite Four · Sidney",
+    "action": "Defeat Sidney",
+    "dialogue": "For Mightyena, Shiftry and Absol (262,275,359), return type name, species count and average attack for each type. Order by name.",
+    "objective": "Enter the Hoenn League and challenge Sidney.",
+    "reward": "Sidney defeated. Continue north to Phoebe’s room.",
+    "topic": "CTE · type summaries",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "WITH team AS (SELECT * FROM pokemon WHERE id IN (262,275,359)) SELECT t.name,COUNT(*),AVG(p.attack) FROM team p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id GROUP BY t.name ORDER BY t.name;",
+    "prompt": "For Mightyena, Shiftry and Absol (262,275,359), return type name, species count and average attack for each type. Order by name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 49,
+    "requires": [
+      "hoenn-victory"
+    ],
+    "optional": false
+  },
+  "hoenn-phoebe": {
+    "location": "ever-grande-city-phoebes-room",
+    "pokemon": {
+      "id": 356,
+      "name": "Dusclops"
+    },
+    "title": "Elite Four · Phoebe",
+    "label": "Defeat Phoebe",
+    "talk": "Talk to Elite Four · Phoebe",
+    "action": "Defeat Phoebe",
+    "dialogue": "For Duskull→Dusclops and Shuppet→Banette, return base name, evolution name and defense increase. Order by base id then evolution id.",
+    "objective": "Continue through the League to Phoebe.",
+    "reward": "Phoebe defeated. Continue north to Glacia’s room.",
+    "topic": "Self JOIN · growth",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT p.name,e.name,e.defense-p.defense FROM pokemon p JOIN pokemon e ON e.evolves_from_id=p.id WHERE p.id IN (355,353) ORDER BY p.id,e.id;",
+    "prompt": "For Duskull→Dusclops and Shuppet→Banette, return base name, evolution name and defense increase. Order by base id then evolution id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 51,
+    "requires": [
+      "hoenn-sidney"
+    ],
+    "optional": false
+  },
+  "hoenn-glacia": {
+    "location": "ever-grande-city-glacias-room",
+    "pokemon": {
+      "id": 365,
+      "name": "Walrein"
+    },
+    "title": "Elite Four · Glacia",
+    "label": "Defeat Glacia",
+    "talk": "Talk to Elite Four · Glacia",
+    "action": "Defeat Glacia",
+    "dialogue": "Rank Glalie, Sealeo and Walrein (362,364,365) within their primary type by total_stats descending then id. Return name, type1 and row number; order by type1 then row number.",
+    "objective": "Continue through the League to Glacia.",
+    "reward": "Glacia defeated. Continue north to Drake’s room.",
+    "topic": "Window function · partitions",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT name,type1,ROW_NUMBER() OVER (PARTITION BY type1 ORDER BY total_stats DESC,id) AS position FROM pokedex WHERE id IN (362,364,365) ORDER BY type1,position;",
+    "prompt": "Rank Glalie, Sealeo and Walrein (362,364,365) within their primary type by total_stats descending then id. Return name, type1 and row number; order by type1 then row number. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 53,
+    "requires": [
+      "hoenn-phoebe"
+    ],
+    "optional": false
+  },
+  "hoenn-drake": {
+    "location": "ever-grande-city-drakes-room",
+    "pokemon": {
+      "id": 373,
+      "name": "Salamence"
+    },
+    "title": "Elite Four · Drake",
+    "label": "Defeat Drake",
+    "talk": "Talk to Elite Four · Drake",
+    "action": "Defeat Drake",
+    "dialogue": "For Shelgon, Flygon, Altaria and Salamence (372,330,334,373), return type1, minimum speed and maximum attack per primary type. Order by type1.",
+    "objective": "Continue through the League to Drake.",
+    "reward": "Drake defeated. Continue north to Champion Wallace.",
+    "topic": "GROUP BY · MIN · MAX",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "SELECT type1,MIN(speed),MAX(attack) FROM pokedex WHERE id IN (372,330,334,373) GROUP BY type1 ORDER BY type1;",
+    "prompt": "For Shelgon, Flygon, Altaria and Salamence (372,330,334,373), return type1, minimum speed and maximum attack per primary type. Order by type1. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 55,
+    "requires": [
+      "hoenn-glacia"
+    ],
+    "optional": false
+  },
+  "hoenn-champion": {
+    "location": "ever-grande-city-champions-room",
+    "pokemon": {
+      "id": 350,
+      "name": "Milotic"
+    },
+    "title": "Hoenn Champion · Wallace",
+    "label": "Defeat Champion Wallace",
+    "talk": "Talk to Hoenn Champion · Wallace",
+    "action": "Defeat Champion Wallace",
+    "dialogue": "From Wailord, Tentacruel, Ludicolo and Milotic (321,73,272,350), rank by special_defense descending then id. Return name, special_defense and rank for the top two. Order by rank.",
+    "objective": "Enter Wallace’s room and complete the Hoenn Champion challenge.",
+    "reward": "You are the Hoenn Champion! Enter the Hall of Fame to view your winning party. Optional Legendary and Frontier research are now open.",
+    "topic": "CTE · ranking · filters",
+    "lesson": "Compare the requested columns, filters and ordering. The example shows one valid solution.",
+    "sql": "WITH ranked AS (SELECT id,name,special_defense,ROW_NUMBER() OVER (ORDER BY special_defense DESC,id) AS position FROM pokedex WHERE id IN (321,73,272,350)) SELECT name,special_defense,position FROM ranked WHERE position<=2 ORDER BY position;",
+    "prompt": "From Wailord, Tentacruel, Ludicolo and Milotic (321,73,272,350), rank by special_defense descending then id. Return name, special_defense and rank for the top two. Order by rank. Return only the requested columns in their listed order.",
+    "hint": "Use the stated species IDs and preserve NULLs, duplicates and ordering.",
+    "level": 58,
+    "requires": [
+      "hoenn-drake"
+    ],
+    "optional": false
+  },
+  "hoenn-rayquaza": {
+    "location": "sky-pillar-top",
+    "pokemon": {
+      "id": 384,
+      "name": "Rayquaza"
+    },
+    "title": "Rayquaza summit research",
+    "label": "Rayquaza summit research",
+    "talk": "Begin Rayquaza summit research",
+    "action": "Start Rayquaza summit research",
+    "dialogue": "Return id, name and total_stats for the highest total_stats among Groudon, Kyogre and Rayquaza (383,382,384), including ties, ordered by id.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Rayquaza research complete. Continue exploring Hoenn.",
+    "topic": "CTE · top stats",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "WITH trio AS (SELECT id,name,total_stats FROM pokedex WHERE id IN (383,382,384)) SELECT id,name,total_stats FROM trio WHERE total_stats=(SELECT MAX(total_stats) FROM trio) ORDER BY id;",
+    "prompt": "Return id, name and total_stats for the highest total_stats among Groudon, Kyogre and Rayquaza (383,382,384), including ties, ordered by id. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 70,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-groudon": {
+    "location": "terra-cave-end",
+    "pokemon": {
+      "id": 383,
+      "name": "Groudon"
+    },
+    "title": "Terra Cave research",
+    "label": "Terra Cave research",
+    "talk": "Begin Terra Cave research",
+    "action": "Start Terra Cave research",
+    "dialogue": "For Groudon, Kyogre and Rayquaza (383,382,384), return name and physical or special: physical when attack>=special_attack, otherwise special. Order by id.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Groudon research complete. Continue exploring Hoenn.",
+    "topic": "CASE · sums",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT name,CASE WHEN attack>=special_attack THEN 'physical' ELSE 'special' END FROM pokedex WHERE id IN (383,382,384) ORDER BY id;",
+    "prompt": "For Groudon, Kyogre and Rayquaza (383,382,384), return name and physical or special: physical when attack>=special_attack, otherwise special. Order by id. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 70,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-kyogre": {
+    "location": "marine-cave-end",
+    "pokemon": {
+      "id": 382,
+      "name": "Kyogre"
+    },
+    "title": "Marine Cave research",
+    "label": "Marine Cave research",
+    "talk": "Begin Marine Cave research",
+    "action": "Start Marine Cave research",
+    "dialogue": "Return name and special_attack for Water-type legendary species introduced in Generation III whose special_attack exceeds the average for all Generation III Water-type species. Order by id.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Kyogre research complete. Continue exploring Hoenn.",
+    "topic": "Correlated subquery",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT p.name,p.special_attack FROM pokedex p WHERE p.generation_id=3 AND p.is_legendary=1 AND (p.type1='water' OR p.type2='water') AND p.special_attack>(SELECT AVG(special_attack) FROM pokedex WHERE generation_id=3 AND (type1='water' OR type2='water')) ORDER BY p.id;",
+    "prompt": "Return name and special_attack for Water-type legendary species introduced in Generation III whose special_attack exceeds the average for all Generation III Water-type species. Order by id. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 70,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-regirock": {
+    "location": "desert-ruins",
+    "pokemon": {
+      "id": 377,
+      "name": "Regirock"
+    },
+    "title": "Desert Ruins research",
+    "label": "Desert Ruins research",
+    "talk": "Begin Desert Ruins research",
+    "action": "Start Desert Ruins research",
+    "dialogue": "For the three Regis (377,378,379), return name and defense for the maximum defense, including ties. Order by id.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Regirock research complete. Continue exploring Hoenn.",
+    "topic": "MIN · HAVING",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT name,defense FROM pokedex WHERE id IN (377,378,379) AND defense=(SELECT MAX(defense) FROM pokedex WHERE id IN (377,378,379)) ORDER BY id;",
+    "prompt": "For the three Regis (377,378,379), return name and defense for the maximum defense, including ties. Order by id. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 40,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-regice": {
+    "location": "island-cave",
+    "pokemon": {
+      "id": 378,
+      "name": "Regice"
+    },
+    "title": "Island Cave research",
+    "label": "Island Cave research",
+    "talk": "Begin Island Cave research",
+    "action": "Start Island Cave research",
+    "dialogue": "Return type names shared by Regice and Glalie (378,362), using INTERSECT, ordered by name.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Regice research complete. Continue exploring Hoenn.",
+    "topic": "INTERSECT",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT t.name FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id=378 INTERSECT SELECT t.name FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id=362 ORDER BY name;",
+    "prompt": "Return type names shared by Regice and Glalie (378,362), using INTERSECT, ordered by name. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 40,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-registeel": {
+    "location": "ancient-tomb",
+    "pokemon": {
+      "id": 379,
+      "name": "Registeel"
+    },
+    "title": "Ancient Tomb research",
+    "label": "Ancient Tomb research",
+    "talk": "Begin Ancient Tomb research",
+    "action": "Start Ancient Tomb research",
+    "dialogue": "Rank the three Regis (377,378,379) by total_stats using DENSE_RANK. Return name, total_stats and rank, ordered by rank then id.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Registeel research complete. Continue exploring Hoenn.",
+    "topic": "Window function · dense rank",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT name,total_stats,DENSE_RANK() OVER (ORDER BY total_stats DESC) AS position FROM pokedex WHERE id IN (377,378,379) ORDER BY position,id;",
+    "prompt": "Rank the three Regis (377,378,379) by total_stats using DENSE_RANK. Return name, total_stats and rank, ordered by rank then id. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 40,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-latias": {
+    "location": "southern-island-interior",
+    "pokemon": {
+      "id": 380,
+      "name": "Latias"
+    },
+    "title": "Latias island research",
+    "label": "Latias island research",
+    "talk": "Begin Latias island research",
+    "action": "Start Latias island research",
+    "dialogue": "Return the names of Generation III Dragon-type legendary species except Latios. Use EXCEPT and sort by name.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Latias research complete. Continue exploring Hoenn.",
+    "topic": "EXCEPT",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT name FROM pokedex WHERE generation_id=3 AND is_legendary=1 AND (type1='dragon' OR type2='dragon') EXCEPT SELECT name FROM pokedex WHERE id=381 ORDER BY name;",
+    "prompt": "Return the names of Generation III Dragon-type legendary species except Latios. Use EXCEPT and sort by name. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 50,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-latios": {
+    "location": "southern-island-interior",
+    "pokemon": {
+      "id": 381,
+      "name": "Latios"
+    },
+    "title": "Latios island research",
+    "label": "Latios island research",
+    "talk": "Begin Latios island research",
+    "action": "Start Latios island research",
+    "dialogue": "Return distinct ability names shared by Latias and Latios (380,381), using GROUP BY and HAVING, ordered by ability name.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Latios research complete. Continue exploring Hoenn.",
+    "topic": "JOIN · shared abilities",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "SELECT a.name FROM pokemon_abilities pa JOIN abilities a ON a.id=pa.ability_id WHERE pa.pokemon_id IN (380,381) GROUP BY a.id HAVING COUNT(DISTINCT pa.pokemon_id)=2 ORDER BY a.name;",
+    "prompt": "Return distinct ability names shared by Latias and Latios (380,381), using GROUP BY and HAVING, ordered by ability name. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 50,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  },
+  "hoenn-frontier": {
+    "location": "battle-frontier-outside-west",
+    "pokemon": {
+      "id": 376,
+      "name": "Metagross"
+    },
+    "title": "Battle Frontier research",
+    "label": "Battle Frontier research",
+    "talk": "Begin Battle Frontier research",
+    "action": "Start Battle Frontier research",
+    "dialogue": "For each of Generations I–III, return generation_id, species count and average total_stats, excluding legendary and mythical species. Order by generation_id.",
+    "objective": "Explore optional Hoenn research.",
+    "reward": "Metagross research complete. Continue exploring Hoenn.",
+    "topic": "CTE · generation comparison",
+    "lesson": "Use the requested set, grouping or ranking operation and preserve the specified result order.",
+    "sql": "WITH candidates AS (SELECT * FROM pokemon WHERE generation_id<=3 AND is_legendary=0 AND is_mythical=0) SELECT generation_id,COUNT(*),AVG(total_stats) FROM candidates GROUP BY generation_id ORDER BY generation_id;",
+    "prompt": "For each of Generations I–III, return generation_id, species count and average total_stats, excluding legendary and mythical species. Order by generation_id. Return only the requested columns in their listed order.",
+    "hint": "The SQL walkthrough shows one valid solution. Loading it does not execute SQL.",
+    "level": 60,
+    "requires": [
+      "hoenn-champion"
+    ],
+    "optional": true
+  }
+}

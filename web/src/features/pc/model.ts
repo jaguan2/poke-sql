@@ -41,7 +41,7 @@ export function deposit(collection: Collection, receipts: CaptureReceipt[]): Col
         if (!captures.some(capture => capture.id === id)) throw new Error("A training recipient is no longer owned. Your reward has been kept for retry.");
         trainingXp.set(id, (trainingXp.get(id) ?? 0) + activityXp(receipt.activity.kind));
       }
-      if (receipt.activity.kind === "oak" && partyIds.length < 6) partyIds = [...partyIds, receipt.id];
+      if ((receipt.activity.kind === "oak" || receipt.activity.kind === "hoenn-birch") && partyIds.length < 6) partyIds = [...partyIds, receipt.id];
     }
     ids.add(receipt.id);
   }

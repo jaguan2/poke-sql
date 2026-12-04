@@ -89,3 +89,16 @@ test('bundled evolution profiles match the Pokédex and exclude conditions masqu
     expect(isCaptureReceipt({ ...receipt('invalid'), activity: { version: 1, kind: 'pewter', partyIds: [] } })).toBe(false);
   } finally { db.close(); }
 });
+
+
+test('a Champion retry preserves the original Hall party snapshot and applies its XP once', () => {
+  const starter = { ...receipt(adventureRewardId('oak'), 1), activity: { version: 1 as const, kind: 'oak' as const, partyIds: [] } };
+  const before = deposit(createCollection(), [starter]);
+  const champion: CaptureReceipt = { ...receipt(adventureRewardId('champion')), activity: { version: 1, kind: 'champion', partyIds: [starter.id],
+    hallOfFame: [{ captureId: starter.id, pokemon: starter.pokemon, level: 10, shiny: false }] } };
+  const once = deposit(before, [champion]);
+  const retry = deposit(once, [{ ...champion, activity: { ...champion.activity!, hallOfFame: [{ captureId: starter.id, pokemon: { ...starter.pokemon, id: 4, name: 'Charmander' }, level: 100, shiny: true }] } }]);
+  expect(retry.captures.find(c => c.id === champion.id)?.activity?.hallOfFame).toEqual(champion.activity!.hallOfFame);
+  expect(retry.captures.find(c => c.id === starter.id)?.training?.xp).toBe(500);
+  expect(retry.captures).toHaveLength(2); expect(isCollection(retry)).toBe(true);
+});

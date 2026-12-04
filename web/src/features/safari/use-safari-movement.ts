@@ -8,11 +8,13 @@ const typing = (target: EventTarget | null) => target instanceof Element && targ
 const paused = () => typing(document.activeElement) || document.querySelector(FIELD_MENUS) !== null;
 
 /** Input owns walking cadence; game state still owns collisions and encounters. */
-export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, active: boolean, onMove: (direction: Direction) => void, onInteract?: () => void) {
+export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, active: boolean, onMove: (direction: Direction) => void, onInteract?: () => void, onSurf?: () => void) {
   const move = useRef(onMove);
   const interact = useRef(onInteract);
+  const surf = useRef(onSurf);
   useLayoutEffect(() => { move.current = onMove; }, [onMove]);
   useLayoutEffect(() => { interact.current = onInteract; }, [onInteract]);
+  useLayoutEffect(() => { surf.current = onSurf; }, [onSurf]);
   useEffect(() => {
     const map = mapRef.current;
     if (!active || !map) return;
@@ -38,6 +40,9 @@ export function useSafariMovement(mapRef: RefObject<HTMLDivElement | null>, acti
     const keyDown = (event: KeyboardEvent) => {
       if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) { cancel(); return; }
       const key = event.key.toLowerCase(), next = keys[key];
+      if (key === "f" && !event.defaultPrevented && !event.repeat && !paused() && map.contains(document.activeElement) && !isFieldControl(event.target)) {
+        event.preventDefault(); cancel(); surf.current?.(); return;
+      }
       if (INTERACTION_KEYS.has(key) && !event.defaultPrevented && !event.repeat && !paused()
         && map.contains(document.activeElement) && !isFieldControl(event.target)) {
         event.preventDefault(); cancel(); interact.current?.(); return;

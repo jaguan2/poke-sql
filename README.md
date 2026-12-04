@@ -7,13 +7,13 @@ or a Windows desktop application. No account, cloud database, or backend.
 **Explore** starts in Adventure mode with Professor Oak’s introduction, walking
 practice, a choice of Bulbasaur, Charmander or Squirtle, and a guided SQL catch.
 Tutorial progress saves between visits, and the tips can be skipped. Follow Kanto
-through Viridian Forest, Brock, Mt. Moon and Misty in Cerulean City. Research earns
-field abilities, the Boulder and Cascade Badges, and XP for your active party; supported level evolutions are
+from Pallet Town through all eight badges, the Elite Four, Champion and Hall of Fame.
+Research earns field abilities and XP for your active party; supported level evolutions are
 available in PC Boxes. Choose Free Roam for unrestricted exploration.
 
 Your current quest stays above the game. Directions identify the next reachable
 exit, and research walkthroughs help with the SQL beside it. The Route 2 Cut
-clearing is optional. Brock unlocks return flights in Kanto; Misty unlocks Surf
+clearing and four postgame Legendary research tasks are optional. Brock unlocks return flights in Kanto; Misty unlocks Surf
 and journeys to the other regions.
 
 Browse the [current screenshot gallery](docs/screenshots/README.md) for the
@@ -85,20 +85,20 @@ See [releasing and testing updates](docs/RELEASING.md).
 
 ## Practice tools
 
-- **Explore Kanto:** begin in Pallet Town and walk between 15 connected places:
-  Route 1, Viridian City, Route 22, Route 2, both Viridian Forest gates,
-  Viridian Forest, Pewter City, Route 3, Route 4, all three Mt. Moon floors,
-  and Cerulean City. This is the first Kanto journey, not the entire region.
-  Original FireRed map geometry, doors, ladders and one-way ledges connect the
-  locations. Hold WASD/arrow keys to walk, or swipe and hold on a touchscreen.
-  Open **Region map** to choose a region and any included **Area**, then select **Travel to**
-  to drop there. Towns and forest gates have no encounters, and town
-  guides provide PC/Pokédex access. Routes, forest and caves have curated
-  Generation I encounter tables. Correct SQL catches enter your PC with the
-  actual route name; entering a new map never grants a catch. Visited places
-  and your exact position save locally and work offline. Existing Safari saves
-  keep their habitat, active encounter, draft and catches. **Safari habitats**
-  retains the nine original areas and their scheduled event visitors.
+- **Explore Kanto:** walk through 155 connected FireRed locations, including
+  all main towns and Routes 1–25, Gym interiors, S.S. Anne, Rock Tunnel,
+  Pokémon Tower, Rocket Hideout, Silph Co., the Safari Zone, Pokémon Mansion,
+  Seafoam Islands, the Power Plant, Victory Road, the League and Cerulean Cave.
+  Adventure has 26 main SQL milestones, eight badges and five optional tasks.
+  Earn the Champion record and enter the Hall of Fame to view your saved winning
+  party. Articuno, Zapdos, Moltres and Mewtwo have optional postgame research.
+  Native doors, ladders and one-way ledges connect the maps. Classic supports
+  Surf with Lapras; Smooth supports outdoor maps and Interact enters native
+  interiors in Classic. Hold WASD/arrows to walk, or use touch controls.
+  Visiting maps never grants a catch: only correct SQL commits ownership, XP
+  and quest progress. Positions, unfinished queries and rewards save locally
+  and work offline. Free Roam removes story gates. The nine original Safari
+  habitats and their scheduled visitors remain available.
 - **Explore Hoenn:** start in Littleroot Town and walk through Route 101,
   Oldale Town, Route 103, Route 102, Petalburg City, Route 104, Petalburg Woods,
   Rustboro City, Route 116, Rusturf Tunnel, Verdanturf Town, Route 117 and
@@ -310,7 +310,7 @@ See [releasing and testing updates](docs/RELEASING.md).
   the current streak. Finishing an older saved round credits its original date.
   Progress comes from saved daily rewards and known legacy completion dates;
   older journal entries without puzzle dates cannot reconstruct a full history.
-- **Game music:** seven FireRed/LeafGreen themes cover all 15 Kanto locations
+- **Game music:** 23 FireRed/LeafGreen themes cover all 155 Kanto locations
   and nine Ruby/Sapphire/Emerald themes cover the first 14 Hoenn locations.
   Ten Gold/Silver/Crystal themes cover Johto's 17 included maps. **Follow
   area music** is enabled initially: Viridian Forest plays its own theme;
@@ -417,16 +417,26 @@ close all PokéSQL tabs and reopen the site.
 
 ## Data and assets
 
-The first Kanto journey vendors 15 complete maps from the pinned
+Kanto vendors 155 selected maps from the pinned
 [FireRed reconstruction](https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps).
-Art, collisions and native connections are generated together by
-`py scripts/build_region_assets.py kanto` from `kanto-routes.json`; Pillow is required.
-No ROM or runtime download is required. Water remains impassable and buildings
-without a connected interior stay closed. NPC battles and story progression
-are outside this first journey. Encounter weights combine familiar early
-Kanto species for SQL practice rather than reproducing a particular game's
-version-exclusive encounter table. Every available Kanto species has a local
-normal and shiny sprite from [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
+Run `py scripts/build_kanto_catalog.py`, then
+`py scripts/build_region_assets.py kanto` to regenerate recipes, art, collision
+and native connections. Pillow is required. New encounter pools retain FireRed
+slot weights, filtered to ordinary Generation I species; the opening pools are
+curated for practice. Water uses local native pools where supplied.
+
+The SQL adventure replaces conventional battles and event scripts. Rocket
+conveyors are walkable; Mansion switch passages and League thresholds are
+opened during import, with quest milestones controlling access. Surf, Strength
+and Cut are real field interactions, but forced currents, ice puzzles, HM
+acquisition, Game Corner games and every original NPC script are not recreated.
+Nonincluded houses remain closed; Sevii Islands are outside this catalog.
+Rebuild layered outdoors with `py scripts/export_world_maps.py all`, then the
+region overviews, route trainers and field obstacles using their build scripts.
+`py scripts/build_kanto_music.py --ffmpeg <path>` adds missing pinned FireRed
+recordings. The app uses bundled assets exclusively at runtime.
+Every available Kanto species has a local normal and shiny sprite from
+[PokeAPI/sprites](https://github.com/PokeAPI/sprites).
 
 Hoenn adds 14 complete maps from the pinned
 [Emerald reconstruction](https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/data/maps).
@@ -552,12 +562,12 @@ directories. The build checks dependency boundaries and runtime import cycles.
 See the [architecture guide](docs/ARCHITECTURE.md) for ownership rules and how to
 add a feature, and the [test guide](web/tests/README.md) for focused checks.
 
-The 23 existing outdoor Kanto and Hoenn towns, routes and forests use layered
+The 55 included outdoor Kanto and Hoenn towns, routes and forests use layered
 Canvas terrain from native Generation III map data. Adjacent layered assets
 preload through a bounded decoded-asset cache. Rebuild both outdoor regions with
 `python scripts/export_world_maps.py all` from the repository root. See
 [World maps](docs/WORLD_MAPS.md) for the format, source provenance and outdoor-only
-  scope; interiors are not currently implemented. Explore → Movement → Smooth overworld enables
+  scope; Classic renders the included Kanto interiors. Explore → Movement → Smooth overworld enables
   continuous walking/running, Surf and visible Pokémon in those outdoor maps.
   See [Overworld exploration](docs/OVERWORLD_EXPLORATION.md) for controls,
   architecture and the prototype's limits.
@@ -627,7 +637,7 @@ and rebuilding the same version do not update installed copies. See
 [Windows updates](docs/RELEASING.md).
 
 Regional maps also include decorative Youngsters, Lasses, Bug Catchers and Hikers
-at 92 original object-event positions across Kanto, Hoenn and Johto. These NPCs
+at 141 original object-event positions across Kanto, Hoenn and Johto. These NPCs
 use pinned FireRed sprites; they do not start battles or change walking paths.
 Rebuild them with `py scripts/build_route_trainers.py`.
 

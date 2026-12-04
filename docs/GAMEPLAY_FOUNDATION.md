@@ -1,6 +1,6 @@
 # Gameplay foundation and progression plan
 
-## December 3, 2026 implementation
+## December 4, 2026 implementation
 
 The current quest sits above the game window and contains objective/progress
 information only. Starter selection and research conversations render over the
@@ -18,23 +18,27 @@ finishes the lesson. Classic swipes/keyboard and Smooth walking share saved
 tutorial progress. Skipping dismisses the tips; Oak's SQL task remains required.
 Completed introductions do not replay. Free Roam is an explicit saved choice.
 
-The working tree includes an opening Kanto adventure: Oak's choice
-of Bulbasaur/Charmander/Squirtle, a Viridian identification task, a forest
-aggregate survey, Brock's type-matchup JOIN challenge, a Mt. Moon LEFT JOIN
-evolution study, Misty's JOIN/GROUP BY team survey, and an optional Route 2
-sighting after using Cut. Six main milestones lead to the Cascade Badge; the
-clearing has separate optional progress and never replaces the main objective.
-These services use the existing outdoor maps and
-SQL encounter UI; there are no new building interiors or conventional battles.
-Adventure catches require their requested results instead of the Free Roam
-full-entry alternative. All retries are unlimited. Sightings hide their species
-until solved. Field actions remain ordinary interactions after being unlocked.
+The Kanto adventure now has 26 main SQL milestones: Oak → Viridian → forest
+survey → Brock → Mt. Moon → Misty → Bill → S.S. Anne captain → Lt. Surge →
+Rock Tunnel → Erika → Rocket Hideout → Pokémon Tower → Koga → Safari Zone →
+Silph Co. → Sabrina → Pokémon Mansion → Blaine → Giovanni → Victory Road →
+Lorelei → Bruno → Agatha → Lance → Champion. The 155-map catalog connects the
+main routes, all eight Gym interiors, dungeons, League rooms and Hall of Fame.
+The opening Brock/Misty services remain on their existing outdoor maps.
+
+The Route 2 clearing and four postgame Legendary studies are separate optional
+progress; they never replace the main objective or interrupt walking. Later
+lessons introduce HAVING, subqueries, set operations, CTEs, window ranking and
+a recursive evolution query. Adventure catches require the requested result,
+with unlimited retries and explicit SQL walkthrough loading. Original battles,
+move selection and event scripts are replaced by these research challenges.
 
 Cut follows the forest survey. The Boulder Badge opens Route 3 and Mt. Moon,
 and unlocks return flights to visited Kanto areas. The B2F research opens
 Cerulean City; Misty's Cascade Badge unlocks Surf, Rock Smash, Strength, Safari
-habitats and the other regional starting points. The current Kanto chapter ends
-there. These are PokéSQL progression rewards, not a recreation of the original
+habitats and the other regional starting points. Later Kanto map gates follow
+Bill’s ticket, the Silph Scope, Poké Flute, Safari research, Secret Key and badges.
+These are PokéSQL progression rewards, not a recreation of the original
 games' HM schedule. Adventure flight returns to visited regional areas.
 Saved expeditions resume their selected mode; fresh sessions use Adventure.
 Existing maps, ownership and field-obstacle saves are retained.
@@ -61,7 +65,8 @@ an additive, validated per-capture field, preserved by existing object spreads.
 
 Training uses PokéSQL's explicit 100 XP per level, rather than the original
 games' growth curves: 40 XP per ordinary adventure catch, 100 per research task,
-200 for each Gym challenge, no XP for Oak's initial choice. Training level caps at 100. The
+200 for each Gym challenge, 300 per Elite Four challenge, 500 for Champion,
+no XP for Oak's initial choice. Training level caps at 100. The
 original capture species/level/SQL and placement remain unchanged; training has
 the current species and timestamped evolution history. The journal uses the
 evolution timestamp for a newly discovered evolved species. Evolution is an optional PC command
@@ -69,6 +74,19 @@ validated against bundled unconditional level-up rules. Item, trade, friendship,
 branching/conditional evolution, moves, battle stats and breeding remain future
 work. Rebuild rules with `python scripts/build_progression.py`; it reads the
 bundled SQLite database without modifying it and records the source CSV hash.
+
+The Champion receipt additionally freezes the winning party's species, shiny
+flags and levels after Champion XP. Hall of Fame reads this committed snapshot;
+later evolution or party changes cannot rewrite it. An empty party produces an
+empty record. It uses the same reward outbox and atomic capture transaction.
+
+Classic Surf stores its water position and riding mode, uses native water
+connections, local encounter pools and ordinary step/Repel costs, and survives
+Classic/Smooth switches. Random levels still roll up to 50; authored League and
+Legendary rewards can exceed 50, with saved levels validated through 100.
+Smooth covers 55 outdoor Kanto/Hoenn maps; Interact enters native interiors in
+Classic. Mansion switch passages and League thresholds are imported open;
+Rocket conveyors do not force movement. SQL progression owns those story gates.
 
 Surf pools now have regional defaults and selected coastal overrides; these are
 authored PokéSQL pools. Active old shared-pool encounters remain restorable.

@@ -105,7 +105,7 @@ for (const viewport of [{ width: 820, height: 1180 }, { width: 1180, height: 820
   });
 }
 
-test('Classic shoreline interaction offers supported Smooth Surf instead of walking into water', async ({ page }) => {
+test('Classic shoreline interaction preserves Smooth Surf for Hoenn water', async ({ page }) => {
   await seed(page, false, 'route-103', 21, 9, 'right');
   await page.locator('.safari-map').focus(); await page.keyboard.press('e');
   const water = page.getByRole('dialog', { name: 'Water', exact: true }); await expect(water).toBeVisible();

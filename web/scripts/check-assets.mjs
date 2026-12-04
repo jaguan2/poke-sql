@@ -134,7 +134,10 @@ console.log(`Verified ${regionalTracks.length} game soundtrack recordings; no un
 const regionalLayouts = { ...kantoMaps, ...hoennMaps, ...johtoMaps, ...sinnohMaps };
 await checkWorldAssets(regionalLayouts, { ...kantoRoutes, ...hoennRoutes });
 for (const [id, layout] of Object.entries(regionalLayouts)) {
-  if (regionalTracks.filter(track => track.nativeMusic === layout.music).length !== 1) throw new Error(`Regional location ${id} needs exactly one matching music theme.`);
+  const tracks = Object.hasOwn(kantoMaps, id) ? kantoTracks : Object.hasOwn(hoennMaps, id) ? hoennTracks : Object.hasOwn(johtoMaps, id) ? johtoTracks : regionalTracks;
+  if (layout.music === "MUS_NONE") continue;
+  const music = layout.music === "MUS_ROUTE118" ? "MUS_ROUTE110" : layout.music;
+  if (tracks.filter(track => track.nativeMusic === music).length !== 1) throw new Error(`Regional location ${id} needs exactly one matching music theme.`);
 }
 for (const [id, recipe] of Object.entries(safariRoutes)) {
   const asset = safariAssets.find(asset => asset.file === `maps/${id}.png`);
