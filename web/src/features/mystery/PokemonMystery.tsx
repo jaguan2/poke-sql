@@ -8,7 +8,7 @@ import { MysteryEncounter } from "./MysteryEncounter";
 import type { TrainerId } from "../../shared/trainer/profile";
 import "./PokemonMystery.css";
 
-export function MysteryPanel({ round, busy, mode, date, today, dailyProgress, onDaily, onRandom, onNew, onLeave, trainer, ballTheme }: {
+export function MysteryPanel({ round, busy, mode, date, today, dailyProgress, onDaily, onRandom, onNew, onLeave, trainer, ballTheme, skipCaptures }: {
   round: MysteryRound | null;
   busy: boolean;
   mode: "daily" | "random";
@@ -17,6 +17,7 @@ export function MysteryPanel({ round, busy, mode, date, today, dailyProgress, on
   dailyProgress: Progress | null;
   trainer: TrainerId;
   ballTheme: string;
+  skipCaptures: boolean;
   onDaily: () => void;
   onRandom: () => void;
   onNew: () => void;
@@ -32,7 +33,7 @@ export function MysteryPanel({ round, busy, mode, date, today, dailyProgress, on
     {mode === "daily" && <p className="mystery-date"><time dateTime={date}>{date}</time> · UTC · New challenge daily at 00:00 UTC</p>}
     {mode === "daily" && date && date !== today && <p className="notice" role="status">Today's daily challenge is available. This round stays on {date} so you can finish it. <button className="btn" disabled={busy} onClick={onDaily}>Open today's challenge</button></p>}
     {mode === "daily" && dailyProgress && <DailyProgress progress={dailyProgress} />}
-    {round && <MysteryEncounter key={`${mode}:${mode === "daily" ? date : round.id ?? round.targetId}`} round={round} daily={mode === "daily"} trainer={trainer} ballTheme={ballTheme} />}
+    {round && <MysteryEncounter skipCaptures={skipCaptures} key={`${mode}:${mode === "daily" ? date : round.id ?? round.targetId}`} round={round} daily={mode === "daily"} trainer={trainer} ballTheme={ballTheme} />}
     <p>Use the sprite and SQL clues to identify the Pokémon. A correct guess catches it and reveals its name.</p>
     <div className="mystery-legend" aria-label="Clue legend"><span>✓ Green: exact</span><span>↔ Yellow: type in the other slot</span><span>↑ / ↓: look higher / lower</span><span>×: no match</span></div>
     <details><summary>How to play</summary>

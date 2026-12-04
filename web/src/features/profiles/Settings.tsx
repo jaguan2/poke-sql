@@ -7,10 +7,21 @@ interface Props {
   ballTheme: string; autocomplete: boolean; safariFleeAfter: SafariFleeLimit; saveError: boolean;
   onThemeChange: (id: string) => void; onAutocompleteChange: (enabled: boolean) => void;
   onSafariFleeAfterChange: (limit: SafariFleeLimit) => void; onDone: () => void;
+  skipIntroductions: boolean; skipCaptures: boolean; musicEnabled: boolean;
+  onSkipIntroductionsChange: (enabled: boolean) => void; onSkipCapturesChange: (enabled: boolean) => void; onMusicEnabledChange: (enabled: boolean) => void;
 }
 
-export function Settings({ ballTheme, autocomplete, safariFleeAfter, saveError, onThemeChange, onAutocompleteChange, onSafariFleeAfterChange, onDone }: Props) {
-  return <PersonalizationPage title="Settings" description="Themes, SQL autocomplete and Safari encounters." saveError={saveError} onDone={onDone}>
+export function Settings({ ballTheme, autocomplete, safariFleeAfter, saveError, onThemeChange, onAutocompleteChange, onSafariFleeAfterChange, onDone, skipIntroductions, skipCaptures, musicEnabled, onSkipIntroductionsChange, onSkipCapturesChange, onMusicEnabledChange }: Props) {
+  return <PersonalizationPage title="Settings" description="Themes, gameplay, audio and SQL preferences." saveError={saveError} onDone={onDone}>
+    <section className="profile-section" aria-labelledby="gameplay-preferences-title">
+      <h3 id="gameplay-preferences-title">Gameplay and audio</h3>
+      <label className="autocomplete-setting"><span><strong>Skip encounter introductions</strong><small>Show encounter text and Catch/Run immediately.</small></span>
+        <input type="checkbox" role="switch" aria-label="Skip encounter introductions" checked={skipIntroductions} onChange={event => onSkipIntroductionsChange(event.target.checked)} /></label>
+      <label className="autocomplete-setting"><span><strong>Skip catch animations</strong><small>Show the catch result as soon as your SQL is verified.</small></span>
+        <input type="checkbox" role="switch" aria-label="Skip catch animations" checked={skipCaptures} onChange={event => onSkipCapturesChange(event.target.checked)} /></label>
+      <label className="autocomplete-setting"><span><strong>Background music</strong><small>Music across all areas and playlists. Sound effects have their own in-game control.</small></span>
+        <input type="checkbox" role="switch" aria-label="Background music" checked={musicEnabled} onChange={event => onMusicEnabledChange(event.target.checked)} /></label>
+    </section>
     <fieldset className="profile-section">
       <legend>Poké Ball colors</legend><p>Your colors also choose the ball used for Safari catches.</p>
       <div className="theme-options">{ballThemes.map(theme => <label className="theme-option" key={theme.id}>

@@ -57,7 +57,7 @@ test('a removed remix selection migrates to game music without losing listening 
   }, previous);
   await openWorkspace(page);
   await expect(page.getByLabel('Music track')).toHaveValue('kanto-pallet-town');
-  await expect(page.getByLabel('Music track').locator('option')).toHaveCount(26);
+  await expect(page.getByLabel('Music track').locator('option')).toHaveCount(MUSIC_TRACKS.length);
   await expect(page.getByRole('region', { name: 'Music player' })).toContainText('Game Freak');
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:music')!)))
     .toEqual({ ...previous, trackId: 'kanto-pallet-town' });
@@ -73,7 +73,7 @@ test('a removed remix selection migrates to game music without losing listening 
 });
 
 test('all bundled tracks play offline, seek, and advance through the playlist', async ({ page, context }) => {
-  test.setTimeout(60000); // Decode and seek the full multi-region catalogue offline.
+  test.setTimeout(30000 + MUSIC_TRACKS.length * 2000); // Cache, decode and seek the full catalogue.
   const external: string[] = [];
   page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4175/')) external.push(request.url()); });
   await openWorkspace(page);
@@ -84,9 +84,12 @@ test('all bundled tracks play offline, seek, and advance through the playlist', 
   for (const track of MUSIC_TRACKS) {
     await page.getByLabel('Music track').selectOption(track.id);
     await play(page);
-    expect(await audio.evaluate(player => Number.isFinite(player.duration) && player.duration > 60)).toBe(true);
-    await audio.evaluate(player => { player.currentTime = 30; });
-    await expect.poll(() => audio.evaluate(player => player.currentTime)).toBeGreaterThan(30.2);
+    const duration = await audio.evaluate(player => player.duration);
+    expect(Number.isFinite(duration) && duration > 1, track.title).toBe(true);
+    // Short themes such as Evolution are valid playlist entries too.
+    const seekTo = Math.min(30, duration / 2);
+    await audio.evaluate((player, time) => { player.currentTime = time; }, seekTo);
+    await expect.poll(() => audio.evaluate(player => player.currentTime)).toBeGreaterThan(seekTo + .2);
     expect(await audio.evaluate(player => player.error?.message ?? null)).toBeNull();
     await audio.evaluate(player => player.pause());
   }

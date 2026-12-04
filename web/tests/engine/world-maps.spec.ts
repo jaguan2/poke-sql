@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { parseWorldTilemap } from '../../src/features/safari/world/tilemap';
+import { parseTerrain } from '../../src/features/safari/world/terrain';
 import manifest from '../../src/features/safari/world-assets.json' with { type: 'json' };
 import kanto from '../../src/features/safari/kanto-routes.json' with { type: 'json' };
 import hoenn from '../../src/features/safari/hoenn-routes.json' with { type: 'json' };
@@ -14,6 +15,8 @@ test('every existing Kanto and Hoenn outdoor location has a compatible layered e
   for (const entry of Object.values(manifest.maps)) {
     const value = JSON.parse(readFileSync(`public/safari/${entry.tilemap}`, 'utf8'));
     expect(parseWorldTilemap(value, entry.width, entry.height).layers).toHaveLength(3);
+    const metadata = JSON.parse(readFileSync(`public/safari/${entry.metadata}`, 'utf8'));
+    expect(parseTerrain(metadata, metadata.runtimeId, entry.width, entry.height).rows).toHaveLength(entry.height);
   }
 });
 

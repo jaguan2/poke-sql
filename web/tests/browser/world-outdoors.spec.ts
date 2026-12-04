@@ -43,7 +43,9 @@ for (const region of ['kanto', 'hoenn']) {
       });
       expect(sample.equal, id).toBe(true);
       expect([sample.width, sample.height], id).toEqual([entry.width * 16, entry.height * 16]);
-      expect(sample.canvasBytes).toBeLessThan(8 * 1024 * 1024);
+      // Native Hoenn includes 80×80 sea routes (12.5 MiB for both RGBA surfaces).
+      // The view retains only these two canvases; the decoded-asset cache is separate.
+      expect(sample.canvasBytes, id).toBeLessThan((region === 'hoenn' ? 16 : 8) * 1024 * 1024);
       samples.push({ id, ...sample });
       if (['viridian-forest', 'route-4', 'petalburg-woods', 'route-104', 'mauville-city'].includes(id)) {
         await page.locator('.safari-map').screenshot({ path: info.outputPath(`${id}.png`), animations: 'disabled' });

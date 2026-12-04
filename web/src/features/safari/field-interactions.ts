@@ -10,7 +10,7 @@ export interface FieldTrainer extends Position { kind: string; facing: string }
 const trainers: Readonly<Record<string, readonly FieldTrainer[]>> = { ...metadata.locations, ...sinnohTrainers };
 export const trainersIn = (id: string): readonly FieldTrainer[] => trainers[id] ?? [];
 export const INTERACTION_KEYS = new Set(["e", " "]);
-export const FIELD_MENUS = "dialog:modal,.region-map[open],.safari-area-picker[open],.safari-events[open],[data-gameplay-overlay=true]";
+export const FIELD_MENUS = "dialog:modal,.region-map[open],.safari-park-lodge[open],.safari-park-all-sightings[open],.safari-area-picker[open],.safari-events[open],[data-gameplay-overlay=true]";
 export const isFieldControl = (target: EventTarget | null) => target instanceof Element && !!target.closest("button,a[href],summary,input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox],[role=button],[role=combobox],[role=slider],audio,video");
 
 export function facingTile(position: Position, direction: Direction): Position {

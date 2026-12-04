@@ -105,12 +105,14 @@ for (const viewport of [{ width: 820, height: 1180 }, { width: 1180, height: 820
   });
 }
 
-test('Classic shoreline interaction preserves Smooth Surf for Hoenn water', async ({ page }) => {
+test('Classic Hoenn Surf uses native water and retains its position after reload', async ({ page }) => {
   await seed(page, false, 'route-103', 21, 9, 'right');
   await page.locator('.safari-map').focus(); await page.keyboard.press('e');
   const water = page.getByRole('dialog', { name: 'Water', exact: true }); await expect(water).toBeVisible();
-  await water.getByRole('button', { name: 'Use Smooth movement', exact: true }).click();
-  const map = page.locator('.smooth-overworld'); await expect(map).toHaveAttribute('data-ready', 'true');
-  await map.focus(); await page.keyboard.press('e');
-  await expect(page.getByRole('dialog', { name: 'Surf', exact: true })).toBeVisible();
+  await water.getByRole('button', { name: 'Surf', exact: true }).click();
+  await expect(page.locator('.classic-surf-mount')).toBeVisible();
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!).position);
+  await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.classic-surf-mount')).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!).position)).toEqual(before);
 });

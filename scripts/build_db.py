@@ -14,6 +14,7 @@ import shutil
 import sqlite3
 import sys
 import urllib.request
+from encounter_data import populate_encounters
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -114,7 +115,7 @@ def num(value: str):
 
 
 SCHEMA = """
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;
 
 CREATE TABLE generations (
     id      INTEGER PRIMARY KEY,
@@ -514,6 +515,7 @@ def build() -> None:
     con = sqlite3.connect(temporary)
     try:
         populate_database(con)
+        populate_encounters(con)
         if con.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ValueError("Built database failed integrity_check")
         if con.execute("PRAGMA foreign_key_check").fetchall():

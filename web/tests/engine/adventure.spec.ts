@@ -146,11 +146,13 @@ test('the opening journey remains walkable through native exits once its milesto
 
 test('regional and coastal Surf pools differ, while old shared-pool encounters restore intact', () => {
   expect(waterSpeciesFor(zoneById('pallet-town')).map(p => p.id)).toContain(116);
-  expect(waterSpeciesFor(zoneById('route-103')).map(p => p.id)).toContain(183);
+  expect(waterSpeciesFor(zoneById('route-103')).map(p => p.id)).toContain(278);
   expect(waterSpeciesFor(zoneById('route-104')).map(p => p.id)).toContain(278);
   expect(waterSpeciesFor(zoneById('viridian-city')).map(p => p.id)).not.toContain(278);
   const old = { ...createSafariSession('pallet-town'), encounter: { id: 'old-water', pokemonId: 270, assignmentId: 'field-notes', attempts: 1, outcome: 'active', fleeAfter: null, source: 'overworld-water' }, draft: 'SELECT -- keep this' };
   expect(restoreSafariSession(old)).toEqual(old);
+  const oldHoenn = { ...old, ...createSafariSession('route-103'), encounter: { ...old.encounter, pokemonId: 183 } };
+  expect(restoreSafariSession(oldHoenn)).toEqual(oldHoenn);
   const damaged = { ...createSafariSession(), adventure: { version: 99, keep: true }, draft: '-- preserved' };
   expect(restoreSafariSession(damaged)).toMatchObject({ draft: '-- preserved', adventureBackup: damaged.adventure });
 });

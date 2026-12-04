@@ -6,7 +6,9 @@ import { zoneById } from '../../src/features/safari/zones';
 import { waitForFlight, routePath, nearSafariGrass, openSafariQuery } from '../fixtures/safari';
 import { collectionSnapshot } from '../fixtures/pc';
 
-async function open(page: Page) { await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); }
+async function open(page: Page) {
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
+  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); }
 async function saved(page: Page): Promise<SafariSession> { return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!)); }
 async function switchRegion(page: Page, name: string) {
   await page.locator('.region-map > summary').click();

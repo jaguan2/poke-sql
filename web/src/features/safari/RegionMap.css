@@ -51,3 +51,22 @@
 .safari-route-miniature .safari-mini-exit[data-side=south] { transform:translate(-50%,-100%); }
 .safari-route-miniature .safari-mini-exit[data-side=west] { transform:translate(0,-50%); }
 .safari-route-miniature .safari-mini-exit[data-side=east] { transform:translate(-100%,-50%); }
+
+.map-pokemon-search { margin:12px 0; border-block:1px solid var(--border); padding:12px 0; }
+.map-pokemon-search input { width:100%; min-height:44px; margin-top:6px; }
+.map-encounter-list { list-style:none; padding:0; display:grid; gap:10px; max-height:320px; overflow:auto; }
+.map-encounter-list li { border:1px solid var(--border); border-radius:8px; padding:10px; display:grid; gap:6px; }
+.map-encounter-list li > span { font-size:12px; color:var(--text-dim); }
+.map-encounter-list li > div,.map-connections { display:flex; flex-wrap:wrap; gap:6px; }
+.map-encounter-list .btn,.map-connections .btn,.map-tracked-target .btn { min-height:44px; white-space:normal; }
+.region-map-place.is-target i { background:#ef5144; outline:2px solid #fff; }
+.map-tracked-target,.safari-tracked-target { padding:10px; border:1px solid var(--highlight); border-radius:8px; }
+.encounter-research { min-width:0; border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:16px; }
+.encounter-research p { font-size:12px; line-height:1.6; }
+.encounter-research .btn { min-height:44px; margin:4px 0; white-space:normal; }
+.encounter-research .cm-editor { max-height:300px; }
+.safari-research-sidebar { min-width:0; }
+.safari-workspace.safari-expedition { grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr); }
+@media(max-width:1100px) { .safari-workspace.safari-expedition { grid-template-columns:minmax(0,1fr); } }
+.safari-assisted-sql { padding:12px; font-size:12px; }
+.safari-assisted-sql pre { overflow:auto; max-height:240px; }

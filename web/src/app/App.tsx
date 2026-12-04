@@ -1,3 +1,5 @@
+import { SafariParkLodge } from "../features/safari/SafariParkLodge";
+import { SIGHTINGS_SCHEMA } from "../features/safari/park-sightings";
 import { areaMusicAt } from "../features/music/catalog";
 import { regionFor } from "../features/safari/regions";
 import { adventureChapter } from "../features/safari/adventure";
@@ -34,8 +36,8 @@ import "../features/profiles/themes.css";
 export default function App() {
   const {
     ready, loadError, selection, isMystery, challenge, practice, pc, showPc, showBag,
-    query, draftKey, drafts, editorSchema, showWorkspace, activeNavigation, catalogKind, catalogFilters, libraryView, completedCount, challengeCount, showPokedex, showSafari, showProfiles, showSettings, pokedexView, safari, encounters, seenIds, seenSaveError, achievementCatalog, encounterSaveError, encountersRecovered,
-    datasetUpdateAvailable, busy, notice, storageError, offlineStatus, ballTheme, trainer, trainerName, trainerIdentity, profileProgress, autocomplete, safariFleeAfter,
+    query, draftKey, drafts, editorSchema, researchSchema, runEncounterResearch, setPlayStyle, parkUnlocked, showWorkspace, activeNavigation, catalogKind, catalogFilters, libraryView, completedCount, challengeCount, showPokedex, showSafari, showProfiles, showSettings, pokedexView, safari, encounters, seenIds, seenSaveError, achievementCatalog, encounterSaveError, encountersRecovered,
+    datasetUpdateAvailable, busy, notice, storageError, offlineStatus, ballTheme, trainer, trainerName, trainerIdentity, profileProgress, autocomplete, safariFleeAfter, skipIntroductions, skipCaptures, musicEnabled,
     profileSaveError, mysteryRound, mysteryMode, dailyMysteryRound, today, dailyProgress, completed, history,
     saved, runState, actions,
   } = useWorkspace();
@@ -93,7 +95,8 @@ export default function App() {
           featuredPokemon={<FeaturedPokemon collection={pc.collection} busy={pc.busy || pc.pendingCount > 0} error={pc.error} onCommand={pc.command} onRetry={pc.retry} onOpenPc={() => actions.navigate("pc")} />}
           onNameChange={actions.changeTrainerName} onTrainerChange={actions.changeTrainer}
           onDone={() => { returnFocus.current = profileButton.current; actions.closePersonalization(); }} />
-        : showSettings ? <Settings ballTheme={ballTheme} autocomplete={autocomplete} safariFleeAfter={safariFleeAfter} saveError={profileSaveError}
+        : showSettings ? <Settings skipIntroductions={skipIntroductions} skipCaptures={skipCaptures} musicEnabled={musicEnabled}
+          onSkipIntroductionsChange={actions.changeSkipIntroductions} onSkipCapturesChange={actions.changeSkipCaptures} onMusicEnabledChange={actions.changeMusicEnabled} ballTheme={ballTheme} autocomplete={autocomplete} safariFleeAfter={safariFleeAfter} saveError={profileSaveError}
           onThemeChange={actions.changeTheme} onAutocompleteChange={actions.changeAutocomplete} onSafariFleeAfterChange={actions.changeSafariFleeAfter}
           onDone={() => { returnFocus.current = settingsButton.current; actions.closePersonalization(); }} />
         : catalogKind ? <PracticeCatalog kind={catalogKind} filters={catalogFilters[catalogKind]} completed={completed} drafts={drafts} busy={busy} onFiltersChange={filters => actions.setCatalogFilters(catalogKind, filters)} onSelect={catalogKind === "samples" ? actions.selectSample : actions.selectChallenge} onFreePractice={() => actions.navigate("workspace")} />
@@ -102,8 +105,11 @@ export default function App() {
         : showBag ? <Bag session={safari.session} canUse={safari.phase === "roaming" && !safari.slideMs && !busy} saveError={safari.saveError} onUse={safari.actions.useItem} onClose={actions.openSafari}
           onFly={() => { setFlightRequested(true); actions.openSafari(); }} />
         : showPc ? <PCBoxes collection={pc.collection} error={pc.error} pendingCount={pc.pendingCount} busy={pc.busy} onCommand={pc.command} onRetry={pc.retry} onSafari={actions.openSafari} onProfile={actions.openProfiles} />
-        : showSafari ? <SafariZone session={safari.session} phase={safari.phase} slideMs={safari.slideMs} today={today} busy={busy} saveError={safari.saveError} fleeAfter={safariFleeAfter} ballTheme={ballTheme} trainer={trainer} musicLink={areaMusic && <a href="#game-music">♫ Music</a>} onRegion={safari.actions.changeRegion} flightRequested={flightRequested} onFlightOpened={() => setFlightRequested(false)}
+        : showSafari && safari.session.park && !parkUnlocked ? <section className="safari-park-locked" aria-label="Game window"><h2>Safari Zone</h2><p>The ranger is preparing your expedition. Choose your first partner with Professor Oak to enter.</p><button className="btn" onClick={() => actions.navigate("safari")}>Visit Professor Oak</button></section>
+        : showSafari ? <SafariZone onSkipIntroduction={safari.actions.skipIntroduction} key={safari.session.park ? "park" : "adventure"} parkControls={safari.session.park && <SafariParkLodge registeredIds={encounters.map(entry => entry.pokemon.id)} date={today} session={safari.session} disabled={busy || safari.phase !== "roaming" || pc.busy || pc.pendingCount > 0} onNext={safari.actions.newExpedition} onHabitat={safari.actions.changeZone} />} session={safari.session} phase={safari.phase} slideMs={safari.slideMs} today={today} busy={busy} saveError={safari.saveError} fleeAfter={safari.session.park ? null : safariFleeAfter} ballTheme={ballTheme} trainer={trainer} musicLink={areaMusic && <a href="#game-music">♫ Music</a>} onRegion={safari.actions.changeRegion} flightRequested={flightRequested} onFlightOpened={() => setFlightRequested(false)}
           hallOfFame={pc.collection?.captures.find(c => c.id === adventureRewardId(adventureChapter(safari.session).champion))?.activity?.hallOfFame} adventureReady={!!pc.collection && !pc.busy && !pc.pendingCount} onAdventure={safari.actions.setAdventure} onTask={safari.actions.startTask}
+          seenIds={seenIds} onPin={safari.actions.setTarget} onPlayStyle={setPlayStyle} onAssisted={safari.actions.assistedCatch}
+          onResearchQuery={sql => runEncounterResearch(sql, safari.session.park)} researchEditor={({ value, onChange, onRun, controls }) => <SqlEditor draftKey={safari.session.park ? "park-research" : "encounter-research"} value={value} schema={safari.session.park ? [...researchSchema, SIGHTINGS_SCHEMA] : researchSchema} onChange={onChange} onRun={onRun} busy={busy} autocomplete={autocomplete} actions={controls} />}
           onTutorial={safari.actions.tutorial} onExample={safari.actions.editDraft}
           registeredIds={encounters.map(entry => entry.pokemon.id)} results={safari.results} message={safari.message} error={safari.error} onMove={safari.actions.move} onZone={safari.actions.changeZone} onHoneyTree={safari.actions.checkHoneyTree}
           onSurf={safari.actions.surf} onDoor={safari.actions.door} onSmooth={safari.actions.setSmooth} onExplorationSave={safari.actions.saveExploration} onWild={safari.actions.interact} onObstacle={safari.actions.obstacle}
@@ -115,7 +121,7 @@ export default function App() {
           <strong>New Pokédex fields and forms are available.</strong> Your saved practice database is an older version. Reset DB loads the update and replaces practice database edits. Your SQL drafts, saved queries, and progress stay saved.
           <button className="btn" disabled={busy} onClick={() => void actions.reset()}>Reset DB and load update</button>
         </div>}
-        {isMystery && <MysteryPanel trainer={trainer} ballTheme={ballTheme} round={mysteryRound} busy={busy} mode={mysteryMode} date={dailyMysteryRound?.date} today={today} dailyProgress={dailyProgress}
+        {isMystery && <MysteryPanel skipCaptures={skipCaptures} trainer={trainer} ballTheme={ballTheme} round={mysteryRound} busy={busy} mode={mysteryMode} date={dailyMysteryRound?.date} today={today} dailyProgress={dailyProgress}
           onDaily={actions.openDailyMystery} onRandom={actions.openRandomMystery} onNew={() => void actions.newMystery()}
           onLeave={actions.leaveMystery} />}
         {practice && <section className="practice-panel" key={`${selection?.kind}:${practice.id}`} aria-label={challenge ? "Current challenge" : "Get started query"}>
@@ -149,7 +155,7 @@ export default function App() {
           </>}
         </div>
         </>}
-        <MusicPlayer areaRegion={showSafari ? regionFor(safari.session.zoneId)?.name : undefined} areaMusic={areaMusic} />
+        <MusicPlayer enabled={musicEnabled} areaRegion={showSafari ? regionFor(safari.session.zoneId)?.name : undefined} areaMusic={areaMusic} />
         <footer className="workspace-status"><span>SQLite · stored on this device</span><span role="status">{offlineStatus}</span></footer>
       </main>
     </div>

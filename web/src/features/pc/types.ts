@@ -17,6 +17,7 @@ export interface CaptureReceipt {
   location: string | null;
   attempts: number;
   sql: string | null;
+  assisted?: boolean;
   activity?: ActivityReward;
 }
 export interface CapturedPokemon extends CaptureReceipt {

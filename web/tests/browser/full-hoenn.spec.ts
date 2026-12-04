@@ -12,6 +12,34 @@ import { applyCollectionCommand, createCollection, deposit } from '../../src/fea
 import { addTrainingXp, currentLevel } from '../../src/features/pc/progression';
 import { collectionSnapshot } from '../fixtures/pc';
 import { openSafariQuery, regionJourney } from '../fixtures/safari';
+import { regionPortals } from '../../src/features/safari/regions';
+
+test('Smooth Surf enters a native Dive passage and restores its Classic underwater arrival offline', async ({ page, context }, info) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const portal = regionPortals('route-128').find(p => p.label === 'Dive / Surface')!;
+  const position = { x: portal.x, y: portal.y };
+  const session: SafariSession = { ...createSafariSession('route-128'), position, direction: 'up', fieldMode: 'surfing',
+    exploration: { enabled: true, mapId: 'route-128', ...position, direction: 'up', mode: 'surfing', autoSurf: false },
+    bag: { repelSteps: 250, charmEnabled: false } };
+  await page.addInitScript(session => {
+    if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
+    sessionStorage.setItem('pokesql:safari-controls-seen', 'yes');
+  }, session);
+  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-mode', 'surfing');
+  await page.getByRole('button', { name: 'Interact', exact: true }).click();
+  await expect.poll(async () => (await saved(page)).zoneId).toBe(portal.to);
+  await expect(page.getByRole('group', { name: `${zoneById(portal.to).name} exploration map`, exact: true })).toBeVisible();
+  await expect(page.locator('.smooth-overworld')).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('underwater-arrival.png') });
+  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 60000 });
+  const arrival = (await saved(page)).position;
+  await context.setOffline(true); await page.reload();
+  await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  expect((await saved(page)).zoneId).toBe(portal.to); expect((await saved(page)).position).toEqual(arrival);
+  expect((await collectionSnapshot(page)).captures).toHaveLength(0);
+});
 
 const opening = MAIN_ADVENTURE_TASKS.slice(0, 6);
 const saved = (page: Page): Promise<SafariSession> => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
@@ -49,7 +77,7 @@ async function seed(page: Page, tasks: AdventureTask[] = MAIN_ADVENTURE_TASKS, f
     request.onerror = () => reject(request.error);
   }), collection);
   const session: SafariSession = { ...createSafariSession('cerulean-city'), catches: tasks.length,
-    adventure: { version: 1, active: true, starterId: 1, completed: [...tasks] } };
+    adventure: { version: 1, active: true, starterId: 1, ...(tasks.includes("hoenn-birch") ? { hoennStarterId: 252 } : {}), completed: [...tasks] } };
   await page.evaluate(session => localStorage.setItem('pokesql:safari', JSON.stringify(session)), session);
 }
 
@@ -72,7 +100,7 @@ test.describe('complete Hoenn in the production browser', () => {
       test.setTimeout(240000);
       await page.setViewportSize(viewport); await page.emulateMedia({ reducedMotion: 'reduce' });
       await seed(page, MAIN_ADVENTURE_TASKS, viewport.width !== 1440);
-      // Native paths are walked by full-kanto.engine. Repositioning here bounds browser coverage
+      // Native paths are walked by full-hoenn.engine. Repositioning here bounds browser coverage
       // while exercising every actual dialogue, worked draft, SQL worker and durable reward.
       for (const task of HOENN_MAIN_TASKS) {
         const story = HOENN_STORY[task];
@@ -82,7 +110,9 @@ test.describe('complete Hoenn in the production browser', () => {
         await expect(dialogue).toBeVisible();
         if (['hoenn-birch', 'hoenn-winona', 'hoenn-champion'].includes(task)) { await dialogue.scrollIntoViewIfNeeded(); await page.screenshot({ path: info.outputPath(`${task}-dialogue.png`) }); }
         const before = (await collectionSnapshot(page)).captures.length;
-        await dialogue.getByRole('button', { name: task === 'hoenn-birch' ? 'Choose Treecko' : story.action, exact: true }).tap();
+        await dialogue.getByRole('button', { name: task === 'hoenn-birch' ? 'Choose Treecko' : story.action, exact: task !== 'hoenn-birch' }).tap();
+        if (task === 'hoenn-wattson') await expect(page.getByLabel('Music playback')).toHaveAttribute('src', /hoenn\/gym\.mp3$/);
+        if (task === 'hoenn-origin') await expect(page.getByText('Quiet area', { exact: true })).toBeVisible();
         await openSafariQuery(page);
         await expect(game.locator('.cm-content')).toHaveCount(0);
         await page.getByText('SQL walkthrough', { exact: true }).click();
@@ -139,3 +169,33 @@ test.describe('complete Hoenn in the production browser', () => {
   }
 });
 
+
+
+for (const [id, name] of [[252, 'Treecko'], [255, 'Torchic'], [258, 'Mudkip']] as const) {
+  test(`Birch offers ${name}, restores its unfinished query and commits one independent Hoenn partner`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' }); await seed(page);
+    await at(page, 'littleroot-town');
+    const game = page.getByRole('region', { name: 'Game window', exact: true });
+    for (const choice of ['Treecko', 'Torchic', 'Mudkip']) await expect(game.getByRole('button', { name: `Choose ${choice}` })).toBeVisible();
+    await game.getByRole('button', { name: `Choose ${name}` }).click();
+    await openSafariQuery(page); await page.locator('.cm-content').fill('SELECT -- unfinished Hoenn partner');
+    await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click(); await openSafariQuery(page);
+    await expect(page.locator('.cm-content')).toContainText('unfinished Hoenn partner');
+    expect((await collectionSnapshot(page)).captures).toHaveLength(26); expect((await saved(page)).encounter?.attempts).toBe(0);
+    await page.locator('.cm-content').fill(`SELECT * FROM pokedex WHERE id=${id}`);
+    await page.getByRole('button', { name: 'Catch Pokémon', exact: true }).click();
+    await expect.poll(async () => (await saved(page)).encounter?.attempts).toBe(1);
+    expect((await collectionSnapshot(page)).captures).toHaveLength(26);
+    await page.locator('.cm-content').fill(adventureAssignment('adventure-hoenn-birch', { id, name }).sql);
+    await page.getByRole('button', { name: 'Catch Pokémon', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Keep exploring', exact: true })).toBeVisible();
+    const collection = await collectionSnapshot(page);
+    expect(collection.captures).toHaveLength(27);
+    expect(collection.captures.find(c => c.id === adventureRewardId('hoenn-birch'))).toMatchObject({ pokemon: { id }, level: 5, attempts: 2 });
+    expect(collection.partyIds).toEqual([adventureRewardId('oak'), adventureRewardId('hoenn-birch')]);
+    expect((await saved(page)).adventure).toMatchObject({ starterId: 1, hoennStarterId: id });
+    await page.getByRole('button', { name: 'Keep exploring', exact: true }).click();
+    await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Route 103');
+    await page.reload(); expect((await collectionSnapshot(page)).captures).toHaveLength(27);
+  });
+}

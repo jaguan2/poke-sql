@@ -44,7 +44,8 @@ test('older saved databases retain edits until explicit reset loads the expanded
   try {
     // Recreate the original schema without requiring an ignored CSV cache or
     // a second committed binary fixture. Keep real practice edits in the save.
-    db.run(`DROP VIEW pokedex; DROP TABLE pokemon_form_types; DROP TABLE pokemon_form_abilities; DROP TABLE pokemon_forms;`);
+    db.run(`DROP VIEW encounter_locations; DROP TABLE encounters; DROP TABLE locations;
+      DROP VIEW pokedex; DROP TABLE pokemon_form_types; DROP TABLE pokemon_form_abilities; DROP TABLE pokemon_forms;`);
     for (const column of ['has_mega_evolution', 'mega_form_count', 'has_regional_form', 'evolution_stage', 'can_evolve']) {
       db.run(`ALTER TABLE pokemon DROP COLUMN ${column}`);
     }
@@ -87,6 +88,11 @@ test('older saved databases retain edits until explicit reset loads the expanded
   await expect(page.getByRole('cell', { name: 'My Charizard', exact: true })).toBeVisible();
   await run(page, 'SELECT note FROM my_notes;');
   await expect(page.getByRole('cell', { name: 'keep until reset', exact: true })).toBeVisible();
+  // Location research uses the original data even when the saved workspace has no encounter tables.
+  await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  const research = page.getByRole('region', { name: 'Encounter research', exact: true });
+  await research.getByRole('button', { name: 'Research locations', exact: true }).click();
+  await expect(research.getByRole('button', { name: 'Pin Pikachu · Viridian Forest', exact: true })).toBeVisible();
   // New exercises use the original dataset even before an old save is reset.
   await page.getByRole('button', { name: 'Challenges', exact: true }).click();
   await page.getByRole('button', { name: /Kanto's Mega roster/ }).click();

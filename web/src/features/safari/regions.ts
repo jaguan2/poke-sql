@@ -13,8 +13,8 @@ const maps = { ...kantoMaps, ...hoennMaps, ...johtoMaps, ...sinnohMaps };
 export type RegionId = "kanto" | "hoenn" | "johto" | "sinnoh";
 export type RegionLocationId = keyof typeof maps;
 interface RouteRecipe {
-  name: string; kind: string; description: string; pool: (string | number)[][];
-  overview?: boolean; landmark?: string; honeyTree?: Position;
+  native?: string; name: string; kind: string; description: string; pool: (string | number)[][];
+  requires?: readonly string[]; overview?: boolean; landmark?: string; honeyTree?: Position;
   waterPool?: (string | number)[][];
 }
 const routes: Readonly<Record<RegionLocationId, RouteRecipe>> = { ...kantoRoutes, ...hoennRoutes, ...johtoRoutes, ...sinnohRoutes };
@@ -38,13 +38,14 @@ const honeySpecies = recipeSpecies(honeyPool);
 function locations(ids: readonly RegionLocationId[], regionName: string): readonly SafariZoneDefinition[] {
   return ids.map(id => {
     const route = routes[id], map = maps[id];
+    const underwater = route.native?.startsWith("Underwater") || route.native?.includes("_Underwater");
     const cave = route.kind === "cave", snow = route.kind === "snow", lake = route.kind === "lake", sand = route.kind === "sand";
     return {
       id, name: route.name, routeName: route.name, subtitle: regionName, description: route.description, music: map.music,
       accent: cave ? "#ddc4a3" : "#bedfc1", ground: cave ? "#9e8267" : "#8fbc8f", canopy: cave ? "#665348" : "#315e48",
-      icon: route.kind === "town" ? "⌂" : cave ? "◇" : route.kind === "forest" ? "♧" : snow ? "❄" : lake ? "≈" : "↟",
+      icon: underwater ? "≈" : route.kind === "town" ? "⌂" : cave ? "◇" : route.kind === "forest" ? "♧" : snow ? "❄" : lake ? "≈" : "↟",
       encounterTerrain: cave ? "stone" : snow ? "snow" : sand ? "sand" : "grass", weather: snow ? ["snow"] : ["clear"],
-      battleTerrain: cave || snow ? "cave" : lake ? "water" : sand ? "sand" : "grass",
+      battleTerrain: underwater ? "water" : cave || snow ? "cave" : lake ? "water" : sand ? "sand" : "grass",
       map: map.rows, start: map.start, rustle: map.rustle ?? map.start,
       layoutRevision: "revision" in map ? Number(map.revision) : 0,
       species: recipeSpecies(route.pool),

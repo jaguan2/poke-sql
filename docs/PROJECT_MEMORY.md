@@ -1,6 +1,180 @@
 # Project memory
 
-## December 4, 2026 — full main Kanto adventure
+## December 4, 2026 — gameplay animation and music settings
+
+Settings now has saved switches for skipping encounter introductions, skipping
+catch animations and enabling background music. Text already renders in full;
+skipping introductions removes the rustling/entry wait and opens Catch/Run.
+A one-time Skip introduction button is inside the game window. These settings
+apply to Adventure and the separate Safari park controller; Mystery also honors
+the catch-animation preference. OS reduced motion continues to take precedence.
+
+The master music switch immediately pauses playback, removes the media source,
+and disables playlist controls across all areas. Re-enabling requires Play and
+retains track, volume, repeat and area-following preferences. Sound effects keep
+their existing separate in-game control. Strict boolean validation uses existing
+defaults for malformed saves; failed storage still applies changes this session.
+Skipping visuals never executes SQL or bypasses grading/PC capture persistence.
+
+
+## December 4, 2026 — shiny rates, daily Safari layouts and silhouettes
+
+Wild shiny odds are now 1/64, with an unlocked active Charm doubling them to
+1/32. This changes future eligible wild rolls in both exploration modes; existing
+encounters, owned shiny flags and fixed story rewards remain as saved. Item copy,
+Bag displays and guide odds use the same balance values.
+
+Optional `ParkExpedition.day` stores the UTC date. New saves receive today's date;
+undated saves adopt it without replacing the roster. A later UTC day advances one
+expedition when idle, including after an active encounter is finished/left. SQL
+work in progress also defers daily renewal. Same-day reloads and backwards clock
+changes do not redraw a roster. Explicit New expedition remains available.
+
+Habitat selection still advances the finite visitor decks before arranging the
+six areas, preserving full ordinary-species coverage. The selected areas are then
+shuffled deterministically by seed/counter for a changing park layout. Existing
+field images and their matching collision geometry stay paired.
+
+The game window shows the current habitat's available species as silhouettes;
+historically caught species show their normal sprite/name. A collapsible preview
+shows all six habitats and unique species count. These previews use the same
+encounter tables and active special-visitor windows as SQL sightings, excluding
+unavailable event-only entries. Opening the full preview pauses field input.
+
+Verification/local review: [daily Safari tweaks](REVIEWS/2026-12-04-safari-daily.md).
+
+## December 4, 2026 — separate rotating Safari Zone
+
+Safari Zone is a separate nav destination (`park`); Explore retains the regional
+journey. It opens from a committed Oak starter receipt, without requiring Misty.
+Both game controllers use the existing Safari engine but persist independently:
+`pokesql:safari` for the regional/legacy expedition and `pokesql:park` for the new
+park. Each retains its position, encounter, draft, items, catches and last catch.
+Ownership, active party, provenance and the atomic PC/outbox authority stay shared.
+Committed-capture recovery checks both controllers, even when one is hidden.
+Play style is shared; hidden game controllers never execute SQL automatically.
+
+The HGSS-inspired lodge uses a six-area park map and existing Emerald-derived
+habitat artwork. Six of nine habitats open per expedition; visits use explicit
+park-map transport rather than new continuous native borders. The lodge is
+collapsible so the walking field stays visible; opening it pauses movement.
+Sightings research comes first in the park sidebar; encounter chances collapse
+below it. Ordinary visits have no entry fee, step limit or attempt limit. The
+Eon Flute cannot leave the park; returning to Explore resumes the regional save.
+
+`build_safari_catalog.py` derives 931 ordinary species from the bundled SQLite
+database. Type/habitat metadata assigns a park environment; these are authored
+PokéSQL habitats, not claims about original-game encounter locations. 706 species
+have no regional encounter record and sort first within seeded habitat decks.
+Every habitat keeps three saved residents and up to eight saved visitors. A
+crypto-generated seed plus expedition counter advances finite decks, avoiding
+calendar waits or reload rerolls. All 931 are covered in the tested rotation.
+Legendary/Mythical species never enter ordinary decks; existing regional research
+and timed special visitors remain. The lodge lists selected habitats' special
+visits; an active encounter survives its event window ending.
+
+`SafariSession.park` is additive version-1 metadata containing seed, counter and
+exact resident/visitor IDs for the six areas. Pool lookup overlays that session
+without mutating regional or legacy zone definitions. New expeditions and area
+changes reject active encounters; park travel stays within its saved six areas.
+Unreadable park data is backed up separately before starting a new expedition.
+The collection schema/store versions and bundled database revision remain unchanged.
+
+The dedicated research request materializes a temporary `safari_sightings` view
+from the validated saved expedition in a fresh original database, then enables
+query_only. Rows expose habitat, species, generation, rarity, base chance and pin
+IDs, including active special visitors. The existing worker timeout/Stop applies.
+Nothing is exported into the practice database. A separate `park-research` draft
+persists as text; changing expedition clears old results without rerunning SQL.
+
+Verification/local review: [Safari Zone](REVIEWS/2026-12-04-safari-park.md).
+
+## December 4, 2026 — encounter research, map targets and assisted play
+
+Region map now searches the Pokémon available across the 397 included regional
+maps, highlights matching locations, and lists pools/methods, base chances,
+Seen/Caught status, research rewards, field obstacles and connections. One saved
+species/location target provides walking-exit guidance without changing the main
+quest or bypassing travel/story gates. Targets can also be pinned from SQL results
+with valid `location_id`/`pokemon_id` columns. Invalid additive target/style fields
+are discarded without losing the expedition or its draft.
+
+Bundled schema revision 2 adds `locations`, `encounters` and the beginner-friendly
+`encounter_locations` view (958 records). The ETL and runtime read the same route,
+water, Honey Tree and authored reward recipes; a parity test checks every row.
+Original opening reward metadata and water defaults now live in shared JSON.
+Coverage is the four implemented regional catalogs, including their native Safari
+maps; the nine separate Safari habitats/seasonal visitors are outside this view.
+Base chance is an ordinary pool fraction before weather/last-catch effects;
+gift/research rows use NULL chance plus task_id. Unimplemented fishing/time systems
+are not advertised. Older practice snapshots remain intact pending explicit reset.
+
+The separate research editor runs read-only SQL against the original bundled
+database in the existing worker, not the mutable practice connection. It uses
+the existing timeout/Stop lifecycle, persists only draft text, and awards nothing.
+Pins validate returned IDs against real locations rather than trusting SQL labels.
+
+Optional `playStyle` selects Write SQL (default) or Assisted independently of
+Adventure/Free Roam. Catch is an explicit action in the game window; Assisted
+executes that assignment's canonical SQL using the normal grader, capture/outbox,
+XP and committed-receipt recovery path. Captures retain SQL and optional assisted
+provenance; PC details label them. The collection store/schema are unchanged.
+Manual drafts survive style changes. Assisted wins earn ordinary game progress
+without marking practice exercises complete. No background catch or reload replay.
+
+Verification and local structural review: [research and assisted play](REVIEWS/2026-12-04-research-assisted.md).
+
+## December 4, 2026 — full main Hoenn adventure
+
+Hoenn now contains 209 selected native Emerald locations, 32 main SQL milestones,
+eight badges, Emerald's Elite Four/Champion Wallace and a separate Hall of Fame.
+Nine optional studies cover Rayquaza, Groudon, Kyogre, the three Regis,
+Latias/Latios and Frontier research. Frontier grounds are included; its original
+battle facilities are not simulated. Kanto's full adventure remains available.
+
+After the Cascade Badge, Region map → Hoenn starts at Littleroot. Birch offers
+Treecko, Torchic or Mudkip inside the game window. Main story metadata lives in
+`hoenn-story.json` and includes Wally, Devon goods, Steven, Captain Stern,
+Weather Institute/Devon Scope, both hideouts, Space Center, Seafloor Cavern,
+Cave of Origin, Sky Pillar, Juan and the League. The main path is verified using
+real Cut/Smash/Strength actions, Surf and a return flight from Sky Pillar to
+visited Sootopolis. It awards 5,100 party XP before optional/ordinary catches.
+
+The same version-1 adventure state gains optional `hoennStarterId` and prefixed
+Hoenn task kinds in its completed list. Stable receipts use `safari:hoenn-v1:*`;
+Kanto IDs stay unchanged. Both chapters use the existing PC transaction, outbox,
+XP authority and committed-capture reconciliation. A new starter enrolls only
+when the party has space. Each regional Champion receipt freezes its own
+winning party. Neither later progression nor evolution rewrites either record.
+Locked old regional bookmarks resume at the allowed start without deleting the
+stored bookmark. Quest/badge/progress UI selects the chapter from the map.
+
+Classic Surf now includes Hoenn water. Explicit marked passages adapt native
+Dive, cable-car, ferry and tide scripts; Classic steps onto the marker, while
+Smooth uses Interact. Underwater/interiors use Classic. Sky Pillar uses Emerald's
+story-ready layouts and an explicit native cracked-tile drop into 3F's central
+chamber. Its return leg uses Fly. Terra/Marine caves have fixed entrances on
+Routes 114/129. Lilycove Harbor serves Southern Island; Slateport Harbor serves
+the Frontier. Forced currents, bike timing, tide clocks, dynamic cave weather,
+event-ticket systems and conventional battles are outside this SQL progression.
+
+Generators now cover shared indoor Emerald artwork, off-map scripted warp
+placeholders, native Dive connections and fixed transport. Outdoor exports keep
+scripted Dive links separate from cardinal walking edges. Existing fourteen
+map IDs and curated land pools remain intact; Surf uses local native pools.
+The combined catalog has 104 layered outdoor maps,
+211 usable field obstacles in 56 areas and 209 decorative NPC positions.
+Hoenn has 37 local recordings, 70 total. Song IDs are matched to original GSF
+selectors, with source/selector/output provenance in the manifest. Music lookup
+is regional (both games use MUS_GYM), Route 118 follows its native x=24 split,
+and Cave of Origin's MUS_NONE preserves a quiet area and prior playback intent.
+Authored Sinnoh areas retain their existing soundtrack fallback.
+
+Verification and local structural review are recorded in
+[the Hoenn review](REVIEWS/2026-12-04-full-hoenn.md). The upstream shared toolkit
+is unavailable; the repository adapters and documented fallback are used.
+
+## December 4, 2026 — Kanto foundation before the Hoenn expansion
 
 Supersedes the Cerulean endpoint in the historical sections below. Kanto now has
 155 connected native FireRed locations, 26 main SQL milestones, all eight

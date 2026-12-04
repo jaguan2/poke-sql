@@ -39,12 +39,12 @@ test('Charm unlock, activation and disabling work; encounter items remain unavai
   await nav.getByRole('button', { name: 'Bag', exact: true }).click();
   const bag = page.locator('.bag-page'); await bag.getByRole('button', { name: 'Key Items', exact: true }).click();
   await bag.getByRole('button', { name: 'Activate', exact: true }).click();
-  await expect(bag.locator('.bag-effects')).toContainText('Active · 1 in 64');
+  await expect(bag.locator('.bag-effects')).toContainText('Active · 1 in 32');
   await page.screenshot({ path: info.outputPath('charm.png') });
   await bag.getByRole('button', { name: 'Put away', exact: true }).click();
-  await expect(bag.locator('.bag-effects')).toContainText('Inactive · 1 in 128');
+  await expect(bag.locator('.bag-effects')).toContainText('Inactive · 1 in 64');
   await bag.getByRole('button', { name: 'Close Bag' }).click();
-  await expect(page.locator('.safari-guide-note')).toContainText('1 in 128');
+  await expect(page.locator('.safari-guide-note')).toContainText('1 in 64');
   await page.keyboard.press('a'); await expect(page.getByRole('group', { name: 'Encounter commands', exact: true })).toBeVisible();
   await nav.getByRole('button', { name: 'Bag', exact: true }).click();
   await expect(bag.getByRole('button', { name: 'Use', exact: true })).toBeDisabled();

@@ -54,6 +54,13 @@ Source archive: https://www.zophar.net/music/gameboy-advance-gsf/pokemon-sapphir
   141 Verdanturf Town: Verdanturf Town
 
 
+The full Hoenn catalog also uses the original Emerald recordings:
+https://www.zophar.net/music/gameboy-advance-gsf/pokemon-emerald
+Native song IDs are matched to the original GSF song selectors. Per-track source
+URLs, hashes and selector provenance are recorded in hoenn-tracks.json.
+Add missing recordings with py scripts/build_hoenn_music.py --ffmpeg <path>;
+verify/rebuild committed recordings with scripts/vendor_region_music.py hoenn.
+
 Native map music assignments:
 https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/data/maps
 Original MP3 recordings are converted to 128 kbps, 44.1 kHz stereo MP3 with

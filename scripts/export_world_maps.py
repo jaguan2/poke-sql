@@ -194,7 +194,10 @@ def export(region, ids=None, source_root=None):
                     "cells": {"metatile": numbers, "collision": collision, "elevation": elevation,
                               "behavior": [attrs[n] & (0x1FF if archive == "firered" else 0xFF) for n in numbers]},
                     "connections": [{**connection, "runtimeDestination": native_ids.get(connection["map"])}
-                                    for connection in data["connections"] or []],
+                                    for connection in data["connections"] or []
+                                    if connection["direction"] in ("up", "down", "left", "right")],
+                    "scriptedConnections": [connection for connection in data["connections"] or []
+                                            if connection["direction"] not in ("up", "down", "left", "right")],
                     "transitions": runtime["portals"], "warps": data["warp_events"],
                     "objects": data["object_events"], "interactions": data.get("bg_events", []),
                     "triggers": data.get("coord_events", []),

@@ -17,6 +17,9 @@ export function useTrainerPreferences() {
   const [trainerName, setTrainerName] = useState(() => readLocal("trainer-name", "", isTrainerName));
   const [trainerIdentity] = useState(() => readLocal("trainer-id", createTrainerIdentity(), isTrainerIdentity));
   const [autocomplete, setAutocomplete] = useState(() => readLocal("autocomplete", true, isBoolean));
+  const [skipIntroductions, setSkipIntroductions] = useState(() => readLocal("skip-introductions", false, isBoolean));
+  const [skipCaptures, setSkipCaptures] = useState(() => readLocal("skip-captures", false, isBoolean));
+  const [musicEnabled, setMusicEnabled] = useState(() => readLocal("music-enabled", true, isBoolean));
   const [safariFleeAfter, setSafariFleeAfter] = useState<SafariFleeLimit>(() => readLocal("safari-flee-after", null, isSafariFleeLimit));
   const [profileSaveError, setProfileSaveError] = useState(false);
 
@@ -25,6 +28,11 @@ export function useTrainerPreferences() {
     document.documentElement.dataset.ballTheme = ballTheme;
     return () => { delete document.documentElement.dataset.ballTheme; };
   }, [ballTheme]);
+  useEffect(() => {
+    document.documentElement.dataset.skipIntroductions = String(skipIntroductions);
+    document.documentElement.dataset.skipCaptures = String(skipCaptures);
+    return () => { delete document.documentElement.dataset.skipIntroductions; delete document.documentElement.dataset.skipCaptures; };
+  }, [skipIntroductions, skipCaptures]);
 
   const changeTheme = (theme: string) => {
     setBallTheme(theme);
@@ -47,6 +55,9 @@ export function useTrainerPreferences() {
     setSafariFleeAfter(limit);
     if (!writeLocal("safari-flee-after", limit)) setProfileSaveError(true);
   };
-  return { ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, profileSaveError,
-    actions: { changeTheme, changeAutocomplete, changeTrainer, changeTrainerName, changeSafariFleeAfter } };
+  const changeSkipIntroductions = (enabled: boolean) => { setSkipIntroductions(enabled); if (!writeLocal("skip-introductions", enabled)) setProfileSaveError(true); };
+  const changeSkipCaptures = (enabled: boolean) => { setSkipCaptures(enabled); if (!writeLocal("skip-captures", enabled)) setProfileSaveError(true); };
+  const changeMusicEnabled = (enabled: boolean) => { setMusicEnabled(enabled); if (!writeLocal("music-enabled", enabled)) setProfileSaveError(true); };
+  return { ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, skipIntroductions, skipCaptures, musicEnabled, profileSaveError,
+    actions: { changeTheme, changeAutocomplete, changeTrainer, changeTrainerName, changeSafariFleeAfter, changeSkipIntroductions, changeSkipCaptures, changeMusicEnabled } };
 }

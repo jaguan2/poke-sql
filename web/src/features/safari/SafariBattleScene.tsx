@@ -10,8 +10,9 @@ import { SafariCommands } from "./SafariCommands";
 
 export const SafariBattleScene = forwardRef<HTMLDivElement, {
   species: SafariSpecies; zone: SafariZoneDefinition; phase: SafariPhase; encounter: SafariEncounter; registered: boolean; ballTheme: string; trainer: TrainerId;
-  commands: { busy: boolean; queryOpen: boolean; onCatch: () => void; onLeave: () => void };
-}>(function SafariBattleScene({ species, zone, phase, encounter, registered, ballTheme, trainer, commands }, ref) {
+  assisted?: boolean;
+  commands: { assisted?: boolean; busy: boolean; queryOpen: boolean; onCatch: () => void; onLeave: () => void };
+}>(function SafariBattleScene({ species, zone, phase, encounter, registered, ballTheme, trainer, commands, assisted }, ref) {
   const catching = phase === "catching";
   const caught = phase === "caught";
   // The journal records success immediately; keep the old marker until the reveal.
@@ -29,7 +30,7 @@ export const SafariBattleScene = forwardRef<HTMLDivElement, {
     pokemon={hidden ? null : { id: species.id, label: `Wild ${species.name}`, shiny: encounter.shiny }}
     trainer={trainer} capture={catching || caught ? { phase: catching ? "catching" : "caught", ball: ballTheme } : undefined}
     dialogue={phase === "battle" ? <SafariCommands {...commands} ballTheme={ballTheme} prompt={warning ? <><span>{name}</span> {warning}</> : undefined} /> : undefined}
-    caption={catching ? "Nice query! Making the catch…" : caught
+    caption={catching ? assisted ? "Making the catch…" : "Nice query! Making the catch…" : caught
       ? <>Gotcha! <span>{name}</span> was caught!</> : fled ? <>Oh no! <span>{name}</span> fled!</>
         : warning ? <><span>{name}</span> {warning}</> : hidden ? "Follow the clues to identify the Pokémon." : firstPartner ? <>Professor Oak offers you <span>{name}</span>.</> : <>A wild <span>{name}</span> appeared!</>}>
     {phase === "entering" && <div className="safari-battle-wipe" aria-hidden="true"><span /><span /></div>}

@@ -1,3 +1,5 @@
+import { isParkSpecies, parkVisitors, parkResidents } from "./safari-rotation";
+import type { SafariSession } from "./types";
 import hoennStory from "./hoenn-story.json" with { type: "json" };
 import kantoStory from "./kanto-story.json" with { type: "json" };
 import maps from "./maps.json" with { type: "json" };
@@ -125,7 +127,7 @@ export const waterSpeciesFor = (zone: SafariZoneDefinition): readonly SafariSpec
 };
 // Historical catches and verified rewards remain valid after retiring a region.
 const storySpeciesIds = new Set(Object.values({ ...kantoStory, ...hoennStory }).map(task => task.pokemon.id));
-export const isSafariSpecies = (id: unknown): boolean => storySpeciesIds.has(id as number) || typeof id === "number" && [1, 4, 7, 252, 255, 258, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
+export const isSafariSpecies = (id: unknown): boolean => isParkSpecies(id) || storySpeciesIds.has(id as number) || typeof id === "number" && [1, 4, 7, 252, 255, 258, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
   zone.species.some(species => species.id === id) || zone.honeyTree?.species.some(species => species.id === id));
 
 export function isBesideHoneyTree(tree: Position, position: Position): boolean {
@@ -186,3 +188,24 @@ export function weatherFor(zone: SafariZoneDefinition, date: string): WeatherId 
   return zone.weather[((day + offset) % zone.weather.length + zone.weather.length) % zone.weather.length];
 }
 const encounterWeight = (species: SafariSpecies, weather: WeatherId): number => species.weight * (species.favoredWeather.includes(weather) ? 2 : 1);
+
+const parkZones = new WeakMap<NonNullable<SafariSession["park"]>, Map<ZoneId, SafariZoneDefinition>>();
+export function sessionZone(session: Pick<SafariSession, "zoneId" | "park">): SafariZoneDefinition {
+  const base = zoneById(session.zoneId);
+  if (!session.park) return base;
+  let zones = parkZones.get(session.park);
+  if (!zones) { zones = new Map(); parkZones.set(session.park, zones); }
+  let zone = zones.get(base.id);
+  if (!zone) {
+    const residents = parkResidents(session.park, base.id);
+    const visitors = parkVisitors(session.park, base.id);
+    const species = [...new Map([...residents, ...visitors].map(p => [p.id, p])).values(), ...base.species.filter(p => p.weight === 0)];
+    zone = { ...base, species }; zones.set(base.id, zone);
+  }
+  return zone;
+}
+export function validParkTarget(session: Pick<SafariSession, "park">, value: unknown): value is { zoneId: ZoneId; pokemonId: number } {
+  if (!session.park || !value || typeof value !== "object") return false;
+  const target = value as { zoneId: ZoneId; pokemonId: number };
+  return session.park.habitats.some(h => h.id === target.zoneId) && sessionZone({ zoneId: target.zoneId, park: session.park }).species.some(p => p.id === target.pokemonId);
+}

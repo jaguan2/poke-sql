@@ -1,3 +1,4 @@
+import openingEncounters from "./opening-encounters.json" with { type: "json" };
 import { ADVENTURE_TASKS, KANTO_TASKS, HOENN_TASKS, GYM_TASKS, HOENN_GYM_TASKS, HOENN_OPTIONAL_TASKS, OPTIONAL_ADVENTURE_TASKS, type AdventureTask } from "../../shared/pokemon/activity";
 import { KANTO_STORY, isStoryTask, mapStory } from "./kanto-story";
 import { HOENN_STORY, HOENN_STARTERS, isHoennTask, mapHoennStory } from "./hoenn-story";
@@ -55,7 +56,12 @@ export function adventureObjective(s: SafariSession): string {
   }
   if (adventureChapter(s).id === "hoenn") {
     const task = nextAdventureTask(s);
-    if (task && isHoennTask(task)) return s.zoneId === taskLocations[task] ? `${HOENN_STORY[task].action}. ${HOENN_STORY[task].label}.` : HOENN_STORY[task].objective;
+    if (task && isHoennTask(task)) {
+      const story = HOENN_STORY[task];
+      if (s.zoneId !== taskLocations[task]) return story.objective;
+      if (task === "hoenn-birch") return "Choose Treecko, Torchic or Mudkip with Professor Birch.";
+      return story.action === story.label ? `${story.action}.` : `${story.action}. ${story.label}.`;
+    }
     return s.zoneId === adventureChapter(s).hall ? "Hoenn Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary and Frontier research."
       : "You are the Hoenn Champion! Enter the Hall of Fame beyond Wallace’s room, or explore optional research.";
   }
@@ -70,12 +76,12 @@ export function adventureObjective(s: SafariSession): string {
   return s.zoneId === "hall-of-fame" ? "Kanto Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary research when you’re ready."
     : "You are the Kanto Champion! Enter the Hall of Fame beyond the Champion’s room, or explore optional research.";
 }
-export const taskLocations: Record<AdventureTask, ZoneId> = { oak: "pallet-town", viridian: "viridian-city", forest: "viridian-forest", pewter: "pewter-city", clearing: "route-2", moon: "mt-moon-b2f", cerulean: "cerulean-city", ...mapStory(task => task.location as ZoneId), ...mapHoennStory(task => task.location as ZoneId) };
-export const taskPokemon: Record<Exclude<AdventureTask, "oak">, { id: number; name: string }> = {
-  viridian: { id: 16, name: "Pidgey" }, forest: { id: 10, name: "Caterpie" }, pewter: { id: 95, name: "Onix" }, clearing: { id: 25, name: "Pikachu" },
-  moon: { id: 35, name: "Clefairy" }, cerulean: { id: 121, name: "Starmie" },
-  ...mapStory(task => task.pokemon), ...mapHoennStory(task => task.pokemon),
-};
+function mapOpening<T>(map: (entry: (typeof openingEncounters)[keyof typeof openingEncounters]) => T) {
+  return Object.fromEntries(Object.entries(openingEncounters).map(([id, entry]) => [id, map(entry)])) as Record<keyof typeof openingEncounters, T>;
+}
+const { oak: _oakPokemon, ...openingPokemon } = mapOpening(entry => entry.pokemon);
+export const taskLocations: Record<AdventureTask, ZoneId> = { ...mapOpening(entry => entry.location as ZoneId), ...mapStory(task => task.location as ZoneId), ...mapHoennStory(task => task.location as ZoneId) };
+export const taskPokemon: Record<Exclude<AdventureTask, "oak">, { id: number; name: string }> = { ...openingPokemon, ...mapStory(task => task.pokemon), ...mapHoennStory(task => task.pokemon) };
 export const taskDetails: Record<AdventureTask, { title: string; label: string; talk: string; action: string; dialogue: string; reward: string; lesson: string; level: number }> = {
   oak: { title: "Professor Oak’s lab", label: "Choose your first partner", talk: "Talk to Professor Oak", action: "Choose your first partner", dialogue: "Choose your first partner.", reward: "First partner caught! Head north to Route 1. Open PC Boxes to view your party.", lesson: "SELECT chooses columns; WHERE selects the Pokémon. Return only the requested columns.", level: 5 },
   viridian: { title: "Viridian researcher", label: "Identify the Route 1 sighting", talk: "Talk to the researcher", action: "Investigate Route 1 sighting", dialogue: "I saw a small Flying-type on Route 1. Can you identify it? Afterward, follow Route 2 north to Viridian Forest.", reward: "Sighting identified. Follow Route 2 north, through the south gate, to the forest ranger.", lesson: "IN limits the candidates. Parentheses keep the two type checks together when combined with AND.", level: 5 },

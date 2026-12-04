@@ -1,3 +1,6 @@
+import { isParkExpedition } from "./safari-rotation";
+import { sessionZone, validParkTarget } from "./zones";
+import { isMapTarget } from "./encounter-catalog";
 import { createBag, isBagState, shinyOdds } from "./bag-model";
 export { SHINY_ODDS } from "./bag-model";
 import { isPokemonProfile } from "../../shared/pokemon/profile";
@@ -44,7 +47,7 @@ export function saveExploration(session: SafariSession, snapshot: NonNullable<Sa
 export function interactWithWild(session: SafariSession, pokemonId: number, id: string, aquatic: boolean, options: { trainerDays: number; shinyRoll: number }): SafariSession {
   const source = aquatic ? "overworld-water" : undefined;
   if (!session.exploration?.enabled || session.encounter || !id.startsWith(`wild:${session.zoneId}:`) || id.length > 80
-    || !encounterSpecies(zoneById(session.zoneId), source).some(species => species.id === pokemonId)) return session;
+    || !encounterSpecies(sessionZone(session), source).some(species => species.id === pokemonId)) return session;
   return startEncounter(session, pokemonId, id, { ...options, fleeAfter: null }, source);
 }
 export function visibleSafariPokemonId(encounter: SafariEncounter | null, phase: SafariPhase): number | undefined {
@@ -63,13 +66,13 @@ export const visitedLocations = (session: SafariSession): ZoneId[] => [...new Se
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0;
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 export const isSafariFleeLimit = (value: unknown): value is SafariFleeLimit => value === null || value === 5 || value === 8;
-function isSafariEncounter(value: unknown, zoneId: ZoneId): value is SafariEncounter {
+function isSafariEncounter(value: unknown, zoneId: ZoneId, park?: SafariSession["park"]): value is SafariEncounter {
   const task = record(value) ? adventureTaskFor(value.assignmentId as AssignmentId) : undefined;
   const activity = record(value) && task && taskLocations[task] === zoneId && (starterChoices(task).length ? starterChoices(task).some(p => p.id === value.pokemonId) : value.pokemonId === taskPokemon[task as Exclude<AdventureTask, "oak">].id);
   const legacyWater = record(value) && value.source === "overworld-water" && waterSpecies.some(p => p.id === value.pokemonId);
   if (!record(value) || typeof value.id !== "string" || !value.id || value.id.length > 80
     || (value.source !== undefined && value.source !== "honey-tree" && value.source !== "overworld-water")
-    || typeof value.pokemonId !== "number" || (!activity && !legacyWater && !encounterSpecies(zoneById(zoneId), value.source).some(species => species.id === value.pokemonId))
+    || typeof value.pokemonId !== "number" || (!activity && !legacyWater && !encounterSpecies(sessionZone({ zoneId, park }), value.source).some(species => species.id === value.pokemonId))
     || (value.level !== undefined && !isEncounterLevel(value.level))
     || (value.shiny !== undefined && typeof value.shiny !== "boolean")) return false;
   const validAssignment = isAdventureAssignment(value.assignmentId as AssignmentId) ? !!activity || ["adventure-filter", "adventure-types", "adventure-abilities"].includes(String(value.assignmentId)) : isFieldAssignment(value.assignmentId)
@@ -103,13 +106,16 @@ export function isSafariSession(value: unknown): value is SafariSession {
         || !["up", "down", "left", "right"].includes(String(bookmark.direction))) return false;
     }
   }
+  if (value.park !== undefined && (!isParkExpedition(value.park) || !value.park.habitats.some(h => h.id === value.zoneId) || value.adventure !== undefined)) return false;
+  if (value.playStyle !== undefined && value.playStyle !== "sql" && value.playStyle !== "assisted") return false;
+  if (value.target !== undefined && !(value.park !== undefined ? isParkExpedition(value.park) && validParkTarget({ park: value.park }, value.target) : isMapTarget(value.target))) return false;
   if (value.bag !== undefined && !isBagState(value.bag)) return false;
   if (value.adventure !== undefined && !isAdventureProgress(value.adventure)) return false;
   if (value.tutorial !== undefined && !validTutorial(value.tutorial, value.steps)) return false;
   if (value.exploration !== undefined && !isExploration(value.exploration)) return false;
   if (value.fieldObstacles !== undefined && !validObstacleState(value.fieldObstacles, obstacleFloor)) return false;
   const encounter = value.encounter;
-  if (encounter !== null && !isSafariEncounter(encounter, value.zoneId)) return false;
+  if (encounter !== null && !isSafariEncounter(encounter, value.zoneId, value.park as SafariSession["park"])) return false;
   const caught = value.lastCatch;
   const caughtId = record(caught) && isPokemonProfile(caught.pokemon) ? caught.pokemon.id : undefined;
   if (caught !== null && (!record(caught) || typeof caught.encounterId !== "string" || !caught.encounterId
@@ -122,6 +128,10 @@ export function isSafariSession(value: unknown): value is SafariSession {
 }
 
 export function restoreSafariSession(value: unknown): SafariSession | null {
+  if (record(value)) {
+    if (value.target !== undefined && !(value.park !== undefined ? isParkExpedition(value.park) && validParkTarget({ park: value.park }, value.target) : isMapTarget(value.target))) { const { target, ...saved } = value; value = saved; }
+    if (record(value) && value.playStyle !== undefined && value.playStyle !== "sql" && value.playStyle !== "assisted") { const { playStyle, ...saved } = value; value = saved; }
+  }
   if (record(value) && value.tutorial !== undefined && !validTutorial(value.tutorial, Number(value.steps))) {
     const { tutorial, ...saved } = value;
     value = { ...saved, tutorialBackup: saved.tutorialBackup ?? tutorial };
@@ -196,7 +206,7 @@ export function walkSafari(
   if (session.encounter) return session;
   const portal = regionTravel(session.zoneId, session.position, direction);
   if (portal && !adventureAccess(session, portal.to)) return { ...session, direction };
-  const zone = obstacleZone(zoneById(session.zoneId), session.fieldObstacles);
+  const zone = obstacleZone(sessionZone(session), session.fieldObstacles);
   if (portal && isWater(zoneById(portal.to), portal.arrival) && (session.fieldMode !== "surfing" || !fieldUnlocked(session, "surf"))) return { ...session, direction };
   const { position, steps } = portal ? { position: { ...portal.arrival }, steps: 1 } : resolveMovement(classicSurface(session, zone), session.position, direction);
   if (steps === 0) return { ...session, direction };
@@ -229,7 +239,7 @@ export function traverseClassic(session: SafariSession, id: string): SafariSessi
   if (session.encounter || session.exploration?.enabled || !fieldUnlocked(session, "surf")) return session;
   const delta = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[session.direction];
   const target = { x: session.position.x + delta[0], y: session.position.y + delta[1] };
-  const zone = obstacleZone(zoneById(session.zoneId), session.fieldObstacles);
+  const zone = obstacleZone(sessionZone(session), session.fieldObstacles);
   const portal = regionTravel(session.zoneId, session.position, session.direction);
   const destination = portal ? zoneById(portal.to) : zone, at = portal?.arrival ?? target;
   if (session.fieldMode === "surfing" ? !isWalkable(destination, at) : !isWater(destination, at)) return session;
@@ -281,6 +291,7 @@ function startEncounter(session: SafariSession, pokemonId: number, id: string,
     draft: isAdventureAssignment(assignmentId) ? "SELECT " : isFieldAssignment(assignmentId) ? fieldAssignmentDraft(assignmentId) : "SELECT * FROM pokedex\nWHERE name = " };
 }
 export function setAdventureMode(session: SafariSession, active: boolean): SafariSession {
+  if (session.park) return session;
   if (session.encounter) return session;
   const adventure: AdventureProgress = { version: 1, completed: [], ...session.adventure, active };
   const next = { ...session, adventure };
@@ -303,14 +314,14 @@ export function recordSafariReply(session: SafariSession, id: string, reply: Saf
   const caught = reply.passed && pokemon !== undefined;
   const outcome = caught ? "caught" : encounter.fleeAfter !== null && attempts >= encounter.fleeAfter ? "fled" : "active";
   return { ...(caught ? recordAdventureWin(session, encounter.assignmentId, encounter.pokemonId) : session), encounter: { ...encounter, attempts, outcome }, catches: session.catches + (caught ? 1 : 0),
-    lastCatch: caught ? { encounterId: id, pokemon, attempts, caughtAt: at } : session.lastCatch };
+    lastCatch: caught ? { encounterId: id, pokemon, attempts, caughtAt: at, ...(reply.assisted ? { assisted: true } : {}) } : session.lastCatch };
 }
 export function changeSafariZone(session: SafariSession, zoneId: ZoneId): SafariSession {
   if (!canTravelTo(session, zoneId)) return session;
   return arrive(session, zoneId, zoneById(zoneId).start, "up");
 }
 export function canTravelTo(session: SafariSession, zoneId: ZoneId): boolean {
-  return !session.encounter && zoneId !== session.zoneId && adventureAccess(session, zoneId)
+  return !session.encounter && (!session.park || session.park.habitats.some(h => h.id === zoneId)) && zoneId !== session.zoneId && adventureAccess(session, zoneId)
     && (!inAdventure(session) || fieldUnlocked(session, "fly") && (!isRegionLocation(zoneId) || visitedLocations(session).includes(zoneId)));
 }
 
@@ -327,6 +338,7 @@ function arrive(session: SafariSession, zoneId: ZoneId, position: Position, dire
     visited: [...new Set([...visitedLocations(session), zoneId])], ...(regionPositions ? { regionPositions } : {}) };
 }
 export function changeSafariRegion(session: SafariSession, id: RegionId): SafariSession {
+  if (session.park) return session;
   if (session.encounter || regionFor(session.zoneId)?.id === id || !canLeaveKanto(session)) return session;
   const bookmark = session.regionPositions?.[id];
   const saved = bookmark && adventureAccess(session, bookmark.zoneId) ? bookmark : undefined;

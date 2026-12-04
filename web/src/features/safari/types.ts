@@ -1,3 +1,4 @@
+import type { ParkExpedition } from "./safari-rotation";
 import type { BagState } from "./bag-model";
 import type { PokemonProfile } from "../../shared/pokemon/profile";
 import type { Direction, Position, ZoneId } from "./zones";
@@ -7,12 +8,13 @@ import type { FieldObstacleState } from "./obstacles";
 import type { AdventureProgress } from "./adventure";
 import type { AdventureTask } from "../../shared/pokemon/activity";
 import type { TutorialProgress } from "./tutorial";
+import type { MapTarget } from "./encounter-catalog";
 
 export type AssignmentId = "field-notes" | "stat-scan" | "type-tracker" | "ability-survey" | "tracking" | "ranger-survey"
   | `adventure-${AdventureTask}` | "adventure-filter" | "adventure-types" | "adventure-abilities";
 export type SafariQueryMode = "preview" | "catch";
 export type SafariFleeLimit = null | 5 | 8;
-export interface SafariCatch { encounterId: string; pokemon: PokemonProfile; attempts: number; caughtAt: string }
+export interface SafariCatch { encounterId: string; pokemon: PokemonProfile; attempts: number; caughtAt: string; assisted?: boolean }
 export interface SafariEncounter {
   id: string; pokemonId: number; assignmentId: AssignmentId; attempts: number;
   outcome: "active" | "caught" | "fled"; fleeAfter: SafariFleeLimit;
@@ -24,6 +26,9 @@ export interface SafariSession {
   version: 3; zoneId: ZoneId; position: Position; direction: Direction;
   steps: number; grassSteps: number; catches: number; encounter: SafariEncounter | null;
   draft: string; lastCatch: SafariCatch | null;
+  park?: ParkExpedition;
+  playStyle?: "sql" | "assisted";
+  target?: MapTarget;
   adventure?: AdventureProgress;
   adventureBackup?: unknown;
   tutorial?: TutorialProgress;
@@ -39,5 +44,5 @@ export interface SafariSession {
   regionPositions?: Partial<Record<RegionId, { zoneId: RegionLocationId; position: Position; direction: Direction; layoutRevision?: number }>>;
 }
 export type SafariPhase = "roaming" | "rustling" | "entering" | "battle" | "catching" | "caught" | "fled";
-export interface SafariCaptureContext { id: string; level: number; shiny: boolean; zoneId: ZoneId; attempts: number; source?: SafariEncounter["source"]; assignmentId?: AssignmentId }
-export interface SafariCheckReply { results?: QueryResult[]; passed?: boolean; safariPokemon?: PokemonProfile; safariFeedback?: string; error?: string; caughtAt?: string }
+export interface SafariCaptureContext { id: string; level: number; shiny: boolean; zoneId: ZoneId; attempts: number; source?: SafariEncounter["source"]; assignmentId?: AssignmentId; assisted?: boolean }
+export interface SafariCheckReply { results?: QueryResult[]; passed?: boolean; safariPokemon?: PokemonProfile; safariFeedback?: string; error?: string; caughtAt?: string; assisted?: boolean }

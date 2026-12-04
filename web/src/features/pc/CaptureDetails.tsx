@@ -46,6 +46,6 @@ export function CaptureDetails({ capture, collection, busy, moving, onCommand, o
     </div>
     <p className="pc-note">{collection.featuredIds.length}/6 Pokémon featured on your profile.</p>
     {capture.source === "legacy" && <p className="pc-note">Older saves contain one record per species. Original level, ball and duplicate catches are unavailable.</p>}
-    {capture.sql && <details className="pc-catch-query"><summary>Catch query</summary><pre><code>{capture.sql}</code></pre></details>}
+    {capture.sql && <details className="pc-catch-query"><summary>Catch query{capture.assisted ? " · Assisted" : ""}</summary><pre><code>{capture.sql}</code></pre></details>}
   </section>;
 }

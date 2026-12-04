@@ -109,6 +109,30 @@ use form overrides where supplied; stats/abilities inherit from source varieties
 Older saved practice databases remain intact until the explicit update/reset
 action. `PRAGMA user_version` identifies the bundled schema revision.
 
+Schema revision 2 adds `locations`, `encounters` and `encounter_locations` for
+the four included regional catalogs, using the game's committed route, water,
+Honey Tree and reward recipes. `base_chance` is an ordinary pool fraction before
+runtime modifiers; gift/research rows have NULL chances and `task_id`. Rebuild
+via `scripts/build_db.py` and preserve the runtime/SQLite parity test. Dedicated
+location research uses the original read-only database even before updating an
+older practice snapshot. Adventure/Free Roam is independent of optional
+`playStyle` (SQL or assisted). Assisted commands execute canonical SQL through
+the existing grader/capture transaction and never mark practice exercises done.
+
+The separate Safari Zone uses `pokesql:park`; regional exploration keeps
+`pokesql:safari`. Reuse the parameterized Safari controller, and reconcile both
+active encounters from committed PC receipts. Optional version-1 `session.park`
+stores the expedition seed, counter and exact six-habitat resident/visitor IDs.
+Refresh it once per new UTC day while idle, or on explicit expedition renewal.
+Never reroll an active encounter or reroll on a same-day reload; undated legacy
+saves adopt a date without replacing their current roster. Ordinary
+visitors come from `safari-visitors.json`, rebuilt with
+`scripts/build_safari_catalog.py`; Legendary/Mythical species stay out of those
+decks. `safari_sightings` exists only in an isolated query-only research database
+materialized from the current saved expedition. It must not enter practice
+snapshots. Safari and Adventure share ownership/party and play style, not map,
+encounter, draft or item-effect state.
+
 Deliberate schema choices — keep these unless there's a reason not to:
 - Base stats are **wide columns** on `pokemon` (hp…speed, total_stats), not a
   normalized stats table — friendlier for practice and Wordle-style filtering.

@@ -7,7 +7,7 @@ test('form summaries preserve species counts and agree with the linked forms', a
   const db = new SQL.Database(readFileSync('public/pokemon.sqlite'));
   const rows = (sql: string) => db.exec(sql)[0]?.values ?? [];
   try {
-    expect(rows('PRAGMA user_version')).toEqual([[1]]);
+    expect(rows('PRAGMA user_version')).toEqual([[2]]);
     expect(rows('SELECT COUNT(*), COUNT(DISTINCT id) FROM pokedex')).toEqual([[1025, 1025]]);
     expect(rows('SELECT COUNT(*) FROM pokemon')).toEqual([[1025]]);
     expect(rows(`SELECT p.id FROM pokemon p LEFT JOIN pokemon_forms f

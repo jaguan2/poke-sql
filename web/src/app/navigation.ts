@@ -1,6 +1,7 @@
 export const NAVIGATION = [
   { caption: "Menu", items: [
     { id: "safari", label: "Explore", icon: "compass" },
+    { id: "park", label: "Safari Zone", icon: "compass" },
     { id: "pokedex", label: "My Pokédex", icon: "ball" },
     { id: "pc", label: "PC Boxes", icon: "boxes" },
     { id: "bag", label: "Bag", icon: "bag" },

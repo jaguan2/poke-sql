@@ -18,6 +18,35 @@ finishes the lesson. Classic swipes/keyboard and Smooth walking share saved
 tutorial progress. Skipping dismisses the tips; Oak's SQL task remains required.
 Completed introductions do not replay. Free Roam is an explicit saved choice.
 
+Hoenn adds 32 main SQL milestones and nine optional studies across 209 Emerald
+maps. After Misty's regional unlock, Birch offers Treecko/Torchic/Mudkip inside
+the game window. Its story follows Wally, Petalburg Woods, Roxanne, Devon goods,
+Steven/Brawly, Captain Stern, Wattson, Meteor Falls/Mt. Chimney, Flannery,
+Norman, Weather Institute/Devon Scope, Winona, Mt. Pyre, both hideouts,
+Tate & Liza, Space Center, Seafloor Cavern, Wallace/Sky Pillar, Juan, Victory
+Road, Sidney/Phoebe/Glacia/Drake and Champion Wallace. Main progression awards
+5,100 party XP; Birch's gift awards none. Optional Legendary/Frontier studies
+use 100 XP research rewards.
+
+The existing adventure save remains version 1 with additive `hoennStarterId` and
+prefixed Hoenn task kinds in the same completed list. Task receipts use stable
+`safari:hoenn-v1:*` IDs, while all Kanto IDs stay unchanged. Regional objectives,
+badges and Hall records are selected from the current map. Both starter gifts
+enroll their instance when the party has space; a full party is retained. The
+same capture transaction/outbox applies XP and reconciles committed progress.
+A locked old regional bookmark resumes at its allowed starting town, preserving
+the stored bookmark. Kanto/Hoenn Hall records independently freeze their winning
+party profiles and levels after Champion XP; later progression cannot rewrite
+either record.
+
+Transport that depended on Emerald event scripts uses marked Dive, cable-car,
+ferry and tide passages. Sky Pillar uses native story-ready layouts and one
+explicit cracked-floor drop; returning from the summit uses the existing Fly
+command. Strength/Smash puzzles still use actual field actions. Classic Surf now
+covers Hoenn's native water geometry. Original battle facilities, timed bike
+puzzles, tide clocks, dynamic cave weather and event-ticket systems are outside
+this SQL progression.
+
 The Kanto adventure now has 26 main SQL milestones: Oak → Viridian → forest
 survey → Brock → Mt. Moon → Misty → Bill → S.S. Anne captain → Lt. Surge →
 Rock Tunnel → Erika → Rocket Hideout → Pokémon Tower → Koga → Safari Zone →

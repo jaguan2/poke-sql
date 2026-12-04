@@ -29,6 +29,7 @@ export function isCaptureReceipt(v: unknown): v is CaptureReceipt {
     && (v.source === "legacy" || (v.caughtAt !== null && v.ball !== null && v.level !== null))
     && (v.location === null || text(v.location, 100)) && positive(v.attempts)
     && (v.sql === null || text(v.sql, 100_000))
+    && (v.assisted === undefined || typeof v.assisted === "boolean")
     && (v.activity === undefined || isActivityReward(v.activity) && v.source === "safari"
       && (v.activity.kind === "catch" || v.id === adventureRewardId(v.activity.kind)));
 }

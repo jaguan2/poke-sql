@@ -5,7 +5,7 @@ export interface BagState {
   repelSteps: number;
   charmEnabled: boolean;
 }
-export const SHINY_ODDS = 128;
+export const SHINY_ODDS = 64;
 export const CHARM_UNLOCK_CATCHES = 10;
 export const BAG_ITEMS = items as readonly (Omit<typeof items[number], "id"> & { id: BagItemId })[];
 export function createBag(): BagState {

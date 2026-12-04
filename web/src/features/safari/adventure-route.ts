@@ -1,5 +1,5 @@
 import { adventureAccess, fieldUnlocked, hasMilestone, inAdventure, nextAdventureTask, taskLocations, adventureChapter } from "./adventure";
-import { KANTO_LOCATIONS, HOENN_LOCATIONS, regionPortals, regionTravel } from "./regions";
+import { regionFor, regionPortals, regionTravel } from "./regions";
 import { obstacleZone, placedObstacles, type FieldObstacleState } from "./obstacles";
 import { surfSurface } from "./classic-surf";
 import { isWalkable, movePosition, zoneById, type Position, type ZoneId } from "./zones";
@@ -7,14 +7,15 @@ import type { SafariSession } from "./types";
 
 export interface AdventureRoute { next: ZoneId; x: number; y: number; instruction: string }
 const key = (id: ZoneId, at: Position) => `${id}:${at.x},${at.y}`;
-let cached: { chapter: string; fields?: FieldObstacleState; routes: Map<string, AdventureRoute | null> } | undefined;
+const cached: { chapter: string; fields?: FieldObstacleState; routes: Map<string, AdventureRoute | null> }[] = [];
 
 /** One reverse reachability index per quest/obstacle state, rather than a whole
  * region search on every step. Directed ledges and native warps stay directed. */
 function routeIndex(session: SafariSession, destination: ZoneId) {
-  const chapter = `${destination}:${session.adventure?.completed.join(",")}`;
-  if (cached?.chapter === chapter && cached.fields === session.fieldObstacles) return cached.routes;
-  const zones = new Map((adventureChapter(session).id === "hoenn" ? HOENN_LOCATIONS : KANTO_LOCATIONS).filter(z => adventureAccess(session, z.id)).map(z => {
+  const chapter = `${regionFor(session.zoneId)?.id}:${!!session.adventure?.active}:${destination}:${session.adventure?.completed.join(",")}`;
+  const previous = cached.find(entry => entry.chapter === chapter && entry.fields === session.fieldObstacles);
+  if (previous) return previous.routes;
+  const zones = new Map((regionFor(session.zoneId)?.locations ?? []).filter(z => adventureAccess(session, z.id)).map(z => {
     let masked = obstacleZone(z, session.fieldObstacles);
     // A movable boulder is a field puzzle, not a permanently disconnected exit.
     // Collisions and individual pushes remain owned by the movement model.
@@ -61,7 +62,8 @@ function routeIndex(session: SafariSession, destination: ZoneId) {
       }
     }
   }
-  cached = { chapter, fields: session.fieldObstacles, routes };
+  cached.unshift({ chapter, fields: session.fieldObstacles, routes });
+  cached.length = Math.min(cached.length, 2);
   return routes;
 }
 
@@ -70,5 +72,11 @@ export function adventureRoute(session: SafariSession): AdventureRoute | undefin
   const task = nextAdventureTask(session);
   const destination = task ? taskLocations[task] : hasMilestone(session, adventureChapter(session).champion) && !session.visited?.includes(adventureChapter(session).hall as ZoneId) ? adventureChapter(session).hall as ZoneId : undefined;
   if (!destination || destination === session.zoneId) return;
+  return routeIndex(session, destination).get(key(session.zoneId, session.position)) ?? undefined;
+}
+
+export function targetRoute(session: SafariSession): AdventureRoute | undefined {
+  const destination = session.target?.zoneId;
+  if (!destination || destination === session.zoneId || session.encounter || !adventureAccess(session, destination)) return;
   return routeIndex(session, destination).get(key(session.zoneId, session.position)) ?? undefined;
 }

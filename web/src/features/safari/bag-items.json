@@ -32,6 +32,6 @@
     "name": "Shiny Charm",
     "pocket": "key-items",
     "steps": 0,
-    "description": "A reusable Key Item. Doubles shiny encounter chances from 1 in 128 to 1 in 64. Unlocks after 10 Safari catches."
+    "description": "A reusable Key Item. Doubles shiny encounter chances from 1 in 64 to 1 in 32. Unlocks after 10 Safari catches."
   }
 ]

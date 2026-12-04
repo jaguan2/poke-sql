@@ -13,20 +13,55 @@ Free Roam retains
 the ungated controls below. See [gameplay foundation](GAMEPLAY_FOUNDATION.md)
 for the starter, task, reward and evolution contracts.
 
+Hoenn has 209 native maps and a 32-milestone SQL adventure, starting with Birch's
+partner choice and ending at Champion Wallace and its own Hall of Fame. Follow
+the main quest through the eight badges, Aqua/Magma investigations, Weather
+Institute, Space Center, Seafloor Cavern and Sky Pillar. Use Region map to fly
+back to visited Sootopolis after Sky Pillar. Eight Legendary studies and the
+Frontier study are optional after Champion.
+
+Dive, tides, the cable car and ferries use marked passages: step onto their
+marker in Classic, or face it and Interact in Smooth. Underwater areas and
+interiors use Classic. The ferry in Lilycove Harbor leads to Southern Island;
+Slateport Harbor leads to the Frontier. Fixed Terra/Marine cave entrances are
+on Routes 114/129. Original timed bikes, forced currents, tide clocks, dynamic
+cave weather and battle facilities are replaced by these SQL-adventure rules.
+Kanto and Hoenn share ownership/training while retaining independent story
+milestones, starter choices and Champion party records.
+
 ## Play the overworld
+
+Region map includes a Pokémon search across all four included regions. Search
+results highlight matching map locations; selecting an area lists wild pools,
+base chances, gifts/research, Seen/Caught status, field obstacles and connections.
+Track a species/location or pin a research result to save a destination. Target
+directions use the existing directed map graph, Surf permission, story gates and
+obstacle state. The current main quest stays above the game. Targets never grant
+travel to an unvisited or locked area. Clear target restores ordinary quest guidance.
+
+The research editor beside the game queries the original read-only database,
+including before an old practice save is updated. Include `location_id` and
+`pokemon_id` to offer validated Pin actions. Loading an example or restoring a
+draft never executes it. Research is separate from captures and exercise grading.
+
+Play style selects Write SQL (default) or Assisted independently of Adventure
+and Free Roam. In Assisted, explicitly choosing Catch runs the canonical SQL via
+the normal isolated grader and PC commit. Show SQL displays the command; catches
+retain an Assisted label in PC. Manual drafts remain intact when switching.
+Starters, Gym research, XP and story gates use the same rules in both settings.
+Reload never repeats a command; assisted wins do not complete practice exercises.
 
 Open **Explore → Movement → Smooth overworld** in an outdoor Kanto or Hoenn
 location. Classic remains the default and is available for every existing area.
-The shared controller supports all 55 exported outdoor maps. Interact enters
+The shared controller supports all 104 exported outdoor maps. Interact enters
 included native doors, switching to Classic indoors. Caves, gates, Johto, Sinnoh
 and Safari habitats require Classic. Kanto has 155 connected locations;
 Unova's world stays retired, while its species, sprites and collections remain.
 
-Classic also supports Surf in Kanto: face water and use F, Surf / Land, or Interact → Surf.
+Classic supports Surf in Kanto and Hoenn: face water and use F, Surf / Land, or Interact → Surf.
 Lapras carries the trainer across native water tiles and map connections; walking
 onto shore dismounts. Water coordinates and riding mode persist through reload
 and Classic/Smooth switches. The usual encounter and Repel rules apply.
-Hoenn shorelines retain their existing handoff to Smooth Surf.
 
 | Control | Action |
 | --- | --- |
@@ -42,8 +77,8 @@ Hoenn shorelines retain their existing handoff to Smooth Surf.
 
 Try Pallet Town's north boundary into Route 1 for connected land travel. Hoenn's
 Route 103 has accessible water east of its western bank (logical shoreline
-position 21,9 facing right). Surf is available immediately, without requiring an
-owned Pokémon or progression unlock. Approach a visible Pokémon and interact,
+position 21,9 facing right). In Free Roam, Surf is available immediately without
+an owned Pokémon; Adventure unlocks it with the Cascade Badge. Approach a visible Pokémon and interact,
 then use the existing encounter's Catch action to open its SQL task. Correct SQL
 guarantees capture, and these encounters allow unlimited incorrect attempts.
 Leaving an encounter remains available. Keep exploring returns to the saved
@@ -53,7 +88,7 @@ in Smooth mode.
 Both movement modes share E / Space and a visible Interact button. Clicking or
 tapping the map performs that same facing action; it does not walk to a distant
 object. Classic swipes still walk, and cancelled gestures do not interact.
-Native sign targets come from the 55 Kanto/Hoenn world exports. They
+Native sign targets come from the 104 Kanto/Hoenn world exports. They
 show area descriptions or authored Trainer Tips, rather than running the original
 game scripts. Existing route trainers across the regions offer brief guidance;
 talking does not start a trainer battle. Classic also supports the trailhead flag,
@@ -65,8 +100,8 @@ In Smooth mode, walking toward or interacting with a valid shoreline offers
 prompt does not reopen until a fresh movement/action. Walking toward accessible
 land dismounts automatically; the interaction action also remains available. No owned Pokémon or
 move is required. F and Surf / Land retain their immediate shortcuts, and
-Automatic Surf remains optional. Classic shoreline interaction offers a switch
-to Smooth where the exported terrain supports it. Dialogues clear held movement,
+Automatic Surf remains optional. Classic shoreline interaction offers Surf in
+place. Dialogues clear held movement,
 block world actions and restore map focus on Close, Cancel or Escape. Focused
 buttons, menus and text controls keep their native keyboard behavior.
 
