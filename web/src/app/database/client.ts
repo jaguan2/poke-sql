@@ -1,4 +1,5 @@
 import type { ParkExpedition } from "../../features/safari/safari-rotation";
+import type { TrainerBattle } from "../../features/battle/model";
 import { loadSnapshot, saveSnapshot } from "../../shared/storage/snapshots";
 import type { DbReply, DbRequest } from "./protocol";
 import type { AssignmentId, SafariQueryMode } from "../../features/safari/types";
@@ -84,6 +85,7 @@ async function execute(data: DbRequest): Promise<DbReply> {
 }
 
 export const runQuery = (sql: string) => execute({ action: "run", sql });
+export const queryTrainerBattle = (sql: string, battle: TrainerBattle) => execute({ action: "battle-query", sql, battle });
 export const researchEncounters = (sql: string, expedition?: ParkExpedition, date?: string) => execute({ action: "encounter-research", sql, expedition, date });
 export const checkChallenge = (sql: string, challengeId: string) => execute({ action: "check", sql, challengeId });
 export const resetDb = () => execute({ action: "reset" });

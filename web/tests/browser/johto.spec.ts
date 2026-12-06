@@ -7,7 +7,10 @@ import { zoneById, type ZoneId } from '../../src/features/safari/zones';
 import { waitForFlight, routePath, openSafariQuery } from '../fixtures/safari';
 import { collectionSnapshot } from '../fixtures/pc';
 
-async function open(page: Page) { await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); }
+async function open(page: Page) {
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
+  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+}
 async function saved(page: Page): Promise<SafariSession> { return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!)); }
 async function choose(page: Page, region: string, area: ZoneId) {
   const map = page.locator('.region-map');
@@ -25,6 +28,7 @@ async function step(page: Page, direction: string) {
 }
 
 test('choose an unvisited route, forest or cave in any region without awarding a catch, including offline', async ({ page, context }) => {
+  test.setTimeout(60000); // Three native flights plus the complete offline download.
   await open(page);
   await drop(page, 'Kanto', 'mt-moon-b2f');
   expect(await saved(page)).toMatchObject({ zoneId: 'mt-moon-b2f', position: zoneById('mt-moon-b2f').start, catches: 0, encounter: null });

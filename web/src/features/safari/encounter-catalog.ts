@@ -1,3 +1,4 @@
+import johto from "./johto-story.json" with { type: "json" };
 import type { QueryResult } from "../../shared/sql/types";
 import { REGIONS, regionPortals, regionalRoute } from "./regions";
 import { waterSpeciesFor, zoneById, type ZoneId, type SafariSpecies } from "./zones";
@@ -26,7 +27,7 @@ for (const region of REGIONS) for (const zone of region.locations) {
   if (zone.map.some(row => row.includes("~"))) add("Surf", waterSpeciesFor(zone));
   if (zone.honeyTree) add("Honey Tree", zone.honeyTree.species);
 }
-for (const [task, story] of Object.entries({ ...kanto, ...hoenn, ...opening })) {
+for (const [task, story] of Object.entries({ ...kanto, ...hoenn, ...johto, ...opening })) {
   const zone = zoneById(story.location as ZoneId), region = REGIONS.find(r => r.locations.some(z => z.id === zone.id))!;
   const choices = "choices" in story ? story.choices : [[story.pokemon.id, story.pokemon.name]];
   for (const [id, name] of choices) catalog.push({ region: region.name, location: zone.name, location_id: zone.id, pokemon_id: Number(id), pokemon_name: String(name), method: "choices" in story ? "Gift" : "Research", base_chance: null, task_id: task });
@@ -46,7 +47,7 @@ export function encounterRequirement(session: SafariSession, entry: EncounterLoc
   }
   if (entry.task_id) {
     if (session.adventure?.completed.includes(entry.task_id as AdventureTask)) {
-      const chosen = entry.task_id === "oak" ? session.adventure.starterId : entry.task_id === "hoenn-birch" ? session.adventure.hoennStarterId : undefined;
+      const chosen = entry.task_id === "oak" ? session.adventure.starterId : entry.task_id === "hoenn-birch" ? session.adventure.hoennStarterId : entry.task_id === "johto-elm" ? session.adventure.johtoStarterId : undefined;
       return chosen ? chosen === entry.pokemon_id ? "Chosen partner" : "Another partner was chosen" : "Research completed";
     }
     return canStartTask({ ...session, zoneId: entry.location_id }, entry.task_id as AdventureTask) ? taskDetails[entry.task_id as AdventureTask].talk : "Follow the regional research quest";

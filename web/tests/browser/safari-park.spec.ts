@@ -73,6 +73,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 820, height: 118
     await openSafariQuery(page); await expect(page.locator('.cm-content')).toContainText('parked regional adventure');
     expect(await snapshot('safari')).toEqual(parked);
     await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 60000 });
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 25000 }).toBe(true);
     await context.setOffline(true); await page.reload();
     await page.getByRole('button', { name: 'Safari Zone', exact: true }).click(); await openSafariQuery(page);
     await expect(page.locator('.cm-content')).toContainText('unfinished Safari visitor');

@@ -1,3 +1,6 @@
+import { useTrainerBattle } from "./use-trainer-battle";
+import type { TrainerBattle } from "../features/battle/model";
+import { canStartOpeningBattle } from "../features/safari/adventure";
 import type { ParkExpedition } from "../features/safari/safari-rotation";
 import { addTrainingXp, currentLevel, currentPokemon } from "../features/pc/progression";
 import { useTrainerPreferences } from "./use-trainer-preferences";
@@ -5,7 +8,7 @@ import { dailyProgressForDates } from "../features/mystery/progress";
 import { useSeenPokemon } from "../features/pokedex/use-seen-pokemon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { encounterLevel, legacyEncounterLevel } from "../shared/pokemon/encounter-level";
-import { researchEncounters, cancelQuery, checkChallenge, checkSafari, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
+import { queryTrainerBattle, researchEncounters, cancelQuery, checkChallenge, checkSafari, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
 import type { TableInfo } from "../shared/sql/types";
 import type { AchievementCatalog } from "../features/pokedex/types";
 import { MYSTERY_INITIAL_QUERY, mysterySolved, recordMysteryGuess } from "../features/mystery/model";
@@ -164,23 +167,38 @@ export function useWorkspace() {
       return reply;
     } finally { busyRef.current = false; setBusy(false); }
   }, [ready, today]);
+  const runBattleQuery = useCallback(async (sql: string, battle: TrainerBattle) => {
+    if (!ready || busyRef.current) throw new Error("Wait for the current query before taking a battle turn.");
+    busyRef.current = true; setBusy(true);
+    setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0,30));
+    try { const reply = await queryTrainerBattle(sql,battle); setSchema(reply.schema); return reply; }
+    finally { busyRef.current = false; setBusy(false); }
+  },[ready]);
   const adventure = useSafari(runSafariCheck, safariFleeAfter, trainerIdentity.issuedAt, { skipIntroductions, skipCaptures });
   const park = useSafari(runSafariCheck, null, trainerIdentity.issuedAt, { storageKey: "park", parkDay: today, parkPaused: busy, skipIntroductions, skipCaptures });
   const safari = parkContext ? park : adventure;
+  const trainerBattle = useTrainerBattle({ session: adventure.session,
+    party: (pc.collection?.partyIds ?? []).flatMap(id => { const p = pc.collection!.captures.find(c=>c.id===id); return p ? [{ id, pokemonId: currentPokemon(p).id, level: currentLevel(p) ?? 5, shiny: p.shiny === true }] : []; }),
+    ownedIds: pc.collection?.captures.map(p=>p.id), victories: pc.collection?.trainerVictories ?? [], run: runBattleQuery,
+    award: victory => pc.command({type:"trainer-victory",victory}) });
+  const battleStage = canStartOpeningBattle(adventure.session,"rival") && !adventure.session.adventure?.rivalWon ? "rival" as const
+    : canStartOpeningBattle(adventure.session,"brock") ? "brock" as const : undefined;
+
   useEffect(() => {
     if (park.session.playStyle !== adventure.session.playStyle) park.actions.setPlayStyle(adventure.session.playStyle ?? "sql");
   }, [adventure.session.playStyle, park.session.playStyle]);
   const setPlayStyle = (style: "sql" | "assisted") => { adventure.actions.setPlayStyle(style); park.actions.setPlayStyle(style); };
   const discoveries = useMemo(() => collectionDiscoveries(pc.collection), [pc.collection]);
   const { encounters, saveError: encounterSaveError, recovered: encountersRecovered } = useEncounters(dailyMysteryRound, randomMysteryRound, safari.session.lastCatch, discoveries);
-  const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari ? safari.visiblePokemonId : undefined);
+  const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari ? !parkContext && trainerBattle.battle ? trainerBattle.battle.opponents[trainerBattle.battle.opponent].pokemonId : safari.visiblePokemonId : undefined);
   const syncAdventureProgress = adventure.actions.syncProgress;
   useEffect(() => {
     if (!pc.collection) return;
-    const completed = ADVENTURE_TASKS.filter(task => pc.collection!.captures.some(c => c.id === adventureRewardId(task) && c.activity?.kind === task));
+    const completed = ADVENTURE_TASKS.filter(task => pc.collection!.captures.some(c => c.id === adventureRewardId(task) && c.activity?.kind === task) || task === "pewter" && pc.collection!.trainerVictories?.some(win=>win.stage === "brock"));
     const starter = pc.collection.captures.find(c => c.id === adventureRewardId("oak"));
     const hoennStarter = pc.collection.captures.find(c => c.id === adventureRewardId("hoenn-birch"));
-    syncAdventureProgress({ completed, ...(hoennStarter ? { hoennStarterId: hoennStarter.pokemon.id } : {}), ...(starter ? { starterId: starter.pokemon.id } : {}) });
+    const johtoStarter = pc.collection.captures.find(c => c.id === adventureRewardId("johto-elm"));
+    syncAdventureProgress({ completed, rivalWon: pc.collection.trainerVictories?.some(win=>win.stage === "rival") === true, ...(johtoStarter ? { johtoStarterId: johtoStarter.pokemon.id } : {}), ...(hoennStarter ? { hoennStarterId: hoennStarter.pokemon.id } : {}), ...(starter ? { starterId: starter.pokemon.id } : {}) });
   }, [pc.collection, adventure.session.adventure?.active, syncAdventureProgress]);
   useEffect(() => {
     if (!pc.collection || busyRef.current) return;
@@ -378,7 +396,7 @@ export function useWorkspace() {
   };
 
   return {
-    ready, loadError, selection, isMystery, challenge, practice, pc, showPc: view === "pc", showBag: view === "bag",
+    trainerBattle, battleStage, ready, loadError, selection, isMystery, challenge, practice, pc, showPc: view === "pc", showBag: view === "bag",
     query, draftKey, drafts, editorSchema, researchSchema: challengeSchema, runEncounterResearch, setPlayStyle, parkUnlocked: pc.collection?.captures.some(c => c.id === adventureRewardId("oak") && c.activity?.kind === "oak") === true, showWorkspace, activeNavigation, catalogKind, catalogFilters, libraryView, completedCount, challengeCount: CHALLENGES.length, showPokedex, showSafari, showProfiles, showSettings, pokedexView, safari, encounters, seenIds, seenSaveError, achievementCatalog, encounterSaveError, encountersRecovered,
     datasetUpdateAvailable, busy, notice, storageError, offlineStatus, ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, skipIntroductions, skipCaptures, musicEnabled,
     profileProgress: { entries: encounters.length, species: achievementCatalog?.speciesCount ?? POKEDEX_SPECIES_COUNT, catches: adventure.session.catches + park.session.catches,

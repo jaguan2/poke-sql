@@ -8,7 +8,10 @@
     "file": "johto/new-bark-town.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/60%20New%20Bark%20Town%27s%20Theme.mp3",
     "sourceSha256": "bb102ed32d59e0f2ca4ac87af0522b9fc9890f849ea7bf47192c1458b9dafd25",
-    "sha256": "c577d522af70dec07bfe6aee2901306ca2dcaecfcf071df72444ec630be8ed80"
+    "sha256": "c577d522af70dec07bfe6aee2901306ca2dcaecfcf071df72444ec630be8ed80",
+    "nativeSongId": 60,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-route-29",
@@ -19,7 +22,10 @@
     "file": "johto/route-29.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/52%20Road%20to%20Cherrygrove%20City%20~%20from%20New%20Bark%20Town.mp3",
     "sourceSha256": "ade554d83bbcb3a7c76c0a6bdd848072d856dcfcbc20f4477170ee216e59d9d1",
-    "sha256": "a5481d0571597c815329a1a6eebe11945f53d4aee6565c053eed4f35e674dacd"
+    "sha256": "a5481d0571597c815329a1a6eebe11945f53d4aee6565c053eed4f35e674dacd",
+    "nativeSongId": 52,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-cherrygrove-city",
@@ -30,7 +36,10 @@
     "file": "johto/cherrygrove-city.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/38%20Cherrygrove%20City%27s%20Theme.mp3",
     "sourceSha256": "ebad7dc24fc93ac9f9b547b944a1160598e70a2d32aac109e09b593c979594ef",
-    "sha256": "f0308bb5874f2f88fa118daf9ff885e59638e399caa67f0ebc684e29fc88820f"
+    "sha256": "f0308bb5874f2f88fa118daf9ff885e59638e399caa67f0ebc684e29fc88820f",
+    "nativeSongId": 38,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-route-30",
@@ -41,7 +50,10 @@
     "file": "johto/route-30.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/43%20Road%20to%20Violet%20City%20~%20from%20Cherrygrove%20City.mp3",
     "sourceSha256": "4ad51a5b3114346dc9827667521a2a0f0f7ce528e587781ccf79b1391d35253e",
-    "sha256": "436a7cbb6ffbf2f1442e681bf36ab26f7d095a1ae270aa815a72e44a946e8b4d"
+    "sha256": "436a7cbb6ffbf2f1442e681bf36ab26f7d095a1ae270aa815a72e44a946e8b4d",
+    "nativeSongId": 43,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-violet-city",
@@ -52,7 +64,10 @@
     "file": "johto/violet-city.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/45%20Violet%20City%27s%20Theme.mp3",
     "sourceSha256": "cba67fd4a1b2cc6430cb9cde19cf667b0bba72fc727a2812214ccc15f09c96ed",
-    "sha256": "137b4c28d43f3b9b595dd90378ccbcc2aa63fc06b085d74ae04c0736dd18e433"
+    "sha256": "137b4c28d43f3b9b595dd90378ccbcc2aa63fc06b085d74ae04c0736dd18e433",
+    "nativeSongId": 45,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-union-cave",
@@ -63,7 +78,10 @@
     "file": "johto/union-cave.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/40%20Union%20Cave.mp3",
     "sourceSha256": "1dcccbf8ee43c47af3655d02f74b7b3c1c6fcbc52b6016f3126ff50fb2c6835e",
-    "sha256": "cb2e44c50b7f0656efd9a278cd54beb49a6db096bdeebb2757134226e97fcb34"
+    "sha256": "cb2e44c50b7f0656efd9a278cd54beb49a6db096bdeebb2757134226e97fcb34",
+    "nativeSongId": 40,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-azalea-town",
@@ -74,7 +92,10 @@
     "file": "johto/azalea-town.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/37%20Azalea%20Town%27s%20Theme.mp3",
     "sourceSha256": "bc710bf289ef50aad61a45bcfeb2e07a74cfab53d9cc73e34c14b965cd4b2390",
-    "sha256": "2fdbd0b35b4816b3e4b3a0eddf7b668542a820154335c36e195976b1c72c6ba5"
+    "sha256": "2fdbd0b35b4816b3e4b3a0eddf7b668542a820154335c36e195976b1c72c6ba5",
+    "nativeSongId": 37,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-dark-cave",
@@ -85,7 +106,10 @@
     "file": "johto/dark-cave.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/51%20Dark%20Cave.mp3",
     "sourceSha256": "71c4521eec617369638004617a7d376aae8466122586364459f1fa59930a77e9",
-    "sha256": "27aacc6a1ec579b38be829bbe1a5022585501178b7aaf67129818ad6fe2b3f7d"
+    "sha256": "27aacc6a1ec579b38be829bbe1a5022585501178b7aaf67129818ad6fe2b3f7d",
+    "nativeSongId": 51,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-route-36",
@@ -96,7 +120,10 @@
     "file": "johto/route-36.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/53%20Road%20to%20Goldenrod%20City%20~%20from%20Azalea%20Town.mp3",
     "sourceSha256": "31c00199483e85c850566a9cd6c65c7001cd844d4b6f0568db67855e9af2338a",
-    "sha256": "98e15f198f693cac546c37c8d169b81eb5ab87f26f022fb8de03324808d94ff5"
+    "sha256": "98e15f198f693cac546c37c8d169b81eb5ab87f26f022fb8de03324808d94ff5",
+    "nativeSongId": 53,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   },
   {
     "id": "johto-goldenrod-city",
@@ -107,6 +134,264 @@
     "file": "johto/goldenrod-city.mp3",
     "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/61%20Goldenrod%20City%27s%20Theme.mp3",
     "sourceSha256": "50de1fddab090ca4de4abe7344efd296b0ac28055b0fc271156d173bf9a3506b",
-    "sha256": "3bb9b70be83f59779e58c60e639e2ddbec273433fde3d1a02b361526efe80aba"
+    "sha256": "3bb9b70be83f59779e58c60e639e2ddbec273433fde3d1a02b361526efe80aba",
+    "nativeSongId": 61,
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-burned-tower",
+    "title": "Burned Tower",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_BURNED_TOWER",
+    "nativeSongId": 67,
+    "file": "johto/burned-tower.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/67%20Burned%20Tower.mp3",
+    "sourceSha256": "84dc4e8a42ecc17a83cb6a7ed9ccaa7f1fa2d13a9ac1c6d7d9c3667a02eacb7b",
+    "sha256": "66d80f6b0b070e14edac1466630cc6a1f1b34642231f8e9c26d20a7ee33ab604",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-dancing-hall",
+    "title": "Ecruteak Dance Theater",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_DANCING_HALL",
+    "nativeSongId": 87,
+    "file": "johto/dancing-hall.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/87%20Ecruteak%20Dance%20Theater.mp3",
+    "sourceSha256": "bf0004ed43c9f5ce2e8082c8d08f723ea4f38700a0cbf6af95f21352158e9869",
+    "sha256": "602fd67e297fdc74b4e0b09e54a30f9ad21c0160c81f3148d35cd70d7c249bbd",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-dragons-den",
+    "title": "Dragon's Den",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_DRAGONS_DEN",
+    "nativeSongId": 73,
+    "file": "johto/dragons-den.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/73%20Dragon%27s%20Den.mp3",
+    "sourceSha256": "3691e823aa2a00cbb245e14997afb25981ce06addced0e114422c135b6fe5377",
+    "sha256": "b66d5896887af24171ed63af942f78ec3321fefbacbb517faea9c785b6cc08b3",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-ecruteak-city",
+    "title": "Ecruteak City's Theme",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_ECRUTEAK_CITY",
+    "nativeSongId": 44,
+    "file": "johto/ecruteak-city.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/44%20Ecruteak%20City%27s%20Theme.mp3",
+    "sourceSha256": "5052d2c3c1acbfd4962531c4d56b69438829a3fb34d1376231cdd641027355b3",
+    "sha256": "1853ffea63d28e9e1756bb42b2d7a2fa7b6d5a77b6527bb105beb6d3cf25b614",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-gym",
+    "title": "Pokemon Gym",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_GYM",
+    "nativeSongId": 27,
+    "file": "johto/gym.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/27%20Pokemon%20Gym.mp3",
+    "sourceSha256": "78aa893ea96b8b8b670a24e765f9c9836b9d7ad582920a3a8ab6f2e735143863",
+    "sha256": "c8982eaadc4235658cf5495c5f38a11b7d2cacf27a0de202bcadc7ebcb66dd77",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-indigo-plateau",
+    "title": "Indigo Plateau -GS ver.-",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_INDIGO_PLATEAU",
+    "nativeSongId": 70,
+    "file": "johto/indigo-plateau.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/70%20Indigo%20Plateau%20-GS%20ver.-.mp3",
+    "sourceSha256": "714161afca8810e2af6681ec4b52023be3fde080eb58e5f9e4f3ac055797e25c",
+    "sha256": "b668f6294bf85fe2b906804f2a4d479dac320a75a5ca2ba2fc056cc4559de17e",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-lake-of-rage",
+    "title": "Road to Mahogany Town ~ from Ecruteak City",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_LAKE_OF_RAGE",
+    "nativeSongId": 69,
+    "file": "johto/lake-of-rage.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/69%20Road%20to%20Mahogany%20Town%20~%20from%20Ecruteak%20City.mp3",
+    "sourceSha256": "bf49d32dfa637bd5c2d558784e56d47567ce16210d1352526bf6258add3e7ddc",
+    "sha256": "ad19e41c1489214398519dff1ff3a9c8daa4bf0c0719a1090d41e8b5fc0cb6b0",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-lighthouse",
+    "title": "Olivine Lighthouse",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_LIGHTHOUSE",
+    "nativeSongId": 68,
+    "file": "johto/lighthouse.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/68%20Olivine%20Lighthouse.mp3",
+    "sourceSha256": "38808921be4056cc0d5a6683f2d0b3a151de1b75e205a116acb4618e06725008",
+    "sha256": "bcd50f1bf329c13a4c3bdec8fbe2d3f6d2da6e9d300291f766d191fa80c47f02",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-national-park",
+    "title": "National Park",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_NATIONAL_PARK",
+    "nativeSongId": 35,
+    "file": "johto/national-park.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/35%20National%20Park.mp3",
+    "sourceSha256": "ffa7f6f368dddf3db9964f3e046d4398f09a3571f0b8ab39eb665075097f454a",
+    "sha256": "05653d07518ac08f083e64fca31fbe04c5ebd917ceb2a67880ddee0656173e80",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-prof-elm",
+    "title": "Elm Research Institute",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_PROF_ELM",
+    "nativeSongId": 50,
+    "file": "johto/prof-elm.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/50%20Elm%20Research%20Institute.mp3",
+    "sourceSha256": "78fa7e5482294dba5944d88b3514c5904effb7bdad9cae29b7dd97318b6a9c72",
+    "sha256": "81f38e1ac867786f1ea0b0f1677e8495f198672f4e9726e3af418a8e8561ae94",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-rocket-hideout",
+    "title": "Rocket Hideout",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_ROCKET_HIDEOUT",
+    "nativeSongId": 72,
+    "file": "johto/rocket-hideout.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/72%20Rocket%20Hideout.mp3",
+    "sourceSha256": "fc0966d88298a859cd2e5525aa6326633964169032bca2d2f2a765219f957e21",
+    "sha256": "5658c4e18cd9aae1deb870fdbbeb6e170eedef53c1f26b913edb876bc8634859",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-route-26",
+    "title": "Road to Indigo Plateau ~ from Tohjo Falls",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_ROUTE_26",
+    "nativeSongId": 77,
+    "file": "johto/route-26.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/77%20Road%20to%20Indigo%20Plateau%20~%20from%20Tohjo%20Falls.mp3",
+    "sourceSha256": "d6f1d33415f636aef03fc567f3bdd827fe2310ba86f03e47b36b3f1b544702eb",
+    "sha256": "4e40314859f73930fcfa19f92a08a5334e650eba3709f5fdb5e899be44d669e2",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-route-37",
+    "title": "Road to Olivine City ~ from Ecruteak City",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_ROUTE_37",
+    "nativeSongId": 71,
+    "file": "johto/route-37.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/71%20Road%20to%20Olivine%20City%20~%20from%20Ecruteak%20City.mp3",
+    "sourceSha256": "3ef80f6000ff3d04dc98e90f55d15e7cfbe517d1af1498a3b33da938d7c7d33a",
+    "sha256": "04b42bf5d562a348727fefa176f4549736027218c93b2f9ce206c007ea1d4377",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-ruins-of-alph-interior",
+    "title": "Ruins of Alph",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_RUINS_OF_ALPH_INTERIOR",
+    "nativeSongId": 85,
+    "file": "johto/ruins-of-alph-interior.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/85%20Ruins%20of%20Alph.mp3",
+    "sourceSha256": "cdaefda321efefbcdecbf6feaa0a2d97497fa5cc12ef2c83ad4aefe58d82546d",
+    "sha256": "b60ed8ca1e5096a7662126c31945af6dd9ca7967378e7f159809f99cb550afd5",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-sprout-tower",
+    "title": "Sprout Tower",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_SPROUT_TOWER",
+    "nativeSongId": 66,
+    "file": "johto/sprout-tower.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/66%20Sprout%20Tower.mp3",
+    "sourceSha256": "dde47dcfd7f5c370e645e33cf0aa936898e4ddd8e1a5724623625ffbe93db47f",
+    "sha256": "459462db7fbc32cbefc0abe2a6e5e8f488953abc8bd82da669d400d2564ca881",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-tin-tower",
+    "title": "Tin Tower",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_TIN_TOWER",
+    "nativeSongId": 65,
+    "file": "johto/tin-tower.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/65%20Tin%20Tower.mp3",
+    "sourceSha256": "a37ebfa12a5a3c5d1e9133ca41cbca9fe61af40369cf775c94584598bf25698f",
+    "sha256": "333f6fd7c50e9d43fe67762f4cad0cd75562e4d8e4cffa8df484cd2b6820cc87",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
+  },
+  {
+    "id": "johto-victory-road",
+    "title": "Victory Road",
+    "theme": "Pokémon Gold, Silver & Crystal",
+    "artist": "Game Freak",
+    "nativeMusic": "MUSIC_VICTORY_ROAD",
+    "nativeSongId": 79,
+    "file": "johto/victory-road.mp3",
+    "source": "https://fi.zophar.net/soundfiles/gameboy-gbs/pokemon-gold/79%20Victory%20Road.mp3",
+    "sourceSha256": "1bd2856ba44a3f80ebfd757715e2191a09cac4d30e4a068ce9d108fe7dcad235",
+    "sha256": "f3c025ebad45b711d82a9bcaa94ce66fce744e8e1f2dd5cf2400f9b96d94c617",
+    "encoder": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "selectorSource": "https://raw.githubusercontent.com/pret/pokecrystal/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/constants/music_constants.asm",
+    "selectorSha256": "12dd1b781f244885656aab9a42ca3edaeba6eaec51209a37dfe3d26d40084103"
   }
 ]

@@ -4,8 +4,10 @@ import type { AchievementCatalog } from "../../features/pokedex/types";
 import type { AssignmentId, SafariQueryMode } from "../../features/safari/types";
 import type { PokemonProfile } from "../../shared/pokemon/profile";
 import type { ParkExpedition } from "../../features/safari/safari-rotation";
+import type { TrainerBattle } from "../../features/battle/model";
 
 export interface DbReply {
+  battleAction?: string;
   schema: TableInfo[];
   challengeSchema?: TableInfo[];
   results?: QueryResult[];
@@ -22,6 +24,7 @@ export interface DbReply {
   safariFeedback?: string;
 }
 export type DbRequest =
+  | { action: "battle-query"; sql: string; battle: TrainerBattle }
   | { action: "init"; original: Uint8Array; saved?: Uint8Array }
   | { action: "run"; sql: string }
   | { action: "encounter-research"; sql: string; expedition?: ParkExpedition; date?: string }

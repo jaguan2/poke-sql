@@ -100,7 +100,7 @@ def crystal_points(game, recipes):
     # Background coordinates use the original landmark values, before that offset.
     landmarks = {name: {"x": int(x), "y": int(y)} for x, y, name in re.findall(r"\tlandmark\s+(-?\d+),\s*(-?\d+),\s*(\w+)Name", game.text("data/maps/landmarks.asm"))}
     names = {"UnionCave1F": "UnionCave", "SlowpokeWellB1F": "SlowpokeWell"}
-    return {id: landmarks[names.get(recipes[recipe.get("landmark", id)]["native"], recipes[recipe.get("landmark", id)]["native"])] for id, recipe in recipes.items()}
+    return {id: landmarks[recipe.get("mapPoint", names.get(recipes[recipe.get("landmark", id)]["native"], recipes[recipe.get("landmark", id)]["native"]))] for id, recipe in recipes.items()}
 
 
 def map_markers(recipes, points):

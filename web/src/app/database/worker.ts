@@ -11,6 +11,7 @@ import type { AchievementCatalog } from "../../features/pokedex/types";
 import type { DbReply, DbRequest } from "./protocol";
 import type { TableInfo } from "../../shared/sql/types";
 import { addParkSightings } from "../../features/safari/park-sightings";
+import { queryBattleAction } from "../../features/battle/sql";
 
 let SQL: SqlJsStatic;
 let db: Database;
@@ -58,6 +59,11 @@ async function handle(request: DbRequest): Promise<DbReply> {
   }
   const start = performance.now();
   if ("sql" in request && request.sql.length > 100_000) throw new Error("Keep SQL scripts below 100,000 characters.");
+  if (request.action === "battle-query") {
+    const battleDb = new SQL.Database(original);
+    try { return { schema: readSchema(db), ...queryBattleAction(battleDb, request.sql, request.battle), ms: performance.now() - start }; }
+    finally { battleDb.close(); }
+  }
   if (request.action === "encounter-research") {
     const researchDb = new SQL.Database(original);
     try {

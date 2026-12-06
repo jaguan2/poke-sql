@@ -1,0 +1,926 @@
+{
+  "johto-elm": {
+    "location": "elms-lab",
+    "pokemon": {
+      "id": 152,
+      "name": "Chikorita"
+    },
+    "title": "Professor Elm",
+    "label": "Choose your Johto partner",
+    "talk": "Talk to Professor Elm",
+    "action": "Choose your Johto partner",
+    "dialogue": "Choose Chikorita, Cyndaquil or Totodile. Return id, name and type1 for your chosen species.",
+    "objective": "Visit Elms Lab: Choose your Johto partner.",
+    "reward": "Continue to Mr Pokemons House: Study the Mystery Egg.",
+    "topic": "SELECT · WHERE",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,type1 FROM pokedex WHERE id=152;",
+    "prompt": "Choose Chikorita, Cyndaquil or Totodile. Return id, name and type1 for your chosen species. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 5,
+    "requires": [],
+    "optional": false,
+    "choices": [
+      [
+        152,
+        "Chikorita"
+      ],
+      [
+        155,
+        "Cyndaquil"
+      ],
+      [
+        158,
+        "Totodile"
+      ]
+    ]
+  },
+  "johto-mr-pokemon": {
+    "location": "mr-pokemons-house",
+    "pokemon": {
+      "id": 175,
+      "name": "Togepi"
+    },
+    "title": "Mr. Pokémon",
+    "label": "Study the Mystery Egg",
+    "talk": "Talk to Mr. Pokémon",
+    "action": "Study the Mystery Egg",
+    "dialogue": "Study IDs 172,173,174,175. Return id, name and is_baby ordered by id.",
+    "objective": "Visit Mr Pokemons House: Study the Mystery Egg.",
+    "reward": "Continue to Sprout Tower 3 F: Complete the Sprout Tower study.",
+    "topic": "WHERE · IN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,is_baby FROM pokedex WHERE id IN (172,173,174,175) ORDER BY id;",
+    "prompt": "Study IDs 172,173,174,175. Return id, name and is_baby ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 5,
+    "requires": [
+      "johto-elm"
+    ],
+    "optional": false
+  },
+  "johto-sprout": {
+    "location": "sprout-tower-3-f",
+    "pokemon": {
+      "id": 69,
+      "name": "Bellsprout"
+    },
+    "title": "Sprout Tower elder",
+    "label": "Complete the Sprout Tower study",
+    "talk": "Talk to Sprout Tower elder",
+    "action": "Complete the Sprout Tower study",
+    "dialogue": "Compare IDs 69,70,71. Return id, name and total_stats ordered by total_stats descending, then id.",
+    "objective": "Visit Sprout Tower 3 F: Complete the Sprout Tower study.",
+    "reward": "Continue to Violet Gym: Zephyr Badge.",
+    "topic": "ORDER BY · DESC",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,total_stats FROM pokedex WHERE id IN (69,70,71) ORDER BY total_stats DESC,id;",
+    "prompt": "Compare IDs 69,70,71. Return id, name and total_stats ordered by total_stats descending, then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 7,
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "optional": false
+  },
+  "johto-falkner": {
+    "location": "violet-gym",
+    "pokemon": {
+      "id": 17,
+      "name": "Pidgeotto"
+    },
+    "title": "Falkner",
+    "label": "Zephyr Badge",
+    "talk": "Talk to Falkner",
+    "action": "Zephyr Badge",
+    "dialogue": "Survey the team (IDs 16,17). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Violet Gym: Zephyr Badge.",
+    "reward": "Continue to Slowpoke Well B1F: Help Kurt stop Team Rocket.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (16,17) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 16,17). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 9,
+    "requires": [
+      "johto-sprout"
+    ],
+    "optional": false
+  },
+  "johto-kurt": {
+    "location": "slowpoke-well-b1f",
+    "pokemon": {
+      "id": 79,
+      "name": "Slowpoke"
+    },
+    "title": "Kurt · Slowpoke Well",
+    "label": "Help Kurt stop Team Rocket",
+    "talk": "Talk to Kurt · Slowpoke Well",
+    "action": "Help Kurt stop Team Rocket",
+    "dialogue": "Compare IDs 79,80,199. Return id, name and type2 ordered by id. Preserve missing types as NULL.",
+    "objective": "Visit Slowpoke Well B1F: Help Kurt stop Team Rocket.",
+    "reward": "Continue to Azalea Gym: Hive Badge.",
+    "topic": "NULL · IN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,type2 FROM pokedex WHERE id IN (79,80,199) ORDER BY id;",
+    "prompt": "Compare IDs 79,80,199. Return id, name and type2 ordered by id. Preserve missing types as NULL. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 12,
+    "requires": [
+      "johto-falkner"
+    ],
+    "optional": false
+  },
+  "johto-bugsy": {
+    "location": "azalea-gym",
+    "pokemon": {
+      "id": 123,
+      "name": "Scyther"
+    },
+    "title": "Bugsy",
+    "label": "Hive Badge",
+    "talk": "Talk to Bugsy",
+    "action": "Hive Badge",
+    "dialogue": "Survey the team (IDs 11,14,123). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Azalea Gym: Hive Badge.",
+    "reward": "Continue to Ilex Forest: Find the lost Farfetch’d.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (11,14,123) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 11,14,123). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 16,
+    "requires": [
+      "johto-kurt"
+    ],
+    "optional": false
+  },
+  "johto-ilex": {
+    "location": "ilex-forest",
+    "pokemon": {
+      "id": 83,
+      "name": "Farfetch’d"
+    },
+    "title": "Ilex Forest ranger",
+    "label": "Find the lost Farfetch’d",
+    "talk": "Talk to Ilex Forest ranger",
+    "action": "Find the lost Farfetch’d",
+    "dialogue": "Among IDs 43,46,83, find species with Flying in either type slot. Return id and name ordered by id.",
+    "objective": "Visit Ilex Forest: Find the lost Farfetch’d.",
+    "reward": "Continue to Goldenrod Gym: Plain Badge.",
+    "topic": "AND · OR",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name FROM pokedex WHERE id IN (43,46,83) AND (type1='flying' OR type2='flying') ORDER BY id;",
+    "prompt": "Among IDs 43,46,83, find species with Flying in either type slot. Return id and name ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 16,
+    "requires": [
+      "johto-bugsy"
+    ],
+    "optional": false
+  },
+  "johto-whitney": {
+    "location": "goldenrod-gym",
+    "pokemon": {
+      "id": 241,
+      "name": "Miltank"
+    },
+    "title": "Whitney",
+    "label": "Plain Badge",
+    "talk": "Talk to Whitney",
+    "action": "Plain Badge",
+    "dialogue": "Survey the team (IDs 35,241). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Goldenrod Gym: Plain Badge.",
+    "reward": "Continue to Route 36: Identify the unusual tree.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (35,241) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 35,241). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 20,
+    "requires": [
+      "johto-ilex"
+    ],
+    "optional": false
+  },
+  "johto-sudowoodo": {
+    "location": "route-36",
+    "pokemon": {
+      "id": 185,
+      "name": "Sudowoodo"
+    },
+    "title": "Route 36 sighting",
+    "label": "Identify the unusual tree",
+    "talk": "Talk to Route 36 sighting",
+    "action": "Identify the unusual tree",
+    "dialogue": "Study IDs 185. Return id, name and is_baby ordered by id.",
+    "objective": "Visit Route 36: Identify the unusual tree.",
+    "reward": "Continue to Burned Tower B1 F: Study the Burned Tower.",
+    "topic": "WHERE · IN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,is_baby FROM pokedex WHERE id IN (185) ORDER BY id;",
+    "prompt": "Study IDs 185. Return id, name and is_baby ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 20,
+    "requires": [
+      "johto-whitney"
+    ],
+    "optional": false
+  },
+  "johto-burned": {
+    "location": "burned-tower-b1-f",
+    "pokemon": {
+      "id": 93,
+      "name": "Haunter"
+    },
+    "title": "Burned Tower researcher",
+    "label": "Study the Burned Tower",
+    "talk": "Talk to Burned Tower researcher",
+    "action": "Study the Burned Tower",
+    "dialogue": "Study IDs 92,93,94. Return current species name and next evolution name, keeping final evolutions as NULL. Order by current id, then evolution id.",
+    "objective": "Visit Burned Tower B1 F: Study the Burned Tower.",
+    "reward": "Continue to Ecruteak Gym: Fog Badge.",
+    "topic": "LEFT JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,e.name FROM pokemon p LEFT JOIN pokemon e ON e.evolves_from_id=p.id WHERE p.id IN (92,93,94) ORDER BY p.id,e.id;",
+    "prompt": "Study IDs 92,93,94. Return current species name and next evolution name, keeping final evolutions as NULL. Order by current id, then evolution id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 22,
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "optional": false
+  },
+  "johto-morty": {
+    "location": "ecruteak-gym",
+    "pokemon": {
+      "id": 94,
+      "name": "Gengar"
+    },
+    "title": "Morty",
+    "label": "Fog Badge",
+    "talk": "Talk to Morty",
+    "action": "Fog Badge",
+    "dialogue": "Survey the team (IDs 92,93,94). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Ecruteak Gym: Fog Badge.",
+    "reward": "Continue to Olivine Lighthouse 6 F: Help Amphy at the lighthouse.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (92,93,94) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 92,93,94). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 25,
+    "requires": [
+      "johto-burned"
+    ],
+    "optional": false
+  },
+  "johto-lighthouse": {
+    "location": "olivine-lighthouse-6-f",
+    "pokemon": {
+      "id": 181,
+      "name": "Ampharos"
+    },
+    "title": "Jasmine · Olivine Lighthouse",
+    "label": "Help Amphy at the lighthouse",
+    "talk": "Talk to Jasmine · Olivine Lighthouse",
+    "action": "Help Amphy at the lighthouse",
+    "dialogue": "Compare IDs 179,180,181. Return id, name and total_stats ordered by total_stats descending, then id.",
+    "objective": "Visit Olivine Lighthouse 6 F: Help Amphy at the lighthouse.",
+    "reward": "Continue to Cianwood Gym: Storm Badge.",
+    "topic": "ORDER BY · DESC",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,total_stats FROM pokedex WHERE id IN (179,180,181) ORDER BY total_stats DESC,id;",
+    "prompt": "Compare IDs 179,180,181. Return id, name and total_stats ordered by total_stats descending, then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 25,
+    "requires": [
+      "johto-morty"
+    ],
+    "optional": false
+  },
+  "johto-chuck": {
+    "location": "cianwood-gym",
+    "pokemon": {
+      "id": 62,
+      "name": "Poliwrath"
+    },
+    "title": "Chuck",
+    "label": "Storm Badge",
+    "talk": "Talk to Chuck",
+    "action": "Storm Badge",
+    "dialogue": "Survey the team (IDs 57,62). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Cianwood Gym: Storm Badge.",
+    "reward": "Continue to Cianwood Pharmacy: Collect the SecretPotion.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (57,62) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 57,62). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 30,
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "optional": false
+  },
+  "johto-medicine": {
+    "location": "cianwood-pharmacy",
+    "pokemon": {
+      "id": 213,
+      "name": "Shuckle"
+    },
+    "title": "Cianwood pharmacist",
+    "label": "Collect the SecretPotion",
+    "talk": "Talk to Cianwood pharmacist",
+    "action": "Collect the SecretPotion",
+    "dialogue": "Survey Shuckle’s abilities. Return Pokémon name, ability name and is_hidden ordered by is_hidden, then ability name.",
+    "objective": "Visit Cianwood Pharmacy: Collect the SecretPotion.",
+    "reward": "Continue to Olivine Gym: Mineral Badge.",
+    "topic": "Many-to-many JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,a.name,pa.is_hidden FROM pokemon p JOIN pokemon_abilities pa ON pa.pokemon_id=p.id JOIN abilities a ON a.id=pa.ability_id WHERE p.id=213 ORDER BY pa.is_hidden,a.name;",
+    "prompt": "Survey Shuckle’s abilities. Return Pokémon name, ability name and is_hidden ordered by is_hidden, then ability name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 25,
+    "requires": [
+      "johto-chuck"
+    ],
+    "optional": false
+  },
+  "johto-jasmine": {
+    "location": "olivine-gym",
+    "pokemon": {
+      "id": 208,
+      "name": "Steelix"
+    },
+    "title": "Jasmine",
+    "label": "Mineral Badge",
+    "talk": "Talk to Jasmine",
+    "action": "Mineral Badge",
+    "dialogue": "Survey the team (IDs 81,208). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Olivine Gym: Mineral Badge.",
+    "reward": "Continue to Lake Of Rage: Investigate the Lake of Rage.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (81,208) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 81,208). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 35,
+    "requires": [
+      "johto-medicine"
+    ],
+    "optional": false
+  },
+  "johto-rage": {
+    "location": "lake-of-rage",
+    "pokemon": {
+      "id": 130,
+      "name": "Gyarados"
+    },
+    "title": "Lake of Rage researcher",
+    "label": "Investigate the Lake of Rage",
+    "talk": "Talk to Lake of Rage researcher",
+    "action": "Investigate the Lake of Rage",
+    "dialogue": "Compare IDs 129,130. Return id, name and total_stats ordered by total_stats descending, then id.",
+    "objective": "Visit Lake Of Rage: Investigate the Lake of Rage.",
+    "reward": "Continue to Team Rocket Base B3 F: Disable the Rocket broadcast.",
+    "topic": "ORDER BY · DESC",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,total_stats FROM pokedex WHERE id IN (129,130) ORDER BY total_stats DESC,id;",
+    "prompt": "Compare IDs 129,130. Return id, name and total_stats ordered by total_stats descending, then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 30,
+    "requires": [
+      "johto-jasmine"
+    ],
+    "optional": false
+  },
+  "johto-rocket": {
+    "location": "team-rocket-base-b3-f",
+    "pokemon": {
+      "id": 101,
+      "name": "Electrode"
+    },
+    "title": "Lance · Rocket hideout",
+    "label": "Disable the Rocket broadcast",
+    "talk": "Talk to Lance · Rocket hideout",
+    "action": "Disable the Rocket broadcast",
+    "dialogue": "Survey IDs 100,101,109,110. Return primary type, count and maximum speed, grouped and ordered by primary type.",
+    "objective": "Visit Team Rocket Base B3 F: Disable the Rocket broadcast.",
+    "reward": "Continue to Mahogany Gym: Glacier Badge.",
+    "topic": "GROUP BY · MAX",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT type1,COUNT(*),MAX(speed) FROM pokedex WHERE id IN (100,101,109,110) GROUP BY type1 ORDER BY type1;",
+    "prompt": "Survey IDs 100,101,109,110. Return primary type, count and maximum speed, grouped and ordered by primary type. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 30,
+    "requires": [
+      "johto-rage"
+    ],
+    "optional": false
+  },
+  "johto-pryce": {
+    "location": "mahogany-gym",
+    "pokemon": {
+      "id": 221,
+      "name": "Piloswine"
+    },
+    "title": "Pryce",
+    "label": "Glacier Badge",
+    "talk": "Talk to Pryce",
+    "action": "Glacier Badge",
+    "dialogue": "Survey the team (IDs 86,87,221). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Mahogany Gym: Glacier Badge.",
+    "reward": "Continue to Goldenrod Underground Warehouse: Rescue the Radio Tower director.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (86,87,221) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 86,87,221). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 31,
+    "requires": [
+      "johto-rocket"
+    ],
+    "optional": false
+  },
+  "johto-director": {
+    "location": "goldenrod-underground-warehouse",
+    "pokemon": {
+      "id": 198,
+      "name": "Murkrow"
+    },
+    "title": "Goldenrod director",
+    "label": "Rescue the Radio Tower director",
+    "talk": "Talk to Goldenrod director",
+    "action": "Rescue the Radio Tower director",
+    "dialogue": "Find Dark-type species among IDs 19,20,41,42,198 using the normalized type links. Return id and name ordered by id.",
+    "objective": "Visit Goldenrod Underground Warehouse: Rescue the Radio Tower director.",
+    "reward": "Continue to Radio Tower 5 F: Free the Radio Tower.",
+    "topic": "EXISTS",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.id,p.name FROM pokemon p WHERE p.id IN (19,20,41,42,198) AND EXISTS (SELECT 1 FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id=p.id AND t.name='dark') ORDER BY p.id;",
+    "prompt": "Find Dark-type species among IDs 19,20,41,42,198 using the normalized type links. Return id and name ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 32,
+    "requires": [
+      "johto-pryce"
+    ],
+    "optional": false
+  },
+  "johto-radio": {
+    "location": "radio-tower-5-f",
+    "pokemon": {
+      "id": 229,
+      "name": "Houndoom"
+    },
+    "title": "Radio Tower · Team Rocket",
+    "label": "Free the Radio Tower",
+    "talk": "Talk to Radio Tower · Team Rocket",
+    "action": "Free the Radio Tower",
+    "dialogue": "Among IDs 198,228,229, return id, name and total_stats for every species tied for the highest total. Order by id.",
+    "objective": "Visit Radio Tower 5 F: Free the Radio Tower.",
+    "reward": "Continue to Ice Path B3 F: Survey the Ice Path.",
+    "topic": "CTE · MAX",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "WITH team AS (SELECT id,name,total_stats FROM pokedex WHERE id IN (198,228,229)) SELECT id,name,total_stats FROM team WHERE total_stats=(SELECT MAX(total_stats) FROM team) ORDER BY id;",
+    "prompt": "Among IDs 198,228,229, return id, name and total_stats for every species tied for the highest total. Order by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 35,
+    "requires": [
+      "johto-director"
+    ],
+    "optional": false
+  },
+  "johto-ice": {
+    "location": "ice-path-b3-f",
+    "pokemon": {
+      "id": 124,
+      "name": "Jynx"
+    },
+    "title": "Ice Path researcher",
+    "label": "Survey the Ice Path",
+    "talk": "Talk to Ice Path researcher",
+    "action": "Survey the Ice Path",
+    "dialogue": "Group IDs 124,220,221,225 by primary type. Return type1 and count only for groups with at least two species; order by type1.",
+    "objective": "Visit Ice Path B3 F: Survey the Ice Path.",
+    "reward": "Continue to Blackthorn Gym 1 F: Complete Clair’s challenge.",
+    "topic": "HAVING",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT type1,COUNT(*) FROM pokedex WHERE id IN (124,220,221,225) GROUP BY type1 HAVING COUNT(*)>=2 ORDER BY type1;",
+    "prompt": "Group IDs 124,220,221,225 by primary type. Return type1 and count only for groups with at least two species; order by type1. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 35,
+    "requires": [
+      "johto-radio"
+    ],
+    "optional": false
+  },
+  "johto-clair": {
+    "location": "blackthorn-gym-1-f",
+    "pokemon": {
+      "id": 230,
+      "name": "Kingdra"
+    },
+    "title": "Clair",
+    "label": "Complete Clair’s challenge",
+    "talk": "Talk to Clair",
+    "action": "Complete Clair’s challenge",
+    "dialogue": "Survey the team (IDs 148,230). Return type name and number of team members for each type, ordered by type name. Count both type slots.",
+    "objective": "Visit Blackthorn Gym 1 F: Complete Clair’s challenge.",
+    "reward": "Continue to Dragon Shrine: Rising Badge.",
+    "topic": "JOIN · GROUP BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT t.name,COUNT(*) FROM pokemon_types pt JOIN types t ON t.id=pt.type_id WHERE pt.pokemon_id IN (148,230) GROUP BY t.name ORDER BY t.name;",
+    "prompt": "Survey the team (IDs 148,230). Return type name and number of team members for each type, ordered by type name. Count both type slots. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-ice"
+    ],
+    "optional": false
+  },
+  "johto-dragon": {
+    "location": "dragon-shrine",
+    "pokemon": {
+      "id": 147,
+      "name": "Dratini"
+    },
+    "title": "Dragon’s Den elder",
+    "label": "Rising Badge",
+    "talk": "Talk to Dragon’s Den elder",
+    "action": "Rising Badge",
+    "dialogue": "Study IDs 147,148,149. Return id, name, evolution_stage and can_evolve ordered by evolution_stage, then id.",
+    "objective": "Visit Dragon Shrine: Rising Badge.",
+    "reward": "Continue to Tohjo Falls: Cross Tohjo Falls.",
+    "topic": "Evolution data",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,evolution_stage,can_evolve FROM pokedex WHERE id IN (147,148,149) ORDER BY evolution_stage,id;",
+    "prompt": "Study IDs 147,148,149. Return id, name, evolution_stage and can_evolve ordered by evolution_stage, then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-clair"
+    ],
+    "optional": false
+  },
+  "johto-falls": {
+    "location": "tohjo-falls",
+    "pokemon": {
+      "id": 119,
+      "name": "Seaking"
+    },
+    "title": "Tohjo Falls researcher",
+    "label": "Cross Tohjo Falls",
+    "talk": "Talk to Tohjo Falls researcher",
+    "action": "Cross Tohjo Falls",
+    "dialogue": "Combine Goldeen/Seaking (118,119) with Seaking/Magikarp (119,129), removing duplicates. Return id and name ordered by id.",
+    "objective": "Visit Tohjo Falls: Cross Tohjo Falls.",
+    "reward": "Continue to Victory Road: Complete the League survey.",
+    "topic": "UNION",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name FROM pokedex WHERE id IN (118,119) UNION SELECT id,name FROM pokedex WHERE id IN (119,129) ORDER BY id;",
+    "prompt": "Combine Goldeen/Seaking (118,119) with Seaking/Magikarp (119,129), removing duplicates. Return id and name ordered by id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-dragon"
+    ],
+    "optional": false
+  },
+  "johto-victory": {
+    "location": "victory-road",
+    "pokemon": {
+      "id": 95,
+      "name": "Onix"
+    },
+    "title": "Victory Road researcher",
+    "label": "Complete the League survey",
+    "talk": "Talk to Victory Road researcher",
+    "action": "Complete the League survey",
+    "dialogue": "Rank IDs 74,75,95,111 by total_stats descending. Return id, name, total_stats and RANK; equal totals share a rank. Order by total_stats descending, then id.",
+    "objective": "Visit Victory Road: Complete the League survey.",
+    "reward": "Continue to Wills Room: Complete Will’s study.",
+    "topic": "Window functions",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT id,name,total_stats,RANK() OVER (ORDER BY total_stats DESC) FROM pokedex WHERE id IN (74,75,95,111) ORDER BY total_stats DESC,id;",
+    "prompt": "Rank IDs 74,75,95,111 by total_stats descending. Return id, name, total_stats and RANK; equal totals share a rank. Order by total_stats descending, then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 42,
+    "requires": [
+      "johto-falls"
+    ],
+    "optional": false
+  },
+  "johto-will": {
+    "location": "wills-room",
+    "pokemon": {
+      "id": 178,
+      "name": "Xatu"
+    },
+    "title": "Elite Four · Will",
+    "label": "Complete Will’s study",
+    "talk": "Talk to Elite Four · Will",
+    "action": "Complete Will’s study",
+    "dialogue": "Survey IDs 124,103,178,80. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name.",
+    "objective": "Visit Wills Room: Complete Will’s study.",
+    "reward": "Continue to Kogas Room: Complete Koga’s study.",
+    "topic": "JOIN · GROUP BY · ORDER BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,COUNT(pt.type_id) FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id WHERE p.id IN (124,103,178,80) GROUP BY p.id,p.name ORDER BY COUNT(pt.type_id) DESC,p.name;",
+    "prompt": "Survey IDs 124,103,178,80. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 45,
+    "requires": [
+      "johto-victory"
+    ],
+    "optional": false
+  },
+  "johto-koga": {
+    "location": "kogas-room",
+    "pokemon": {
+      "id": 169,
+      "name": "Crobat"
+    },
+    "title": "Elite Four · Koga",
+    "label": "Complete Koga’s study",
+    "talk": "Talk to Elite Four · Koga",
+    "action": "Complete Koga’s study",
+    "dialogue": "Survey IDs 168,49,205,89,169. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name.",
+    "objective": "Visit Kogas Room: Complete Koga’s study.",
+    "reward": "Continue to Brunos Room: Complete Bruno’s study.",
+    "topic": "JOIN · GROUP BY · ORDER BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,COUNT(pt.type_id) FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id WHERE p.id IN (168,49,205,89,169) GROUP BY p.id,p.name ORDER BY COUNT(pt.type_id) DESC,p.name;",
+    "prompt": "Survey IDs 168,49,205,89,169. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 45,
+    "requires": [
+      "johto-will"
+    ],
+    "optional": false
+  },
+  "johto-bruno": {
+    "location": "brunos-room",
+    "pokemon": {
+      "id": 68,
+      "name": "Machamp"
+    },
+    "title": "Elite Four · Bruno",
+    "label": "Complete Bruno’s study",
+    "talk": "Talk to Elite Four · Bruno",
+    "action": "Complete Bruno’s study",
+    "dialogue": "Survey IDs 237,106,107,95,68. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name.",
+    "objective": "Visit Brunos Room: Complete Bruno’s study.",
+    "reward": "Continue to Karens Room: Complete Karen’s study.",
+    "topic": "JOIN · GROUP BY · ORDER BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,COUNT(pt.type_id) FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id WHERE p.id IN (237,106,107,95,68) GROUP BY p.id,p.name ORDER BY COUNT(pt.type_id) DESC,p.name;",
+    "prompt": "Survey IDs 237,106,107,95,68. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 45,
+    "requires": [
+      "johto-koga"
+    ],
+    "optional": false
+  },
+  "johto-karen": {
+    "location": "karens-room",
+    "pokemon": {
+      "id": 197,
+      "name": "Umbreon"
+    },
+    "title": "Elite Four · Karen",
+    "label": "Complete Karen’s study",
+    "talk": "Talk to Elite Four · Karen",
+    "action": "Complete Karen’s study",
+    "dialogue": "Survey IDs 197,45,198,94,229. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name.",
+    "objective": "Visit Karens Room: Complete Karen’s study.",
+    "reward": "Continue to Lances Room: Johto Champion.",
+    "topic": "JOIN · GROUP BY · ORDER BY",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,COUNT(pt.type_id) FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id WHERE p.id IN (197,45,198,94,229) GROUP BY p.id,p.name ORDER BY COUNT(pt.type_id) DESC,p.name;",
+    "prompt": "Survey IDs 197,45,198,94,229. Return Pokémon name and type count for each species ordered by type count descending, then Pokémon name. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 45,
+    "requires": [
+      "johto-bruno"
+    ],
+    "optional": false
+  },
+  "johto-champion": {
+    "location": "lances-room",
+    "pokemon": {
+      "id": 149,
+      "name": "Dragonite"
+    },
+    "title": "Champion Lance",
+    "label": "Johto Champion",
+    "talk": "Talk to Champion Lance",
+    "action": "Johto Champion",
+    "dialogue": "Survey Lance’s distinct species (IDs 130,149,142,6). Return id, name, total_stats and DENSE_RANK by total_stats descending, without gaps for ties. Order by total_stats descending, then id.",
+    "objective": "Visit Lances Room: Johto Champion.",
+    "reward": "Johto Champion! Enter the Hall of Fame, or explore optional research.",
+    "topic": "CTE · DENSE_RANK",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "WITH team AS (SELECT id,name,total_stats FROM pokedex WHERE id IN (130,149,142,6)) SELECT id,name,total_stats,DENSE_RANK() OVER (ORDER BY total_stats DESC) FROM team ORDER BY total_stats DESC,id;",
+    "prompt": "Survey Lance’s distinct species (IDs 130,149,142,6). Return id, name, total_stats and DENSE_RANK by total_stats descending, without gaps for ties. Order by total_stats descending, then id. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 50,
+    "requires": [
+      "johto-karen"
+    ],
+    "optional": false
+  },
+  "johto-unown": {
+    "location": "ruins-of-alph-inner-chamber",
+    "pokemon": {
+      "id": 201,
+      "name": "Unown"
+    },
+    "title": "Ruins of Alph",
+    "label": "Complete the Ruins of Alph research",
+    "talk": "Talk to Ruins of Alph",
+    "action": "Complete the Ruins of Alph research",
+    "dialogue": "Record Unown’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Ruins Of Alph Inner Chamber: Complete the Ruins of Alph research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=201 ORDER BY pt.slot;",
+    "prompt": "Record Unown’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-tyrogue": {
+    "location": "mount-mortar-b1-f",
+    "pokemon": {
+      "id": 236,
+      "name": "Tyrogue"
+    },
+    "title": "Mt. Mortar",
+    "label": "Complete the Mt. Mortar research",
+    "talk": "Talk to Mt. Mortar",
+    "action": "Complete the Mt. Mortar research",
+    "dialogue": "Record Tyrogue’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Mount Mortar B1 F: Complete the Mt. Mortar research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=236 ORDER BY pt.slot;",
+    "prompt": "Record Tyrogue’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-raikou": {
+    "location": "route-38",
+    "pokemon": {
+      "id": 243,
+      "name": "Raikou"
+    },
+    "title": "Raikou sighting",
+    "label": "Complete the Raikou sighting research",
+    "talk": "Talk to Raikou sighting",
+    "action": "Complete the Raikou sighting research",
+    "dialogue": "Record Raikou’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Route 38: Complete the Raikou sighting research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=243 ORDER BY pt.slot;",
+    "prompt": "Record Raikou’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-entei": {
+    "location": "route-42",
+    "pokemon": {
+      "id": 244,
+      "name": "Entei"
+    },
+    "title": "Entei sighting",
+    "label": "Complete the Entei sighting research",
+    "talk": "Talk to Entei sighting",
+    "action": "Complete the Entei sighting research",
+    "dialogue": "Record Entei’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Route 42: Complete the Entei sighting research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=244 ORDER BY pt.slot;",
+    "prompt": "Record Entei’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-suicune": {
+    "location": "tin-tower-1-f",
+    "pokemon": {
+      "id": 245,
+      "name": "Suicune"
+    },
+    "title": "Suicune study",
+    "label": "Complete the Suicune study research",
+    "talk": "Talk to Suicune study",
+    "action": "Complete the Suicune study research",
+    "dialogue": "Record Suicune’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Tin Tower 1 F: Complete the Suicune study research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=245 ORDER BY pt.slot;",
+    "prompt": "Record Suicune’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-lugia": {
+    "location": "whirl-island-lugia-chamber",
+    "pokemon": {
+      "id": 249,
+      "name": "Lugia"
+    },
+    "title": "Lugia study",
+    "label": "Complete the Lugia study research",
+    "talk": "Talk to Lugia study",
+    "action": "Complete the Lugia study research",
+    "dialogue": "Record Lugia’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Whirl Island Lugia Chamber: Complete the Lugia study research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=249 ORDER BY pt.slot;",
+    "prompt": "Record Lugia’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-ho-oh": {
+    "location": "tin-tower-roof",
+    "pokemon": {
+      "id": 250,
+      "name": "Ho-Oh"
+    },
+    "title": "Ho-Oh study",
+    "label": "Complete the Ho-Oh study research",
+    "talk": "Talk to Ho-Oh study",
+    "action": "Complete the Ho-Oh study research",
+    "dialogue": "Record Ho-Oh’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Tin Tower Roof: Complete the Ho-Oh study research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=250 ORDER BY pt.slot;",
+    "prompt": "Record Ho-Oh’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 40,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  },
+  "johto-red": {
+    "location": "silver-cave-room-3",
+    "pokemon": {
+      "id": 25,
+      "name": "Pikachu"
+    },
+    "title": "Mt. Silver · Red",
+    "label": "Complete the Mt. Silver · Red research",
+    "talk": "Talk to Mt. Silver · Red",
+    "action": "Complete the Mt. Silver · Red research",
+    "dialogue": "Record Pikachu’s types. Return Pokémon name, type name and slot ordered by slot.",
+    "objective": "Visit Silver Cave Room 3: Complete the Mt. Silver · Red research.",
+    "reward": "Optional research completed. Continue exploring Johto.",
+    "topic": "Normalized JOIN",
+    "lesson": "Select the requested columns in order. Check the filtering, joins and ordering against the worked example.",
+    "sql": "SELECT p.name,t.name,pt.slot FROM pokemon p JOIN pokemon_types pt ON pt.pokemon_id=p.id JOIN types t ON t.id=pt.type_id WHERE p.id=25 ORDER BY pt.slot;",
+    "prompt": "Record Pikachu’s types. Return Pokémon name, type name and slot ordered by slot. Return only the requested columns in their listed order.",
+    "hint": "Use the stated IDs and preserve NULLs, duplicates and the requested ordering.",
+    "level": 70,
+    "requires": [
+      "johto-champion"
+    ],
+    "optional": true
+  }
+}

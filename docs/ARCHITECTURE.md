@@ -130,7 +130,8 @@ PC validation and the asset scripts.
   movement rolls. The full habitat registry also retains event species for
   saved encounter validation and SQL grading after their window closes.
 - **Exploration uses one location registry.** `features/safari/regions.ts`
-  adds 15 native FireRed, 14 native Emerald and 17 native Crystal maps to `EXPLORATION_LOCATIONS`; original Safari
+  adds 155 native FireRed, 209 native Emerald and 146 native Crystal maps, plus
+  16 authored Sinnoh locations, to `EXPLORATION_LOCATIONS`; original Safari
   habitats remain in `SAFARI_ZONES`. Movement, saved encounters, SQL grading
   and PC capture locations resolve through the complete registry. A native
   next-tile portal changes the location, arrival coordinate and visited set in
@@ -141,7 +142,8 @@ PC validation and the asset scripts.
   stop held input; ordinary area crossings preserve it. Neighboring terrain
   images decode ahead of travel, and each new area's world starts at its own
   camera position rather than animating from the previous area's coordinates.
-  `canTravelTo` permits direct drops at any included area; active encounters
+  `canTravelTo` permits direct drops at included areas allowed by Adventure
+  progression (all areas in Free Roam); active encounters
   block all travel. Area options include gates and cave floors absent from
   the native town-map overview. Region switching bookmarks the exact location, position
   and direction independently for each region. Additive `visited` and
@@ -159,7 +161,7 @@ PC validation and the asset scripts.
 - **Music follows native area IDs through app composition.** Generated regional
   map data retains each game's music ID. `App` passes the current exploration
   ID into the music player; the features do not import each other's runtime
-  code. The music catalogue resolves seven Kanto, nine Hoenn and ten Johto local themes. Manual track choice
+  code. The music catalogue resolves 23 Kanto, 37 Hoenn and 27 Johto local themes. Manual track choice
   stays separate from the derived area theme, and older saved preferences keep
   volume/mute/repeat while enabling area following by default. Source changes
   snapshot actual playback before replacing the media URL; shared themes do not

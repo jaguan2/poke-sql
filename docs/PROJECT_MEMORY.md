@@ -1,5 +1,95 @@
 # Project memory
 
+## December 6, 2026 — curated 18-image gallery
+
+The public gallery is reduced from 57 PNGs to 18 fresh production-browser views,
+covering all eight themes and distinct gameplay, SQL, map, collection/profile and
+tablet screens. Keep at most 20. The dedicated capture recipe lists the approved
+files; ordinary browser tests write only test-results evidence and cannot grow
+the public gallery. The gallery index and root README are current. Functional
+sprites/maps remain application assets, outside the promotional screenshot count.
+
+The refresh exposed a false React-node override hiding Safari's normal SQL and
+research sidebar. SafariZone now falls back for false as well as null. Build,
+all gallery cases and Safari browser flows at desktop and both tablet sizes pass.
+See [scope and evidence](REVIEWS/2026-12-06-gallery-refresh.md). No commit made.
+
+## December 6, 2026 — cohesive Kanto opening and SQL battle sample
+
+New Adventure sessions opt into optional `openingStory: 1`; legacy saves keep
+existing exercises until explicitly selecting Play Kanto story sample. The sample
+preserves ownership and completed research. Oak introduces the Route 1 rival,
+Viridian researcher, forest ranger and Brock inside the actual Pewter Gym.
+Route access and walking directions account for the rival and Gym interior;
+unvisited fast travel stays blocked through this opening. Free Roam stays explicit.
+
+`features/battle` owns a deterministic turn reducer, compact offline Kanto move
+catalog and read-only action projection. Manual SQL returns any legal action;
+Assisted uses the same worker path. HP, speed, type effectiveness, switching,
+fainting and two battle-local Potions are supported. Fresh battles heal the party.
+Research, failed SQL, cancellation and reload never execute a combat turn.
+Gameplay controls stay in the game window; SQL editor/results stay beside it.
+The play style can change during battle. Later Gyms/regions remain research tasks.
+
+Battle state/draft uses `pokesql:trainer-battle`. A won battle persists before its
+PC reward commit and acts as the retry outbox. Optional PC `trainerVictories`
+records rival/Brock stage IDs and party recipients in the existing atomic metadata
+transaction; experience deduplicates by stage. No opponent capture is created.
+Committed rewards reconcile story/badges and interrupted battle saves. Legacy
+Brock captures remain owned and do not receive duplicate badge training. Domain
+collection schema 2 and IndexedDB version 1 stay unchanged.
+
+The build-time `scripts/build_battle_sample.py` derives 151 species and 146
+FireRed damaging level-up moves from cached PokeAPI CSVs plus the bundled
+Pokédex stats/types/chart. Raw learnset CSVs stay out of runtime and SQLite;
+`battle-data.json` includes source hashes. Latest four eligible attacks and parent
+learnsets are used. This sample has no PP, status moves, critical hits or abilities;
+it uses current Pokédex stats/types and simplified, always-hit damage. Rival is
+level 4; Brock has Geodude 8 and Onix 9. Rival XP (300), existing field research
+and two Potions let all three Oak partners finish without mandatory wild grinding.
+
+Verification: production build, all 190 engine checks and desktop/tablet battle
+flows pass; artifact regeneration is byte-identical and all 324 matchup units
+match SQLite. Broader unchanged browser evidence is reused. See
+[review and verification](REVIEWS/2026-12-06-kanto-battle-sample.md) for scope and
+retained evidence. Offline cache: 2,348 assets, b10b4793d99ab98f. No commit or
+packaged desktop build was performed for this sample.
+
+## December 4, 2026 — full Johto adventure
+
+Johto now has 146 connected native Crystal locations, 30 main SQL milestones,
+eight badges, the Elite Four, Lance and its own Hall of Fame. Professor Elm
+chooses among Chikorita, Cyndaquil and Totodile inside the game window. Eight
+optional studies cover Unown, Tyrogue, Raikou, Entei, Suicune, Lugia, Ho-Oh and
+Red at Mt. Silver. The Lake of Rage story reward is a guaranteed shiny Gyarados.
+Fixed beast sightings are authored research rewards, not a roaming simulation.
+
+The chapter opens through the existing post-Cascade regional travel. Version-1
+adventure metadata adds optional johtoStarterId; stable safari:johto-v1:* receipts
+preserve Kanto/Hoenn IDs. PC receipts reconcile progress, deduplicate captures,
+train the active party and record a separate immutable Champion party snapshot.
+Elm's partner joins only if the party has room. Collection/store versions stay
+unchanged. Manual and Assisted catches share the original read-only grader.
+
+Catalog import retains the seventeen original IDs and curated land pools. New
+land pools use Crystal's daytime slots; water uses local native Surf tables.
+Map art, collisions, gates/warps and overview anchors come from pinned Crystal
+source. Classic Surf now reaches Johto's islands; Johto remains Classic-only.
+Ice, falls, waterfalls, Whirlpool and underground switch timing are adapted for
+SQL exploration. The switch room uses the source's open-door blocks, and Radio
+Tower music-header flags are parsed. Native Strength objects remain available.
+Route 34 retains its original road trailhead rather than its new Surf island.
+
+There are 27 local Johto themes (87 overall), with native song IDs and source,
+selector and output provenance. Dataset revision 3 exposes the expanded regional
+catalog through explicit update/reset; saved practice edits/drafts remain intact.
+All encounter methods and authored rewards match the read-only SQL catalog.
+The separate rotating Safari save, settings and shiny balance remain intact.
+Safari visitor priorities now reflect the expanded regional catalog (668 ordinary
+species still lack a regional entry); saved rosters retain their exact IDs.
+Verification and local review: [Johto expansion](REVIEWS/2026-12-04-full-johto.md).
+
+
 ## December 4, 2026 — gameplay animation and music settings
 
 Settings now has saved switches for skipping encounter introductions, skipping

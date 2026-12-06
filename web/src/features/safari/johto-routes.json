@@ -1,257 +1,940 @@
 {
-  "new-bark-town": {
-    "native": "NewBarkTown",
-    "name": "New Bark Town",
-    "kind": "town",
-    "entrance": [
-      10,
-      9
-    ],
-    "description": "Begin in New Bark Town. Route 29 leads west to Cherrygrove City.",
-    "pool": []
-  },
-  "route-29": {
-    "native": "Route29",
-    "name": "Route 29",
-    "kind": "route",
-    "entrance": [
-      56,
-      8
-    ],
-    "description": "Sentret and Hoothoot share the grass along the path to Cherrygrove City.",
-    "pool": [
-      [
-        16,
-        "Pidgey",
-        25
-      ],
-      [
-        161,
-        "Sentret",
-        20
-      ],
-      [
-        19,
-        "Rattata",
-        25
-      ],
-      [
-        187,
-        "Hoppip",
-        2.5
-      ],
-      [
-        163,
-        "Hoothoot",
-        27.5
-      ]
-    ]
-  },
-  "cherrygrove-city": {
-    "native": "CherrygroveCity",
-    "name": "Cherrygrove City",
-    "kind": "town",
-    "entrance": [
-      15,
-      10
-    ],
-    "description": "Route 30 heads north toward Violet City. Your PC is available here.",
-    "pool": []
-  },
-  "route-30": {
-    "native": "Route30",
-    "name": "Route 30",
-    "kind": "route",
-    "entrance": [
-      10,
-      48
-    ],
-    "description": "Walk north through wooded grasslands toward Route 31.",
-    "pool": [
-      [
-        16,
-        "Pidgey",
-        20
-      ],
-      [
-        10,
-        "Caterpie",
-        25
-      ],
-      [
-        13,
-        "Weedle",
-        2.5
-      ],
-      [
-        187,
-        "Hoppip",
-        2.5
-      ],
-      [
-        167,
-        "Spinarak",
-        15
-      ],
-      [
-        163,
-        "Hoothoot",
-        22.5
-      ],
-      [
-        60,
-        "Poliwag",
-        10
-      ],
-      [
-        41,
-        "Zubat",
-        2.5
-      ]
-    ]
-  },
-  "route-31": {
-    "native": "Route31",
-    "name": "Route 31",
-    "kind": "route",
-    "entrance": [
-      25,
-      12
-    ],
-    "description": "The western gate connects this route with Violet City.",
-    "pool": [
-      [
-        16,
-        "Pidgey",
-        20
-      ],
-      [
-        10,
-        "Caterpie",
-        15
-      ],
-      [
-        69,
-        "Bellsprout",
-        20
-      ],
-      [
-        13,
-        "Weedle",
-        2.5
-      ],
-      [
-        187,
-        "Hoppip",
-        2.5
-      ],
-      [
-        167,
-        "Spinarak",
-        15
-      ],
-      [
-        60,
-        "Poliwag",
-        15
-      ],
-      [
-        163,
-        "Hoothoot",
-        5
-      ],
-      [
-        41,
-        "Zubat",
-        2.5
-      ],
-      [
-        92,
-        "Gastly",
-        2.5
-      ]
-    ]
-  },
-  "violet-gate": {
-    "native": "Route31VioletGate",
-    "name": "Violet Gate",
+  "olivine-gym": {
+    "native": "OlivineGym",
+    "name": "Olivine Gym",
     "kind": "gate",
     "entrance": [
-      8,
+      4,
       4
     ],
-    "description": "Pass through the gate between Route 31 and Violet City.",
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
     "pool": [],
-    "overview": false,
-    "landmark": "violet-city"
-  },
-  "violet-city": {
-    "native": "VioletCity",
-    "name": "Violet City",
-    "kind": "town",
-    "entrance": [
-      26,
-      18
+    "requires": [
+      "johto-morty"
     ],
-    "description": "Head south along Route 32 to Union Cave. Your PC is available here.",
-    "pool": []
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "OlivineCity"
   },
-  "route-32": {
-    "native": "Route32",
-    "name": "Route 32",
+  "route-38-ecruteak-gate": {
+    "native": "Route38EcruteakGate",
+    "name": "Route 38Ecruteak Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route38"
+  },
+  "route-38": {
+    "native": "Route38",
+    "name": "Route 38",
     "kind": "route",
     "entrance": [
-      10,
-      5
+      4,
+      4
     ],
-    "description": "A long path runs south beside the water to Union Cave.",
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
     "pool": [
-      [
-        23,
-        "Ekans",
-        15
-      ],
       [
         19,
         "Rattata",
         30
       ],
       [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        81,
+        "Magnemite",
+        20
+      ],
+      [
+        17,
+        "Pidgeotto",
+        10
+      ],
+      [
+        128,
+        "Tauros",
+        5
+      ],
+      [
+        241,
+        "Miltank",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route38"
+  },
+  "route-39": {
+    "native": "Route39",
+    "name": "Route 39",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        81,
+        "Magnemite",
+        20
+      ],
+      [
+        17,
+        "Pidgeotto",
+        10
+      ],
+      [
+        241,
+        "Miltank",
+        5
+      ],
+      [
+        128,
+        "Tauros",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route39"
+  },
+  "olivine-city": {
+    "native": "OlivineCity",
+    "name": "Olivine City",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "OlivineCity"
+  },
+  "mahogany-gym": {
+    "native": "MahoganyGym",
+    "name": "Mahogany Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "MahoganyTown"
+  },
+  "route-42-ecruteak-gate": {
+    "native": "Route42EcruteakGate",
+    "name": "Route 42Ecruteak Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route42"
+  },
+  "route-42": {
+    "native": "Route42",
+    "name": "Route 42",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        23,
+        "Ekans",
+        30
+      ],
+      [
+        21,
+        "Spearow",
+        30
+      ],
+      [
+        19,
+        "Rattata",
+        20
+      ],
+      [
+        20,
+        "Raticate",
+        10
+      ],
+      [
+        24,
+        "Arbok",
+        5
+      ],
+      [
+        22,
+        "Fearow",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [
+      [
+        118,
+        "Goldeen",
+        90
+      ],
+      [
+        119,
+        "Seaking",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route42"
+  },
+  "route-44": {
+    "native": "Route44",
+    "name": "Route 44",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        114,
+        "Tangela",
+        30
+      ],
+      [
+        108,
+        "Lickitung",
+        40
+      ],
+      [
         69,
         "Bellsprout",
         20
       ],
       [
-        187,
-        "Hoppip",
-        7.5
+        70,
+        "Weepinbell",
+        10
+      ]
+    ],
+    "requires": [
+      "johto-radio"
+    ],
+    "waterPool": [
+      [
+        60,
+        "Poliwag",
+        90
       ],
       [
-        16,
-        "Pidgey",
-        2.5
+        61,
+        "Poliwhirl",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route44"
+  },
+  "mahogany-town": {
+    "native": "MahoganyTown",
+    "name": "Mahogany Town",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "MahoganyTown"
+  },
+  "sprout-tower-1-f": {
+    "native": "SproutTower1F",
+    "name": "Sprout Tower 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "SproutTower"
+  },
+  "sprout-tower-2-f": {
+    "native": "SproutTower2F",
+    "name": "Sprout Tower 2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "SproutTower"
+  },
+  "sprout-tower-3-f": {
+    "native": "SproutTower3F",
+    "name": "Sprout Tower 3F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "SproutTower"
+  },
+  "tin-tower-1-f": {
+    "native": "TinTower1F",
+    "name": "Tin Tower 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-2-f": {
+    "native": "TinTower2F",
+    "name": "Tin Tower 2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-3-f": {
+    "native": "TinTower3F",
+    "name": "Tin Tower 3F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-4-f": {
+    "native": "TinTower4F",
+    "name": "Tin Tower 4F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-5-f": {
+    "native": "TinTower5F",
+    "name": "Tin Tower 5F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-6-f": {
+    "native": "TinTower6F",
+    "name": "Tin Tower 6F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-7-f": {
+    "native": "TinTower7F",
+    "name": "Tin Tower 7F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-8-f": {
+    "native": "TinTower8F",
+    "name": "Tin Tower 8F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "tin-tower-9-f": {
+    "native": "TinTower9F",
+    "name": "Tin Tower 9F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "burned-tower-1-f": {
+    "native": "BurnedTower1F",
+    "name": "Burned Tower 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        55
       ],
       [
-        194,
-        "Wooper",
-        15
+        109,
+        "Koffing",
+        30
       ],
       [
         41,
         "Zubat",
+        10
+      ],
+      [
+        20,
+        "Raticate",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "BurnedTower"
+  },
+  "burned-tower-b1-f": {
+    "native": "BurnedTowerB1F",
+    "name": "Burned Tower B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        30
+      ],
+      [
+        109,
+        "Koffing",
+        59
+      ],
+      [
+        41,
+        "Zubat",
+        10
+      ],
+      [
+        110,
+        "Weezing",
+        1
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "BurnedTower"
+  },
+  "national-park": {
+    "native": "NationalPark",
+    "name": "National Park",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        29,
+        "Nidoran♀",
+        30
+      ],
+      [
+        32,
+        "Nidoran♂",
+        30
+      ],
+      [
+        191,
+        "Sunkern",
+        20
+      ],
+      [
+        16,
+        "Pidgey",
+        10
+      ],
+      [
+        10,
+        "Caterpie",
         5
       ],
       [
-        163,
-        "Hoothoot",
-        2.5
+        13,
+        "Weedle",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "NationalPark"
+  },
+  "radio-tower-1-f": {
+    "native": "RadioTower1F",
+    "name": "Radio Tower 1F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RadioTower"
+  },
+  "radio-tower-2-f": {
+    "native": "RadioTower2F",
+    "name": "Radio Tower 2F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RadioTower"
+  },
+  "radio-tower-3-f": {
+    "native": "RadioTower3F",
+    "name": "Radio Tower 3F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RadioTower"
+  },
+  "radio-tower-4-f": {
+    "native": "RadioTower4F",
+    "name": "Radio Tower 4F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RadioTower"
+  },
+  "radio-tower-5-f": {
+    "native": "RadioTower5F",
+    "name": "Radio Tower 5F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RadioTower"
+  },
+  "ruins-of-alph-outside": {
+    "native": "RuinsOfAlphOutside",
+    "name": "Ruins Of Alph Outside",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        177,
+        "Natu",
+        90
       ],
       [
-        92,
-        "Gastly",
-        2.5
+        235,
+        "Smeargle",
+        10
       ]
-    ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        194,
+        "Wooper",
+        60
+      ],
+      [
+        195,
+        "Quagsire",
+        40
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "RuinsOfAlph"
+  },
+  "ruins-of-alph-ho-oh-chamber": {
+    "native": "RuinsOfAlphHoOhChamber",
+    "name": "Ruins Of Alph Ho Oh Chamber",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RuinsOfAlph"
+  },
+  "ruins-of-alph-kabuto-chamber": {
+    "native": "RuinsOfAlphKabutoChamber",
+    "name": "Ruins Of Alph Kabuto Chamber",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RuinsOfAlph"
+  },
+  "ruins-of-alph-omanyte-chamber": {
+    "native": "RuinsOfAlphOmanyteChamber",
+    "name": "Ruins Of Alph Omanyte Chamber",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RuinsOfAlph"
+  },
+  "ruins-of-alph-aerodactyl-chamber": {
+    "native": "RuinsOfAlphAerodactylChamber",
+    "name": "Ruins Of Alph Aerodactyl Chamber",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RuinsOfAlph"
+  },
+  "ruins-of-alph-inner-chamber": {
+    "native": "RuinsOfAlphInnerChamber",
+    "name": "Ruins Of Alph Inner Chamber",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        201,
+        "Unown",
+        100
+      ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RuinsOfAlph"
+  },
+  "ruins-of-alph-research-center": {
+    "native": "RuinsOfAlphResearchCenter",
+    "name": "Ruins Of Alph Research Center",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "RuinsOfAlph"
   },
   "union-cave-1f": {
     "native": "UnionCave1F",
@@ -293,60 +976,132 @@
         "Wooper",
         10
       ]
-    ]
-  },
-  "route-33": {
-    "native": "Route33",
-    "name": "Route 33",
-    "kind": "route",
-    "entrance": [
-      11,
-      9
     ],
-    "description": "The short route west leads into Azalea Town.",
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        194,
+        "Wooper",
+        60
+      ],
+      [
+        195,
+        "Quagsire",
+        40
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "UnionCave"
+  },
+  "union-cave-b1-f": {
+    "native": "UnionCaveB1F",
+    "name": "Union Cave B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
     "pool": [
-      [
-        19,
-        "Rattata",
-        35
-      ],
-      [
-        21,
-        "Spearow",
-        15
-      ],
       [
         74,
         "Geodude",
-        20
-      ],
-      [
-        187,
-        "Hoppip",
-        7.5
-      ],
-      [
-        23,
-        "Ekans",
-        2.5
+        30
       ],
       [
         41,
         "Zubat",
-        20
+        50
+      ],
+      [
+        95,
+        "Onix",
+        10
+      ],
+      [
+        19,
+        "Rattata",
+        10
       ]
-    ]
-  },
-  "azalea-town": {
-    "native": "AzaleaTown",
-    "name": "Azalea Town",
-    "kind": "town",
-    "entrance": [
-      15,
-      10
     ],
-    "description": "Visit Slowpoke Well or head west through the gate to Ilex Forest.",
-    "pool": []
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        194,
+        "Wooper",
+        60
+      ],
+      [
+        195,
+        "Quagsire",
+        40
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "UnionCave"
+  },
+  "union-cave-b2-f": {
+    "native": "UnionCaveB2F",
+    "name": "Union Cave B2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        50
+      ],
+      [
+        42,
+        "Golbat",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        10
+      ],
+      [
+        74,
+        "Geodude",
+        5
+      ],
+      [
+        95,
+        "Onix",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        195,
+        "Quagsire",
+        30
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "UnionCave"
   },
   "slowpoke-well-b1f": {
     "native": "SlowpokeWellB1F",
@@ -368,20 +1123,233 @@
         "Slowpoke",
         15
       ]
-    ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        79,
+        "Slowpoke",
+        100
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "SlowpokeWell"
   },
-  "ilex-south-gate": {
-    "native": "IlexForestAzaleaGate",
-    "name": "Ilex South Gate",
-    "kind": "gate",
+  "slowpoke-well-b2-f": {
+    "native": "SlowpokeWellB2F",
+    "name": "Slowpoke Well B2F",
+    "kind": "cave",
     "entrance": [
-      8,
+      4,
       4
     ],
-    "description": "The passage between Azalea Town and Ilex Forest.",
-    "pool": [],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        80
+      ],
+      [
+        79,
+        "Slowpoke",
+        15
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        79,
+        "Slowpoke",
+        90
+      ],
+      [
+        80,
+        "Slowbro",
+        10
+      ]
+    ],
     "overview": false,
-    "landmark": "ilex-forest"
+    "mapPoint": "SlowpokeWell"
+  },
+  "olivine-lighthouse-1-f": {
+    "native": "OlivineLighthouse1F",
+    "name": "Olivine Lighthouse 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Lighthouse"
+  },
+  "olivine-lighthouse-2-f": {
+    "native": "OlivineLighthouse2F",
+    "name": "Olivine Lighthouse 2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Lighthouse"
+  },
+  "olivine-lighthouse-3-f": {
+    "native": "OlivineLighthouse3F",
+    "name": "Olivine Lighthouse 3F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Lighthouse"
+  },
+  "olivine-lighthouse-4-f": {
+    "native": "OlivineLighthouse4F",
+    "name": "Olivine Lighthouse 4F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Lighthouse"
+  },
+  "olivine-lighthouse-5-f": {
+    "native": "OlivineLighthouse5F",
+    "name": "Olivine Lighthouse 5F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Lighthouse"
+  },
+  "olivine-lighthouse-6-f": {
+    "native": "OlivineLighthouse6F",
+    "name": "Olivine Lighthouse 6F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Lighthouse"
+  },
+  "mahogany-mart-1-f": {
+    "native": "MahoganyMart1F",
+    "name": "Mahogany Mart 1F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "MahoganyTown"
+  },
+  "team-rocket-base-b1-f": {
+    "native": "TeamRocketBaseB1F",
+    "name": "Team Rocket Base B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "MahoganyTown"
+  },
+  "team-rocket-base-b2-f": {
+    "native": "TeamRocketBaseB2F",
+    "name": "Team Rocket Base B2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "MahoganyTown"
+  },
+  "team-rocket-base-b3-f": {
+    "native": "TeamRocketBaseB3F",
+    "name": "Team Rocket Base B3F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "MahoganyTown"
   },
   "ilex-forest": {
     "native": "IlexForest",
@@ -443,28 +1411,2053 @@
         "Hoothoot",
         2.5
       ]
-    ]
+    ],
+    "requires": [
+      "johto-bugsy"
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        90
+      ],
+      [
+        55,
+        "Golduck",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "IlexForest"
   },
-  "ilex-north-gate": {
-    "native": "Route34IlexForestGate",
-    "name": "Ilex North Gate",
+  "goldenrod-underground": {
+    "native": "GoldenrodUnderground",
+    "name": "Goldenrod Underground",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "GoldenrodCity"
+  },
+  "goldenrod-underground-switch-room-entrances": {
+    "native": "GoldenrodUndergroundSwitchRoomEntrances",
+    "name": "Goldenrod Underground Switch Room Entrances",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "GoldenrodCity"
+  },
+  "goldenrod-underground-warehouse": {
+    "native": "GoldenrodUndergroundWarehouse",
+    "name": "Goldenrod Underground Warehouse",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-pryce"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "GoldenrodCity"
+  },
+  "mount-mortar-1-foutside": {
+    "native": "MountMortar1FOutside",
+    "name": "Mount Mortar 1F Outside",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        30
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        66,
+        "Machop",
+        20
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ],
+      [
+        74,
+        "Geodude",
+        5
+      ],
+      [
+        20,
+        "Raticate",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [
+      [
+        118,
+        "Goldeen",
+        60
+      ],
+      [
+        183,
+        "Marill",
+        30
+      ],
+      [
+        119,
+        "Seaking",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "MtMortar"
+  },
+  "mount-mortar-1-finside": {
+    "native": "MountMortar1FInside",
+    "name": "Mount Mortar 1F Inside",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        30
+      ],
+      [
+        19,
+        "Rattata",
+        30
+      ],
+      [
+        66,
+        "Machop",
+        20
+      ],
+      [
+        20,
+        "Raticate",
+        10
+      ],
+      [
+        41,
+        "Zubat",
+        5
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "MtMortar"
+  },
+  "mount-mortar-2-finside": {
+    "native": "MountMortar2FInside",
+    "name": "Mount Mortar 2F Inside",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        75,
+        "Graveler",
+        30
+      ],
+      [
+        67,
+        "Machoke",
+        30
+      ],
+      [
+        74,
+        "Geodude",
+        20
+      ],
+      [
+        20,
+        "Raticate",
+        10
+      ],
+      [
+        66,
+        "Machop",
+        5
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [
+      [
+        118,
+        "Goldeen",
+        60
+      ],
+      [
+        183,
+        "Marill",
+        30
+      ],
+      [
+        119,
+        "Seaking",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "MtMortar"
+  },
+  "mount-mortar-b1-f": {
+    "native": "MountMortarB1F",
+    "name": "Mount Mortar B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        60
+      ],
+      [
+        42,
+        "Golbat",
+        20
+      ],
+      [
+        66,
+        "Machop",
+        10
+      ],
+      [
+        74,
+        "Geodude",
+        5
+      ],
+      [
+        20,
+        "Raticate",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-morty"
+    ],
+    "waterPool": [
+      [
+        118,
+        "Goldeen",
+        60
+      ],
+      [
+        183,
+        "Marill",
+        30
+      ],
+      [
+        119,
+        "Seaking",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "MtMortar"
+  },
+  "ice-path-1-f": {
+    "native": "IcePath1F",
+    "name": "Ice Path 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        220,
+        "Swinub",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        30
+      ]
+    ],
+    "requires": [
+      "johto-radio"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "IcePath"
+  },
+  "ice-path-b1-f": {
+    "native": "IcePathB1F",
+    "name": "Ice Path B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        220,
+        "Swinub",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        29
+      ],
+      [
+        124,
+        "Jynx",
+        1
+      ]
+    ],
+    "requires": [
+      "johto-radio"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "IcePath"
+  },
+  "ice-path-b2-fmahogany-side": {
+    "native": "IcePathB2FMahoganySide",
+    "name": "Ice Path B2F Mahogany Side",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        220,
+        "Swinub",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        25
+      ],
+      [
+        124,
+        "Jynx",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-radio"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "IcePath"
+  },
+  "ice-path-b2-fblackthorn-side": {
+    "native": "IcePathB2FBlackthornSide",
+    "name": "Ice Path B2F Blackthorn Side",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        220,
+        "Swinub",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        25
+      ],
+      [
+        124,
+        "Jynx",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-radio"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "IcePath"
+  },
+  "ice-path-b3-f": {
+    "native": "IcePathB3F",
+    "name": "Ice Path B3F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        220,
+        "Swinub",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        20
+      ],
+      [
+        124,
+        "Jynx",
+        10
+      ]
+    ],
+    "requires": [
+      "johto-radio"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "IcePath"
+  },
+  "whirl-island-nw": {
+    "native": "WhirlIslandNW",
+    "name": "Whirl Island NW",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-ne": {
+    "native": "WhirlIslandNE",
+    "name": "Whirl Island NE",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-sw": {
+    "native": "WhirlIslandSW",
+    "name": "Whirl Island SW",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        116,
+        "Horsea",
+        30
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-cave": {
+    "native": "WhirlIslandCave",
+    "name": "Whirl Island Cave",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-se": {
+    "native": "WhirlIslandSE",
+    "name": "Whirl Island SE",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-b1-f": {
+    "native": "WhirlIslandB1F",
+    "name": "Whirl Island B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-b2-f": {
+    "native": "WhirlIslandB2F",
+    "name": "Whirl Island B2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [
+      [
+        116,
+        "Horsea",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "whirl-island-lugia-chamber": {
+    "native": "WhirlIslandLugiaChamber",
+    "name": "Whirl Island Lugia Chamber",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        98,
+        "Krabby",
+        40
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        86,
+        "Seel",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [
+      [
+        116,
+        "Horsea",
+        60
+      ],
+      [
+        73,
+        "Tentacruel",
+        30
+      ],
+      [
+        117,
+        "Seadra",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "WhirlIslands"
+  },
+  "silver-cave-room-1": {
+    "native": "SilverCaveRoom1",
+    "name": "Silver Cave Room 1",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        75,
+        "Graveler",
+        30
+      ],
+      [
+        217,
+        "Ursaring",
+        30
+      ],
+      [
+        95,
+        "Onix",
+        20
+      ],
+      [
+        126,
+        "Magmar",
+        10
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ],
+      [
+        246,
+        "Larvitar",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "SilverCave"
+  },
+  "silver-cave-room-2": {
+    "native": "SilverCaveRoom2",
+    "name": "Silver Cave Room 2",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        30
+      ],
+      [
+        67,
+        "Machoke",
+        30
+      ],
+      [
+        217,
+        "Ursaring",
+        20
+      ],
+      [
+        47,
+        "Parasect",
+        15
+      ],
+      [
+        246,
+        "Larvitar",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [
+      [
+        119,
+        "Seaking",
+        60
+      ],
+      [
+        55,
+        "Golduck",
+        30
+      ],
+      [
+        118,
+        "Goldeen",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "SilverCave"
+  },
+  "silver-cave-room-3": {
+    "native": "SilverCaveRoom3",
+    "name": "Silver Cave Room 3",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        30
+      ],
+      [
+        95,
+        "Onix",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        20
+      ],
+      [
+        217,
+        "Ursaring",
+        10
+      ],
+      [
+        246,
+        "Larvitar",
+        9
+      ],
+      [
+        247,
+        "Pupitar",
+        1
+      ]
+    ],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "SilverCave"
+  },
+  "silver-cave-item-rooms": {
+    "native": "SilverCaveItemRooms",
+    "name": "Silver Cave Item Rooms",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        80
+      ],
+      [
+        47,
+        "Parasect",
+        20
+      ]
+    ],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "SilverCave"
+  },
+  "dark-cave-violet-entrance": {
+    "native": "DarkCaveVioletEntrance",
+    "name": "Dark Cave · Violet entrance",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        60
+      ],
+      [
+        41,
+        "Zubat",
+        39
+      ],
+      [
+        206,
+        "Dunsparce",
+        1
+      ]
+    ],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        100
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "DarkCave"
+  },
+  "dark-cave-blackthorn-entrance": {
+    "native": "DarkCaveBlackthornEntrance",
+    "name": "Dark Cave · Blackthorn entrance",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        30
+      ],
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        20
+      ],
+      [
+        217,
+        "Ursaring",
+        15
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        100
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "DarkCave"
+  },
+  "dragons-den-1-f": {
+    "native": "DragonsDen1F",
+    "name": "Dragons Den 1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "DragonsDen"
+  },
+  "dragons-den-b1-f": {
+    "native": "DragonsDenB1F",
+    "name": "Dragons Den B1F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        90
+      ],
+      [
+        147,
+        "Dratini",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "DragonsDen"
+  },
+  "dragon-shrine": {
+    "native": "DragonShrine",
+    "name": "Dragon Shrine",
     "kind": "gate",
     "entrance": [
       4,
-      6
+      4
     ],
-    "description": "Leave the forest for Route 34 and Goldenrod City.",
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
     "pool": [],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [],
     "overview": false,
-    "landmark": "ilex-forest"
+    "mapPoint": "DragonsDen"
+  },
+  "tohjo-falls": {
+    "native": "TohjoFalls",
+    "name": "Tohjo Falls",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        42,
+        "Golbat",
+        20
+      ],
+      [
+        79,
+        "Slowpoke",
+        15
+      ],
+      [
+        19,
+        "Rattata",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [
+      [
+        118,
+        "Goldeen",
+        60
+      ],
+      [
+        79,
+        "Slowpoke",
+        30
+      ],
+      [
+        119,
+        "Seaking",
+        10
+      ]
+    ],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "victory-road": {
+    "native": "VictoryRoad",
+    "name": "Victory Road",
+    "kind": "cave",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        75,
+        "Graveler",
+        30
+      ],
+      [
+        111,
+        "Rhyhorn",
+        30
+      ],
+      [
+        95,
+        "Onix",
+        20
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ],
+      [
+        28,
+        "Sandslash",
+        5
+      ],
+      [
+        112,
+        "Rhydon",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "ecruteak-tin-tower-entrance": {
+    "native": "EcruteakTinTowerEntrance",
+    "name": "Ecruteak Tin Tower Entrance",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "EcruteakCity"
+  },
+  "wise-trios-room": {
+    "native": "WiseTriosRoom",
+    "name": "Wise Trios Room",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "dance-theater": {
+    "native": "DanceTheater",
+    "name": "Dance Theater",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "EcruteakCity"
+  },
+  "ecruteak-gym": {
+    "native": "EcruteakGym",
+    "name": "Ecruteak Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "EcruteakCity"
+  },
+  "ecruteak-city": {
+    "native": "EcruteakCity",
+    "name": "Ecruteak City",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [
+      [
+        60,
+        "Poliwag",
+        90
+      ],
+      [
+        61,
+        "Poliwhirl",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "EcruteakCity"
+  },
+  "blackthorn-gym-1-f": {
+    "native": "BlackthornGym1F",
+    "name": "Blackthorn Gym 1F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "BlackthornCity"
+  },
+  "blackthorn-gym-2-f": {
+    "native": "BlackthornGym2F",
+    "name": "Blackthorn Gym 2F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "BlackthornCity"
+  },
+  "route-45": {
+    "native": "Route45",
+    "name": "Route 45",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        30
+      ],
+      [
+        75,
+        "Graveler",
+        30
+      ],
+      [
+        207,
+        "Gligar",
+        20
+      ],
+      [
+        232,
+        "Donphan",
+        15
+      ],
+      [
+        227,
+        "Skarmory",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        100
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route45"
+  },
+  "route-46": {
+    "native": "Route46",
+    "name": "Route 46",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        74,
+        "Geodude",
+        50
+      ],
+      [
+        21,
+        "Spearow",
+        30
+      ],
+      [
+        19,
+        "Rattata",
+        20
+      ]
+    ],
+    "requires": [],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route46"
+  },
+  "blackthorn-city": {
+    "native": "BlackthornCity",
+    "name": "Blackthorn City",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-ice"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        100
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "BlackthornCity"
+  },
+  "azalea-gym": {
+    "native": "AzaleaGym",
+    "name": "Azalea Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "AzaleaTown"
+  },
+  "route-33": {
+    "native": "Route33",
+    "name": "Route 33",
+    "kind": "route",
+    "entrance": [
+      11,
+      9
+    ],
+    "description": "The short route west leads into Azalea Town.",
+    "pool": [
+      [
+        19,
+        "Rattata",
+        35
+      ],
+      [
+        21,
+        "Spearow",
+        15
+      ],
+      [
+        74,
+        "Geodude",
+        20
+      ],
+      [
+        187,
+        "Hoppip",
+        7.5
+      ],
+      [
+        23,
+        "Ekans",
+        2.5
+      ],
+      [
+        41,
+        "Zubat",
+        20
+      ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route33"
+  },
+  "azalea-town": {
+    "native": "AzaleaTown",
+    "name": "Azalea Town",
+    "kind": "town",
+    "entrance": [
+      15,
+      10
+    ],
+    "description": "Visit Slowpoke Well or head west through the gate to Ilex Forest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "AzaleaTown"
+  },
+  "route-43-mahogany-gate": {
+    "native": "Route43MahoganyGate",
+    "name": "Route 43Mahogany Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route43"
+  },
+  "route-43-gate": {
+    "native": "Route43Gate",
+    "name": "Route 43Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route43"
+  },
+  "route-43": {
+    "native": "Route43",
+    "name": "Route 43",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        161,
+        "Sentret",
+        30
+      ],
+      [
+        17,
+        "Pidgeotto",
+        30
+      ],
+      [
+        83,
+        "Farfetch’d",
+        20
+      ],
+      [
+        162,
+        "Furret",
+        15
+      ],
+      [
+        20,
+        "Raticate",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        100
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route43"
+  },
+  "lake-of-rage": {
+    "native": "LakeOfRage",
+    "name": "Lake Of Rage",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-jasmine"
+    ],
+    "waterPool": [
+      [
+        129,
+        "Magikarp",
+        90
+      ],
+      [
+        130,
+        "Gyarados",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "LakeOfRage"
+  },
+  "route-32": {
+    "native": "Route32",
+    "name": "Route 32",
+    "kind": "route",
+    "entrance": [
+      10,
+      5
+    ],
+    "description": "A long path runs south beside the water to Union Cave.",
+    "pool": [
+      [
+        23,
+        "Ekans",
+        15
+      ],
+      [
+        19,
+        "Rattata",
+        30
+      ],
+      [
+        69,
+        "Bellsprout",
+        20
+      ],
+      [
+        187,
+        "Hoppip",
+        7.5
+      ],
+      [
+        16,
+        "Pidgey",
+        2.5
+      ],
+      [
+        194,
+        "Wooper",
+        15
+      ],
+      [
+        41,
+        "Zubat",
+        5
+      ],
+      [
+        163,
+        "Hoothoot",
+        2.5
+      ],
+      [
+        92,
+        "Gastly",
+        2.5
+      ]
+    ],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        195,
+        "Quagsire",
+        30
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route32"
+  },
+  "route-35": {
+    "native": "Route35",
+    "name": "Route 35",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        209,
+        "Snubbull",
+        30
+      ],
+      [
+        16,
+        "Pidgey",
+        30
+      ],
+      [
+        58,
+        "Growlithe",
+        20
+      ],
+      [
+        63,
+        "Abra",
+        10
+      ],
+      [
+        39,
+        "Jigglypuff",
+        5
+      ],
+      [
+        132,
+        "Ditto",
+        4
+      ],
+      [
+        193,
+        "Yanma",
+        1
+      ]
+    ],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        90
+      ],
+      [
+        55,
+        "Golduck",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route35"
+  },
+  "route-36": {
+    "native": "Route36",
+    "name": "Route 36",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        70
+      ],
+      [
+        69,
+        "Bellsprout",
+        20
+      ],
+      [
+        58,
+        "Growlithe",
+        10
+      ]
+    ],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route36"
+  },
+  "route-37": {
+    "native": "Route37",
+    "name": "Route 37",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        55
+      ],
+      [
+        58,
+        "Growlithe",
+        40
+      ],
+      [
+        17,
+        "Pidgeotto",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route37"
+  },
+  "violet-city": {
+    "native": "VioletCity",
+    "name": "Violet City",
+    "kind": "town",
+    "entrance": [
+      26,
+      18
+    ],
+    "description": "Head south along Route 32 to Union Cave. Your PC is available here.",
+    "pool": [],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [
+      [
+        60,
+        "Poliwag",
+        90
+      ],
+      [
+        61,
+        "Poliwhirl",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "VioletCity"
+  },
+  "violet-gym": {
+    "native": "VioletGym",
+    "name": "Violet Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "VioletCity"
+  },
+  "route-32-ruins-of-alph-gate": {
+    "native": "Route32RuinsOfAlphGate",
+    "name": "Route 32Ruins Of Alph Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-falkner"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route32"
+  },
+  "route-35-goldenrod-gate": {
+    "native": "Route35GoldenrodGate",
+    "name": "Route 35Goldenrod Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route35"
+  },
+  "route-35-national-park-gate": {
+    "native": "Route35NationalParkGate",
+    "name": "Route 35National Park Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route35"
+  },
+  "route-36-ruins-of-alph-gate": {
+    "native": "Route36RuinsOfAlphGate",
+    "name": "Route 36Ruins Of Alph Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route36"
+  },
+  "route-36-national-park-gate": {
+    "native": "Route36NationalParkGate",
+    "name": "Route 36National Park Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-whitney"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route36"
   },
   "route-34": {
     "native": "Route34",
     "name": "Route 34",
     "kind": "route",
     "entrance": [
-      10,
-      44
+      12,
+      36
     ],
     "description": "The route north to Goldenrod has Drowzee, Abra and Ditto in its grass.",
     "pool": [
@@ -508,7 +3501,24 @@
         "Hoothoot",
         10
       ]
-    ]
+    ],
+    "requires": [
+      "johto-ilex"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route34"
   },
   "goldenrod-city": {
     "native": "GoldenrodCity",
@@ -519,6 +3529,903 @@
       25
     ],
     "description": "The final city in this first Johto journey. Visit your PC or choose another area.",
-    "pool": []
+    "pool": [],
+    "requires": [
+      "johto-ilex"
+    ],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "GoldenrodCity"
+  },
+  "goldenrod-gym": {
+    "native": "GoldenrodGym",
+    "name": "Goldenrod Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-ilex"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "GoldenrodCity"
+  },
+  "ilex-south-gate": {
+    "native": "IlexForestAzaleaGate",
+    "name": "Ilex South Gate",
+    "kind": "gate",
+    "entrance": [
+      8,
+      4
+    ],
+    "description": "The passage between Azalea Town and Ilex Forest.",
+    "pool": [],
+    "overview": false,
+    "landmark": "ilex-forest",
+    "requires": [
+      "johto-bugsy"
+    ],
+    "waterPool": [],
+    "mapPoint": "Route34"
+  },
+  "ilex-north-gate": {
+    "native": "Route34IlexForestGate",
+    "name": "Ilex North Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      6
+    ],
+    "description": "Leave the forest for Route 34 and Goldenrod City.",
+    "pool": [],
+    "overview": false,
+    "landmark": "ilex-forest",
+    "requires": [
+      "johto-ilex"
+    ],
+    "waterPool": [],
+    "mapPoint": "Route34"
+  },
+  "tin-tower-roof": {
+    "native": "TinTowerRoof",
+    "name": "Tin Tower Roof",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-sudowoodo"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "TinTower"
+  },
+  "johto-route-23": {
+    "native": "Route23",
+    "name": "Route 23",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "indigo-plateau-pokecenter-1-f": {
+    "native": "IndigoPlateauPokecenter1F",
+    "name": "Indigo Plateau Pokecenter 1F",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "wills-room": {
+    "native": "WillsRoom",
+    "name": "Will’s Room",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-victory"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "kogas-room": {
+    "native": "KogasRoom",
+    "name": "Koga’s Room",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-will"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "brunos-room": {
+    "native": "BrunosRoom",
+    "name": "Bruno’s Room",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-koga"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "karens-room": {
+    "native": "KarensRoom",
+    "name": "Karen’s Room",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-bruno"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "lances-room": {
+    "native": "LancesRoom",
+    "name": "Champion Lance’s Room",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-karen"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "johto-hall-of-fame": {
+    "native": "HallOfFame",
+    "name": "Johto Hall of Fame",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "route-28": {
+    "native": "Route28",
+    "name": "Route 28",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        114,
+        "Tangela",
+        30
+      ],
+      [
+        77,
+        "Ponyta",
+        30
+      ],
+      [
+        78,
+        "Rapidash",
+        20
+      ],
+      [
+        24,
+        "Arbok",
+        10
+      ],
+      [
+        84,
+        "Doduo",
+        5
+      ],
+      [
+        85,
+        "Dodrio",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [
+      [
+        60,
+        "Poliwag",
+        90
+      ],
+      [
+        61,
+        "Poliwhirl",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "SilverCave"
+  },
+  "silver-cave-outside": {
+    "native": "SilverCaveOutside",
+    "name": "Silver Cave Outside",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        114,
+        "Tangela",
+        30
+      ],
+      [
+        77,
+        "Ponyta",
+        30
+      ],
+      [
+        24,
+        "Arbok",
+        20
+      ],
+      [
+        78,
+        "Rapidash",
+        10
+      ],
+      [
+        84,
+        "Doduo",
+        5
+      ],
+      [
+        85,
+        "Dodrio",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-champion"
+    ],
+    "waterPool": [
+      [
+        61,
+        "Poliwhirl",
+        90
+      ],
+      [
+        60,
+        "Poliwag",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "SilverCave"
+  },
+  "route-40": {
+    "native": "Route40",
+    "name": "Route 40",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route40"
+  },
+  "route-41": {
+    "native": "Route41",
+    "name": "Route 41",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        60
+      ],
+      [
+        73,
+        "Tentacruel",
+        30
+      ],
+      [
+        226,
+        "Mantine",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route41"
+  },
+  "cianwood-city": {
+    "native": "CianwoodCity",
+    "name": "Cianwood City",
+    "kind": "town",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "CianwoodCity"
+  },
+  "cianwood-gym": {
+    "native": "CianwoodGym",
+    "name": "Cianwood Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "CianwoodCity"
+  },
+  "cianwood-pharmacy": {
+    "native": "CianwoodPharmacy",
+    "name": "Cianwood Pharmacy",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "CianwoodCity"
+  },
+  "route-40-battle-tower-gate": {
+    "native": "Route40BattleTowerGate",
+    "name": "Route 40Battle Tower Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-lighthouse"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "BattleTower"
+  },
+  "victory-road-gate": {
+    "native": "VictoryRoadGate",
+    "name": "Victory Road Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "route-26": {
+    "native": "Route26",
+    "name": "Route 26",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        84,
+        "Doduo",
+        35
+      ],
+      [
+        28,
+        "Sandslash",
+        30
+      ],
+      [
+        77,
+        "Ponyta",
+        20
+      ],
+      [
+        20,
+        "Raticate",
+        10
+      ],
+      [
+        24,
+        "Arbok",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "NewBarkTown"
+  },
+  "route-27": {
+    "native": "Route27",
+    "name": "Route 27",
+    "kind": "route",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [
+      [
+        84,
+        "Doduo",
+        40
+      ],
+      [
+        24,
+        "Arbok",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        20
+      ],
+      [
+        77,
+        "Ponyta",
+        5
+      ],
+      [
+        85,
+        "Dodrio",
+        5
+      ]
+    ],
+    "requires": [
+      "johto-dragon"
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "NewBarkTown"
+  },
+  "route-29": {
+    "native": "Route29",
+    "name": "Route 29",
+    "kind": "route",
+    "entrance": [
+      56,
+      8
+    ],
+    "description": "Sentret and Hoothoot share the grass along the path to Cherrygrove City.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        25
+      ],
+      [
+        161,
+        "Sentret",
+        20
+      ],
+      [
+        19,
+        "Rattata",
+        25
+      ],
+      [
+        187,
+        "Hoppip",
+        2.5
+      ],
+      [
+        163,
+        "Hoothoot",
+        27.5
+      ]
+    ],
+    "requires": [],
+    "waterPool": [],
+    "overview": true,
+    "mapPoint": "Route29"
+  },
+  "new-bark-town": {
+    "native": "NewBarkTown",
+    "name": "New Bark Town",
+    "kind": "town",
+    "entrance": [
+      10,
+      9
+    ],
+    "description": "Begin in New Bark Town. Route 29 leads west to Cherrygrove City.",
+    "pool": [],
+    "requires": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "NewBarkTown"
+  },
+  "elms-lab": {
+    "native": "ElmsLab",
+    "name": "Professor Elm’s Lab",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "NewBarkTown"
+  },
+  "route-29-route-46-gate": {
+    "native": "Route29Route46Gate",
+    "name": "Route 29Route 46Gate",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route29"
+  },
+  "route-30": {
+    "native": "Route30",
+    "name": "Route 30",
+    "kind": "route",
+    "entrance": [
+      10,
+      48
+    ],
+    "description": "Walk north through wooded grasslands toward Route 31.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        20
+      ],
+      [
+        10,
+        "Caterpie",
+        25
+      ],
+      [
+        13,
+        "Weedle",
+        2.5
+      ],
+      [
+        187,
+        "Hoppip",
+        2.5
+      ],
+      [
+        167,
+        "Spinarak",
+        15
+      ],
+      [
+        163,
+        "Hoothoot",
+        22.5
+      ],
+      [
+        60,
+        "Poliwag",
+        10
+      ],
+      [
+        41,
+        "Zubat",
+        2.5
+      ]
+    ],
+    "requires": [],
+    "waterPool": [
+      [
+        60,
+        "Poliwag",
+        90
+      ],
+      [
+        61,
+        "Poliwhirl",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route30"
+  },
+  "route-31": {
+    "native": "Route31",
+    "name": "Route 31",
+    "kind": "route",
+    "entrance": [
+      25,
+      12
+    ],
+    "description": "The western gate connects this route with Violet City.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        20
+      ],
+      [
+        10,
+        "Caterpie",
+        15
+      ],
+      [
+        69,
+        "Bellsprout",
+        20
+      ],
+      [
+        13,
+        "Weedle",
+        2.5
+      ],
+      [
+        187,
+        "Hoppip",
+        2.5
+      ],
+      [
+        167,
+        "Spinarak",
+        15
+      ],
+      [
+        60,
+        "Poliwag",
+        15
+      ],
+      [
+        163,
+        "Hoothoot",
+        5
+      ],
+      [
+        41,
+        "Zubat",
+        2.5
+      ],
+      [
+        92,
+        "Gastly",
+        2.5
+      ]
+    ],
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [
+      [
+        60,
+        "Poliwag",
+        90
+      ],
+      [
+        61,
+        "Poliwhirl",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "Route31"
+  },
+  "cherrygrove-city": {
+    "native": "CherrygroveCity",
+    "name": "Cherrygrove City",
+    "kind": "town",
+    "entrance": [
+      15,
+      10
+    ],
+    "description": "Route 30 heads north toward Violet City. Your PC is available here.",
+    "pool": [],
+    "requires": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        90
+      ],
+      [
+        73,
+        "Tentacruel",
+        10
+      ]
+    ],
+    "overview": true,
+    "mapPoint": "CherrygroveCity"
+  },
+  "mr-pokemons-house": {
+    "native": "MrPokemonsHouse",
+    "name": "Mr. Pokémon’s House",
+    "kind": "gate",
+    "entrance": [
+      4,
+      4
+    ],
+    "description": "Explore this Crystal location and follow the regional SQL research quest.",
+    "pool": [],
+    "requires": [],
+    "waterPool": [],
+    "overview": false,
+    "mapPoint": "Route30"
+  },
+  "violet-gate": {
+    "native": "Route31VioletGate",
+    "name": "Violet Gate",
+    "kind": "gate",
+    "entrance": [
+      8,
+      4
+    ],
+    "description": "Pass through the gate between Route 31 and Violet City.",
+    "pool": [],
+    "overview": false,
+    "landmark": "violet-city",
+    "requires": [
+      "johto-mr-pokemon"
+    ],
+    "waterPool": [],
+    "mapPoint": "Route31"
   }
 }

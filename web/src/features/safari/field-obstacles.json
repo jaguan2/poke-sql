@@ -6,7 +6,7 @@
     "crystal": "9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482"
   },
   "generatorSha256": "45bd416bc9323a433547a7c667537974a83974cc2b0546fefd0523ce5089e157",
-  "trainerSha256": "5cec9cb6c1bd14320d33cd0b7179dd08c97c569491b5b80859d3fc92a4463053",
+  "trainerSha256": "c797950b1e9bf368b1cfd0f898c230df37d8e5fbef4394b4597c772a1da94779",
   "sources": {
     "emerald:graphics/object_events/pics/misc/cuttable_tree.png": "7777b5b630cb9a430d1313e6d9603a6e2e4829c5954f08dc1f11b4a0a4f5eac1",
     "emerald:graphics/object_events/pics/misc/breakable_rock.png": "accf417ec0b1958af56e2964eda5dadd1ba97a52def6bbf6057d11f4a02be316",
@@ -375,23 +375,152 @@
     "emerald:data/maps/SafariZone_Southeast/map.json": "4435408c3ab764b130ec22f17a511ce44d7982a2687cb25375573a7f6153146e",
     "emerald:data/maps/RusturfTunnel/map.json": "ade833d8a4f0809628ab2f1ab4f17506880fb6fc27ce3dda5fb1524aea366d37",
     "emerald:data/maps/PetalburgWoods/map.json": "31038be29e39c493a1e3cdf74a7cccaae7f9d024e55112973528813b5d24b45a",
-    "crystal:maps/NewBarkTown.asm": "398eb846b3775a5530b3a439abcf37eea2624fffb5c826db8aa8e2a1618b0c0d",
-    "crystal:maps/Route29.asm": "807f5b4cc8d0f0a5da1a8acdcfb2653b569ba87a973e85015053f40226d69f43",
-    "crystal:maps/CherrygroveCity.asm": "323e51304944f5df03946535b4f8734629c493d3b9990e5b426856b97f5ba3bc",
-    "crystal:maps/Route30.asm": "f525a04ea9131e5458f1349782c7f0ab0807e357d4ea0ad83cb17b3e183092f7",
-    "crystal:maps/Route31.asm": "edfb92c77e810107671f88e2d477dea438e3622dac3e94f3efa025ba382db795",
-    "crystal:maps/Route31VioletGate.asm": "aa9c42680a0d05e129c1586487375b8612266c4dcda44ff6050c22993ab0eeea",
-    "crystal:maps/VioletCity.asm": "11b47cc94b08d06ad7356d59278711bfe4251be505b5292421ef24b5ec920931",
-    "crystal:maps/Route32.asm": "d50f7cda3d6ad391a9039c90355608decc67749ebfa75a6e61fda3cd0e47103d",
+    "crystal:maps/OlivineGym.asm": "9804a691015cf113383fb02e85e0e1533364083b69e884895c0b8a100507a9e9",
+    "crystal:maps/Route38EcruteakGate.asm": "fcc263589b3b47012adb32d23727492f96f0ff381052ea68c26e92c621826fe6",
+    "crystal:maps/Route38.asm": "ade202c2099b054d68f89e2878a1c52e4094905bf027dc2111734b8069a87739",
+    "crystal:maps/Route39.asm": "ab61cdae77205ab4589d8b35bc8ed1495b0845a72419e192fdca05e21c849baf",
+    "crystal:maps/OlivineCity.asm": "2ba9eb403c7e1ddf132364ff39c5989f3b33b120e850222cd15a7e40dff08fcc",
+    "crystal:maps/MahoganyGym.asm": "dbfab010448519dd2f32ec89755ebaebf99fc1c54a1e00f78c6ae440cd7a9f01",
+    "crystal:maps/Route42EcruteakGate.asm": "116a4386072b6b425e8ee0f15f459b7530d0a2794c2b243a8e8d0ba8fae2dbc5",
+    "crystal:maps/Route42.asm": "d0fe2e9938c5bf87b6f408445fef1827deb529472be3b63f03ad27a72ff79656",
+    "crystal:maps/Route44.asm": "1ae8d452634fd0c248fed167792dbed6be093b760b1a2b57abb17edd572b0f8f",
+    "crystal:maps/MahoganyTown.asm": "908281b3dbb4c60408ce839e798a58f04b3fa3bcb811f3eeda897bae640b9516",
+    "crystal:maps/SproutTower1F.asm": "db94c6433cedc742a4b89f77dc9129c62366f7581288347a15a765ff10280536",
+    "crystal:maps/SproutTower2F.asm": "56cc17e8e7f7e5fc754f1795a0ea0046bdb586017fdfbe8bba5baf23d5787cd3",
+    "crystal:maps/SproutTower3F.asm": "eec2f4466fc64ba912288300c884e558b32e287ea593fa7668dd6524eee9a1b4",
+    "crystal:maps/TinTower1F.asm": "232a9c243862a0e87f2f748d222065094687abed796ce354a72bccba33ca5a7d",
+    "crystal:maps/TinTower2F.asm": "3456021ca708e79e3993850534584c51c28f79821d85cdfa330ddcb4cf4c441b",
+    "crystal:maps/TinTower3F.asm": "0355f338ccf786aec1f74e439e554410d6490300529496f57c89278b6c3c103d",
+    "crystal:maps/TinTower4F.asm": "4ff3f7cdd67965520ae3780099fcdf46ee5d4552f9dcd8f21b20a78a987a9410",
+    "crystal:maps/TinTower5F.asm": "d1fa91a8f3941f8ddfc9b22ba63efd5f712340f346f1db5e0e8a463a53cfbb47",
+    "crystal:maps/TinTower6F.asm": "0044c6626aebe1bf7e390bc46131356da01afea99b7e75deb577e7695b772a7e",
+    "crystal:maps/TinTower7F.asm": "214042eac23a6af1d3ca4e9856bf0a1f9909eb484b0647ece9be4ba669efdc8d",
+    "crystal:maps/TinTower8F.asm": "d06f94d0364c552bd2b03f5cea99ea0307b8d0095e0b234a62dae0a813f9f3d2",
+    "crystal:maps/TinTower9F.asm": "0538dbf7c4853caaa887f5ef5d817ec4ccb9bb3d05c83231e67ec75afbb6cd36",
+    "crystal:maps/BurnedTower1F.asm": "138d9f8347dabb4f3ae6e29091bb11e1fec7292855d93ab03424a06973d2bf98",
+    "crystal:maps/BurnedTowerB1F.asm": "996aedeb084d8a75de19d2b7fb7bccfc0750378501d237309370bacffcbec6b1",
+    "crystal:maps/NationalPark.asm": "f84eea5f509aa21a89654450754fb911909be44f0aee422a27bce1d126b10254",
+    "crystal:maps/RadioTower1F.asm": "ea7e425fc306cf4628b6d9f5c0338a62495956fac61dceaaedf1811bce41ddf6",
+    "crystal:maps/RadioTower2F.asm": "e7ef4c37b6373e0ce34c42fb8c8359e09734120788e9642c2b21c7826d149475",
+    "crystal:maps/RadioTower3F.asm": "c53909825889dba1c3e8b71c3792ef08f348a5d1b1121cb2d0e42ad3b4cd6998",
+    "crystal:maps/RadioTower4F.asm": "606909bdf387395381df3fcccd9171227ad02fe0f49c7eeb93c5f537fe714882",
+    "crystal:maps/RadioTower5F.asm": "ebeea5a0531b7cf33e79b58109dce25d2788eaec3af390df97de0952a39084f7",
+    "crystal:maps/RuinsOfAlphOutside.asm": "bc2e6fac55c6c8b04b1afb9d1d3916b975be5e3fc2c84abd8aae13fa7b920f9d",
+    "crystal:maps/RuinsOfAlphHoOhChamber.asm": "f11bfa2516e9503805fc24eada3a1d63843fd6195a7b7e50c2aad6f8bc73334b",
+    "crystal:maps/RuinsOfAlphKabutoChamber.asm": "4e422355bc93a67b9a3acb61f96ab882429ee92644ac08ec5119f2509ec85ee4",
+    "crystal:maps/RuinsOfAlphOmanyteChamber.asm": "3ce114320827304d06899fd56101c3b8b7b5c74ed94d05b07e84ef0769eb3f76",
+    "crystal:maps/RuinsOfAlphAerodactylChamber.asm": "ac6be5d7d5002949e7f78015453333f6b7f109293df30056370a004cc182474a",
+    "crystal:maps/RuinsOfAlphInnerChamber.asm": "9b0458a9ef676dbb4b5cf62c4b130633e142b629de6f33799b87dc32572fcdfd",
+    "crystal:maps/RuinsOfAlphResearchCenter.asm": "7053918ce830c6e079f3c10e66ab0c52e411025521b2bd847de5acf2ea485ff5",
     "crystal:maps/UnionCave1F.asm": "0424ec4f54b1a198a6bcfefa9c23e535b110e80a8d82d92ec1f723fe130caa11",
+    "crystal:maps/UnionCaveB1F.asm": "20ecd12a04d5479a9e290d0a33b2190bc1904b3bb5081f1d7ee11b8ff859d498",
+    "crystal:maps/UnionCaveB2F.asm": "86f171291d1b4e80498e19ed3abfba95e0b9d1cbddf106614a0d461f97f8df52",
+    "crystal:maps/SlowpokeWellB1F.asm": "e7c670e4a57fa5cee45ec4d40f7e5ace23f07aa3a38251ee0024b27cdb10c4ae",
+    "crystal:maps/SlowpokeWellB2F.asm": "7375893d13f380fbb6e0a52c9c1fc0a89ec4ec1cf76fafef41a4bab7d7b67085",
+    "crystal:maps/OlivineLighthouse1F.asm": "d82ac5efd7c98decb47bee7b9a66483e060bc72ffcacdea2f6c9e9d1716d0b0f",
+    "crystal:maps/OlivineLighthouse2F.asm": "11e7394ae3001530208d06becf65dddc673f6643250a7eb919637f8352e65f6d",
+    "crystal:maps/OlivineLighthouse3F.asm": "96b1a0266ee3c223de177dc1f0290c0c87d9fff0b719260e1e40a2e9fb4a5609",
+    "crystal:maps/OlivineLighthouse4F.asm": "f837e7c9209642821c44862b6c571b57431527e7271ce212a1f2477149117051",
+    "crystal:maps/OlivineLighthouse5F.asm": "7195776e9b5124c5d742e8f58284e26d13f1c6f17616ebbbf3114cb814da7ab3",
+    "crystal:maps/OlivineLighthouse6F.asm": "bb40a15bc79d2e53e1c3e12790805a803b1ae1ec173c870ec81f44d731c9a140",
+    "crystal:maps/MahoganyMart1F.asm": "3f0641f568580732583f6868f0d10a5fd5b9c5cbb64e5c1d20e3f44a3cf61b63",
+    "crystal:maps/TeamRocketBaseB1F.asm": "fc2fed419ca14697b8ab39637bc4c4fbe8cc379d7c87a1d7b4ca0ee2a96f2459",
+    "crystal:maps/TeamRocketBaseB2F.asm": "acd2ab4c1710059288b9518dd8f4ea54c3908eae10b582afef6ea0b6b74b3ce6",
+    "crystal:maps/TeamRocketBaseB3F.asm": "a4c26ae17b817edcdceb9a899dc53c9271d21c476ac5046c577bfb1c05c0f095",
+    "crystal:maps/IlexForest.asm": "c18d2e3db31a1cea2ac0780c1ef746f1eebff27e7eeb577e147a30022efd9f26",
+    "crystal:maps/GoldenrodUnderground.asm": "e7d15eee8b3c5a126137c541ef6da149a97ed158a8f812f43be17f270176a7d6",
+    "crystal:maps/GoldenrodUndergroundSwitchRoomEntrances.asm": "6c6cbae7d2eec67354f70f850a0acdb58342cc0c3facd7b133ab691e3c3ad717",
+    "crystal:maps/GoldenrodUndergroundWarehouse.asm": "1fc20d64c3f2bb081bdbe8e7f7ad98029fa6c2d2a0082e3d57d218215e8c06b1",
+    "crystal:maps/MountMortar1FOutside.asm": "1179fcd8e4d82b65a3a50ad47f09088bad53939738986177eed5cfb74b79241b",
+    "crystal:maps/MountMortar1FInside.asm": "f441aba2b3bb9af67906aa5b0a09d08a9ce720692f944e2125e7061b084be405",
+    "crystal:maps/MountMortar2FInside.asm": "6146a40fa11aba2a29106e3381fbc5e035f7ad9c91e126e856dd1ffaf796b8ff",
+    "crystal:maps/MountMortarB1F.asm": "c656ab331b5e7b52fab78c4b947879ed6023e5a4e8f79764a7dfb2766c30650a",
+    "crystal:maps/IcePath1F.asm": "b8168ad96b03324e6f35fa044baba959f8435baf8cf0ee5348bd1a3dbde209aa",
+    "crystal:maps/IcePathB1F.asm": "006737d899e1153790f14431f183553540f8d2579f27f01cc97fd7201e55be19",
+    "crystal:maps/IcePathB2FMahoganySide.asm": "b7ae0ff0492f3bc36bf23ca7923a9813dd630a472b983abd4099e862dc3d7545",
+    "crystal:maps/IcePathB2FBlackthornSide.asm": "7de09b026f1f9c7c720c998b86ed31127e6ed1d3532860b50402e9ca009158f6",
+    "crystal:maps/IcePathB3F.asm": "35565da4c962e66e01f879719e14f53a1d99b5e5cddc8ca2cab8b19cae5c15c9",
+    "crystal:maps/WhirlIslandNW.asm": "55bd6ec900798f08aa51ea40c4050427e517d514c09b2462fb400d8690c54817",
+    "crystal:maps/WhirlIslandNE.asm": "f522680588f5e7011de5e68b6afb24dc12289a949b9350b70d94112fdc13b878",
+    "crystal:maps/WhirlIslandSW.asm": "a3625a1afdb22f5e297589fb5f5f6298144b7a9d294ba6cea21844f43568144e",
+    "crystal:maps/WhirlIslandCave.asm": "9ba1fae1faa4b86785163abed7827d3909d6cde75ed8d306e16340e26d67a5dc",
+    "crystal:maps/WhirlIslandSE.asm": "77873b014e44a0f097093065c09f9a05fa63e561741cec50523f21e767738c7a",
+    "crystal:maps/WhirlIslandB1F.asm": "fc9b02c04bc531c1df296ecac4874d626d81a1bafd16d839a4ea41143a2ef53c",
+    "crystal:maps/WhirlIslandB2F.asm": "1e4bdf0b30538da3600a808b53094ed6f9ac46a1b614ce4b391491639aac94c6",
+    "crystal:maps/WhirlIslandLugiaChamber.asm": "b94b8b4d47df830e76a1cfa66549f5460f3100b2cfcd1743a98025b6d27890cd",
+    "crystal:maps/SilverCaveRoom1.asm": "ebc6f27c749a36df84b0efe17d9475775494102c9488a22c949f1cde4443c73b",
+    "crystal:maps/SilverCaveRoom2.asm": "525b1677ee09623fcff91f505b4f12db192f9619f88a2678ae6cfe76d823b624",
+    "crystal:maps/SilverCaveRoom3.asm": "6ee2d65d1f81873e3b3bf8b59b6c305696f8d15405c195a80d5e75c82b2524e8",
+    "crystal:maps/SilverCaveItemRooms.asm": "9cec71c041d8352991b8ce0a8e5989115a8aecffdcf847f535260302828fcc94",
+    "crystal:maps/DarkCaveVioletEntrance.asm": "88f3b6c913523e0b1b49607a58b6a88878dfb092277f94722c3b6f57d448864b",
+    "crystal:maps/DarkCaveBlackthornEntrance.asm": "ae8a09454c514293862acec85cf36cdb3930e5a13375521264ea645bad04adfd",
+    "crystal:maps/DragonsDen1F.asm": "b8b200306ffedaeb71a095a08f6dfb1cef4a7eb6a286d995319c86644d4085d3",
+    "crystal:maps/DragonsDenB1F.asm": "72d5867986f959a77a33057f615c9e115cf69e962fbead25beb909045fcdd24a",
+    "crystal:maps/DragonShrine.asm": "ab278f7969edc1797f9ab74ef365c7e74a7849205cf57aab7440ca642b196fe7",
+    "crystal:maps/TohjoFalls.asm": "fb7feb0d15378369a705a999e4fedf4a3689f68bb68c744da4ad631ebec6c76b",
+    "crystal:maps/VictoryRoad.asm": "6f14d54690d403c08c004c49ee04ee779d915bf194623c22535128d892468735",
+    "crystal:maps/EcruteakTinTowerEntrance.asm": "39f8df4719cd6013563b383fb78e78475da8cea11404005339345bf411628372",
+    "crystal:maps/WiseTriosRoom.asm": "a6529924ad42ebe13e953969315e4d5fc2fd08df0bb3bd0c48eb560b58c72cbf",
+    "crystal:maps/DanceTheater.asm": "ab09361cab5e038adba0bdea3d594e05127a2fc6e972c910c28530cd39acacb5",
+    "crystal:maps/EcruteakGym.asm": "1657d8e971a1379894ead1e87ccb029cade08279266793535f4523c67ddc49f8",
+    "crystal:maps/EcruteakCity.asm": "bcca94dee0c2e0eb64603a5b9d79c8da9b2f9958a24af0873edafc21eb63fa7a",
+    "crystal:maps/BlackthornGym1F.asm": "c686af2650601ab310f2628554e318c2f1a4505efa91fde9f2b91975a7c339e0",
+    "crystal:maps/BlackthornGym2F.asm": "60a7f828c23279a0120785ebbae8f3b1d76894d89f66aed34e7f5c0f3f35a1a0",
+    "crystal:maps/Route45.asm": "454098aa02b4b4df1aece01e998a6a3f6e1658f89a73fc6733fe1d2712117efb",
+    "crystal:maps/Route46.asm": "4f628053d47575f33f3bc746b4d9cdca3821f82b458a9d9dc9ea57073a3d092c",
+    "crystal:maps/BlackthornCity.asm": "aedaea09bc9d9c0a3a69c1147ae5167f392ae893c50bda6dc52928e3bb0a08bc",
+    "crystal:maps/AzaleaGym.asm": "ba044ce1be9d8b3597159de9891f0740d85fe75e32d0ebe4b099907fd7fc1fa7",
     "crystal:maps/Route33.asm": "deff008928b6a328aa5752e3c9d58ebd79a9f89c89937a7d999e58a0e48901b8",
     "crystal:maps/AzaleaTown.asm": "8737b84581b295c71c703183950faa659ec00a624196668c5469d76a96d1a9a5",
-    "crystal:maps/SlowpokeWellB1F.asm": "e7c670e4a57fa5cee45ec4d40f7e5ace23f07aa3a38251ee0024b27cdb10c4ae",
-    "crystal:maps/IlexForestAzaleaGate.asm": "d74b3c411146cc57fa64ecc281c823a8f1e6e10b4a9a6e4abd1893b4c2dd5f2d",
-    "crystal:maps/IlexForest.asm": "c18d2e3db31a1cea2ac0780c1ef746f1eebff27e7eeb577e147a30022efd9f26",
-    "crystal:maps/Route34IlexForestGate.asm": "b9771a8a976bde199cb3bea183ab101ae30dcbc44f4b39a10283830ec9be6784",
+    "crystal:maps/Route43MahoganyGate.asm": "a17921da75a904662b0237f4aa6eb8722bac40da2f90a70165147e8566df0bc2",
+    "crystal:maps/Route43Gate.asm": "7d3ea1225d3a68d8953c4a76a92df23f3401cbb0cf77e80b0d5340fd5a7021a3",
+    "crystal:maps/Route43.asm": "f78cdee5812444e984880f27236405f5aae614363fa33f6cb2f0cf9d0691f8d0",
+    "crystal:maps/LakeOfRage.asm": "d21a3126b0e068d2aa43e9d3ba157d06d217efdb5eada27a58dafe9c57ded3c1",
+    "crystal:maps/Route32.asm": "d50f7cda3d6ad391a9039c90355608decc67749ebfa75a6e61fda3cd0e47103d",
+    "crystal:maps/Route35.asm": "776c14b963afd3a8dc378cac2da28b1f857b9bd86ef8080ff8d0f368ebe5c5ee",
+    "crystal:maps/Route36.asm": "a882d128eae96b18b15d256c867c62f711dfd3d0161af6940938899d2cc68bb8",
+    "crystal:maps/Route37.asm": "e76349b578d3f081cca09be07cac02cc9a0e86785734af75c2bf5565a3438837",
+    "crystal:maps/VioletCity.asm": "11b47cc94b08d06ad7356d59278711bfe4251be505b5292421ef24b5ec920931",
+    "crystal:maps/VioletGym.asm": "ae409447ad445418629513ae2a5c65ac2a8d564cc4cb356ad5899321be208625",
+    "crystal:maps/Route32RuinsOfAlphGate.asm": "461f2065de24d7ce48e68843a74760a775d3d98ca2bd5bd39e39ae238326ba4d",
+    "crystal:maps/Route35GoldenrodGate.asm": "3efc79d647dfb4a3f730d843173832e01469be9003487cb64617e6f4415dfb44",
+    "crystal:maps/Route35NationalParkGate.asm": "41e4cb1312f70f53511f7fe7ef2bb17779ce630d275c17afc0a1cb2ac8caca85",
+    "crystal:maps/Route36RuinsOfAlphGate.asm": "2d6e4d58c126e281168185d18b94ce1576e51dc9eb45ed195e46af4c17d3e04a",
+    "crystal:maps/Route36NationalParkGate.asm": "5ae68359480d2b718788c9cc4bda6576ecb1de7d3046c39bb744c5a0241ccf1a",
     "crystal:maps/Route34.asm": "868f21da5a8a1db70f118b9b2a218a477de0f0b9999c1aeeedb20043f72429f3",
-    "crystal:maps/GoldenrodCity.asm": "4bf0c95929d17bcebfe86e4f1d73ac4243df98ffb2975bbb4258d720cabe6238"
+    "crystal:maps/GoldenrodCity.asm": "4bf0c95929d17bcebfe86e4f1d73ac4243df98ffb2975bbb4258d720cabe6238",
+    "crystal:maps/GoldenrodGym.asm": "3a1e974e32de8312676c2aaa3dbfd993b2810f6c1b9ae9392814f1e12d2893a5",
+    "crystal:maps/IlexForestAzaleaGate.asm": "d74b3c411146cc57fa64ecc281c823a8f1e6e10b4a9a6e4abd1893b4c2dd5f2d",
+    "crystal:maps/Route34IlexForestGate.asm": "b9771a8a976bde199cb3bea183ab101ae30dcbc44f4b39a10283830ec9be6784",
+    "crystal:maps/TinTowerRoof.asm": "e7313befeb5c60f4d96581f8c56da10af3fbb1849af963af8cd2a7c8ca3fda6a",
+    "crystal:maps/Route23.asm": "bbc210a1d37a5071e64ca889f108bd2b579903acad3d7e078fd0f4d85e306c18",
+    "crystal:maps/IndigoPlateauPokecenter1F.asm": "aa79fb0c8139f06e8cf75b5252ea96a27d0e7df5454d2c2699f4d391feae22a2",
+    "crystal:maps/WillsRoom.asm": "10811c80b98dd417b8fc3323282496bb6e9c177dc8bf23d7448422d569947027",
+    "crystal:maps/KogasRoom.asm": "a7e14aa55d1a5848350baf88f0cd2c43736d0d4f7d30eaaf4e396b50eafea7ea",
+    "crystal:maps/BrunosRoom.asm": "35ee3e394222fc07cd0d9b08bfabab7fc4bd1e0a85d4c73a93521e6ee36e7f40",
+    "crystal:maps/KarensRoom.asm": "ab79770fffce285eefec9d50e1ac23a96096d5be2c54b8a94934a0287b37c01f",
+    "crystal:maps/LancesRoom.asm": "f424cf6c22486c896c86ec20272a00e8bd433536f89b58ebf214593948afc79c",
+    "crystal:maps/HallOfFame.asm": "e445aa93c20f2da2c6372517596e3c041adfec5d619736cd4d7ef86a8815ac59",
+    "crystal:maps/Route28.asm": "ce103b0ab11da5ed48286b509e5579ca1d9da37ff491bbfa1508ffa1c8a4abb8",
+    "crystal:maps/SilverCaveOutside.asm": "f50614a49799da871763ac9e7751977d390e36bfc5de2853a6bcf5af5656b2f3",
+    "crystal:maps/Route40.asm": "e5d347df57203649cc257138e5df352bff08f33405b4a92fc3212229d15d9dd5",
+    "crystal:maps/Route41.asm": "585bc64e75a4f20b8881a5efc8dcd18d2070a0dad1fc74619f8142d70d771499",
+    "crystal:maps/CianwoodCity.asm": "91f41f41a72afabe06ac649518c1671edacbb7efab414b4e5f88d59a80439684",
+    "crystal:maps/CianwoodGym.asm": "04709105a30464bbcd25db7a5a8fa3bd010859548f2b436db83e6f5e1d39fb79",
+    "crystal:maps/CianwoodPharmacy.asm": "d131c38cd44bfd1df4343de933cc93133425f0adcee22c595f6cf8f922c557e2",
+    "crystal:maps/Route40BattleTowerGate.asm": "80520ae6a6b810f1935f26db4f88461df5c2694bd22fccac3a997cef2c1104c3",
+    "crystal:maps/VictoryRoadGate.asm": "3eea0188cad635493e22f4356fabf3cf3f1f482aaf7873454db91efb3b6b09dd",
+    "crystal:maps/Route26.asm": "5fb888b380429862c3fd6f0a765d981d0e00a333a7119610dfb4de77cbbdbe5a",
+    "crystal:maps/Route27.asm": "8a51c05f24f77876e71e727467bc54241fd41576ea4d1756095db8488e0f26ab",
+    "crystal:maps/Route29.asm": "807f5b4cc8d0f0a5da1a8acdcfb2653b569ba87a973e85015053f40226d69f43",
+    "crystal:maps/NewBarkTown.asm": "398eb846b3775a5530b3a439abcf37eea2624fffb5c826db8aa8e2a1618b0c0d",
+    "crystal:maps/ElmsLab.asm": "bbbb3fa2ae9309bed8559fa07b92c1e995c73788d46f718657d588a10a62a51e",
+    "crystal:maps/Route29Route46Gate.asm": "3203171a6faef15777c1244bdb0fbb63b9becf6c3867bccd91f6887ca7cd1c22",
+    "crystal:maps/Route30.asm": "f525a04ea9131e5458f1349782c7f0ab0807e357d4ea0ad83cb17b3e183092f7",
+    "crystal:maps/Route31.asm": "edfb92c77e810107671f88e2d477dea438e3622dac3e94f3efa025ba382db795",
+    "crystal:maps/CherrygroveCity.asm": "323e51304944f5df03946535b4f8734629c493d3b9990e5b426856b97f5ba3bc",
+    "crystal:maps/MrPokemonsHouse.asm": "4058b5e9c55c7ac804cfea92c7d14a8e39b7cf6a23587b46338305b20041dc0b",
+    "crystal:maps/Route31VioletGate.asm": "aa9c42680a0d05e129c1586487375b8612266c4dcda44ff6050c22993ab0eeea"
   },
   "assets": [
     {
@@ -6569,11 +6698,95 @@
         }
       ]
     },
+    "burned-tower-b1-f": {
+      "width": 20,
+      "height": 18,
+      "layoutSha256": "139c5e6dd9555cc8bb5fafc8fe8bacdc31c4397b6d664f3e20d23e5da124e793",
+      "recipeSha256": "2f95d35f95d979b7b07b0753a6410e885f1e62efb353a88a094b0f7d91b582ba",
+      "revision": "3b98800c8b2582f37f5a2943523a7126b19a716d2bea50169ccb2c0c4d06e7e1",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 17,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 13
+        },
+        {
+          "x": 7,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 17,
+          "y": 14
+        }
+      ]
+    },
+    "union-cave-b1-f": {
+      "width": 20,
+      "height": 36,
+      "layoutSha256": "f15090f4357c3fcc4a073dc71e9775cae2cd86992806b5d11ec5dc76c55b3b38",
+      "recipeSha256": "75341deebc54cb9a2fcaeb9617da0ef9a066d0d12bf65a0795e8f6068cd9ce22",
+      "revision": "86031c2a5d7381b10a2b6e9efa9633648617259b7b66aee4fa631fada7fd761a",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 7,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 11
+        },
+        {
+          "x": 3,
+          "y": 33
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 17,
+          "y": 31
+        }
+      ]
+    },
     "slowpoke-well-b1f": {
       "width": 20,
       "height": 18,
-      "layoutSha256": "e43093f57eb32e0467af186a127c279bbb471c2e2338044a3ccc05cc77b25003",
-      "recipeSha256": "5873918985d986bca7be321aa8a5d346ae96adff0dbb23386886c214795f175f",
+      "layoutSha256": "2b3499538c58b52d1ee7b4b198df02caec412be920e9e7575bbff64c813a67ff",
+      "recipeSha256": "fb6b63e56fcc8e08b3a3a68af8accf13058848b3f7d3006b034218867f17b1b0",
       "revision": "3890554f3890c0f829aa8c3788ccf12f158ff0683e218ef9acecbe383aed5d66",
       "obstacles": [
         {
@@ -6588,8 +6801,367 @@
       ],
       "reserved": [
         {
+          "x": 7,
+          "y": 11
+        },
+        {
           "x": 17,
           "y": 15
+        }
+      ]
+    },
+    "mount-mortar-1-finside": {
+      "width": 40,
+      "height": 54,
+      "layoutSha256": "8416cce7937263df933c5b0a4889924dda0f9dc2cee187083b2b2f1b0d42b963",
+      "recipeSha256": "53b995fc333a6aa0e81f40fb64558674f5155266ddf4f07a7b5b6eee60708e7c",
+      "revision": "896ce09f4ab862d07c1a2451dbaf377baedbb407701c768a6c77b66b61389556",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 21,
+          "y": 43,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 19
+        },
+        {
+          "x": 5,
+          "y": 39
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 47
+        },
+        {
+          "x": 29,
+          "y": 47
+        },
+        {
+          "x": 33,
+          "y": 41
+        }
+      ]
+    },
+    "mount-mortar-b1-f": {
+      "width": 40,
+      "height": 36,
+      "layoutSha256": "5500782d3cb2f6ae1a2f0bf90452d14a3f6e547ff9cf2c20848dc25bb0dcf846",
+      "recipeSha256": "7995549532943d3c6cb5b45db1c19e52deab09d6900879dd1cc207962b4f18e0",
+      "revision": "52a1c8c92de9d2f1196c964b6161ef8afbdddd3a8733cd7f508ec14d65fc5261",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 9,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 19,
+          "y": 29
+        }
+      ]
+    },
+    "ice-path-b1-f": {
+      "width": 20,
+      "height": 36,
+      "layoutSha256": "c5ad8a88c156cddff3e10b27bf22ec2601dc88bd09dd5091918579d93939ae7e",
+      "recipeSha256": "f0fae4f542957a032de4c8b139b0a7ed57f26e8507c87d73419da2edea651494",
+      "revision": "53558887000d3f2300bd32947bb9fc72d3a5ef22d21506435913a595820aa4f5",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 11,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 7,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 8,
+          "y": 9,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 17,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 15
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 25
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 27
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 17,
+          "y": 3
+        }
+      ]
+    },
+    "whirl-island-b1-f": {
+      "width": 40,
+      "height": 36,
+      "layoutSha256": "97bb7189ee5381670ccfcd5b97956f266015fa6b6569a2026ddc50f3f9cbd615",
+      "recipeSha256": "2460e91cafffd5035ceda4d0c0d2a057d5e83c224e6dde3d11b3923fc0effd48",
+      "revision": "2ba907a04269c1239f539002b04fc1341b423270c646f0489f502105f47d074f",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 23,
+          "y": 26,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 31
+        },
+        {
+          "x": 13,
+          "y": 27
+        },
+        {
+          "x": 17,
+          "y": 21
+        },
+        {
+          "x": 23,
+          "y": 31
+        },
+        {
+          "x": 25,
+          "y": 21
+        },
+        {
+          "x": 29,
+          "y": 9
+        },
+        {
+          "x": 31,
+          "y": 29
+        },
+        {
+          "x": 35,
+          "y": 3
+        }
+      ]
+    },
+    "blackthorn-gym-2-f": {
+      "width": 10,
+      "height": 18,
+      "layoutSha256": "b9780902371947efbff0ce0aebef59d85591efdd44808a3ae50668ae9830f8d7",
+      "recipeSha256": "e88d32a96a9d3c4ce0d94b31f01bf9958315006db0d661537ea7513e079b1189",
+      "revision": "003c3de6df85798a336a3398a13070648ba9bef08a09008149c4e840f2bc741f",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 8,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 2,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 6,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 3,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 6,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 8,
+          "y": 14,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 7
+        }
+      ]
+    },
+    "cianwood-gym": {
+      "width": 10,
+      "height": 18,
+      "layoutSha256": "ac15ecf2ed609228a557de9167919836f2c1251ecb3940792ec569d66805c82a",
+      "recipeSha256": "b01a8b863e008d543709151ae84d28f02e79bf517a00acff6f3785297bb796fb",
+      "revision": "86226ddac2c17d9d3533b334f403610e6aa361f77a927d05699cc0d61f0b8d4b",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 5,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 3,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 4,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "strength",
+          "x": 5,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 17
         }
       ]
     }

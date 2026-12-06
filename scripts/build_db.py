@@ -14,7 +14,10 @@ import shutil
 import sqlite3
 import sys
 import urllib.request
-from encounter_data import populate_encounters
+if __package__:
+    from .encounter_data import populate_encounters
+else:
+    from encounter_data import populate_encounters
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,7 +118,7 @@ def num(value: str):
 
 
 SCHEMA = """
-PRAGMA user_version = 2;
+PRAGMA user_version = 3;
 
 CREATE TABLE generations (
     id      INTEGER PRIMARY KEY,

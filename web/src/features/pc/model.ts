@@ -3,6 +3,7 @@ import { isCaptureReceipt, WALLPAPERS } from "./validation";
 import { applyPartyCommand } from "./party-model";
 import { activityXp } from "../../shared/pokemon/activity";
 import { addTrainingXp, evolveCapture } from "./progression";
+import { isTrainerVictory, trainerVictoryXp } from "../../shared/pokemon/trainer-victory";
 
 const makeBox = (id: number): PCBox => ({ id, name: `Box ${id}`, wallpaper: WALLPAPERS[(id - 1) % WALLPAPERS.length].id });
 export function createCollection(): Collection {
@@ -41,7 +42,7 @@ export function deposit(collection: Collection, receipts: CaptureReceipt[]): Col
         if (!captures.some(capture => capture.id === id)) throw new Error("A training recipient is no longer owned. Your reward has been kept for retry.");
         trainingXp.set(id, (trainingXp.get(id) ?? 0) + activityXp(receipt.activity.kind));
       }
-      if ((receipt.activity.kind === "oak" || receipt.activity.kind === "hoenn-birch") && partyIds.length < 6) partyIds = [...partyIds, receipt.id];
+      if ((receipt.activity.kind === "oak" || receipt.activity.kind === "hoenn-birch" || receipt.activity.kind === "johto-elm") && partyIds.length < 6) partyIds = [...partyIds, receipt.id];
     }
     ids.add(receipt.id);
   }
@@ -60,6 +61,16 @@ export function importLegacy(collection: Collection, legacy: LegacyImport): Coll
 }
 
 export function applyCollectionCommand(collection: Collection, command: CollectionCommand): Collection {
+  if (command.type === "trainer-victory") {
+    const victory = command.victory;
+    if (!isTrainerVictory(victory) || victory.partyIds.some(id => !collection.captures.some(p => p.id === id))) throw new Error("The battle reward could not be verified.");
+    if (collection.trainerVictories?.some(win => win.id === victory.id)) return collection;
+    // A legacy Brock capture already awarded this badge's XP. Keep that owned
+    // Pokémon, but do not grant the same milestone's training twice.
+    const legacy = victory.stage === "brock" && collection.captures.some(p => p.id === "safari:kanto-v1:pewter");
+    return { ...collection, trainerVictories: [...(collection.trainerVictories ?? []), victory],
+      captures: collection.captures.map(p => victory.partyIds.includes(p.id) && !legacy ? addTrainingXp(p,trainerVictoryXp(victory.stage)) : p) };
+  }
   if (command.type === "deposit") return deposit(collection, command.receipts);
   if (command.type === "party-add" || command.type === "party-remove" || command.type === "party-leader" || command.type === "party-reorder" || command.type === "party-place") return applyPartyCommand(collection, command);
   if (command.type === "add-box") return { ...collection, boxes: [...collection.boxes, makeBox(collection.boxes.length + 1)] };

@@ -107,7 +107,9 @@ and version group. `pokemon_form_types` and `pokemon_form_abilities` hold form
 links. Main generation is species debut; form introduction is separate. Types
 use form overrides where supplied; stats/abilities inherit from source varieties.
 Older saved practice databases remain intact until the explicit update/reset
-action. `PRAGMA user_version` identifies the bundled schema revision.
+action. `PRAGMA user_version` identifies the bundled dataset revision. Revision 3
+refreshes the encounter catalog for full Johto; older saved databases require
+an explicit update/reset and are never silently overwritten.
 
 Schema revision 2 adds `locations`, `encounters` and `encounter_locations` for
 the four included regional catalogs, using the game's committed route, water,
@@ -160,6 +162,12 @@ Deliberate schema choices — keep these unless there's a reason not to:
   are downloaded from the PokeAPI sprites repo by scripts/vendor_sprites.mjs.
   The database's source sprite URLs are mapped to bundled PNGs by ResultsTable;
   do not introduce a runtime network fallback.
+- Keep the public screenshot gallery in `docs/screenshots/` at **20 images or
+  fewer**, mixing application themes and distinct features. Replace redundant
+  views instead of adding regional/theme duplicates. Use the dedicated screenshot
+  project for gallery refreshes; normal browser tests retain evidence only under
+  `web/test-results/` and must not add public gallery images. Functional game
+  sprites/maps are separate assets, not gallery photos.
 - Frontend is plain CSS (`web/src/app/App.css` plus colocated feature CSS)
   with CSS variables — no UI framework. Pokémon type colors live in
   `web/src/shared/pokemon/TypeBadge.tsx`.
@@ -185,11 +193,31 @@ Deliberate schema choices — keep these unless there's a reason not to:
 - Offline assets are generated from the complete dist tree at build time.
   Never hand-maintain a cache list; keep cache cleanup scoped to this deployment.
 
+## Kanto battle sample
+
+New Adventure sessions use optional `openingStory: 1`: Oak, Route 1 rival,
+Viridian/forest research, then Brock inside `pewter-gym`. Legacy saves enter
+explicitly without discarding captures or completed milestones. Other Gyms and
+regions remain research tasks. `features/battle` owns the deterministic rules and
+query-only action projection; gameplay stays inside the game window.
+
+`pokesql:trainer-battle` holds battle-local HP, turn, Potions and draft. Persist a
+won battle before the PC commit; retry its reward without SQL replay. Optional
+collection `trainerVictories` deduplicates rival/Brock XP and badge progress in the
+existing atomic transaction. Trainer opponents never become captures. Preserve
+collection/store versions and legacy Brock rewards. Battle SQL uses a fresh
+original database, never a practice snapshot. Inspection/errors/Stop spend no turn.
+
+Rebuild the compact Kanto move artifact with `py scripts/build_battle_sample.py`.
+Raw PokeAPI move CSVs stay cached in data/raw; only the source JSON subset ships.
+The sample uses damaging FireRed level-up moves and current Pokédex stats/types;
+PP, status effects, abilities and critical hits remain outside its scope.
+
 ## Roadmap / not yet built
 
 - More exercises, database export/import, and
   workspace sync between devices (currently deliberately local and separate).
-- **Moves data**: PokeAPI has `moves.csv` / `pokemon_moves.csv` (~600k rows) —
+- **Full moves data**: the battle sample bundles a Kanto subset; PokeAPI has `moves.csv` / `pokemon_moves.csv` (~600k rows) —
   skipped in v1 to keep the DB small.
 - Alternate-form sprites; form metadata is already available for SQL practice.
 

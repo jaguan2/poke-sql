@@ -1,5 +1,7 @@
+import { JOHTO_STORY, JOHTO_STARTERS, isJohtoTask, mapJohtoStory } from "./johto-story";
+import johtoRoutes from "./johto-routes.json" with { type: "json" };
 import openingEncounters from "./opening-encounters.json" with { type: "json" };
-import { ADVENTURE_TASKS, KANTO_TASKS, HOENN_TASKS, GYM_TASKS, HOENN_GYM_TASKS, HOENN_OPTIONAL_TASKS, OPTIONAL_ADVENTURE_TASKS, type AdventureTask } from "../../shared/pokemon/activity";
+import { ADVENTURE_TASKS, KANTO_TASKS, HOENN_TASKS, JOHTO_TASKS, JOHTO_GYM_TASKS, JOHTO_OPTIONAL_TASKS, GYM_TASKS, HOENN_GYM_TASKS, HOENN_OPTIONAL_TASKS, OPTIONAL_ADVENTURE_TASKS, type AdventureTask } from "../../shared/pokemon/activity";
 import { KANTO_STORY, isStoryTask, mapStory } from "./kanto-story";
 import { HOENN_STORY, HOENN_STARTERS, isHoennTask, mapHoennStory } from "./hoenn-story";
 import hoennRoutes from "./hoenn-routes.json" with { type: "json" };
@@ -7,11 +9,12 @@ import kantoRoutes from "./kanto-routes.json" with { type: "json" };
 import type { SafariSession, AssignmentId } from "./types";
 import type { ZoneId, SafariSpecies } from "./zones";
 import { finishTutorial, tutorialActive } from "./tutorial";
+import type { TrainerStage } from "../../shared/pokemon/trainer-victory";
 
-export interface AdventureProgress { version: 1; active: boolean; completed: AdventureTask[]; starterId?: number; hoennStarterId?: number }
+export interface AdventureProgress { version: 1; active: boolean; completed: AdventureTask[]; starterId?: number; hoennStarterId?: number; johtoStarterId?: number; openingStory?: 1; rivalWon?: boolean }
 export const STARTERS = [{ id: 1, name: "Bulbasaur", type: "Grass / Poison" }, { id: 4, name: "Charmander", type: "Fire" }, { id: 7, name: "Squirtle", type: "Water" }] as const;
 export const isStarter = (id: unknown): id is number => STARTERS.some(p => p.id === id);
-export const starterChoices = (task: AdventureTask) => task === "oak" ? STARTERS : task === "hoenn-birch" ? HOENN_STARTERS : [];
+export const starterChoices = (task: AdventureTask) => task === "oak" ? STARTERS : task === "hoenn-birch" ? HOENN_STARTERS : task === "johto-elm" ? JOHTO_STARTERS : [];
 export const isAdventureProgress = (v: unknown): v is AdventureProgress => {
   if (!v || typeof v !== "object") return false;
   const p = v as AdventureProgress;
@@ -20,7 +23,10 @@ export const isAdventureProgress = (v: unknown): v is AdventureProgress => {
     && (p.starterId === undefined || isStarter(p.starterId))
     && (!p.completed.includes("oak") || isStarter(p.starterId))
     && (p.hoennStarterId === undefined || HOENN_STARTERS.some(pokemon => pokemon.id === p.hoennStarterId))
-    && (!p.completed.includes("hoenn-birch") || HOENN_STARTERS.some(pokemon => pokemon.id === p.hoennStarterId));
+    && (!p.completed.includes("hoenn-birch") || HOENN_STARTERS.some(pokemon => pokemon.id === p.hoennStarterId))
+    && (p.johtoStarterId === undefined || JOHTO_STARTERS.some(pokemon => pokemon.id === p.johtoStarterId))
+    && (!p.completed.includes("johto-elm") || JOHTO_STARTERS.some(pokemon => pokemon.id === p.johtoStarterId))
+    && (p.openingStory === undefined || p.openingStory === 1) && (p.rivalWon === undefined || typeof p.rivalWon === "boolean");
 };
 export const inAdventure = (s: SafariSession) => s.adventure?.active === true;
 export const hasMilestone = (s: SafariSession, task: AdventureTask) => s.adventure?.completed.includes(task) === true;
@@ -28,15 +34,31 @@ const opening = new Set<string>(["pallet-town", "route-1", "viridian-city", "rou
 const moonTrail = new Set<string>(["route-3", "route-4", "mt-moon-1f", "mt-moon-b1f", "mt-moon-b2f"]);
 export const MAIN_ADVENTURE_TASKS = KANTO_TASKS.filter(task => !OPTIONAL_ADVENTURE_TASKS.includes(task));
 export const HOENN_MAIN_TASKS = HOENN_TASKS.filter(task => !HOENN_OPTIONAL_TASKS.includes(task));
-export const adventureChapter = (s: Pick<SafariSession, "zoneId">) => Object.prototype.hasOwnProperty.call(hoennRoutes, s.zoneId)
+export const JOHTO_MAIN_TASKS = JOHTO_TASKS.filter(task => !JOHTO_OPTIONAL_TASKS.includes(task));
+export const adventureChapter = (s: Pick<SafariSession, "zoneId">) => Object.prototype.hasOwnProperty.call(johtoRoutes, s.zoneId)
+  ? { id: "johto" as const, name: "Johto", main: JOHTO_MAIN_TASKS as readonly AdventureTask[], optional: JOHTO_OPTIONAL_TASKS, gyms: JOHTO_GYM_TASKS, hall: "johto-hall-of-fame", champion: "johto-champion" as const }
+  : Object.prototype.hasOwnProperty.call(hoennRoutes, s.zoneId)
   ? { id: "hoenn" as const, name: "Hoenn", main: HOENN_MAIN_TASKS as readonly AdventureTask[], optional: HOENN_OPTIONAL_TASKS, gyms: HOENN_GYM_TASKS, hall: "ever-grande-city-hall-of-fame", champion: "hoenn-champion" as const }
   : { id: "kanto" as const, name: "Kanto", main: MAIN_ADVENTURE_TASKS as readonly AdventureTask[], optional: OPTIONAL_ADVENTURE_TASKS, gyms: GYM_TASKS, hall: "hall-of-fame", champion: "champion" as const };
 export const nextAdventureTask = (s: SafariSession) => adventureChapter(s).main.find(task => !hasMilestone(s, task));
+export const openingStory = (s: SafariSession) => inAdventure(s) && s.adventure?.openingStory === 1 && adventureChapter(s).id === "kanto";
+export function openingBattleStage(s: SafariSession): TrainerStage | undefined {
+  if (!openingStory(s) || !hasMilestone(s,"oak")) return;
+  if (!s.adventure?.rivalWon) return "rival";
+  if (hasMilestone(s,"forest") && !hasMilestone(s,"pewter")) return "brock";
+}
+export function canStartOpeningBattle(s: SafariSession, stage: TrainerStage): boolean {
+  return openingStory(s) && !s.encounter && hasMilestone(s,"oak") && (stage === "rival" ? s.zoneId === "route-1" : s.zoneId === "pewter-gym" && hasMilestone(s,"forest") && s.adventure?.rivalWon === true);
+}
 export const canLeaveKanto = (s: SafariSession) => !inAdventure(s) || hasMilestone(s, "cerulean");
-const adventureRoutes: Readonly<Record<string, { name: string; requires?: readonly string[] }>> = { ...kantoRoutes, ...hoennRoutes };
+const adventureRoutes: Readonly<Record<string, { name: string; requires?: readonly string[] }>> = { ...kantoRoutes, ...hoennRoutes, ...johtoRoutes };
 export function adventureAccess(s: SafariSession, id: string): boolean {
+  if (openingStory(s)) {
+    if (hasMilestone(s,"oak") && !s.adventure?.rivalWon && !["pallet-town","route-1"].includes(id)) return false;
+    if (id === "pewter-gym") return hasMilestone(s,"forest");
+  }
   if (inAdventure(s)) {
-    if (Object.prototype.hasOwnProperty.call(hoennRoutes, id) && !canLeaveKanto(s)) return false;
+    if ((Object.prototype.hasOwnProperty.call(hoennRoutes, id) || Object.prototype.hasOwnProperty.call(johtoRoutes, id)) && !canLeaveKanto(s)) return false;
     const recipe = adventureRoutes[id];
     if (recipe?.requires) return recipe.requires.every(required => s.adventure?.completed.some(done => done === required));
   }
@@ -53,6 +75,15 @@ export function adventureObjective(s: SafariSession): string {
     if (s.tutorial?.step === "movement") return "Practise walking around Pallet Town. Take three steps.";
     if (s.tutorial?.step === "partner" || !s.encounter) return "Choose Bulbasaur, Charmander, or Squirtle as your first partner.";
     return "Choose Catch, then complete your first SQL task beside the game window.";
+  }
+  if (openingStory(s)) {
+    if (openingBattleStage(s) === "rival") return "Head north from Pallet Town to Route 1. Your rival is waiting for your first battle.";
+    if (openingBattleStage(s) === "brock") return s.zoneId === "pewter-gym" ? "Challenge Brock. Defeat Geodude and Onix with your party to earn the Boulder Badge." : "Leave Viridian Forest through its north gate. In Pewter City, walk into Pewter Gym and challenge Brock.";
+  }
+  if (adventureChapter(s).id === "johto") {
+    const task = nextAdventureTask(s);
+    if (task && isJohtoTask(task)) return s.zoneId === taskLocations[task] ? `${JOHTO_STORY[task].action}.` : JOHTO_STORY[task].objective;
+    return s.zoneId === "johto-hall-of-fame" ? "Johto Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary and Mt. Silver research." : "You are the Johto Champion! Enter the Hall of Fame beyond Lance’s room, or explore optional research.";
   }
   if (adventureChapter(s).id === "hoenn") {
     const task = nextAdventureTask(s);
@@ -80,8 +111,8 @@ function mapOpening<T>(map: (entry: (typeof openingEncounters)[keyof typeof open
   return Object.fromEntries(Object.entries(openingEncounters).map(([id, entry]) => [id, map(entry)])) as Record<keyof typeof openingEncounters, T>;
 }
 const { oak: _oakPokemon, ...openingPokemon } = mapOpening(entry => entry.pokemon);
-export const taskLocations: Record<AdventureTask, ZoneId> = { ...mapOpening(entry => entry.location as ZoneId), ...mapStory(task => task.location as ZoneId), ...mapHoennStory(task => task.location as ZoneId) };
-export const taskPokemon: Record<Exclude<AdventureTask, "oak">, { id: number; name: string }> = { ...openingPokemon, ...mapStory(task => task.pokemon), ...mapHoennStory(task => task.pokemon) };
+export const taskLocations: Record<AdventureTask, ZoneId> = { ...mapOpening(entry => entry.location as ZoneId), ...mapStory(task => task.location as ZoneId), ...mapHoennStory(task => task.location as ZoneId), ...mapJohtoStory(task => task.location as ZoneId) };
+export const taskPokemon: Record<Exclude<AdventureTask, "oak">, { id: number; name: string }> = { ...openingPokemon, ...mapStory(task => task.pokemon), ...mapHoennStory(task => task.pokemon), ...mapJohtoStory(task => task.pokemon) };
 export const taskDetails: Record<AdventureTask, { title: string; label: string; talk: string; action: string; dialogue: string; reward: string; lesson: string; level: number }> = {
   oak: { title: "Professor Oak’s lab", label: "Choose your first partner", talk: "Talk to Professor Oak", action: "Choose your first partner", dialogue: "Choose your first partner.", reward: "First partner caught! Head north to Route 1. Open PC Boxes to view your party.", lesson: "SELECT chooses columns; WHERE selects the Pokémon. Return only the requested columns.", level: 5 },
   viridian: { title: "Viridian researcher", label: "Identify the Route 1 sighting", talk: "Talk to the researcher", action: "Investigate Route 1 sighting", dialogue: "I saw a small Flying-type on Route 1. Can you identify it? Afterward, follow Route 2 north to Viridian Forest.", reward: "Sighting identified. Follow Route 2 north, through the south gate, to the forest ranger.", lesson: "IN limits the candidates. Parentheses keep the two type checks together when combined with AND.", level: 5 },
@@ -90,11 +121,13 @@ export const taskDetails: Record<AdventureTask, { title: string; label: string; 
   clearing: { title: "Ranger’s rare sighting", label: "Optional · Route 2 Cut clearing", talk: "Investigate the clearing", action: "Investigate the clearing", dialogue: "A fast Pokémon is hiding beyond the Cut trees. This research is optional; you can return whenever you like.", reward: "Optional sighting recorded. Your main quest continues above the game.", lesson: "Sort speed from highest to lowest. A second sort on id makes ties predictable; LIMIT 1 keeps the fastest species.", level: 8 },
   moon: { title: "Mt. Moon researcher", label: "Study evolution in Mt. Moon", talk: "Talk to the cave researcher", action: "Study Mt. Moon Pokémon", dialogue: "Help me compare these evolution families. Use a LEFT JOIN so a Pokémon with no next evolution stays in your results.", reward: "Mt. Moon research complete. Take the northeastern ladder and the eastern exit to Route 4, then continue to Cerulean City.", lesson: "Use pokemon twice: p is the current species and e is its evolution. LEFT JOIN keeps species with no match, with NULL for the evolution name.", level: 12 },
   cerulean: { title: "Cerulean Gym · Misty", label: "Cascade Badge", talk: "Talk to Misty", action: "Challenge Misty", dialogue: "Survey the types on my Staryu and Starmie team. Combine JOIN and GROUP BY to earn the Cascade Badge.", reward: "Cascade Badge earned! Surf and journeys to other regions are available. Continue north on Routes 24 and 25 to help Bill at the Sea Cottage.", lesson: "JOIN finds every type on each team member. GROUP BY type and COUNT(*) count members of each type. Starmie contributes to both its types.", level: 18 },
-  ...KANTO_STORY, ...HOENN_STORY,
+  ...KANTO_STORY, ...HOENN_STORY, ...JOHTO_STORY,
 };
 export function canStartTask(s: SafariSession, task: AdventureTask): boolean {
+  if (openingStory(s) && (task === "pewter" || task !== "oak" && !s.adventure?.rivalWon)) return false;
   if (!inAdventure(s) || !adventureAccess(s, s.zoneId) || s.encounter || s.zoneId !== taskLocations[task] || hasMilestone(s, task)) return false;
   if (tutorialActive(s) && (s.tutorial?.step === "welcome" || s.tutorial?.step === "movement")) return false;
+  if (isJohtoTask(task)) return JOHTO_STORY[task].requires.every(required => s.adventure?.completed.some(done => done === required));
   if (isHoennTask(task)) return HOENN_STORY[task].requires.every(required => s.adventure?.completed.some(done => done === required));
   if (isStoryTask(task)) return KANTO_STORY[task].requires.every(required => s.adventure?.completed.some(done => done === required));
   return task === "oak" || task === "viridian" && hasMilestone(s, "oak") || task === "forest" && hasMilestone(s, "viridian")
@@ -107,7 +140,7 @@ export function recordAdventureWin(s: SafariSession, id: AssignmentId, pokemonId
   const task = adventureTaskFor(id);
   if (!task || !s.adventure) return s;
   return finishTutorial({ ...s, adventure: { ...s.adventure, completed: [...new Set([...s.adventure.completed, task])],
-    ...(task === "oak" ? { starterId: pokemonId } : task === "hoenn-birch" ? { hoennStarterId: pokemonId } : {}) } });
+    ...(task === "oak" ? { starterId: pokemonId } : task === "hoenn-birch" ? { hoennStarterId: pokemonId } : task === "johto-elm" ? { johtoStarterId: pokemonId } : {}) } });
 }
 export const isAdventureAssignment = (id: AssignmentId): id is Extract<AssignmentId, `adventure-${string}`> => typeof id === "string" && id.startsWith("adventure-");
 export function adventureCatchAssignment(s: SafariSession): AssignmentId {
@@ -117,17 +150,18 @@ export function adventureCatchAssignment(s: SafariSession): AssignmentId {
 export function activitySpecies(s: Pick<SafariSession, "encounter">): SafariSpecies | undefined {
   const e = s.encounter;
   if (!e || !adventureTaskFor(e.assignmentId)) return undefined;
-  const p = [...STARTERS, ...HOENN_STARTERS].find(p => p.id === e.pokemonId) ?? Object.values(taskPokemon).find(p => p.id === e.pokemonId);
+  const p = [...STARTERS, ...HOENN_STARTERS, ...JOHTO_STARTERS].find(p => p.id === e.pokemonId) ?? Object.values(taskPokemon).find(p => p.id === e.pokemonId);
   return p ? { ...p, weight: 1, rarity: "Rare", favoredWeather: [] } : undefined;
 }
 export function adventureAssignment(id: AssignmentId, pokemon: { id: number; name: string }) {
   const task = adventureTaskFor(id);
-  if (task === "oak" || task === "hoenn-birch") {
-    if (!starterChoices(task).some(p => p.id === pokemon.id)) throw new Error("Choose one of Oak’s three first partners.");
-    return { title: taskDetails[task].title, topic: "SELECT · WHERE", prompt: `Choose ${pokemon.name} as your ${task === "oak" ? "first" : "Hoenn"} partner. Return id, name, and type1 from pokedex, in that order, for this species only.`, hint: `Select the three requested columns. Filter with WHERE name = '${pokemon.name}'.`,
+  if (task === "oak" || task === "hoenn-birch" || task === "johto-elm") {
+    if (!starterChoices(task).some(p => p.id === pokemon.id)) throw new Error("Choose one of this professor’s three partners.");
+    return { title: taskDetails[task].title, topic: "SELECT · WHERE", prompt: `Choose ${pokemon.name} as your ${task === "oak" ? "first" : task === "johto-elm" ? "Johto" : "Hoenn"} partner. Return id, name, and type1 from pokedex, in that order, for this species only.`, hint: `Select the three requested columns. Filter with WHERE name = '${pokemon.name}'.`,
       sql: `SELECT id, name, type1 FROM pokedex WHERE id = ${pokemon.id};` };
   }
   if (task && taskPokemon[task].id !== pokemon.id) throw new Error("This research encounter does not match the task.");
+  if (task && isJohtoTask(task)) return JOHTO_STORY[task];
   if (task && isHoennTask(task)) return HOENN_STORY[task];
   if (task && isStoryTask(task)) return KANTO_STORY[task];
   const tasks = {

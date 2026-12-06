@@ -60,8 +60,8 @@ Under web/test-results/region-exploration:
 The production checks cover native map connections/ledges/gates/caves, catches,
 PC reward persistence, Surf, continuous camera seams, fractional save recovery,
 offline reload, focused-control keyboard activation, open-menu action blocking
-and nearby identity retention across spawn boundaries. See docs/screenshots for
-three route references and retained test-results captures for tablet evidence.
+and nearby identity retention across spawn boundaries. The retained test-results captures contain route references and tablet evidence;
+the curated docs/screenshots gallery now keeps representative application views.
 
 ## Limits
 

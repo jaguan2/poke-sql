@@ -11,6 +11,19 @@ from Pallet Town through all eight badges, the Elite Four, Champion and Hall of 
 Research earns field abilities and XP for your active party; supported level evolutions are
 available in PC Boxes. Choose Free Roam for unrestricted exploration.
 
+New journeys include a **Kanto story sample**: Oak → Route 1 rival → Viridian
+researcher → forest ranger → Brock inside Pewter Gym. Walk the connected routes
+and follow the quest directions. Rival and Brock use your owned Kanto party in
+turn-based SQL battles: choose attacks, switch Pokémon or use a Potion. Inspect
+`battle_moves`, then return one legal `action` from `battle_actions`. Assisted
+commands run the same SQL. Victory trains your party and Brock awards the Boulder
+Badge; opponents stay with their Trainers. Existing saves can choose **Play Kanto
+story sample** in Explore without losing captures or completed milestones.
+
+This is a battle sample, with simplified damage and damaging level-up moves.
+Later Gyms, story events and other regions still use SQL research milestones.
+Battles resume after reload; errors, inspection queries and Stop spend no turn.
+
 Use **Region map → Find Pokémon** to browse catch locations, encounter methods,
 base chances, discoveries and story restrictions. Pin a destination for walking
 directions. **Find a Pokémon** beside the game runs read-only SQL against
@@ -26,7 +39,7 @@ assisted actions do not complete practice exercises.
 first partner with Oak to enter. Six habitats open per expedition, drawn from
 nine existing environments, with familiar residents and rotating visitors from
 all nine generations. The ordinary visitor catalog covers 931 species, including
-706 without a regional encounter location. Habitat decks advance when you choose
+668 without a regional encounter location. Habitat decks advance when you choose
 Start new expedition or a new UTC day. The six-area layout also shuffles;
 reloading on the same day keeps the lineup. Active encounters wait until you
 finish or leave before the daily refresh. Legendary/Mythical Pokémon retain their existing special visits and story
@@ -45,9 +58,9 @@ exit, and research walkthroughs help with the SQL beside it. The Route 2 Cut
 clearing and four postgame Legendary research tasks are optional. Brock unlocks return flights in Kanto; Misty unlocks Surf
 and journeys to the other regions.
 
-Browse the [current screenshot gallery](docs/screenshots/README.md) for the
-practice pages, all eight Poké Ball themes, Kanto, Hoenn, Johto and Sinnoh exploration, Safari catches, Trainer ID,
-Pokédex and iPad-sized layouts.
+Browse the [18-view screenshot gallery](docs/screenshots/README.md) for all eight
+Poké Ball themes, SQL practice, Adventure battles, the rotating Safari Zone,
+regional maps, catches, PC Boxes, Trainer ID and tablet layouts.
 
 Designed primarily for desktop/laptop browsers and iPads in portrait or landscape.
 Touch screens get larger editor text and controls. A narrow-screen fallback is
@@ -139,18 +152,20 @@ See [releasing and testing updates](docs/RELEASING.md).
   Eight optional Legendary studies and a Frontier research task open after
   Champion. Both regions retain their starter choices, badges and winning-party
   records while sharing the same trainer, PC collection and party training.
-- **Explore Johto:** 17 connected Crystal maps run from New Bark Town through
-  Routes 29–34, Cherrygrove, Violet and Azalea to Goldenrod City, including
-  Union Cave 1F, Slowpoke Well B1F, Ilex Forest and three connecting gates.
-  Choose **Region map → Johto → Area → Travel to** to start at any included
-  location, including unvisited routes and caves. Travel grants no catches
-  and stays disabled during encounters. Native floor ledges and cliff edges
-  retain their movement rules; Cut trees are cleared for free exploration.
-  Towns are safe. Johto pools combine Crystal's daytime and nighttime land
-  tables equally, with 30 ordinary Generation I–II species; cave and forest
-  encounters can occur throughout the walkable floor. The first journey ends
-  in Goldenrod; later towns, surfing, NPC battles and story progression are
-  not included.
+- **Explore Johto:** 146 connected native Crystal locations cover New Bark Town,
+  all eight Gyms, the Rocket hideout/Radio Tower, Ice Path, Dragon’s Den,
+  Tohjo Falls, the League and Hall of Fame. Meet Elm and choose Chikorita,
+  Cyndaquil or Totodile inside the game window. Thirty main SQL milestones
+  advance the chapter; eight optional studies cover Unown, Tyrogue, the three
+  Legendary beasts, Lugia, Ho-Oh and Red at Mt. Silver. The Lake of Rage study
+  awards the red Gyarados. Starters, badges and Champion party records are
+  separate from Kanto and Hoenn; ownership and training remain shared.
+  Region map travel respects the quest gates. Classic Surf connects the sea
+  routes and islands. Existing curated grass pools stay intact; new pools use
+  Crystal’s daytime slots and local Surf tables. Native ice, waterfall,
+  Whirlpool and switch scripts are adapted for SQL exploration rather than
+  reproduced as timing puzzles or separate HM systems. Johto uses Classic
+  movement; conventional NPC battles and the Crystal Kanto sequel are not built.
 - **Explore Sinnoh:** start in Twinleaf Town and walk through 16 connected
   locations, including Lake Verity, Valley Windworks, Eterna Forest, Mount
   Coronet and Lake Acuity. Choose **Region map → Sinnoh** to drop into an area
@@ -344,7 +359,7 @@ See [releasing and testing updates](docs/RELEASING.md).
   older journal entries without puzzle dates cannot reconstruct a full history.
 - **Game music:** 23 FireRed/LeafGreen themes cover all 155 Kanto locations
   and 37 Ruby/Sapphire/Emerald recordings cover Hoenn.
-  Ten Gold/Silver/Crystal themes cover Johto's 17 included maps. **Follow
+  Twenty-seven Gold/Silver/Crystal themes cover Johto's 146 maps. **Follow
   area music** is enabled initially: Viridian Forest plays its own theme;
   towns, routes, forest gates and Mt. Moon use their original shared themes.
   Press Play once in the music player; the **♫ Music** link on the map opens its
@@ -457,7 +472,7 @@ and native connections. Pillow is required. New encounter pools retain FireRed
 slot weights, filtered to ordinary Generation I species; the opening pools are
 curated for practice. Water uses local native pools where supplied.
 
-The SQL adventure replaces conventional battles and event scripts. Rocket
+Outside the Kanto opening battle sample, the SQL adventure replaces conventional battles and event scripts. Rocket
 conveyors are walkable; Mansion switch passages and League thresholds are
 opened during import, with quest milestones controlling access. Surf, Strength
 and Cut are real field interactions, but forced currents, ice puzzles, HM
@@ -490,13 +505,14 @@ systems are not recreated. Build missing Hoenn music with
 song IDs and original GSF selector provenance alongside source/output hashes.
 
 
-Johto's 17 complete maps come from the pinned
+Johto's 146 native maps come from the pinned
 [Crystal disassembly](https://github.com/pret/pokecrystal/tree/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482).
-Run `py scripts/build_region_assets.py johto` (Pillow required). The Crystal
+Expand the catalog with `py scripts/build_johto_catalog.py`, then run
+`py scripts/build_region_assets.py johto` (Pillow required). The Crystal
 adapter decodes native block maps, tiles, palette maps, per-town roofs and
 16-pixel collision quadrants, then feeds the same connected-map validation
 and asset manifest as Kanto/Hoenn. Recipes live in `johto-routes.json`.
-All Johto encounter species have bundled normal and shiny sprites.
+All Johto species use bundled normal sprites; shiny rolls use the existing bundled-shiny availability check.
 
 Sinnoh uses authored PokéSQL field layouts with native Gen III terrain/building artwork and an original Platinum town map; the field maps use the app's bundled terrain
 tiles, trainer sprites and area music. Edit `scripts/sinnoh_routes.json` and run
@@ -556,10 +572,11 @@ source/output hashes. Build missing tracks with
 total about 65 MB. Native Emerald music IDs select themes; Route 118 follows its
 native east/west split, and Cave of Origin stays quiet.
 
-Johto's ten area themes use shared Gold/Silver/Crystal recordings from
+Johto's 27 area themes use shared Gold/Silver/Crystal recordings from
 [Zophar's Gold archive](https://www.zophar.net/music/gameboy-gbs/pokemon-gold),
 selected by native Crystal map music IDs. `johto-tracks.json` pins source URLs
-and both hashes. Rebuild with `py scripts/vendor_region_music.py johto --refresh`;
+and both hashes. Add missing native themes with `py scripts/build_johto_music.py --ffmpeg <path>`;
+rebuild pinned recordings with `py scripts/vendor_region_music.py johto --refresh`;
 the same 128 kbps MP3 conversion keeps playback local and offline.
 
 Pokémon sprites come from the [PokeAPI sprites collection](https://github.com/PokeAPI/sprites).
@@ -683,7 +700,7 @@ and rebuilding the same version do not update installed copies. See
 [Windows updates](docs/RELEASING.md).
 
 Regional maps also include decorative Youngsters, Lasses, Bug Catchers and Hikers
-at 209 original object-event positions across Kanto, Hoenn and Johto. These NPCs
+at 268 original object-event positions across Kanto, Hoenn and Johto. These NPCs
 use pinned FireRed sprites; they do not start battles or change walking paths.
 Rebuild them with `py scripts/build_route_trainers.py`.
 

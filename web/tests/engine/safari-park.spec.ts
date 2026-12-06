@@ -18,6 +18,7 @@ test('the visitor catalog covers every ordinary species, excludes Legendary/Myth
   try {
     expect(catalog.map(p => p.id)).toEqual(db.exec('SELECT id FROM pokemon WHERE is_legendary=0 AND is_mythical=0 ORDER BY id')[0].values.map(r => r[0]));
     expect(catalog).toHaveLength(931);
+    expect(catalog.map(p => [p.id, Number(p.missing)])).toEqual(db.exec('SELECT p.id, NOT EXISTS(SELECT 1 FROM encounters e WHERE e.pokemon_id=p.id) FROM pokemon p WHERE p.is_legendary=0 AND p.is_mythical=0 ORDER BY p.id')[0].values);
     for (const p of catalog) expect(checkSafariQuery(db, safariAssignment('field-notes', p).sql, p.id, 'field-notes').passed, p.name).toBe(true);
   } finally { db.close(); }
 });

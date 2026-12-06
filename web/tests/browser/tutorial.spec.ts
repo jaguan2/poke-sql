@@ -69,7 +69,7 @@ test('first map entry starts Adventure, teaches walking and SQL, and resumes wit
   expect((await saved(page)).tutorial?.step).toBe('complete');
   expect((await collectionSnapshot(page)).captures).toHaveLength(1);
   await page.getByRole('button', { name: 'Keep exploring', exact: true }).click();
-  await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Follow Route 1');
+  await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Your rival is waiting');
   await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Welcome to PokéSQL', exact: true })).toHaveCount(0);

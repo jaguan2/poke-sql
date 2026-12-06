@@ -1,5 +1,4 @@
 import { test, expect, type Page } from '@playwright/test';
-import path from 'node:path';
 import { createCollection, deposit } from '../../src/features/pc/model';
 import type { Collection } from '../../src/features/pc/types';
 import { dailyPokemonForDate } from '../../src/features/mystery/daily';
@@ -47,7 +46,6 @@ test('daily wins unlock milestones once, sync across tabs, and survive offline r
   await expect(progress(page).getByRole('listitem', { name: '3-day streak: earned', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: /Run query/ })).toBeDisabled();
   await progress(page).screenshot({ path: info.outputPath('daily-streak-3.png') });
-  await progress(page).screenshot({ path: path.resolve('../docs/screenshots/daily-progress.png') });
   await other.close(); await page.getByText('Available offline', { exact: true }).waitFor(); await context.setOffline(true);
   await page.reload(); await open(page); await stats(page,'3 days','3 days','3');
   await page.getByRole('button', { name: 'Random practice', exact: true }).click();
@@ -71,7 +69,6 @@ test('a saved older puzzle credits its date, and missing a UTC day resets only t
   await page.getByRole('button', { name: "Open today's challenge", exact: true }).click();
   await guess(page, dailyPokemonForDate('2026-12-01')); await stats(page,'4 days','4 days','4');
   await progress(page).screenshot({ path: info.outputPath('daily-streak-tablet.png') });
-  await progress(page).screenshot({ path: path.resolve('../docs/screenshots/daily-progress-tablet.png') });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(820);
   await page.clock.setFixedTime('2026-12-03T00:15:00Z'); await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await stats(page,'0 days','4 days','4');

@@ -836,8 +836,8 @@
     "height": 144,
     "revision": "9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482",
     "sha256": "f6f264b2010b4e8e6035cb9c2670c6ef2c88fba9003b8a4c206d5494aea70057",
-    "recipeSha256": "ff213301ec11ad587a06719d2fc2743595751e5b6952913d1a1aefa7c23c4230",
-    "pointsSha256": "6ec1c0f8eccf235291754d6acbb41298c675671da53fd103f51193f12d36f2fc",
+    "recipeSha256": "891099eb310eb114a51b78211446a1cdddca0269054f463c4f71e5a26d28531a",
+    "pointsSha256": "cd4ac1ca667cfe96a7e20a05da4688404491caf2f5eb297b2760c0199d16321f",
     "sources": {
       "gfx/pokegear/town_map.png": "5d33cbb6c1dd2e88c68d51942489ca8dc56217ffff8b8f1a7628d59f153c25fb",
       "gfx/pokegear/pokegear.pal": "c9e7862f1d8309b12a27ccd76e33f5f13faa1aa445ed9da8fe75c0d73353e86f",
@@ -846,40 +846,384 @@
       "data/maps/landmarks.asm": "bf61258379901daf794555b1a8f73bcf634d50ef3ca6e067f88f599b9df9816f"
     },
     "points": {
-      "new-bark-town": {
-        "x": 140,
-        "y": 100
-      },
-      "route-29": {
-        "x": 128,
-        "y": 100
-      },
-      "cherrygrove-city": {
-        "x": 100,
-        "y": 100
-      },
-      "route-30": {
-        "x": 100,
-        "y": 80
-      },
-      "route-31": {
-        "x": 96,
+      "olivine-gym": {
+        "x": 36,
         "y": 60
       },
-      "violet-gate": {
-        "x": 84,
+      "route-38-ecruteak-gate": {
+        "x": 52,
+        "y": 44
+      },
+      "route-38": {
+        "x": 52,
+        "y": 44
+      },
+      "route-39": {
+        "x": 36,
+        "y": 48
+      },
+      "olivine-city": {
+        "x": 36,
         "y": 60
       },
-      "violet-city": {
-        "x": 84,
+      "mahogany-gym": {
+        "x": 108,
+        "y": 44
+      },
+      "route-42-ecruteak-gate": {
+        "x": 92,
+        "y": 44
+      },
+      "route-42": {
+        "x": 92,
+        "y": 44
+      },
+      "route-44": {
+        "x": 120,
+        "y": 44
+      },
+      "mahogany-town": {
+        "x": 108,
+        "y": 44
+      },
+      "sprout-tower-1-f": {
+        "x": 85,
+        "y": 58
+      },
+      "sprout-tower-2-f": {
+        "x": 85,
+        "y": 58
+      },
+      "sprout-tower-3-f": {
+        "x": 85,
+        "y": 58
+      },
+      "tin-tower-1-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-2-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-3-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-4-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-5-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-6-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-7-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-8-f": {
+        "x": 70,
+        "y": 42
+      },
+      "tin-tower-9-f": {
+        "x": 70,
+        "y": 42
+      },
+      "burned-tower-1-f": {
+        "x": 66,
+        "y": 42
+      },
+      "burned-tower-b1-f": {
+        "x": 66,
+        "y": 42
+      },
+      "national-park": {
+        "x": 52,
         "y": 60
       },
-      "route-32": {
-        "x": 84,
+      "radio-tower-1-f": {
+        "x": 50,
         "y": 92
+      },
+      "radio-tower-2-f": {
+        "x": 50,
+        "y": 92
+      },
+      "radio-tower-3-f": {
+        "x": 50,
+        "y": 92
+      },
+      "radio-tower-4-f": {
+        "x": 50,
+        "y": 92
+      },
+      "radio-tower-5-f": {
+        "x": 50,
+        "y": 92
+      },
+      "ruins-of-alph-outside": {
+        "x": 76,
+        "y": 76
+      },
+      "ruins-of-alph-ho-oh-chamber": {
+        "x": 76,
+        "y": 76
+      },
+      "ruins-of-alph-kabuto-chamber": {
+        "x": 76,
+        "y": 76
+      },
+      "ruins-of-alph-omanyte-chamber": {
+        "x": 76,
+        "y": 76
+      },
+      "ruins-of-alph-aerodactyl-chamber": {
+        "x": 76,
+        "y": 76
+      },
+      "ruins-of-alph-inner-chamber": {
+        "x": 76,
+        "y": 76
+      },
+      "ruins-of-alph-research-center": {
+        "x": 76,
+        "y": 76
       },
       "union-cave-1f": {
         "x": 84,
+        "y": 124
+      },
+      "union-cave-b1-f": {
+        "x": 84,
+        "y": 124
+      },
+      "union-cave-b2-f": {
+        "x": 84,
+        "y": 124
+      },
+      "slowpoke-well-b1f": {
+        "x": 70,
+        "y": 122
+      },
+      "slowpoke-well-b2-f": {
+        "x": 70,
+        "y": 122
+      },
+      "olivine-lighthouse-1-f": {
+        "x": 38,
+        "y": 62
+      },
+      "olivine-lighthouse-2-f": {
+        "x": 38,
+        "y": 62
+      },
+      "olivine-lighthouse-3-f": {
+        "x": 38,
+        "y": 62
+      },
+      "olivine-lighthouse-4-f": {
+        "x": 38,
+        "y": 62
+      },
+      "olivine-lighthouse-5-f": {
+        "x": 38,
+        "y": 62
+      },
+      "olivine-lighthouse-6-f": {
+        "x": 38,
+        "y": 62
+      },
+      "mahogany-mart-1-f": {
+        "x": 108,
+        "y": 44
+      },
+      "team-rocket-base-b1-f": {
+        "x": 108,
+        "y": 44
+      },
+      "team-rocket-base-b2-f": {
+        "x": 108,
+        "y": 44
+      },
+      "team-rocket-base-b3-f": {
+        "x": 108,
+        "y": 44
+      },
+      "ilex-forest": {
+        "x": 52,
+        "y": 120
+      },
+      "goldenrod-underground": {
+        "x": 52,
+        "y": 92
+      },
+      "goldenrod-underground-switch-room-entrances": {
+        "x": 52,
+        "y": 92
+      },
+      "goldenrod-underground-warehouse": {
+        "x": 52,
+        "y": 92
+      },
+      "mount-mortar-1-foutside": {
+        "x": 84,
+        "y": 44
+      },
+      "mount-mortar-1-finside": {
+        "x": 84,
+        "y": 44
+      },
+      "mount-mortar-2-finside": {
+        "x": 84,
+        "y": 44
+      },
+      "mount-mortar-b1-f": {
+        "x": 84,
+        "y": 44
+      },
+      "ice-path-1-f": {
+        "x": 130,
+        "y": 38
+      },
+      "ice-path-b1-f": {
+        "x": 130,
+        "y": 38
+      },
+      "ice-path-b2-fmahogany-side": {
+        "x": 130,
+        "y": 38
+      },
+      "ice-path-b2-fblackthorn-side": {
+        "x": 130,
+        "y": 38
+      },
+      "ice-path-b3-f": {
+        "x": 130,
+        "y": 38
+      },
+      "whirl-island-nw": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-ne": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-sw": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-cave": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-se": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-b1-f": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-b2-f": {
+        "x": 28,
+        "y": 92
+      },
+      "whirl-island-lugia-chamber": {
+        "x": 28,
+        "y": 92
+      },
+      "silver-cave-room-1": {
+        "x": 148,
+        "y": 68
+      },
+      "silver-cave-room-2": {
+        "x": 148,
+        "y": 68
+      },
+      "silver-cave-room-3": {
+        "x": 148,
+        "y": 68
+      },
+      "silver-cave-item-rooms": {
+        "x": 148,
+        "y": 68
+      },
+      "dark-cave-violet-entrance": {
+        "x": 112,
+        "y": 72
+      },
+      "dark-cave-blackthorn-entrance": {
+        "x": 112,
+        "y": 72
+      },
+      "dragons-den-1-f": {
+        "x": 132,
+        "y": 36
+      },
+      "dragons-den-b1-f": {
+        "x": 132,
+        "y": 36
+      },
+      "dragon-shrine": {
+        "x": 132,
+        "y": 36
+      },
+      "tohjo-falls": {
+        "x": 140,
+        "y": 100
+      },
+      "victory-road": {
+        "x": 140,
+        "y": 100
+      },
+      "ecruteak-tin-tower-entrance": {
+        "x": 68,
+        "y": 44
+      },
+      "wise-trios-room": {
+        "x": 140,
+        "y": 100
+      },
+      "dance-theater": {
+        "x": 68,
+        "y": 44
+      },
+      "ecruteak-gym": {
+        "x": 68,
+        "y": 44
+      },
+      "ecruteak-city": {
+        "x": 68,
+        "y": 44
+      },
+      "blackthorn-gym-1-f": {
+        "x": 132,
+        "y": 44
+      },
+      "blackthorn-gym-2-f": {
+        "x": 132,
+        "y": 44
+      },
+      "route-45": {
+        "x": 132,
+        "y": 64
+      },
+      "route-46": {
+        "x": 124,
+        "y": 88
+      },
+      "blackthorn-city": {
+        "x": 132,
+        "y": 44
+      },
+      "azalea-gym": {
+        "x": 68,
         "y": 124
       },
       "route-33": {
@@ -890,21 +1234,65 @@
         "x": 68,
         "y": 124
       },
-      "slowpoke-well-b1f": {
-        "x": 70,
-        "y": 122
+      "route-43-mahogany-gate": {
+        "x": 108,
+        "y": 36
       },
-      "ilex-south-gate": {
-        "x": 52,
-        "y": 120
+      "route-43-gate": {
+        "x": 108,
+        "y": 36
       },
-      "ilex-forest": {
-        "x": 52,
-        "y": 120
+      "route-43": {
+        "x": 108,
+        "y": 36
       },
-      "ilex-north-gate": {
+      "lake-of-rage": {
+        "x": 108,
+        "y": 28
+      },
+      "route-32": {
+        "x": 84,
+        "y": 92
+      },
+      "route-35": {
         "x": 52,
-        "y": 120
+        "y": 76
+      },
+      "route-36": {
+        "x": 64,
+        "y": 60
+      },
+      "route-37": {
+        "x": 68,
+        "y": 52
+      },
+      "violet-city": {
+        "x": 84,
+        "y": 60
+      },
+      "violet-gym": {
+        "x": 84,
+        "y": 60
+      },
+      "route-32-ruins-of-alph-gate": {
+        "x": 84,
+        "y": 92
+      },
+      "route-35-goldenrod-gate": {
+        "x": 52,
+        "y": 76
+      },
+      "route-35-national-park-gate": {
+        "x": 52,
+        "y": 76
+      },
+      "route-36-ruins-of-alph-gate": {
+        "x": 64,
+        "y": 60
+      },
+      "route-36-national-park-gate": {
+        "x": 64,
+        "y": 60
       },
       "route-34": {
         "x": 52,
@@ -913,21 +1301,172 @@
       "goldenrod-city": {
         "x": 52,
         "y": 92
+      },
+      "goldenrod-gym": {
+        "x": 52,
+        "y": 92
+      },
+      "ilex-south-gate": {
+        "x": 52,
+        "y": 112
+      },
+      "ilex-north-gate": {
+        "x": 52,
+        "y": 112
+      },
+      "tin-tower-roof": {
+        "x": 70,
+        "y": 42
+      },
+      "johto-route-23": {
+        "x": 140,
+        "y": 100
+      },
+      "indigo-plateau-pokecenter-1-f": {
+        "x": 140,
+        "y": 100
+      },
+      "wills-room": {
+        "x": 140,
+        "y": 100
+      },
+      "kogas-room": {
+        "x": 140,
+        "y": 100
+      },
+      "brunos-room": {
+        "x": 140,
+        "y": 100
+      },
+      "karens-room": {
+        "x": 140,
+        "y": 100
+      },
+      "lances-room": {
+        "x": 140,
+        "y": 100
+      },
+      "johto-hall-of-fame": {
+        "x": 140,
+        "y": 100
+      },
+      "route-28": {
+        "x": 148,
+        "y": 68
+      },
+      "silver-cave-outside": {
+        "x": 148,
+        "y": 68
+      },
+      "route-40": {
+        "x": 28,
+        "y": 64
+      },
+      "route-41": {
+        "x": 28,
+        "y": 100
+      },
+      "cianwood-city": {
+        "x": 20,
+        "y": 100
+      },
+      "cianwood-gym": {
+        "x": 20,
+        "y": 100
+      },
+      "cianwood-pharmacy": {
+        "x": 20,
+        "y": 100
+      },
+      "route-40-battle-tower-gate": {
+        "x": 28,
+        "y": 56
+      },
+      "victory-road-gate": {
+        "x": 140,
+        "y": 100
+      },
+      "route-26": {
+        "x": 140,
+        "y": 100
+      },
+      "route-27": {
+        "x": 140,
+        "y": 100
+      },
+      "route-29": {
+        "x": 128,
+        "y": 100
+      },
+      "new-bark-town": {
+        "x": 140,
+        "y": 100
+      },
+      "elms-lab": {
+        "x": 140,
+        "y": 100
+      },
+      "route-29-route-46-gate": {
+        "x": 128,
+        "y": 100
+      },
+      "route-30": {
+        "x": 100,
+        "y": 80
+      },
+      "route-31": {
+        "x": 96,
+        "y": 60
+      },
+      "cherrygrove-city": {
+        "x": 100,
+        "y": 100
+      },
+      "mr-pokemons-house": {
+        "x": 100,
+        "y": 80
+      },
+      "violet-gate": {
+        "x": 96,
+        "y": 60
       }
     },
     "markers": [
+      "olivine-city",
+      "mahogany-town",
+      "ecruteak-city",
+      "blackthorn-city",
+      "azalea-town",
+      "lake-of-rage",
+      "violet-city",
+      "goldenrod-city",
+      "silver-cave-outside",
+      "cianwood-city",
       "new-bark-town",
       "cherrygrove-city",
-      "violet-city",
-      "azalea-town",
-      "goldenrod-city",
       "union-cave-1f",
       "ilex-forest",
+      "whirl-island-nw",
+      "dark-cave-violet-entrance",
+      "route-38",
+      "route-39",
+      "route-42",
+      "route-44",
+      "national-park",
+      "ruins-of-alph-outside",
+      "route-45",
+      "route-46",
+      "route-43",
+      "route-32",
+      "route-35",
+      "route-36",
+      "route-37",
+      "route-34",
+      "route-40",
+      "route-41",
       "route-29",
       "route-30",
-      "route-31",
-      "route-32",
-      "route-34"
+      "route-31"
     ]
   },
   "hoenn": {

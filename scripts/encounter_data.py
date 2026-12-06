@@ -40,7 +40,7 @@ def populate_encounters(con):
                 for pokemon_id, _, weight in pool:
                     if float(weight) > 0:
                         con.execute("INSERT INTO encounters(location_id,pokemon_id,method,base_chance) VALUES (?,?,?,?)", (id, pokemon_id, method, float(weight) / total))
-    stories = {**load("kanto-story"), **load("hoenn-story"), **load("opening-encounters")}
+    stories = {**load("kanto-story"), **load("hoenn-story"), **load("johto-story"), **load("opening-encounters")}
     for task, story in stories.items():
         choices = story.get("choices", [[story["pokemon"]["id"], story["pokemon"]["name"]]])
         for pokemon_id, _ in choices:

@@ -18,6 +18,17 @@ finishes the lesson. Classic swipes/keyboard and Smooth walking share saved
 tutorial progress. Skipping dismisses the tips; Oak's SQL task remains required.
 Completed introductions do not replay. Free Roam is an explicit saved choice.
 
+Johto now adds 30 main SQL milestones across 146 native Crystal locations:
+Elm → Mystery Egg → Sprout Tower → Falkner → Kurt/Slowpoke Well → Bugsy →
+Ilex Forest → Whitney → Sudowoodo → Burned Tower → Morty → Amphy/Chuck/medicine
+→ Jasmine → Lake of Rage/Rocket base → Pryce → Radio Tower → Ice Path → Clair
+→ Dragon Shrine/Rising Badge → Tohjo Falls → Victory Road → Will/Koga/Bruno/Karen
+→ Lance → Hall of Fame. Eight optional studies cover Unown, Tyrogue, the Legendary
+beasts, Lugia, Ho-Oh and Red. Catching requires the same SQL grading and atomic
+PC persistence as other chapters; starter choice stays inside the game window.
+Johto uses Classic movement and Surf, with native timing scripts adapted for
+SQL exploration. See [the review](REVIEWS/2026-12-04-full-johto.md).
+
 Hoenn adds 32 main SQL milestones and nine optional studies across 209 Emerald
 maps. After Misty's regional unlock, Birch offers Treecko/Torchic/Mudkip inside
 the game window. Its story follows Wally, Petalburg Woods, Roxanne, Devon goods,

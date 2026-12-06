@@ -1,3 +1,4 @@
+import johtoStory from "./johto-story.json" with { type: "json" };
 import { isParkSpecies, parkVisitors, parkResidents } from "./safari-rotation";
 import type { SafariSession } from "./types";
 import hoennStory from "./hoenn-story.json" with { type: "json" };
@@ -126,7 +127,7 @@ export const waterSpeciesFor = (zone: SafariZoneDefinition): readonly SafariSpec
   return region ? regionalWaterSpecies(region.id, zone.id) ?? waterSpecies : waterSpecies;
 };
 // Historical catches and verified rewards remain valid after retiring a region.
-const storySpeciesIds = new Set(Object.values({ ...kantoStory, ...hoennStory }).map(task => task.pokemon.id));
+const storySpeciesIds = new Set(Object.values({ ...kantoStory, ...hoennStory, ...johtoStory }).map(task => task.pokemon.id));
 export const isSafariSpecies = (id: unknown): boolean => isParkSpecies(id) || storySpeciesIds.has(id as number) || typeof id === "number" && [1, 4, 7, 252, 255, 258, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
   zone.species.some(species => species.id === id) || zone.honeyTree?.species.some(species => species.id === id));
 

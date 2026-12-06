@@ -60,7 +60,7 @@ export function createSafariSession(zoneId: ZoneId = "pallet-town"): SafariSessi
     grassSteps: 0, catches: 0, encounter: null, draft: "", lastCatch: null, visited: [zoneId], ...(isWater(zoneById(zoneId), zoneById(zoneId).start) ? { fieldMode: "surfing" as const } : {}) };
 }
 export function createAdventureSession(): SafariSession {
-  return { ...createSafariSession(), adventure: { version: 1, active: true, completed: [] }, tutorial: { version: 1, step: "welcome", walkStart: 0 } };
+  return { ...createSafariSession(), adventure: { version: 1, active: true, completed: [], openingStory: 1 }, tutorial: { version: 1, step: "welcome", walkStart: 0 } };
 }
 export const visitedLocations = (session: SafariSession): ZoneId[] => [...new Set<ZoneId>(["pallet-town", ...(session.visited ?? []), session.zoneId])];
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0;
@@ -301,7 +301,7 @@ export function setAdventureMode(session: SafariSession, active: boolean): Safar
 export function startAdventureTask(session: SafariSession, task: AdventureTask, starterId?: number): SafariSession {
   if (!canStartTask(session, task) || starterChoices(task).length > 0 && !starterChoices(task).some(p => p.id === starterId)) return session;
   const pokemonId = starterChoices(task).length ? starterId! : taskPokemon[task as Exclude<AdventureTask, "oak">].id;
-  return { ...session, encounter: { id: adventureRewardId(task).slice(7), pokemonId, assignmentId: `adventure-${task}`, attempts: 0, outcome: "active", fleeAfter: null, level: taskDetails[task].level, shiny: false }, draft: "SELECT ",
+  return { ...session, encounter: { id: adventureRewardId(task).slice(7), pokemonId, assignmentId: `adventure-${task}`, attempts: 0, outcome: "active", fleeAfter: null, level: taskDetails[task].level, shiny: task === "johto-rage" }, draft: "SELECT ",
     ...(task === "oak" && session.tutorial?.step === "partner" ? { tutorial: { ...session.tutorial, step: "sql" as const } } : {}) };
 }
 
@@ -321,6 +321,7 @@ export function changeSafariZone(session: SafariSession, zoneId: ZoneId): Safari
   return arrive(session, zoneId, zoneById(zoneId).start, "up");
 }
 export function canTravelTo(session: SafariSession, zoneId: ZoneId): boolean {
+  if (session.adventure?.active && session.adventure.openingStory === 1 && !session.adventure.completed.includes("pewter") && !visitedLocations(session).includes(zoneId)) return false;
   return !session.encounter && (!session.park || session.park.habitats.some(h => h.id === zoneId)) && zoneId !== session.zoneId && adventureAccess(session, zoneId)
     && (!inAdventure(session) || fieldUnlocked(session, "fly") && (!isRegionLocation(zoneId) || visitedLocations(session).includes(zoneId)));
 }

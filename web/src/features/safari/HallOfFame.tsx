@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { HallOfFameMember } from "../../shared/pokemon/activity";
 import { pokemonSprite } from "../../shared/pokemon/sprites";
 
-export function HallOfFame({ party, region = "Kanto" }: { region?: "Kanto" | "Hoenn"; party?: readonly HallOfFameMember[] }) {
+export function HallOfFame({ party, region = "Kanto" }: { region?: "Kanto" | "Hoenn" | "Johto"; party?: readonly HallOfFameMember[] }) {
   const [open, setOpen] = useState(true);
   const root = useRef<HTMLDivElement>(null), dialogue = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -19,7 +19,7 @@ export function HallOfFame({ party, region = "Kanto" }: { region?: "Kanto" | "Ho
         <strong>{member.pokemon.name}</strong><span>{member.level === null ? "" : `Lv. ${member.level}`}{member.shiny ? " · Shiny" : ""}</span>
       </li>)}</ol>}
       {!party?.length && <p>Your Champion achievement is saved. No party members were recorded for this challenge.</p>}
-      <p>{region === "Hoenn" ? "Optional research: Sky Pillar; Regi ruins on Routes 105, 111 and 120; Terra Cave on Route 114; Marine Cave via Route 129." : "Explore Seafoam Islands, the Power Plant, Victory Road and Cerulean Cave for optional Legendary research."}</p>
+      <p>{region === "Johto" ? "Optional research: Ruins of Alph, Mt. Mortar, the Legendary beasts, Tin Tower, Whirl Islands and Mt. Silver." : region === "Hoenn" ? "Optional research: Sky Pillar; Regi ruins on Routes 105, 111 and 120; Terra Cave on Route 114; Marine Cave via Route 129." : "Explore Seafoam Islands, the Power Plant, Victory Road and Cerulean Cave for optional Legendary research."}</p>
       {region === "Hoenn" && <p>Ferries: Lilycove Harbor → Southern Island; Slateport Harbor → Battle Frontier.</p>}
       <button className="btn adventure-dialogue-close" onClick={() => setOpen(false)}>Keep exploring</button>
     </section> : <button className="btn adventure-talk" onClick={() => setOpen(true)}>View Hall of Fame</button>}

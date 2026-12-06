@@ -12,9 +12,12 @@ PowerShell blocks `npm.ps1`.
 | `fixtures/` | Shared test data read from the canonical bundled database |
 | `screenshots/` | Isolated production-gallery captures; run separately with `npm.cmd run screenshots` |
 
-The screenshot project uses port 4176 and writes the current 14 photos to
+The screenshot project uses port 4176 and writes the curated 18 photos to
 `docs/screenshots/`. It is excluded from the normal test suite. Set
 `POKESQL_SCREENSHOT_DIR` to stage photos elsewhere before publishing the gallery.
+Keep the gallery at 20 images or fewer, with distinct features and varied themes.
+Ordinary browser checks keep evidence under `test-results/`; they must not write
+into the public gallery.
 
 ```powershell
 npm test                              # production build + engine/browser tests

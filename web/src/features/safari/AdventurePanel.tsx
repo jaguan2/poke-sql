@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { SafariSession } from "./types";
 import type { AdventureTask } from "../../shared/pokemon/activity";
-import { adventureObjective, canStartTask, hasMilestone, inAdventure, adventureChapter, starterChoices, taskDetails } from "./adventure";
+import { openingStory, adventureObjective, canStartTask, hasMilestone, inAdventure, adventureChapter, starterChoices, taskDetails } from "./adventure";
 import { ADVENTURE_TASKS, ALL_OPTIONAL_TASKS } from "../../shared/pokemon/activity";
 import "./AdventurePanel.css";
 
@@ -35,13 +35,19 @@ export function AdventurePanel({ session, disabled, onTask }: {
   }, [open, task]);
   if (!task) return null;
   const details = taskDetails[task];
+  const storyText: Partial<Record<AdventureTask,string>> = {
+    oak: "Choose a partner to travel with you. Your rival is waiting on Route 1. After that, visit the researcher in Viridian City and follow the forest trail to Brock’s Gym.",
+    viridian: "You and your rival made a good start. Before you enter Viridian Forest, help me identify the Flying Pokémon on Route 1. Your field notes will help you catch it. Then follow Route 2 north to the forest ranger.",
+    forest: "Pewter City is beyond the north gate. Study the forest Pokémon with me, and I’ll help you catch Caterpie and teach you Cut. Then enter Pewter Gym and challenge Brock with your party.",
+  };
+  const narrative = openingStory(session) ? storyText[task] : undefined;
   return <div ref={root} className={`adventure-gameplay${open ? " is-open" : ""}`} data-gameplay-overlay={open ? "true" : undefined}
     onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setConversation({ task, open: false }); } }}>
     {open ? <section ref={dialogue} className="adventure-dialogue game-window" aria-label={details.title} tabIndex={-1}>
       <h3>{details.title}</h3>
-      {starterChoices(task).length > 0 ? <><p>{task === "oak" ? "Choose your first partner." : "Choose your Hoenn partner."}</p><div className="adventure-starters">{starterChoices(task).map(p => <button className="adventure-starter" key={p.id} disabled={disabled} onClick={() => onTask(task, p.id)}>
+      {starterChoices(task).length > 0 ? <>{narrative && <p>{narrative}</p>}<p>{task === "oak" ? "Choose your first partner." : `Choose your ${adventureChapter(session).name} partner.`}</p><div className="adventure-starters">{starterChoices(task).map(p => <button className="adventure-starter" key={p.id} disabled={disabled} onClick={() => onTask(task, p.id)}>
         <img src={`${import.meta.env.BASE_URL}sprites/${p.id}.png`} alt="" width={96} height={96}/><strong>Choose {p.name}</strong><span>{p.type}</span></button>)}</div></>
-        : <><p>{details.dialogue}</p><button className="btn btn-primary" disabled={disabled} onClick={() => onTask(task)}>{details.action}</button></>}
+        : <><p>{narrative ?? details.dialogue}</p><button className="btn btn-primary" disabled={disabled} onClick={() => onTask(task)}>{details.action}</button></>}
       <button className="btn adventure-dialogue-close" onClick={() => setConversation({ task, open: false })}>Back to exploring</button>
     </section> : <button className="btn adventure-talk" disabled={disabled} onClick={() => setConversation({ task, open: true })}>{details.talk}</button>}
   </div>;

@@ -1,4 +1,4 @@
-import { adventureAccess, fieldUnlocked, hasMilestone, inAdventure, nextAdventureTask, taskLocations, adventureChapter } from "./adventure";
+import { adventureAccess, fieldUnlocked, hasMilestone, inAdventure, nextAdventureTask, taskLocations, adventureChapter, openingBattleStage } from "./adventure";
 import { regionFor, regionPortals, regionTravel } from "./regions";
 import { obstacleZone, placedObstacles, type FieldObstacleState } from "./obstacles";
 import { surfSurface } from "./classic-surf";
@@ -12,7 +12,7 @@ const cached: { chapter: string; fields?: FieldObstacleState; routes: Map<string
 /** One reverse reachability index per quest/obstacle state, rather than a whole
  * region search on every step. Directed ledges and native warps stay directed. */
 function routeIndex(session: SafariSession, destination: ZoneId) {
-  const chapter = `${regionFor(session.zoneId)?.id}:${!!session.adventure?.active}:${destination}:${session.adventure?.completed.join(",")}`;
+  const chapter = `${regionFor(session.zoneId)?.id}:${!!session.adventure?.active}:${destination}:${session.adventure?.completed.join(",")}:${session.adventure?.openingStory}:${session.adventure?.rivalWon}`;
   const previous = cached.find(entry => entry.chapter === chapter && entry.fields === session.fieldObstacles);
   if (previous) return previous.routes;
   const zones = new Map((regionFor(session.zoneId)?.locations ?? []).filter(z => adventureAccess(session, z.id)).map(z => {
@@ -70,7 +70,8 @@ function routeIndex(session: SafariSession, destination: ZoneId) {
 export function adventureRoute(session: SafariSession): AdventureRoute | undefined {
   if (!inAdventure(session) || session.encounter) return;
   const task = nextAdventureTask(session);
-  const destination = task ? taskLocations[task] : hasMilestone(session, adventureChapter(session).champion) && !session.visited?.includes(adventureChapter(session).hall as ZoneId) ? adventureChapter(session).hall as ZoneId : undefined;
+  const battle = openingBattleStage(session);
+  const destination = battle === "rival" ? "route-1" : battle === "brock" ? "pewter-gym" : task ? taskLocations[task] : hasMilestone(session, adventureChapter(session).champion) && !session.visited?.includes(adventureChapter(session).hall as ZoneId) ? adventureChapter(session).hall as ZoneId : undefined;
   if (!destination || destination === session.zoneId) return;
   return routeIndex(session, destination).get(key(session.zoneId, session.position)) ?? undefined;
 }

@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import path from 'node:path';
 import { createSafariSession } from '../../src/features/safari/model';
 import { DIRECTION_STEP, regionPortals } from '../../src/features/safari/regions';
 import { isWalkable, zoneById } from '../../src/features/safari/zones';
@@ -26,7 +25,6 @@ for (const width of [1600, 820]) for (const [region, id] of [['kanto','route-1']
     for (const target of new Set(regionPortals(id).map(portal => portal.to))) await expect(directory).toContainText(zoneById(target).name);
     await expect(overview.locator('.safari-mini-exit')).toHaveCount(await directory.locator('li').count());
     await overview.screenshot({ path: info.outputPath('numbered-route-exits.png'), animations: 'disabled' });
-    if (width === 1600) await overview.screenshot({ path: path.resolve(`../docs/screenshots/${region}-route-exits.png`), animations: 'disabled' });
     await overview.locator('summary').click();
     await page.getByRole('group', { name: `${zone.name} exploration map`, exact: true }).focus();
     await page.keyboard.press(`Arrow${approach.direction[0].toUpperCase()}${approach.direction.slice(1)}`);

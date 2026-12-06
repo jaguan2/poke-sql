@@ -91,3 +91,10 @@ Original MP3 recordings are converted to 128 kbps, 44.1 kHz stereo MP3 with
 FFmpeg 9.0.2 / libmp3lame. Exact URLs and source/output SHA-256 hashes are in
 web/src/features/music/johto-tracks.json. Rebuild with
 py scripts/vendor_region_music.py johto --refresh.
+
+Johto expansion: 17 additional Gold GBS recordings, 27 Johto themes in total.
+Native song numbers are matched to Crystal's pinned constants/music_constants.asm.
+The manifest records source/output hashes, the selector hash and FFmpeg version.
+Add missing map themes with py scripts/build_johto_music.py --ffmpeg <path>.
+Mahogany's shop uses its pre-clear Rocket Hideout theme rather than treating its
+native script selector as a composition. Radio Tower retains its base area theme.
