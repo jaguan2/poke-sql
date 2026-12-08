@@ -26,7 +26,7 @@ test('blocked walking, existing encounters, and stacking Repels never spend step
 
 test('Shiny Charm changes future encounter rolls only after unlocking and activating', () => {
   const bag = createBag();
-  const roll = { shinyRoll: 0.01 };
+  const roll = { shinyRoll: 0.0234375 };
   const base = { ...nearSafariGrass(), catches: 10, grassSteps: 5, bag };
   expect(walkSafari(base, 'left', 0, 0, 'normal', roll).encounter?.shiny).toBe(false);
   const enabled = useBagItem(bag, 10, 'shiny-charm');

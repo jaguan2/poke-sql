@@ -1,0 +1,1052 @@
+{
+  "version": 1,
+  "maps": {
+    "pallet-town": {
+      "region": "kanto",
+      "width": 24,
+      "height": 20,
+      "tilemap": "worlds/kanto/pallet-town.tmj",
+      "metadata": "worlds/kanto/pallet-town.world.json"
+    },
+    "route-1": {
+      "region": "kanto",
+      "width": 24,
+      "height": 40,
+      "tilemap": "worlds/kanto/route-1.tmj",
+      "metadata": "worlds/kanto/route-1.world.json"
+    },
+    "viridian-city": {
+      "region": "kanto",
+      "width": 48,
+      "height": 40,
+      "tilemap": "worlds/kanto/viridian-city.tmj",
+      "metadata": "worlds/kanto/viridian-city.world.json"
+    },
+    "route-22": {
+      "region": "kanto",
+      "width": 48,
+      "height": 24,
+      "tilemap": "worlds/kanto/route-22.tmj",
+      "metadata": "worlds/kanto/route-22.world.json"
+    },
+    "route-2": {
+      "region": "kanto",
+      "width": 24,
+      "height": 80,
+      "tilemap": "worlds/kanto/route-2.tmj",
+      "metadata": "worlds/kanto/route-2.world.json"
+    },
+    "viridian-forest": {
+      "region": "kanto",
+      "width": 54,
+      "height": 69,
+      "tilemap": "worlds/kanto/viridian-forest.tmj",
+      "metadata": "worlds/kanto/viridian-forest.world.json"
+    },
+    "pewter-city": {
+      "region": "kanto",
+      "width": 48,
+      "height": 40,
+      "tilemap": "worlds/kanto/pewter-city.tmj",
+      "metadata": "worlds/kanto/pewter-city.world.json"
+    },
+    "route-3": {
+      "region": "kanto",
+      "width": 84,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-3.tmj",
+      "metadata": "worlds/kanto/route-3.world.json"
+    },
+    "route-4": {
+      "region": "kanto",
+      "width": 108,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-4.tmj",
+      "metadata": "worlds/kanto/route-4.world.json"
+    },
+    "cerulean-city": {
+      "region": "kanto",
+      "width": 48,
+      "height": 40,
+      "tilemap": "worlds/kanto/cerulean-city.tmj",
+      "metadata": "worlds/kanto/cerulean-city.world.json"
+    },
+    "littleroot-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/littleroot-town.tmj",
+      "metadata": "worlds/hoenn/littleroot-town.world.json"
+    },
+    "route-101": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-101.tmj",
+      "metadata": "worlds/hoenn/route-101.world.json"
+    },
+    "oldale-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/oldale-town.tmj",
+      "metadata": "worlds/hoenn/oldale-town.world.json"
+    },
+    "route-103": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 22,
+      "tilemap": "worlds/hoenn/route-103.tmj",
+      "metadata": "worlds/hoenn/route-103.world.json"
+    },
+    "route-102": {
+      "region": "hoenn",
+      "width": 50,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-102.tmj",
+      "metadata": "worlds/hoenn/route-102.world.json"
+    },
+    "petalburg-city": {
+      "region": "hoenn",
+      "width": 30,
+      "height": 30,
+      "tilemap": "worlds/hoenn/petalburg-city.tmj",
+      "metadata": "worlds/hoenn/petalburg-city.world.json"
+    },
+    "route-104": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-104.tmj",
+      "metadata": "worlds/hoenn/route-104.world.json"
+    },
+    "petalburg-woods": {
+      "region": "hoenn",
+      "width": 48,
+      "height": 44,
+      "tilemap": "worlds/hoenn/petalburg-woods.tmj",
+      "metadata": "worlds/hoenn/petalburg-woods.world.json"
+    },
+    "rustboro-city": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 60,
+      "tilemap": "worlds/hoenn/rustboro-city.tmj",
+      "metadata": "worlds/hoenn/rustboro-city.world.json"
+    },
+    "route-116": {
+      "region": "hoenn",
+      "width": 100,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-116.tmj",
+      "metadata": "worlds/hoenn/route-116.world.json"
+    },
+    "verdanturf-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/verdanturf-town.tmj",
+      "metadata": "worlds/hoenn/verdanturf-town.world.json"
+    },
+    "route-117": {
+      "region": "hoenn",
+      "width": 60,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-117.tmj",
+      "metadata": "worlds/hoenn/route-117.world.json"
+    },
+    "mauville-city": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 20,
+      "tilemap": "worlds/hoenn/mauville-city.tmj",
+      "metadata": "worlds/hoenn/mauville-city.world.json"
+    },
+    "lavender-town": {
+      "region": "kanto",
+      "width": 24,
+      "height": 20,
+      "tilemap": "worlds/kanto/lavender-town.tmj",
+      "metadata": "worlds/kanto/lavender-town.world.json"
+    },
+    "vermilion-city": {
+      "region": "kanto",
+      "width": 48,
+      "height": 40,
+      "tilemap": "worlds/kanto/vermilion-city.tmj",
+      "metadata": "worlds/kanto/vermilion-city.world.json"
+    },
+    "celadon-city": {
+      "region": "kanto",
+      "width": 60,
+      "height": 40,
+      "tilemap": "worlds/kanto/celadon-city.tmj",
+      "metadata": "worlds/kanto/celadon-city.world.json"
+    },
+    "fuchsia-city": {
+      "region": "kanto",
+      "width": 48,
+      "height": 40,
+      "tilemap": "worlds/kanto/fuchsia-city.tmj",
+      "metadata": "worlds/kanto/fuchsia-city.world.json"
+    },
+    "cinnabar-island": {
+      "region": "kanto",
+      "width": 24,
+      "height": 20,
+      "tilemap": "worlds/kanto/cinnabar-island.tmj",
+      "metadata": "worlds/kanto/cinnabar-island.world.json"
+    },
+    "indigo-plateau": {
+      "region": "kanto",
+      "width": 24,
+      "height": 20,
+      "tilemap": "worlds/kanto/indigo-plateau.tmj",
+      "metadata": "worlds/kanto/indigo-plateau.world.json"
+    },
+    "saffron-city": {
+      "region": "kanto",
+      "width": 66,
+      "height": 55,
+      "tilemap": "worlds/kanto/saffron-city.tmj",
+      "metadata": "worlds/kanto/saffron-city.world.json"
+    },
+    "route-5": {
+      "region": "kanto",
+      "width": 48,
+      "height": 40,
+      "tilemap": "worlds/kanto/route-5.tmj",
+      "metadata": "worlds/kanto/route-5.world.json"
+    },
+    "route-6": {
+      "region": "kanto",
+      "width": 24,
+      "height": 40,
+      "tilemap": "worlds/kanto/route-6.tmj",
+      "metadata": "worlds/kanto/route-6.world.json"
+    },
+    "route-7": {
+      "region": "kanto",
+      "width": 24,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-7.tmj",
+      "metadata": "worlds/kanto/route-7.world.json"
+    },
+    "route-8": {
+      "region": "kanto",
+      "width": 72,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-8.tmj",
+      "metadata": "worlds/kanto/route-8.world.json"
+    },
+    "route-9": {
+      "region": "kanto",
+      "width": 72,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-9.tmj",
+      "metadata": "worlds/kanto/route-9.world.json"
+    },
+    "route-10": {
+      "region": "kanto",
+      "width": 24,
+      "height": 80,
+      "tilemap": "worlds/kanto/route-10.tmj",
+      "metadata": "worlds/kanto/route-10.world.json"
+    },
+    "route-11": {
+      "region": "kanto",
+      "width": 72,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-11.tmj",
+      "metadata": "worlds/kanto/route-11.world.json"
+    },
+    "route-12": {
+      "region": "kanto",
+      "width": 24,
+      "height": 120,
+      "tilemap": "worlds/kanto/route-12.tmj",
+      "metadata": "worlds/kanto/route-12.world.json"
+    },
+    "route-13": {
+      "region": "kanto",
+      "width": 72,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-13.tmj",
+      "metadata": "worlds/kanto/route-13.world.json"
+    },
+    "route-14": {
+      "region": "kanto",
+      "width": 24,
+      "height": 60,
+      "tilemap": "worlds/kanto/route-14.tmj",
+      "metadata": "worlds/kanto/route-14.world.json"
+    },
+    "route-15": {
+      "region": "kanto",
+      "width": 72,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-15.tmj",
+      "metadata": "worlds/kanto/route-15.world.json"
+    },
+    "route-16": {
+      "region": "kanto",
+      "width": 48,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-16.tmj",
+      "metadata": "worlds/kanto/route-16.world.json"
+    },
+    "route-17": {
+      "region": "kanto",
+      "width": 24,
+      "height": 160,
+      "tilemap": "worlds/kanto/route-17.tmj",
+      "metadata": "worlds/kanto/route-17.world.json"
+    },
+    "route-18": {
+      "region": "kanto",
+      "width": 60,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-18.tmj",
+      "metadata": "worlds/kanto/route-18.world.json"
+    },
+    "route-19": {
+      "region": "kanto",
+      "width": 24,
+      "height": 60,
+      "tilemap": "worlds/kanto/route-19.tmj",
+      "metadata": "worlds/kanto/route-19.world.json"
+    },
+    "route-20": {
+      "region": "kanto",
+      "width": 120,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-20.tmj",
+      "metadata": "worlds/kanto/route-20.world.json"
+    },
+    "route-21-north": {
+      "region": "kanto",
+      "width": 24,
+      "height": 50,
+      "tilemap": "worlds/kanto/route-21-north.tmj",
+      "metadata": "worlds/kanto/route-21-north.world.json"
+    },
+    "route-21-south": {
+      "region": "kanto",
+      "width": 24,
+      "height": 50,
+      "tilemap": "worlds/kanto/route-21-south.tmj",
+      "metadata": "worlds/kanto/route-21-south.world.json"
+    },
+    "route-23": {
+      "region": "kanto",
+      "width": 24,
+      "height": 160,
+      "tilemap": "worlds/kanto/route-23.tmj",
+      "metadata": "worlds/kanto/route-23.world.json"
+    },
+    "route-24": {
+      "region": "kanto",
+      "width": 24,
+      "height": 40,
+      "tilemap": "worlds/kanto/route-24.tmj",
+      "metadata": "worlds/kanto/route-24.world.json"
+    },
+    "route-25": {
+      "region": "kanto",
+      "width": 72,
+      "height": 20,
+      "tilemap": "worlds/kanto/route-25.tmj",
+      "metadata": "worlds/kanto/route-25.world.json"
+    },
+    "safari-zone-center": {
+      "region": "kanto",
+      "width": 51,
+      "height": 36,
+      "tilemap": "worlds/kanto/safari-zone-center.tmj",
+      "metadata": "worlds/kanto/safari-zone-center.world.json"
+    },
+    "safari-zone-east": {
+      "region": "kanto",
+      "width": 54,
+      "height": 35,
+      "tilemap": "worlds/kanto/safari-zone-east.tmj",
+      "metadata": "worlds/kanto/safari-zone-east.world.json"
+    },
+    "safari-zone-north": {
+      "region": "kanto",
+      "width": 57,
+      "height": 40,
+      "tilemap": "worlds/kanto/safari-zone-north.tmj",
+      "metadata": "worlds/kanto/safari-zone-north.world.json"
+    },
+    "safari-zone-west": {
+      "region": "kanto",
+      "width": 48,
+      "height": 36,
+      "tilemap": "worlds/kanto/safari-zone-west.tmj",
+      "metadata": "worlds/kanto/safari-zone-west.world.json"
+    },
+    "slateport-city": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 60,
+      "tilemap": "worlds/hoenn/slateport-city.tmj",
+      "metadata": "worlds/hoenn/slateport-city.world.json"
+    },
+    "fortree-city": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 20,
+      "tilemap": "worlds/hoenn/fortree-city.tmj",
+      "metadata": "worlds/hoenn/fortree-city.world.json"
+    },
+    "lilycove-city": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/lilycove-city.tmj",
+      "metadata": "worlds/hoenn/lilycove-city.world.json"
+    },
+    "mossdeep-city": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/mossdeep-city.tmj",
+      "metadata": "worlds/hoenn/mossdeep-city.world.json"
+    },
+    "sootopolis-city": {
+      "region": "hoenn",
+      "width": 60,
+      "height": 60,
+      "tilemap": "worlds/hoenn/sootopolis-city.tmj",
+      "metadata": "worlds/hoenn/sootopolis-city.world.json"
+    },
+    "ever-grande-city": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 80,
+      "tilemap": "worlds/hoenn/ever-grande-city.tmj",
+      "metadata": "worlds/hoenn/ever-grande-city.world.json"
+    },
+    "dewford-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/dewford-town.tmj",
+      "metadata": "worlds/hoenn/dewford-town.world.json"
+    },
+    "lavaridge-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/lavaridge-town.tmj",
+      "metadata": "worlds/hoenn/lavaridge-town.world.json"
+    },
+    "fallarbor-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 20,
+      "tilemap": "worlds/hoenn/fallarbor-town.tmj",
+      "metadata": "worlds/hoenn/fallarbor-town.world.json"
+    },
+    "pacifidlog-town": {
+      "region": "hoenn",
+      "width": 20,
+      "height": 40,
+      "tilemap": "worlds/hoenn/pacifidlog-town.tmj",
+      "metadata": "worlds/hoenn/pacifidlog-town.world.json"
+    },
+    "route-105": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-105.tmj",
+      "metadata": "worlds/hoenn/route-105.world.json"
+    },
+    "route-106": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-106.tmj",
+      "metadata": "worlds/hoenn/route-106.world.json"
+    },
+    "route-107": {
+      "region": "hoenn",
+      "width": 60,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-107.tmj",
+      "metadata": "worlds/hoenn/route-107.world.json"
+    },
+    "route-108": {
+      "region": "hoenn",
+      "width": 60,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-108.tmj",
+      "metadata": "worlds/hoenn/route-108.world.json"
+    },
+    "route-109": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 63,
+      "tilemap": "worlds/hoenn/route-109.tmj",
+      "metadata": "worlds/hoenn/route-109.world.json"
+    },
+    "route-110": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 100,
+      "tilemap": "worlds/hoenn/route-110.tmj",
+      "metadata": "worlds/hoenn/route-110.world.json"
+    },
+    "route-111": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 140,
+      "tilemap": "worlds/hoenn/route-111.tmj",
+      "metadata": "worlds/hoenn/route-111.world.json"
+    },
+    "route-112": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 60,
+      "tilemap": "worlds/hoenn/route-112.tmj",
+      "metadata": "worlds/hoenn/route-112.world.json"
+    },
+    "route-113": {
+      "region": "hoenn",
+      "width": 100,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-113.tmj",
+      "metadata": "worlds/hoenn/route-113.world.json"
+    },
+    "route-114": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-114.tmj",
+      "metadata": "worlds/hoenn/route-114.world.json"
+    },
+    "route-115": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-115.tmj",
+      "metadata": "worlds/hoenn/route-115.world.json"
+    },
+    "route-118": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-118.tmj",
+      "metadata": "worlds/hoenn/route-118.world.json"
+    },
+    "route-119": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 140,
+      "tilemap": "worlds/hoenn/route-119.tmj",
+      "metadata": "worlds/hoenn/route-119.world.json"
+    },
+    "route-120": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 100,
+      "tilemap": "worlds/hoenn/route-120.tmj",
+      "metadata": "worlds/hoenn/route-120.world.json"
+    },
+    "route-121": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-121.tmj",
+      "metadata": "worlds/hoenn/route-121.world.json"
+    },
+    "route-122": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-122.tmj",
+      "metadata": "worlds/hoenn/route-122.world.json"
+    },
+    "route-123": {
+      "region": "hoenn",
+      "width": 140,
+      "height": 20,
+      "tilemap": "worlds/hoenn/route-123.tmj",
+      "metadata": "worlds/hoenn/route-123.world.json"
+    },
+    "route-124": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-124.tmj",
+      "metadata": "worlds/hoenn/route-124.world.json"
+    },
+    "route-125": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-125.tmj",
+      "metadata": "worlds/hoenn/route-125.world.json"
+    },
+    "route-126": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-126.tmj",
+      "metadata": "worlds/hoenn/route-126.world.json"
+    },
+    "route-127": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 80,
+      "tilemap": "worlds/hoenn/route-127.tmj",
+      "metadata": "worlds/hoenn/route-127.world.json"
+    },
+    "route-128": {
+      "region": "hoenn",
+      "width": 120,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-128.tmj",
+      "metadata": "worlds/hoenn/route-128.world.json"
+    },
+    "route-129": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-129.tmj",
+      "metadata": "worlds/hoenn/route-129.world.json"
+    },
+    "route-130": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-130.tmj",
+      "metadata": "worlds/hoenn/route-130.world.json"
+    },
+    "route-131": {
+      "region": "hoenn",
+      "width": 60,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-131.tmj",
+      "metadata": "worlds/hoenn/route-131.world.json"
+    },
+    "route-132": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-132.tmj",
+      "metadata": "worlds/hoenn/route-132.world.json"
+    },
+    "route-133": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-133.tmj",
+      "metadata": "worlds/hoenn/route-133.world.json"
+    },
+    "route-134": {
+      "region": "hoenn",
+      "width": 80,
+      "height": 40,
+      "tilemap": "worlds/hoenn/route-134.tmj",
+      "metadata": "worlds/hoenn/route-134.world.json"
+    },
+    "battle-frontier-outside-west": {
+      "region": "hoenn",
+      "width": 56,
+      "height": 72,
+      "tilemap": "worlds/hoenn/battle-frontier-outside-west.tmj",
+      "metadata": "worlds/hoenn/battle-frontier-outside-west.world.json"
+    },
+    "battle-frontier-outside-east": {
+      "region": "hoenn",
+      "width": 72,
+      "height": 72,
+      "tilemap": "worlds/hoenn/battle-frontier-outside-east.tmj",
+      "metadata": "worlds/hoenn/battle-frontier-outside-east.world.json"
+    },
+    "southern-island-exterior": {
+      "region": "hoenn",
+      "width": 33,
+      "height": 30,
+      "tilemap": "worlds/hoenn/southern-island-exterior.tmj",
+      "metadata": "worlds/hoenn/southern-island-exterior.world.json"
+    },
+    "mt-chimney": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 47,
+      "tilemap": "worlds/hoenn/mt-chimney.tmj",
+      "metadata": "worlds/hoenn/mt-chimney.world.json"
+    },
+    "jagged-pass": {
+      "region": "hoenn",
+      "width": 30,
+      "height": 46,
+      "tilemap": "worlds/hoenn/jagged-pass.tmj",
+      "metadata": "worlds/hoenn/jagged-pass.world.json"
+    },
+    "hoenn-safari-zone-northwest": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/hoenn-safari-zone-northwest.tmj",
+      "metadata": "worlds/hoenn/hoenn-safari-zone-northwest.world.json"
+    },
+    "hoenn-safari-zone-north": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/hoenn-safari-zone-north.tmj",
+      "metadata": "worlds/hoenn/hoenn-safari-zone-north.world.json"
+    },
+    "hoenn-safari-zone-southwest": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/hoenn-safari-zone-southwest.tmj",
+      "metadata": "worlds/hoenn/hoenn-safari-zone-southwest.world.json"
+    },
+    "hoenn-safari-zone-south": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/hoenn-safari-zone-south.tmj",
+      "metadata": "worlds/hoenn/hoenn-safari-zone-south.world.json"
+    },
+    "hoenn-safari-zone-northeast": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/hoenn-safari-zone-northeast.tmj",
+      "metadata": "worlds/hoenn/hoenn-safari-zone-northeast.world.json"
+    },
+    "hoenn-safari-zone-southeast": {
+      "region": "hoenn",
+      "width": 40,
+      "height": 40,
+      "tilemap": "worlds/hoenn/hoenn-safari-zone-southeast.tmj",
+      "metadata": "worlds/hoenn/hoenn-safari-zone-southeast.world.json"
+    }
+  },
+  "assets": {
+    "worlds/kanto/pallet-town-tiles.png": "9d798f12eaeedb44e199b4e66ca3ad2ff8ec754d3f35cf7ea5e015ea720136c9",
+    "worlds/kanto/pallet-town.tmj": "751c3af2055ccce80758dc50a5d38d0e890e551a2368d9adae32d627b79298d3",
+    "worlds/kanto/pallet-town.world.json": "8c7b2b9a9f59148441cacf27f26646e41706e10ee26df2f22246ed3531d72c4e",
+    "worlds/kanto/route-1-tiles.png": "d2979410c11fc56361df033b979ced24ac68e63500b8e5b37b29355ead766b3c",
+    "worlds/kanto/route-1.tmj": "aaa433c18b5ac55c4f4a955813bb3fa1864a6e3f51c4b90245a100ad95bd23da",
+    "worlds/kanto/route-1.world.json": "b31b1417cc39d736183916b2c4c23df0060f6719e7808b5298a9fa07db851045",
+    "worlds/kanto/viridian-city-tiles.png": "067a45a3b7a1063ff91bfff5e8c7c79b0343f46844a3f8414dad4edd6ecb3789",
+    "worlds/kanto/viridian-city.tmj": "4aefda9f3493cb3283533a6e01a5b9b68afbc2cf0d0b765ccd5ed18d000b0513",
+    "worlds/kanto/viridian-city.world.json": "222045371441789c5883b8be3d7e4425328e11be9b54d0ce6eeac676ab9627a1",
+    "worlds/kanto/route-22-tiles.png": "6efb93b7de06d7c4c2ec5b65c6d464a1ebd45e49733ad477639da2e8d1fab2f9",
+    "worlds/kanto/route-22.tmj": "d5d2891d114a6210d3c5478c3d9857fd7cad84db12bf6fb7a080e80beaac3dc1",
+    "worlds/kanto/route-22.world.json": "04f3f3642adae133f0a312ea33ae22acd98ef5fea9de4afc9bb97515a4a96ed3",
+    "worlds/kanto/route-2-tiles.png": "5ad20e084a450ae05bc52ec43c4e22313f0a56cb9523609fc73934129f4a686a",
+    "worlds/kanto/route-2.tmj": "744700dedde67be9139bbf5b0583077ed6204e6aadb524f27be998ec012f9bef",
+    "worlds/kanto/route-2.world.json": "4ce91c9c1e649a3ac4d3f4c9737780d1946b15922ac30681d3836733261de90b",
+    "worlds/kanto/viridian-forest-tiles.png": "ab9d1a209aee71a3eae4538d1e5adefcc9d05363e9bbe21b3351d4fcaba9e6ba",
+    "worlds/kanto/viridian-forest.tmj": "3d514a981fa339b9c5da2a5961807033a8233ce094801e6e2718f3744fbafdc3",
+    "worlds/kanto/viridian-forest.world.json": "7e6d5f0ea97dc7decbea687e4813cd99c8e99aa991c2c6e25127e075a37ecd63",
+    "worlds/kanto/pewter-city-tiles.png": "6fb6b04975dbe90ce24317545d1ef4fd27752016a008d5de589a09d9b3b0e239",
+    "worlds/kanto/pewter-city.tmj": "84a34999d5bd6727cd55cb4396d0c28d756b6e94a1018bfec9edf575466034c1",
+    "worlds/kanto/pewter-city.world.json": "cab0195262f9daa3506643310739d221da35d8bc01008055f4df71804699278e",
+    "worlds/kanto/route-3-tiles.png": "566a2b13b06b9ab6dd35d5d7a82b7d3dfe16f702bdfc257f8f406f5596bfb4e4",
+    "worlds/kanto/route-3.tmj": "fff96f08db31dead5eecbf8f307db74bb7a1c7060810262c24fc7d5c42afc24b",
+    "worlds/kanto/route-3.world.json": "447a5272d64457397fc3fdb9357adc454f1d88ba2f03e84f315ad0c7354fe379",
+    "worlds/kanto/route-4-tiles.png": "0e522e53f5012eb3a861197db4e72df54594d4f19e5e86f3cbba3a978bdfab7f",
+    "worlds/kanto/route-4.tmj": "87d3f73e8ca8cd9a199f3b8d597e18e4569b8a865ed83ac086f2b83ecff16024",
+    "worlds/kanto/route-4.world.json": "64c0ed94adf8c9764a0bdcc668b457be77b6eabd96c923981fac0411ca27bd86",
+    "worlds/kanto/cerulean-city-tiles.png": "2e64b7b2537c5c4be21524e063a20a4dace6c71183f81058992411a7090a1909",
+    "worlds/kanto/cerulean-city.tmj": "492507c8e22df8ed3c89748e15b3bd52e3f6b3fe6a918d60d717a0dd90789e40",
+    "worlds/kanto/cerulean-city.world.json": "45652c5f342b488b9f423aca82e7f54be6470825aed0aadc17947affd12ff99e",
+    "worlds/hoenn/littleroot-town-tiles.png": "817fc6b1b2a99e010243b1ad5eaba656b97f57a1ebcbe5d7106fb1912a9ca5dc",
+    "worlds/hoenn/littleroot-town.tmj": "efee97d86b1faf47c854a0f813e667e5d43df0ef4b55225f0e47ecaaef8ad4a6",
+    "worlds/hoenn/littleroot-town.world.json": "c35e1cc21df265d8ad424ad5ba28bfe171000c0077c3dd89aaaea58d54e416fe",
+    "worlds/hoenn/route-101-tiles.png": "969a8bfc244511fb1c169e309f65996d36de0b313a5ea6eb65c0ea0fdc6f2235",
+    "worlds/hoenn/route-101.tmj": "9af74073dc89e48d5c5b24acf15eb6c032f9cd234e68123727438105a09b6e5e",
+    "worlds/hoenn/route-101.world.json": "ae789611759353854a2c86ba138c53e2542d6a2e616b1f153119b79df63f9df9",
+    "worlds/hoenn/oldale-town-tiles.png": "01618f689e609df1c40ab8d9b9f3af6343c2e3d29458d9b127ffa244093564fa",
+    "worlds/hoenn/oldale-town.tmj": "c119cb1b737047cfd695ad615cb7e71c9fb712695b0e7a1010e5bd5a742fb860",
+    "worlds/hoenn/oldale-town.world.json": "ef504f1590ab240923c0c3a7bd8c8da9d114b999910256fbf0e9e4eb6e2de320",
+    "worlds/hoenn/route-103-tiles.png": "30e274713667c63d5658f78eadbbefb48d420694dac9fa486a04b87af1e2c6e1",
+    "worlds/hoenn/route-103.tmj": "1fffa74794cc7677e40bf902b09e382bb1e0679e3eee834e821a47c4d50de5e0",
+    "worlds/hoenn/route-103.world.json": "bb218f38df4d10cbf9e88c93cb53729945b7fa07f4a6fcd47dd3dcd6d5730560",
+    "worlds/hoenn/route-102-tiles.png": "28c5043d38df567cbb751ba93b888ff871eda4b284757f2a42706531143f81dc",
+    "worlds/hoenn/route-102.tmj": "4c6586db4dfbe201fc75de9e2c8c53f16df913625f2160d662193ad52d402df6",
+    "worlds/hoenn/route-102.world.json": "802662c91001a5323f4b416a45287bdbe60c1c5d541e94204ec4f8115ac621ff",
+    "worlds/hoenn/petalburg-city-tiles.png": "578f58251fc2303285a84e59f9a2a8569200e10f6c6a02c150dc095b2b08acf8",
+    "worlds/hoenn/petalburg-city.tmj": "74ab5628f06f242abfc0601f1b1d725a63b1c66c0e4060351ca2b61022a54633",
+    "worlds/hoenn/petalburg-city.world.json": "a57255d977cf9e33ad92dd0e8291fa8447a698df43a31c70fa3f0e3f59b95e1c",
+    "worlds/hoenn/route-104-tiles.png": "cd8c1ca9427ed85c35e650f5d019f2ef9c8baa818ebcec30fe11bf530f1d50d7",
+    "worlds/hoenn/route-104.tmj": "9c5c3c463c637c013003bcf942d1bf7f00f36ce5a2763b30e318e2aa087fe6e4",
+    "worlds/hoenn/route-104.world.json": "ec8332e8d4b46434a8bbf27c918baf095ce37785f53d472cba7a4475fd175679",
+    "worlds/hoenn/petalburg-woods-tiles.png": "2057223c465a35cf8ef96617e1d235287fbfd0ceae84bd7dc6c3334952d0de53",
+    "worlds/hoenn/petalburg-woods.tmj": "c9528d1db9c89100a3d530c59b911fb26279d149882695a3caee55aa7b5d816d",
+    "worlds/hoenn/petalburg-woods.world.json": "771485b333e49daf2adf7f2bea368f92758eddeec11e62dda25ad3b794705bd0",
+    "worlds/hoenn/rustboro-city-tiles.png": "5e8d2fc646de4bd6dc7b10c36cf2491d38e12f3833b77d2eb45009d00875af7a",
+    "worlds/hoenn/rustboro-city.tmj": "295caf9c6f0fc1651477338187eee8756190048ff6ebf68a43f93d64655227c9",
+    "worlds/hoenn/rustboro-city.world.json": "6e5640e12d2a9fb0c64701bc3ae343d0ba057744f9a353c9b53d9759c4b0dcf8",
+    "worlds/hoenn/route-116-tiles.png": "9dbcb4f778bca3f3c8a0329bad515036d4bb6bad834b5f5310a959c0f788bcd2",
+    "worlds/hoenn/route-116.tmj": "290c093d522b06f1493b874374214c46c980e542312209b4bc7956b85a8a567f",
+    "worlds/hoenn/route-116.world.json": "5c1b0d80f7da8705085c0061ee072d579b6d02c542f29cc5daee00e81eb5fad6",
+    "worlds/hoenn/verdanturf-town-tiles.png": "9a42e50eee05339b045c86b937f14bb9baf86ab8b602443efdc0ad77794653ad",
+    "worlds/hoenn/verdanturf-town.tmj": "96fae18c72707f9041dc2d1cb85d5b593da30856ed60d66710fa0a59c0155c84",
+    "worlds/hoenn/verdanturf-town.world.json": "840eac626eaa9ad84129b4740f3b5771667058c5cc30f3124232fc6625a25db7",
+    "worlds/hoenn/route-117-tiles.png": "3e63cae5338eca9b01e8cada87c14af303d26a6c29081eb9ab638543e6014a48",
+    "worlds/hoenn/route-117.tmj": "814563aadcecae91eba603806c17d289e99b82d6899b2b43c151e6c48111552d",
+    "worlds/hoenn/route-117.world.json": "c727f51843a7098d26dad2ae588b82276a1bbc3d2d71002c1a7945443ab06a10",
+    "worlds/hoenn/mauville-city-tiles.png": "05cf29251a39c2b6c9b38f8851f441fc2d7e6e2153d27e3aa5ba51e4ba7d0652",
+    "worlds/hoenn/mauville-city.tmj": "33493fa98de98ec203be82677cb2884f48eb11eb22cc1442ec992aa4e1c9fb56",
+    "worlds/hoenn/mauville-city.world.json": "13cebbc6d116d66c100b2217ddade1638c5fcdb4cd677bb13b27be23adce0d77",
+    "worlds/kanto/lavender-town-tiles.png": "00f6d68df02dbcb0106a347e02b86e4178b33178472dea42c3a02702de8eecfb",
+    "worlds/kanto/lavender-town.tmj": "e023806325d921863b80879ad7ee1d661e97da7737eb07f11b7ca8a67790de27",
+    "worlds/kanto/lavender-town.world.json": "fed3f2f698b85ec78b08d94d1e6d3964f63a78646c35b012f0d673c4e7d50d1f",
+    "worlds/kanto/vermilion-city-tiles.png": "2441f1ba2f97cb8aef882405e639c57d47acbed63b6802b98f8645a1b66ef706",
+    "worlds/kanto/vermilion-city.tmj": "9d77621aa5dccb33c8758aadf3b336fee396a253954fea5da7d8d9dd57d99d03",
+    "worlds/kanto/vermilion-city.world.json": "d19abef68c2906627bb1e51dc26781874e9734fd11e185839e534ece40aa8dd2",
+    "worlds/kanto/celadon-city-tiles.png": "9b606f6c74940a93a9613715f4c8f8d84339eb91e86d7fb5e20c72e9088448a3",
+    "worlds/kanto/celadon-city.tmj": "3aa7d25e4eb11f20469653dc8fe5e3a701f6c64d2d14a1dae8a125519694dcf8",
+    "worlds/kanto/celadon-city.world.json": "0613a6c5afc353b426c3138250eb632a020e0a2275194743e221274d9b475da3",
+    "worlds/kanto/fuchsia-city-tiles.png": "0559edab5a270b72b54dcebcc362d9ca9f19595bc39ccc706e91e0041afef335",
+    "worlds/kanto/fuchsia-city.tmj": "4f5ff456ada374d97c32d1f60161c389858db8b3388eed85e658f2337bc98174",
+    "worlds/kanto/fuchsia-city.world.json": "636f3c2b3ac386ab5b9b3c002e1229cc0a55f004d95dfadae2a67ba25e0b2450",
+    "worlds/kanto/cinnabar-island-tiles.png": "bd8601913bd405a6dc93cd00598aca8dcd3d5900b1a313febd1fdddf7979e66e",
+    "worlds/kanto/cinnabar-island.tmj": "cd922f969f77923ce2b746d00f45555a6322fdca6b5bd91b6f2360939c141feb",
+    "worlds/kanto/cinnabar-island.world.json": "45a75d63802d1a8f244d376b5509c1e506dfa89f12b64c9ad5293e34999fd336",
+    "worlds/kanto/indigo-plateau-tiles.png": "6fb7e1b925f7058863f389d4b0c1182922ae3cd7bbe67adc2def8787c756b5e0",
+    "worlds/kanto/indigo-plateau.tmj": "fc75bbb8681bc1b939ac7e42cc310340572b40cafb384f85a849e7d260f44e34",
+    "worlds/kanto/indigo-plateau.world.json": "f8f14978c4e06fd5d1e6b347b70b5b4feaf80850cfe399028af31518ef7e215b",
+    "worlds/kanto/saffron-city-tiles.png": "6de549fbeadd1dfca65de7ae2f1656617e4f4e69fa287cbc2710bab0348d1860",
+    "worlds/kanto/saffron-city.tmj": "a48e706744847d804253ad3a55b3d6e307fab274a4e0a33bf7f63928ceba093b",
+    "worlds/kanto/saffron-city.world.json": "5ad5454e9655acdd307a81a2febe578cfd4bc58a462fe58c7b83943930856cce",
+    "worlds/kanto/route-5-tiles.png": "c0b2c580ead6f3efff1a576789562ef4264fa155b5ef8a2720fc6b30ba3a3902",
+    "worlds/kanto/route-5.tmj": "8b19de2b858c7738ae1a4ded70823a1b772996b19163a03d6d4425d6cc6f6ca3",
+    "worlds/kanto/route-5.world.json": "29ee943cec80d19c1561c2149214f1a2272a7d1a56967db1f789e3a1e02c1359",
+    "worlds/kanto/route-6-tiles.png": "55f88f018ac81d7ab804a8c7559c84a4931f5369b07d8eb777d553bc9bd5b3a8",
+    "worlds/kanto/route-6.tmj": "01115e0e9a8d5d8e55f50add02843d1650a97a941e14e8f5a89ee8e895457c38",
+    "worlds/kanto/route-6.world.json": "fa1c25cc21976ab6d1c9add35468467248efd85194fd947376b609790d30b11b",
+    "worlds/kanto/route-7-tiles.png": "1bb19ef8f40a6419920c4a7bd2351bb2973be00b4545f7c5274dbb535968ce2b",
+    "worlds/kanto/route-7.tmj": "bd245c6332fe045974a7c57c142f2d3d4c648637783861d5610f240dfff60339",
+    "worlds/kanto/route-7.world.json": "c4498d90b425535b23cc1f5f437a0179e3bd355122bac6859878b4f0374ee1f7",
+    "worlds/kanto/route-8-tiles.png": "89be3a22cf140570255a8a88bbed87183b20ff84d9f6433bfb1cb26b5e3a2d93",
+    "worlds/kanto/route-8.tmj": "f932e06b11dc8b3aed6c2c45ea5507e1cd4ca557c22877b55269b641601a8f07",
+    "worlds/kanto/route-8.world.json": "a1436a5e7d3c8689ba37a80c727cf37a86c5df7ac397e010efa4538181c87c9b",
+    "worlds/kanto/route-9-tiles.png": "06a9502f61cc236b5011ef3e478d1ff38596dfdf5dd4c1e59b4254b8b11313bb",
+    "worlds/kanto/route-9.tmj": "09841a440d067883b2625166353e8aa3f61bfabdc67c204c543097a36dc11f2c",
+    "worlds/kanto/route-9.world.json": "6b938958cae7c725b66e4f87c2e4ec5c5fec4d204ffc21790b27cd9823eb3264",
+    "worlds/kanto/route-10-tiles.png": "f3dcd401c5260fa6c35fe6997ce0755b1e13d6273622e497160e0763c9419b49",
+    "worlds/kanto/route-10.tmj": "c64d498a327b9f49e05167064409e5af6346d50f662c74ff7f22f023c9ba41e8",
+    "worlds/kanto/route-10.world.json": "24340656e475bc241e462a48f47c25c7d6d3491fa3a9fffb1ae172be80791997",
+    "worlds/kanto/route-11-tiles.png": "889a7644c10b9fbb2a1f96f14a03751ab144eb7556cfee719076a9e70f286a8e",
+    "worlds/kanto/route-11.tmj": "cb1a2917bef98c8164164de0236d9276f2c18893a933390c041a7c5058628217",
+    "worlds/kanto/route-11.world.json": "115db0d61bfc8efaad9ac66982b23cb31c65198f0ed783ac8543a0c6c32aaa8b",
+    "worlds/kanto/route-12-tiles.png": "648dc261902b2bb20fc8a8677ade9ce221cf701d41665950298389bda753c67d",
+    "worlds/kanto/route-12.tmj": "d7e560d484215685709528ff01dc4ef20d26183ce141fe75866a70ed5bf7028a",
+    "worlds/kanto/route-12.world.json": "77f50b16606103ca329ead89cd7979ca0ef5c2c766ff38ac1cc7c8acc066b7c0",
+    "worlds/kanto/route-13-tiles.png": "a296d318b3b39b073c16c0887f5d411ca563d76d9cf60a7927b72577dc47a796",
+    "worlds/kanto/route-13.tmj": "eb86c800d1b6bbbf99f333396a3536cc459dfebaca46c2efb307efb4548459b4",
+    "worlds/kanto/route-13.world.json": "fb81bba02c7d331f870a30c42631bc3522132dae83afcefc2ed2d4e86f1059ce",
+    "worlds/kanto/route-14-tiles.png": "eb0b75afed481d2641ff33168e2c915e12c386d1d5cea25e90af6ba9abe47634",
+    "worlds/kanto/route-14.tmj": "d10ed0e5d246511f98a8d874ebc0075a8eb80e4a4d21c964302c5f71d49bb24d",
+    "worlds/kanto/route-14.world.json": "92ff8e012e93c2ad90831220ea834880dd6702ca5ee79f361025183bcf07ebe3",
+    "worlds/kanto/route-15-tiles.png": "b0538c179a3cb4cb1f28fdd53defd6752c71b128491944af37f3570382e0ea20",
+    "worlds/kanto/route-15.tmj": "0e367db2751a4cf1971dd3d53a295030a56c5ba9a1c188a7a60d1ebe39a021e3",
+    "worlds/kanto/route-15.world.json": "75c3358115967dd03ea1f54c41f716d54cf1d5e22616014e0f75159f83e9d28c",
+    "worlds/kanto/route-16-tiles.png": "178ed0fb9c1c8db57703b7140466f84f95e8c49f0dd255241f62c15c6f908180",
+    "worlds/kanto/route-16.tmj": "4813b85ecd0d9ce961652cc40e8d94f4d503b3c0cac648623287fcc0edf1cba4",
+    "worlds/kanto/route-16.world.json": "cea1b8885b57faeef2038c5d25033921005c2f3983f327bcee6bdb43b85e05a5",
+    "worlds/kanto/route-17-tiles.png": "1d1b120c78b60e943398827091ec85fb19e07b88b0e5e4d6a370721839184ad0",
+    "worlds/kanto/route-17.tmj": "efe32372d80c54d2b1879cbd8e5a14b559046fd8b8a467353bb48160a923e2c0",
+    "worlds/kanto/route-17.world.json": "000f571b2ff139f8d54f6cba2fa6ddbd8b66cba83244ed4e8a66e44154938054",
+    "worlds/kanto/route-18-tiles.png": "cf46c3b963081605cba856702cfe2519f8d19f9f580513474e69ecf32f17f941",
+    "worlds/kanto/route-18.tmj": "78ab7d98d812b7aecb0473196fa72f0c60bc9e6c034929b2c2850b2c0076e055",
+    "worlds/kanto/route-18.world.json": "2b1512d6ff980bb40caa1777c40bc949357fb82e5b1539058845ac1a59fa1fbb",
+    "worlds/kanto/route-19-tiles.png": "3b6768612e84f08056ef77381d6c05e23b906943dda1d715dfb9c512f28e0816",
+    "worlds/kanto/route-19.tmj": "abc8ec04e9a6bd6094a910239b1c0f1a3f14d1a5a017457a4657beb3d043de51",
+    "worlds/kanto/route-19.world.json": "1bced11967d087138273085cb0d448d7cf79a5fa105ca25d6709dffbeb6c15a3",
+    "worlds/kanto/route-20-tiles.png": "a041c93cb1c0bce96c9675c25cd6d756859393886d0f81f77d2a4d48ba1bc003",
+    "worlds/kanto/route-20.tmj": "33bacc15f09a07cc69705564f3b23b396b3656eef32214dbc441379c0a1e4874",
+    "worlds/kanto/route-20.world.json": "22505c415eb1b8c899fb574ad94b012dbd3034378a5a12fe3251a6594e70fa4d",
+    "worlds/kanto/route-21-north-tiles.png": "b3b11062dd703cdeeb287c35265d74763b3dae28d314fc7d253d6890c93cc7d1",
+    "worlds/kanto/route-21-north.tmj": "0264723794161ba4067f62a3c0ee5e9b0bbe69d1d085ac3cc90b757e03df65ff",
+    "worlds/kanto/route-21-north.world.json": "e84b4ceed2589fdcbca76626a2e5a16dcf125688d6b25d886e6a201307c1c5e8",
+    "worlds/kanto/route-21-south-tiles.png": "ebafa282ce7c670bcaf06d16dccf9866f2b6514e479f9c09b6db7b019af16c64",
+    "worlds/kanto/route-21-south.tmj": "4f09ca476e5603feff657f6da8efc9b3d7284a6354c29b3c0c2d762e4b824665",
+    "worlds/kanto/route-21-south.world.json": "34cf23d85480fff6063a53daf044dd98925c48097ef95a501272c65fde2866ce",
+    "worlds/kanto/route-23-tiles.png": "624528fe4f6452ff08d0a0ba5e15755826e7ac4ab314a497630de5351c174904",
+    "worlds/kanto/route-23.tmj": "629de42c1930245b14ecce82b36c138d233513473bff2e66d83976d6fbd8d063",
+    "worlds/kanto/route-23.world.json": "15359cdc21a0cb4c6aa6ae91e7319ff762898885b00fc0e93baaa5718aed84bc",
+    "worlds/kanto/route-24-tiles.png": "64cb33b3f568f82d19a159861ec816ad164174bf753a3f130a12fa744530271f",
+    "worlds/kanto/route-24.tmj": "1096bb2f1c8ceb31fc7ec46061f8d454c51115fb1839d130fd6cce35e96cbd07",
+    "worlds/kanto/route-24.world.json": "97ff5897fabdd8f330cff6c102e018f90ee6c73b959909cb7dacb58f05099d40",
+    "worlds/kanto/route-25-tiles.png": "a48d4d5382d85473c34ac74ce7fe1e62a8abeaf122f704c9b552c64e28508126",
+    "worlds/kanto/route-25.tmj": "c6ee5423b7a24e431e1803869e9252f7f8f9c416314d7bbda1478c573b906734",
+    "worlds/kanto/route-25.world.json": "f4969249b57d99c7f00d2c91e8794bc0f1cff7cebb15aae43b6cc8a3744db580",
+    "worlds/kanto/safari-zone-center-tiles.png": "0fbd64e1cba1938fbf2591ef67ef8e2e06c0f8d17b8410d74359913b4686b9c3",
+    "worlds/kanto/safari-zone-center.tmj": "c1340be07d6aba0fe0c3575efc922ca9116f525888d849b3a76d358048f3e08e",
+    "worlds/kanto/safari-zone-center.world.json": "3f99c44822404bf48a5f9932f40bd554922a7aa308435f4043a498887a6d4d82",
+    "worlds/kanto/safari-zone-east-tiles.png": "8196a3f9f19a49cb70e642c5425a581e8929b4917ef7c6446b777a72d1c3ac29",
+    "worlds/kanto/safari-zone-east.tmj": "1205dfaa99909f73b04e101e0ef3e35cc6f69b624ee2cd9b9804fd53b2195a73",
+    "worlds/kanto/safari-zone-east.world.json": "ec13186b112d695175d1ac73af71a9cb99672739c05e818a9cb7698442923769",
+    "worlds/kanto/safari-zone-north-tiles.png": "ef1d9fa756f22cbe700f55aa4fa4725ed5062e9610f308b06dd2e8de36656ebf",
+    "worlds/kanto/safari-zone-north.tmj": "d0d73f3dd9b96e98cb49ce66dd19ca9c7150f9675fb4cb719e34813856ce2f71",
+    "worlds/kanto/safari-zone-north.world.json": "eb27e59a507778ad52a69913b775b27c534129df284f5ccce8553decb28a79f4",
+    "worlds/kanto/safari-zone-west-tiles.png": "2567469ff61add0117071f9dec7b94a92bf4ef61d495096fce53ed57450b32e6",
+    "worlds/kanto/safari-zone-west.tmj": "9ec175256ad2438f33f4897b2198dd4157a210bb2a7aadc0381f28cf3c1dc1a4",
+    "worlds/kanto/safari-zone-west.world.json": "9b5985c77b2013f1a9b04955c57027c36dc792066e846702a9845fdf2d23f09e",
+    "worlds/hoenn/slateport-city-tiles.png": "a705fa34a3f6a7eac15b8cb18d0b8dfecd0192cee4f729126c76ad43b444f357",
+    "worlds/hoenn/slateport-city.tmj": "1882af93688d71d82d7b03f5442e1ba1d46f569aae3f05af86ce55b5f93c8131",
+    "worlds/hoenn/slateport-city.world.json": "914401788e8c49073ff3fecf43816684eaec16b46f0c03458fb3977fe342cd59",
+    "worlds/hoenn/fortree-city-tiles.png": "b48ff513895c516abb1383e6da3d2f9456aca812de28cdf173abe83c0bd1e59a",
+    "worlds/hoenn/fortree-city.tmj": "b782c8f6682174467758906808a75a248f132b03eb358f1da3bbbece785719a4",
+    "worlds/hoenn/fortree-city.world.json": "ae0ef4940354f04c1249f26ea7065f4b649f33da3ce5e114f4332608e7198ed5",
+    "worlds/hoenn/lilycove-city-tiles.png": "cdf921290cd7f2060d71550a4222a680063240434445ad536212d0326d931900",
+    "worlds/hoenn/lilycove-city.tmj": "044d24050d888694d43cf4d39aebe989d3a394fb1886d4f2df0cfaf20af8582e",
+    "worlds/hoenn/lilycove-city.world.json": "a22f5197449e7065d62126be13d0b6d42d02a643ab8b8f82aa964082cb6b5ccb",
+    "worlds/hoenn/mossdeep-city-tiles.png": "786a44e2a7920d8a6ec0de3e2ea9d6a3b353ff716ec78ea309558f1a820d9fbe",
+    "worlds/hoenn/mossdeep-city.tmj": "d8947b4565145ae6977b4d405b81389f6cd7ff1da5cf6c4ef2026e52d1ccb93f",
+    "worlds/hoenn/mossdeep-city.world.json": "4b0f49aa5c19955f2c4bcfe59126b28f09daf8cfde0771bdb28971485496c1cc",
+    "worlds/hoenn/sootopolis-city-tiles.png": "8c84a5707b32b2634d5ac7bbce3d1cc2b0cb6bb2d684ca8579b935487c7e347d",
+    "worlds/hoenn/sootopolis-city.tmj": "83c57b6df972fbf3c6e8cdde1115c7c588c9ed747c87a45e27618b3bd2ad2e48",
+    "worlds/hoenn/sootopolis-city.world.json": "8983b86c3b162469f077c19ca373cccf43d74834ee555ed2cde1604282aa948a",
+    "worlds/hoenn/ever-grande-city-tiles.png": "bd17a07de0a8d6e39a1771d06d89ac5894c479faf4bfcfb9d9654f78aee4f2f4",
+    "worlds/hoenn/ever-grande-city.tmj": "f79786a102658dfd0c98f36e3ba6b4120086326f4fd409cf7ec3fffa28e37ee7",
+    "worlds/hoenn/ever-grande-city.world.json": "46bc40239d063f46f3d8905077f7177399dfc52f9bf154137b7a26c00534e870",
+    "worlds/hoenn/dewford-town-tiles.png": "4c68c31595e06be8333e0659cd39620cb60536e7a1ead491f02003a839554241",
+    "worlds/hoenn/dewford-town.tmj": "de3e864bd233e7ca1c21ddffbe2468f78d21f75014d269494040c456fea172cd",
+    "worlds/hoenn/dewford-town.world.json": "1fdb9cea7f4fa481d804891b54926bd3acfae39d01f93f0843a4236950792531",
+    "worlds/hoenn/lavaridge-town-tiles.png": "2150c0a0d8dc4f54151b361f31202d854898494e1fa24e53b00eb3bd294aee6b",
+    "worlds/hoenn/lavaridge-town.tmj": "180b994f93d6c21b82ebc6734cb294661b443f863aee8207f19c33537f2dd998",
+    "worlds/hoenn/lavaridge-town.world.json": "1103604c9f4be855e60beea6aa709edb99f40ab57deee33889fcee304fae51c9",
+    "worlds/hoenn/fallarbor-town-tiles.png": "1c5723a1606162edfc7b74b083f1350dfcffa8e5606c3f5bdeb51fa370c45370",
+    "worlds/hoenn/fallarbor-town.tmj": "ef683cfa467bed84f640ec7f7fea07731bf8a724e57e0e3a87859a113844eaa4",
+    "worlds/hoenn/fallarbor-town.world.json": "3f025a1e82f40a2532327ade7aa1d30caccabad56b06e72249b1d22ebda47d58",
+    "worlds/hoenn/pacifidlog-town-tiles.png": "3be378e8530d30a164c0ac86e97219ade9474af7e66595ef914fab2d54c4bf58",
+    "worlds/hoenn/pacifidlog-town.tmj": "afff010a5ab3bd6b2b5a0b62f3364f40feafa5b600c81607f11600e5bac77b47",
+    "worlds/hoenn/pacifidlog-town.world.json": "4eb0544919e0b0846ef7e9e29863ca947a618ac9b12a8a620f3073a139bbd28d",
+    "worlds/hoenn/route-105-tiles.png": "47a7e58d65e72f190296a6aeca5c8654ff8f028317b5e1939425cc78606d8995",
+    "worlds/hoenn/route-105.tmj": "da277f984c600774e8ca1c4ad15c1b296bfe6b1ffa1f4e95c52cd7925e327f0e",
+    "worlds/hoenn/route-105.world.json": "84d1535fd9dffe7f3e4561c4afb71aff78b6115366e76806b3ea8f09370cbf12",
+    "worlds/hoenn/route-106-tiles.png": "0bb0f26959701a573f9d062c0e843b816b3a546d5911e1d9ed25014f9c1e518b",
+    "worlds/hoenn/route-106.tmj": "54e170c72733005f83f7693e450d90a6d13573fd29cd9d824ed4913809eb3385",
+    "worlds/hoenn/route-106.world.json": "3782367ac1d2cc27132f22d91b96c8681e4369e067821950fa02677a68624743",
+    "worlds/hoenn/route-107-tiles.png": "1d0a01d38ea9a06c328c094bf80f62d4765ac3c225d1c1d4ed9ee506782a0c48",
+    "worlds/hoenn/route-107.tmj": "0761f21f8bf0745d769f31a9825af80014869b96c814e47a549c96bc09063ec0",
+    "worlds/hoenn/route-107.world.json": "2bfce844894e0e9e8fd1a64c7ab0823646f7dbfa0581b4664c403237a9a22177",
+    "worlds/hoenn/route-108-tiles.png": "499e267741ec032769e75713889bc213a9f562d1387425b413bebdd17813f6a9",
+    "worlds/hoenn/route-108.tmj": "f10a3f6bcd1519fe54378aa4222c3d316e8e1e5406d85c33f1a4c017dc7c4284",
+    "worlds/hoenn/route-108.world.json": "ec7de8ca45c7efc4715abf8170e884ccda2723216b70ff2c33fc552cba68f5d7",
+    "worlds/hoenn/route-109-tiles.png": "c6879372fb7c600e26f3f8dc363e3603a77a286fd5bcebb204e54f139448b22a",
+    "worlds/hoenn/route-109.tmj": "fb685c0aa48ace6657fc238b72a49cdcec4fc95442c460ce8cb14da32b9723d6",
+    "worlds/hoenn/route-109.world.json": "e777f1ebf74f9f4238ab1ade1de9468628f6efb25bcc22814bf9344840e953cb",
+    "worlds/hoenn/route-110-tiles.png": "98431de1c8164c4b089fca9a000b44f72ae579d1827be8e188165628eadd32e9",
+    "worlds/hoenn/route-110.tmj": "0e215e6ab3648a1bbb6ac8ee24ccfe3766cbbae7b3ba77e0ad14be38776b81db",
+    "worlds/hoenn/route-110.world.json": "7db482c1a90c8549660b3eab4a7431f0e78ed36d9d75eb78a18886ab68a8731f",
+    "worlds/hoenn/route-111-tiles.png": "165427dcb26aca7c5ff812cf91425eb3ba676423bf92342bc739e3ccadb0ad93",
+    "worlds/hoenn/route-111.tmj": "d90fe2609d9636751ba3c5ab62d4e26dcb4dd4b8337fd019c6cecbdc62378aa8",
+    "worlds/hoenn/route-111.world.json": "8d151bb024269372a0fb516b365b50f7eb50ccbee97fc810a81fe34ae30c5135",
+    "worlds/hoenn/route-112-tiles.png": "67b740f02a0dd3fa3ee3d85c8e7e8387b63ba13f71a2c89f143e91be29011f9c",
+    "worlds/hoenn/route-112.tmj": "cab0efe14a95c8652bb36116309a3dedd6af73fc251b22e22d2b2d46473fc63e",
+    "worlds/hoenn/route-112.world.json": "30c7ec4ed76a921bd791e3d2735aed8abd0dbae8341c6fbbcaf017dd47993c68",
+    "worlds/hoenn/route-113-tiles.png": "ea660515b54bec35074036d258f972b382c7b5d82eac9e9bd35ac6fefa1e8a9d",
+    "worlds/hoenn/route-113.tmj": "62c84b9f48d3a8dc35644eaa6bcf6c4df0306a39f08b4780e392b3ad22edb289",
+    "worlds/hoenn/route-113.world.json": "0a66add221a8a467a2adf61581e4b0103c5a63e1ddcfc062d928cce7ce2d95b0",
+    "worlds/hoenn/route-114-tiles.png": "d2181c2c9e71bbfc8d500fd22a9df92b9520b97c24372623e274f635c90910a8",
+    "worlds/hoenn/route-114.tmj": "9d9853ac7a0334479fc6556bf90442e02dd1c7d8a0057a1c9d65a3be5c4f347a",
+    "worlds/hoenn/route-114.world.json": "4856cfeed06f54632661f14c7bd4853073f64a9464993a83730c14839bc38fee",
+    "worlds/hoenn/route-115-tiles.png": "3e0c3c3f3b8aa13a454c21b5bb9ebc50ecf0120e86df07c692b5bf6023d9935d",
+    "worlds/hoenn/route-115.tmj": "807c42f03ca310255a76ba9f42ff8138a88ea3e7e631612af52e6aa4d04c0ffa",
+    "worlds/hoenn/route-115.world.json": "346253522d305510cb9a5affa2c14a0047b6d698601c23accc6d3e5d17d36185",
+    "worlds/hoenn/route-118-tiles.png": "9db86617e3f1f3c13ac05ae1a4ae523b777cacb0b223489b97ec99f523f484ba",
+    "worlds/hoenn/route-118.tmj": "b2c6d3299dbcfb2ede92f59de01f53103765474cdaaa6f3ee738ef80a4e9c285",
+    "worlds/hoenn/route-118.world.json": "bc91f1fce02544bd662752acc33f26a67c29bf4e21960607cf083c62bd9237e8",
+    "worlds/hoenn/route-119-tiles.png": "3b3223051c431e9036ae555aabfc70269ec7a59ac6440e46db864ae30bba1431",
+    "worlds/hoenn/route-119.tmj": "8999606e23706063734feaefdbe80e661e9eb750d4df3dcf541f5fd0a77f8e2c",
+    "worlds/hoenn/route-119.world.json": "7988ed2a09808bd32b45956bd2c29a7d7382d4ea854e3c05195d72fc18c8e8d2",
+    "worlds/hoenn/route-120-tiles.png": "ff9ade5bf5c670c653c264e435b25259fa80fc5e36b5656aa263451af0f01580",
+    "worlds/hoenn/route-120.tmj": "256fb2085ab823fde3ef3563eff675ccb1e8f5231a0d871afa04cd094b22bca8",
+    "worlds/hoenn/route-120.world.json": "2c7835b003326e87c874844300afcee79eed88a73e9ddd9b8f4443ccfa5b3214",
+    "worlds/hoenn/route-121-tiles.png": "fe6ec3606d956f9467f5cb03ce30307a9afa0da0e7b22b6f06880b6e0f67b788",
+    "worlds/hoenn/route-121.tmj": "91e58dba923b9c13e396a13810bf1489abcbf711cb9ac9f18943063339c11c17",
+    "worlds/hoenn/route-121.world.json": "90ad0bb4fc0e55f804e18543cb889e2524062ddfcd24bc885521455a469539e9",
+    "worlds/hoenn/route-122-tiles.png": "abe7512bad78e2f0a5b488a3ac33917854d5af4db95e8dfbde3ecbf6af976c36",
+    "worlds/hoenn/route-122.tmj": "1e9038c6a6a69ced3d9c494cb53e072e783376b2e384c1dcb32a1a2c5645732a",
+    "worlds/hoenn/route-122.world.json": "04648090ebcb4549989f2c5651632bd254e3f2d109007c2ba207b0cf4abc42a4",
+    "worlds/hoenn/route-123-tiles.png": "7fc9b5f2ba77f7970c58e6f79b67625361297a06f51c24070f65464266adee09",
+    "worlds/hoenn/route-123.tmj": "87517743f0139e87c094830e25b94a11bfca6321a0be413657b1d20d404e3f67",
+    "worlds/hoenn/route-123.world.json": "7f0efb34e771bd086644b5bd507e7feb581dcfe231e968ce13104eb5bae291dd",
+    "worlds/hoenn/route-124-tiles.png": "c78ac7b695d3677f91482ed7ef8f5199005e5cc142617a7b2ba4f9bd1cef147a",
+    "worlds/hoenn/route-124.tmj": "23b90ce999d2dd60f4f1b6fdfd1c9928ffb3804b08cb774f03f9e7b82626cc64",
+    "worlds/hoenn/route-124.world.json": "a34d36d3ab7ac07678df9f44df0a403c719c8e11b281430ddfc4f17f952ca3e2",
+    "worlds/hoenn/route-125-tiles.png": "04cbdcefe9a359255dd626af677c1ec0ea5b5dca049ce1720045c9e7ffa49e61",
+    "worlds/hoenn/route-125.tmj": "4f2c5e69b9a5d5f207d19c128363ab235ea80d818a3d2e46835bd3413aab5585",
+    "worlds/hoenn/route-125.world.json": "22c5c3637f739f215dcfbe67d450e05e044cc4780dabf10113c1d4d8603a5a1f",
+    "worlds/hoenn/route-126-tiles.png": "131202f3c287f6ca475e78e8396c144001630007d4381c5169bcd56de0d9b831",
+    "worlds/hoenn/route-126.tmj": "d891daaf8b8c5c86d6b9be896a2d0bf4bca51c679c71fa5adbf7233f3e2ceb26",
+    "worlds/hoenn/route-126.world.json": "9038acef8a444ac69ac3f973b77504f9a2ed076d4ebc2035884d944da7adee5e",
+    "worlds/hoenn/route-127-tiles.png": "76319922c50e9d5272b377506970b18fd28c4825a4c269eee09883daf53348ab",
+    "worlds/hoenn/route-127.tmj": "e2650686a5a2cfe8353931e94bac9786d2eb0a0c58433ce539c25167cb077b7f",
+    "worlds/hoenn/route-127.world.json": "d4704bddc98af6f2bf9dc161df2c968ca8099ed5e8d5f6bbaf1694c8b1b554e2",
+    "worlds/hoenn/route-128-tiles.png": "ec382a476e11d63d981f9b8db1c247f67c6e31abb56d49d3bafc6b425531a3b4",
+    "worlds/hoenn/route-128.tmj": "5a71d30be69f82a857b582777181466870bc1875a79eb715a36db8b455bde0c0",
+    "worlds/hoenn/route-128.world.json": "02fbec78987c6972a59ee60f86dc5c86a45425a6754f1f327805b3ceac421995",
+    "worlds/hoenn/route-129-tiles.png": "1e25d08190f3d16774ebf184f3acddee67cd11cba349f809377c4a27e1e62d5d",
+    "worlds/hoenn/route-129.tmj": "70d31dd554d24943e872b24e373ee0489d448632beea5fb23b5240d8a576b5e8",
+    "worlds/hoenn/route-129.world.json": "003a856656f1fd476c47ff63f3fe355e00167ac442e27bcbdd841588f788c4f1",
+    "worlds/hoenn/route-130-tiles.png": "ac70a8a477d2848891eecd1f4c24e149b61a82fb35a2e077cb53c036edb7633e",
+    "worlds/hoenn/route-130.tmj": "d0b5cc283fee1cbce92487c299a6079d392311d947b95c480c3a7041cf4c95b2",
+    "worlds/hoenn/route-130.world.json": "a6d12c2ed3fbdac9901e6f39f4a3610668821f9b6ab496ab0a3f5cac8374cb1a",
+    "worlds/hoenn/route-131-tiles.png": "863c8aec2e662d3428617b584e6cb8bcf897e0024e9f5b811fea1ba21c764a0f",
+    "worlds/hoenn/route-131.tmj": "46801c7f867892fcd1ccda6ad828bd638382060e952b716d0be8cb5f74ef1a45",
+    "worlds/hoenn/route-131.world.json": "c53628a92b69f83bb5221a40ed6c39a733addad3769d8ccb89009e58169b4491",
+    "worlds/hoenn/route-132-tiles.png": "714a7d600153a61b476c9b08475ef306a90deac1f9db9e113b5f15ce96a319a9",
+    "worlds/hoenn/route-132.tmj": "39dc2a84100a705d5d3a5a5613285213d326af085f30b76950a0f127b3fe2f23",
+    "worlds/hoenn/route-132.world.json": "b19e0397d6fa1545106efd699ef621c76688a922e88e982e299749ff158ce9ba",
+    "worlds/hoenn/route-133-tiles.png": "17b9648e62497ae2f2ff1b7198ff367229af3b5447e61985c46d3b9178c75f08",
+    "worlds/hoenn/route-133.tmj": "5d62ea0da3a7c122de8c3dab5f3b1da23e9a2363af642a3dc74f9fc7865c983b",
+    "worlds/hoenn/route-133.world.json": "2a2d033cdf2ab95671c3a0dd399414d1764bb25f8b48b13599eaef092418f3f0",
+    "worlds/hoenn/route-134-tiles.png": "f9cd92bfee38cc89294739ff20753609af93f5ed06e784df14767ef3ebadcb7f",
+    "worlds/hoenn/route-134.tmj": "27b7838752009e7d0b26db3e8496a685964a0a6ffb2de7dde8c13d7b56ca9bea",
+    "worlds/hoenn/route-134.world.json": "525ad1afd31d9660ab04f027ac14fb48146428cd6a60ca88730e0824fcd5986e",
+    "worlds/hoenn/battle-frontier-outside-west-tiles.png": "27ee932f5dde83834a989253361220125ce84140138106083c9423156ad6cbba",
+    "worlds/hoenn/battle-frontier-outside-west.tmj": "d88a8307566b89ba4f718dffc326d5ffb272cbbcc9ace4c6612143737829b062",
+    "worlds/hoenn/battle-frontier-outside-west.world.json": "cd8e2b9b3511ef210ba3bb153fd22368bb3aa3a5f4f688fe39682e816aacb558",
+    "worlds/hoenn/battle-frontier-outside-east-tiles.png": "8986b507d8db017f4e75d718c46e3bf2399959d865a9a49ba003e5ba34fd420f",
+    "worlds/hoenn/battle-frontier-outside-east.tmj": "1b5219070926b9f681fa3eedde84eb23fb233221c867832c6992772e46fd7a91",
+    "worlds/hoenn/battle-frontier-outside-east.world.json": "61d42ef9f7dd5f4a8657a4ed11e4383ff7143487b1cea6ad02f49d814122edaf",
+    "worlds/hoenn/southern-island-exterior-tiles.png": "59b60043ee96fa497290516015a2ab0641563250f9ebb0a4357b690c643807c2",
+    "worlds/hoenn/southern-island-exterior.tmj": "ea5055b73629decda87eae5c3d2eb81d3e1763a2a5a723f83cc972fe2897f2b8",
+    "worlds/hoenn/southern-island-exterior.world.json": "55ce1f59bcb36b2509cff401addc4e3eb4b3edf6af38aecb7129972a7eb8c96d",
+    "worlds/hoenn/mt-chimney-tiles.png": "558cc3ad3980d1f35666b7a5e2f59bdd5a488613530c0cd78e0f32ab5176b0b9",
+    "worlds/hoenn/mt-chimney.tmj": "d2cbf4f5b4970b667eb6a5c2ba6c735e5238563ec3c30e53dee877c4ccb64fe0",
+    "worlds/hoenn/mt-chimney.world.json": "34a77582fa2b14f95c31f4844cd0f5c069e138bef83620cf0377b71cb00c1531",
+    "worlds/hoenn/jagged-pass-tiles.png": "1f8d04fba00f375aef31c66601d5a101148bc8fbada0101d16ba79f513b1f9c9",
+    "worlds/hoenn/jagged-pass.tmj": "d92c21886f559ab541ece2547e8569cecfde7de5e5a6e88c273a7a078709bc73",
+    "worlds/hoenn/jagged-pass.world.json": "db2b8d89f8be83e5414558d98cf13463c2658046f3583c584cbd485f21b2b86b",
+    "worlds/hoenn/hoenn-safari-zone-northwest-tiles.png": "07cd0cb5021256283b85d56b1650e4fb11e7c8b743ddbf904120e32accfee4d8",
+    "worlds/hoenn/hoenn-safari-zone-northwest.tmj": "8dd6c86ab801c5f2cf5bb40bce5f69e01bf1b461080446ec93b0642ed6da00c8",
+    "worlds/hoenn/hoenn-safari-zone-northwest.world.json": "2f867249b587773c924aaa2fb5a01a34e0d0a63297b7bdf0e1d8a4c4796bc629",
+    "worlds/hoenn/hoenn-safari-zone-north-tiles.png": "31ef7d34d5ff879f386b8b102d780b16486184b67bcbac7e6cfa57091433436d",
+    "worlds/hoenn/hoenn-safari-zone-north.tmj": "ae14b481d4a949ae2096c7614c746be6e93f028fa7fca034977b4fea4f955ac7",
+    "worlds/hoenn/hoenn-safari-zone-north.world.json": "abdac2a667593f53e26ac30bc92c8abd637facb68f88eac186af98a233b77ae1",
+    "worlds/hoenn/hoenn-safari-zone-southwest-tiles.png": "619de4dec298a9dd1ae2738ae7b306c1eeaf88b547b8635a0bd43786d10ec0dd",
+    "worlds/hoenn/hoenn-safari-zone-southwest.tmj": "c0910e64eb40de0f89cc4b3f256dc5997c7cf4835046ddb7f89dc4e9f84e2cf3",
+    "worlds/hoenn/hoenn-safari-zone-southwest.world.json": "7ff7e4484ad1b46b15dbaeeb309ebfc3183ad1ce7b3d92400ef73f3fb9b793e4",
+    "worlds/hoenn/hoenn-safari-zone-south-tiles.png": "e37f1d60561eb19dd30419c568109347b83c8f9b46e16a972293d5debc1aaefb",
+    "worlds/hoenn/hoenn-safari-zone-south.tmj": "1dbf5f6d4623974ef05fa2b7d8560394b9bddc1667771500eed3889ecfc868fc",
+    "worlds/hoenn/hoenn-safari-zone-south.world.json": "13e2f8d4568e8fe0cb838e13fc54178a611e4d016bc4b3e65bda9e9803e7ab5d",
+    "worlds/hoenn/hoenn-safari-zone-northeast-tiles.png": "d2d39a03903e5ecded9bf26c90ee102b2eab03947cfa518df4616be08e8714eb",
+    "worlds/hoenn/hoenn-safari-zone-northeast.tmj": "b9e7915805a3a563ee5afadab45e496be31575f635fb7f6aa99d3ad770adec71",
+    "worlds/hoenn/hoenn-safari-zone-northeast.world.json": "82c32b69e4179910cdb8811b6b34deef15f0811d47260c871721798db61b9949",
+    "worlds/hoenn/hoenn-safari-zone-southeast-tiles.png": "384a93d9bb1bcb7d2a484c311915bfe43f4e0bfc27151a6c2301256915165c2c",
+    "worlds/hoenn/hoenn-safari-zone-southeast.tmj": "b1256836e3d43a57d44b2ffa89b54a5fc14a3f624b0da5bba86aef715938693b",
+    "worlds/hoenn/hoenn-safari-zone-southeast.world.json": "0f27c76bb952758a40e5906bb23a7a99c1152f41af14be232dd6c6d0fbe14bda"
+  },
+  "generators": {
+    "export_world_maps.py": "8e13445255ebd107a092953029962a71d70d6ea4048de731e956ebfebaeb84f6",
+    "build_safari_assets.py": "a0f2361da314f123c1d995dae56c9b8f0589e457edb9695dfe528abd61756513",
+    "build_region_assets.py": "ef4c9c46e5e1d9e3e0374188f75aac8f20dde69c9de0c4408531221848296fef"
+  }
+}

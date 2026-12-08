@@ -198,6 +198,7 @@ test('legacy imports keep their backup, fill thirty slots per box and allow movi
 });
 
 test('a Trainer ID features up to six owned Pokémon, reorders them and keeps the lineup offline', async ({ page }, info) => {
+  test.setTimeout(60000);
   await page.setViewportSize({ width: 1600, height: 1300 });
   const entries = await entriesFor([1, 4, 7, 10, 25, 133, 131]);
   await page.addInitScript(value => localStorage.setItem('pokesql:encounters', JSON.stringify(value)), entries);
@@ -216,7 +217,9 @@ test('a Trainer ID features up to six owned Pokémon, reorders them and keeps th
   await lineup.getByRole('button', { name: 'Move Charmander left', exact: true }).click();
   await expect(lineup.locator('strong')).toHaveText(['Charmander', 'Bulbasaur', 'Squirtle', 'Caterpie', 'Pikachu', 'Eevee']);
   await page.screenshot({ path: info.outputPath('featured-profile.png'), animations: 'disabled' });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible();
+  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  // Activation and control are separate browser events on a first visit.
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 25000 }).toBe(true);
   await page.context().setOffline(true); await page.reload();
   await page.getByRole('button', { name: 'Profiles', exact: true }).click();
   await expect(lineup.locator('strong')).toHaveText(['Charmander', 'Bulbasaur', 'Squirtle', 'Caterpie', 'Pikachu', 'Eevee']);

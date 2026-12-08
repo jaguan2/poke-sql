@@ -1,0 +1,22 @@
+.trainer-battle-window { padding:16px; }
+.trainer-battle-window > header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.trainer-battle-window h3 { margin:0; }
+.trainer-battle-window header > span { color:var(--text-dim); font-size:12px; }
+.trainer-battle-field { position:relative; height:330px; margin:16px 0; border:2px solid var(--border); border-radius:12px; background:linear-gradient(#b7d6da88,#e8efc9aa),url('/safari/battle/grass.png') center/cover; image-rendering:pixelated; overflow:hidden; }
+.trainer-combatant { position:absolute; display:flex; align-items:center; gap:12px; width:85%; }
+.trainer-combatant.is-opponent { right:4%; top:5%; justify-content:flex-end; }
+.trainer-combatant.is-player { left:4%; bottom:5%; flex-direction:row-reverse; justify-content:flex-end; }
+.trainer-combatant img { width:112px; height:112px; image-rendering:pixelated; object-fit:contain; }
+.trainer-combatant.is-player img { transform:scaleX(-1); }
+.trainer-combatant-status { display:grid; grid-template-columns:1fr auto; gap:6px 12px; min-width:140px; width:55%; padding:10px; border:2px solid #486057; border-radius:8px; background:#ffffef; color:#243d34; }
+.trainer-combatant-status progress { width:100%; height:14px; grid-column:1/-1; accent-color:#42905a; }
+.trainer-combatant-status small { grid-column:1/-1; }
+.trainer-battle-log { padding:12px 16px; min-height:90px; }
+.trainer-battle-log p { margin:3px 0; }
+.trainer-move-buttons,.trainer-party-buttons,.trainer-battle-tools,.trainer-sql-examples { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.trainer-move-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.trainer-move-buttons .btn { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; min-height:52px; }
+.trainer-move-buttons small { font-size:11px; }
+.trainer-party-buttons .btn,.trainer-battle-tools .btn { min-height:44px; }
+.trainer-battle-outcome { padding:12px 0; }
+@media(max-width:600px) { .trainer-battle-field { height:290px; }.trainer-combatant { width:94%; gap:4px; }.trainer-combatant img { width:88px; height:88px; }.trainer-combatant-status { min-width:130px; font-size:12px; }.trainer-battle-window { padding:12px; } }

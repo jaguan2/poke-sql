@@ -19,4 +19,6 @@ export function encounterLevel(seed: string, trainerDays = 0): number {
 export const legacyEncounterLevel = (seed: string): number => MIN_LEVEL + levelOffset(seed, MAX_LEVEL - MIN_LEVEL + 1);
 
 export const isEncounterLevel = (value: unknown): value is number =>
-  typeof value === "number" && Number.isInteger(value) && value >= MIN_LEVEL && value <= MAX_LEVEL;
+  // Random practice rolls still cap at 50; authored League/research rewards
+  // and owned Pokémon can use the full Pokémon level range.
+  typeof value === "number" && Number.isInteger(value) && value >= MIN_LEVEL && value <= 100;

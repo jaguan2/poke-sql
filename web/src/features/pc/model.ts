@@ -1,31 +1,52 @@
 import type { CaptureReceipt, Collection, CollectionCommand, LegacyImport, PCBox } from "./types";
 import { isCaptureReceipt, WALLPAPERS } from "./validation";
+import { applyPartyCommand } from "./party-model";
+import { activityXp } from "../../shared/pokemon/activity";
+import { addTrainingXp, evolveCapture } from "./progression";
+import { isTrainerVictory, trainerVictoryXp } from "../../shared/pokemon/trainer-victory";
 
 const makeBox = (id: number): PCBox => ({ id, name: `Box ${id}`, wallpaper: WALLPAPERS[(id - 1) % WALLPAPERS.length].id });
 export function createCollection(): Collection {
-  return { captures: [], boxes: Array.from({ length: 64 }, (_, i) => makeBox(i + 1)), destinationBoxId: 1,
-    featuredIds: [], migrated: false, legacyRewardIds: [], legacyBackup: null };
+  return { schemaVersion: 2, captures: [], boxes: Array.from({ length: 64 }, (_, i) => makeBox(i + 1)), destinationBoxId: 1,
+    featuredIds: [], partyIds: [], migrated: false, legacyRewardIds: [], legacyBackup: null };
 }
 
 export function deposit(collection: Collection, receipts: CaptureReceipt[]): Collection {
+  if (!receipts.length) return collection;
   const captures = [...collection.captures];
   const boxes = [...collection.boxes];
   const ids = new Set([...captures.map(capture => capture.id), ...collection.legacyRewardIds]);
   const occupied = new Set(captures.map(capture => `${capture.boxId}:${capture.slot}`));
+  const start = boxes.findIndex(box => box.id === collection.destinationBoxId);
+  if (start < 0) throw new Error("This catch destination is unavailable.");
+  const free: { boxId: number; slot: number }[] = [];
+  for (let offset = 0; offset < boxes.length; offset++) {
+    const box = boxes[(start + offset) % boxes.length];
+    for (let slot = 0; slot < 30; slot++) if (!occupied.has(`${box.id}:${slot}`)) free.push({ boxId: box.id, slot });
+  }
+  let cursor = 0;
+  let partyIds = collection.partyIds;
+  const trainingXp = new Map<string, number>();
   for (const receipt of receipts) {
     if (!isCaptureReceipt(receipt)) throw new Error("This capture could not be verified.");
     if (ids.has(receipt.id)) continue;
-    const start = boxes.findIndex(box => box.id === collection.destinationBoxId);
-    let placement: { boxId: number; slot: number } | undefined;
-    for (let offset = 0; offset < boxes.length && !placement; offset++) {
-      const box = boxes[(start + offset) % boxes.length];
-      for (let slot = 0; slot < 30; slot++) if (!occupied.has(`${box.id}:${slot}`)) { placement = { boxId: box.id, slot }; break; }
+    if (cursor === free.length) {
+      const box = makeBox(boxes.length + 1); boxes.push(box);
+      for (let slot = 0; slot < 30; slot++) free.push({ boxId: box.id, slot });
     }
-    if (!placement) { const box = makeBox(boxes.length + 1); boxes.push(box); placement = { boxId: box.id, slot: 0 }; }
+    const placement = free[cursor++];
     captures.push({ ...receipt, ...placement, nickname: "", favorite: false });
-    occupied.add(`${placement.boxId}:${placement.slot}`); ids.add(receipt.id);
+    if (receipt.activity) {
+      trainingXp.set(receipt.id, trainingXp.get(receipt.id) ?? 0);
+      for (const id of receipt.activity.partyIds) {
+        if (!captures.some(capture => capture.id === id)) throw new Error("A training recipient is no longer owned. Your reward has been kept for retry.");
+        trainingXp.set(id, (trainingXp.get(id) ?? 0) + activityXp(receipt.activity.kind));
+      }
+      if ((receipt.activity.kind === "oak" || receipt.activity.kind === "hoenn-birch" || receipt.activity.kind === "johto-elm") && partyIds.length < 6) partyIds = [...partyIds, receipt.id];
+    }
+    ids.add(receipt.id);
   }
-  return { ...collection, boxes, captures };
+  return { ...collection, boxes, partyIds, captures: captures.map(capture => trainingXp.has(capture.id) ? addTrainingXp(capture, trainingXp.get(capture.id)!) : capture) };
 }
 
 export function importLegacy(collection: Collection, legacy: LegacyImport): Collection {
@@ -40,7 +61,18 @@ export function importLegacy(collection: Collection, legacy: LegacyImport): Coll
 }
 
 export function applyCollectionCommand(collection: Collection, command: CollectionCommand): Collection {
+  if (command.type === "trainer-victory") {
+    const victory = command.victory;
+    if (!isTrainerVictory(victory) || victory.partyIds.some(id => !collection.captures.some(p => p.id === id))) throw new Error("The battle reward could not be verified.");
+    if (collection.trainerVictories?.some(win => win.id === victory.id)) return collection;
+    // A legacy Brock capture already awarded this badge's XP. Keep that owned
+    // Pokémon, but do not grant the same milestone's training twice.
+    const legacy = victory.stage === "brock" && collection.captures.some(p => p.id === "safari:kanto-v1:pewter");
+    return { ...collection, trainerVictories: [...(collection.trainerVictories ?? []), victory],
+      captures: collection.captures.map(p => victory.partyIds.includes(p.id) && !legacy ? addTrainingXp(p,trainerVictoryXp(victory.stage)) : p) };
+  }
   if (command.type === "deposit") return deposit(collection, command.receipts);
+  if (command.type === "party-add" || command.type === "party-remove" || command.type === "party-leader" || command.type === "party-reorder" || command.type === "party-place") return applyPartyCommand(collection, command);
   if (command.type === "add-box") return { ...collection, boxes: [...collection.boxes, makeBox(collection.boxes.length + 1)] };
   if (command.type === "featured") {
     if (command.ids.length > 6 || new Set(command.ids).size !== command.ids.length || command.ids.some(id => !collection.captures.some(capture => capture.id === id)))
@@ -60,6 +92,7 @@ export function applyCollectionCommand(collection: Collection, command: Collecti
   }
   const capture = collection.captures.find(item => item.id === command.id);
   if (!capture) throw new Error("This Pokémon is not in your PC.");
+  if (command.type === "evolve") return { ...collection, captures: collection.captures.map(item => item.id === capture.id ? evolveCapture(item, command.at) : item) };
   if (command.type === "nickname") {
     const nickname = command.name.trim();
     if (nickname.length > 24) throw new Error("Nicknames can contain up to 24 characters.");

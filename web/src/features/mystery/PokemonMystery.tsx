@@ -1,3 +1,5 @@
+import { DailyProgress } from "./DailyProgress";
+import type { DailyProgress as Progress } from "./progress";
 import { useEffect, useRef } from "react";
 import type { MysteryRound } from "./model";
 import { MYSTERY_HISTORY_LIMIT, mysterySolved } from "./model";
@@ -6,14 +8,16 @@ import { MysteryEncounter } from "./MysteryEncounter";
 import type { TrainerId } from "../../shared/trainer/profile";
 import "./PokemonMystery.css";
 
-export function MysteryPanel({ round, busy, mode, date, today, onDaily, onRandom, onNew, onLeave, trainer, ballTheme }: {
+export function MysteryPanel({ round, busy, mode, date, today, dailyProgress, onDaily, onRandom, onNew, onLeave, trainer, ballTheme, skipCaptures }: {
   round: MysteryRound | null;
   busy: boolean;
   mode: "daily" | "random";
   date?: string;
   today: string;
+  dailyProgress: Progress | null;
   trainer: TrainerId;
   ballTheme: string;
+  skipCaptures: boolean;
   onDaily: () => void;
   onRandom: () => void;
   onNew: () => void;
@@ -28,13 +32,14 @@ export function MysteryPanel({ round, busy, mode, date, today, onDaily, onRandom
     </div>
     {mode === "daily" && <p className="mystery-date"><time dateTime={date}>{date}</time> · UTC · New challenge daily at 00:00 UTC</p>}
     {mode === "daily" && date && date !== today && <p className="notice" role="status">Today's daily challenge is available. This round stays on {date} so you can finish it. <button className="btn" disabled={busy} onClick={onDaily}>Open today's challenge</button></p>}
-    {round && <MysteryEncounter key={`${mode}:${mode === "daily" ? date : round.id ?? round.targetId}`} round={round} daily={mode === "daily"} trainer={trainer} ballTheme={ballTheme} />}
+    {mode === "daily" && dailyProgress && <DailyProgress progress={dailyProgress} />}
+    {round && <MysteryEncounter skipCaptures={skipCaptures} key={`${mode}:${mode === "daily" ? date : round.id ?? round.targetId}`} round={round} daily={mode === "daily"} trainer={trainer} ballTheme={ballTheme} />}
     <p>Use the sprite and SQL clues to identify the Pokémon. A correct guess catches it and reveals its name.</p>
     <div className="mystery-legend" aria-label="Clue legend"><span>✓ Green: exact</span><span>↔ Yellow: type in the other slot</span><span>↑ / ↓: look higher / lower</span><span>×: no match</span></div>
     <details><summary>How to play</summary>
       <p>Return exactly one row with an <code>id</code> or <code>name</code> column to submit a guess. Try <code>SELECT * FROM pokedex WHERE name = 'Pikachu';</code>, then use the clues to refine your next query.</p>
       <p>Broader results and queries without a Pokémon id or name are research only and do not use a guess. Each guess compares the Pokémon’s original traits. A missing second type is shown as None; it is exact only when the hidden Pokémon also has one type.</p>
-      <p>Several Pokémon can share all five traits. Find the exact species to win. There is no guess limit; the notebook keeps the latest {MYSTERY_HISTORY_LIMIT} guesses. Daily progress and random practice save separately. Random practice lets you choose New Pokémon whenever you like.</p>
+      <p>Several Pokémon can share all five traits. Find the exact species to win. There is no guess limit; the notebook keeps the latest {MYSTERY_HISTORY_LIMIT} guesses. Daily progress and random practice save separately. Random practice lets you choose New Pokémon whenever you like. Streaks count solved daily puzzle dates in UTC, once per date. Finishing a saved older round credits its original date; random practice does not count.</p>
     </details>
     <small>{round ? `${round.guessCount} guess${round.guessCount === 1 ? "" : "es"} · ${mysterySolved(round) ? "Mystery solved" : "Mystery in progress"}` : busy ? "Choosing a hidden Pokémon…" : "Choose New Pokémon to start."} · Your practice database stays separate.</small>
   </section>;

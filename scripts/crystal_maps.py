@@ -73,7 +73,7 @@ def build_maps(recipes, output):
         match = re.match(r"\s*map_const (\w+),\s*(\d+),\s*(\d+)", line)
         if match:
             constants[match[1]] = (int(match[2]), int(match[3]), group)
-    headers = {m[0]: m[1:] for m in re.findall(r"^\s*map (\w+), TILESET_(\w+), (\w+), \w+, (MUSIC_\w+), \w+, (PALETTE_\w+)", text("data/maps/maps.asm"), re.M)}
+    headers = {m[0]: m[1:] for m in re.findall(r"^\s*map (\w+), TILESET_(\w+), (\w+), \w+, (?:RADIO_TOWER_MUSIC \| )?(MUSIC_\w+), \w+, (PALETTE_\w+)", text("data/maps/maps.asm"), re.M)}
     attributes, current = {}, None
     for line in text("data/maps/attributes.asm").splitlines():
         match = re.match(r"\s*map_attributes (\w+), (\w+),", line)
@@ -101,15 +101,25 @@ def build_maps(recipes, output):
         native = recipe["native"]
         width, height, group = constants[attributes[native]["constant"]]
         tileset, environment, music, time = headers[native]
+        # The shop header is a script selector, not a composition. Use its
+        # pre-clear Rocket theme; SQL progress replaces the original flag script.
+        if music == "MUSIC_MAHOGANY_MART": music = "MUSIC_ROCKET_HIDEOUT"
         tiles = CrystalTileset(tileset.lower(), group, environment, time)
-        blocks = source(block_paths[native], "crystal").read_bytes()
+        blocks = bytearray(source(block_paths[native], "crystal").read_bytes())
+        if native == "GoldenrodUndergroundSwitchRoomEntrances":
+            # Use Crystal's own open-door blocks. The SQL Rocket milestone
+            # replaces the original three-switch script, including its artwork.
+            for args in re.findall(r"^\s*ugdoor_def ([^;\n]+)", text(f"maps/{native}.asm"), re.M):
+                values = [int(v.strip()[1:], 16) if v.strip().startswith("$") else int(v) for v in args.strip().split(",")]
+                for x, y, _, opened in zip(values[::4], values[1::4], values[2::4], values[3::4]):
+                    blocks[y // 2 * width + x // 2] = opened
         if len(blocks) != width * height:
             raise ValueError(f"Invalid native block dimensions: {native}")
         image = Image.new("RGB", (width * 32, height * 32))
-        # Exploration has no HM/story locks. Clear only Cut trees, using the
-        # same tileset's floor; permanent trees and water keep their collisions.
-        floor_block = next(i for i, row in enumerate(tiles.collisions) if row == ["FLOOR"] * 4)
-        cleared_floor = tiles.block(floor_block).crop((0, 0, 16, 16))
+        # Region milestones replace native HM scripts. Clear Cut trees using
+        # the same tileset's floor; permanent trees retain their collisions.
+        floor_block = next((i for i, row in enumerate(tiles.collisions) if row == ["FLOOR"] * 4), None)
+        cleared_floor = tiles.block(floor_block).crop((0, 0, 16, 16)) if floor_block is not None else None
         cells = [["#"] * (width * 2) for _ in range(height * 2)]
         for i, block in enumerate(blocks):
             x, y = i % width, i // width
@@ -121,15 +131,21 @@ def build_maps(recipes, output):
                 elif collision == "UP_WALL":
                     tile = "U"
                 elif collision == "CUT_TREE":
-                    tile = "g" if recipe["pool"] and environment == "CAVE" else "."
+                    if cleared_floor is None: raise ValueError(f"{native}: no native floor block for Cut")
+                    tile = "g" if recipe["pool"] and environment in ("CAVE", "DUNGEON") else "."
                     image.paste(cleared_floor, (x * 32 + quadrant % 2 * 16, y * 32 + quadrant // 2 * 16))
+                elif collision in ("WATER", "WATERFALL", "WHIRLPOOL"):
+                    tile = "~"
+                elif collision in ("ICE", "PIT", "HOLE", "WARP_PANEL"):
+                    # SQL progression replaces ice timing and scripted falls.
+                    tile = "."
                 elif collision in ("FLOOR", "TALL_GRASS", "LONG_GRASS", "LADDER", "CAVE", "DOOR", "WARP_CARPET_DOWN", "WARP_CARPET_LEFT", "WARP_CARPET_RIGHT", "WARP_CARPET_UP"):
-                    tile = "g" if recipe["pool"] and (collision in ("TALL_GRASS", "LONG_GRASS") or environment == "CAVE") else "."
+                    tile = "g" if recipe["pool"] and (collision in ("TALL_GRASS", "LONG_GRASS") or environment in ("CAVE", "DUNGEON")) else "."
                 cells[y * 2 + quadrant // 2][x * 2 + quadrant % 2] = tile
         for x, y, dest, _ in warps[id]:
             cells[y][x] = "." if dest in constant_ids else "#"
         image.save(output / f"{id}.png")
-        safe = [(x, y) for y, row in enumerate(cells) for x, tile in enumerate(row) if tile == "."]
+        safe = [(x, y) for y, row in enumerate(cells) for x, tile in enumerate(row) if tile == "."] or [(x,y) for y,row in enumerate(cells) for x,tile in enumerate(row) if tile == "~"]
         start = min(safe, key=lambda p: abs(p[0] - recipe["entrance"][0]) + abs(p[1] - recipe["entrance"][1]))
         maps[id] = {"rows": ["".join(row) for row in cells], "music": music, "start": dict(zip(("x", "y"), start)), "rustle": None, "portals": []}
     for id, recipe in recipes.items():
@@ -144,10 +160,10 @@ def build_maps(recipes, output):
                 elif direction == "south": x, y, tx, ty = n, height, n - offset, 0
                 elif direction == "west": x, y, tx, ty = -1, n, tw - 1, n - offset
                 else: x, y, tx, ty = width, n, 0, n - offset
-                if maps[id]["rows"][max(0, min(y, height - 1))][max(0, min(x, width - 1))] in ".g" and 0 <= tx < tw and 0 <= ty < th and maps[target]["rows"][ty][tx] in ".g":
+                if maps[id]["rows"][max(0, min(y, height - 1))][max(0, min(x, width - 1))] in ".g~" and 0 <= tx < tw and 0 <= ty < th and maps[target]["rows"][ty][tx] in ".g~":
                     maps[id]["portals"].append({"x": x, "y": y, "to": target, "arrival": {"x": tx, "y": ty}})
         for x, y, dest, index in warps[id]:
-            if dest in constant_ids:
+            if dest in constant_ids and index > 0:
                 target = constant_ids[dest]
                 tx, ty, *_ = warps[target][index - 1]
                 maps[id]["portals"].append({"x": x, "y": y, "to": target, "arrival": {"x": tx, "y": ty}})

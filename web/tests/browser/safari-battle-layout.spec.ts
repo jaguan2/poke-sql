@@ -49,12 +49,11 @@ for (const width of [1920, 1600, 1440, 1280, 1024, 620, 390, 320]) {
     await expect(scene.locator('.encounter-nameplate')).not.toContainText('No.');
     const plate = (await scene.locator('.encounter-nameplate').boundingBox())!;
     const identity = (await scene.locator('.encounter-identity').boundingBox())!;
-    const hp = (await scene.locator('.encounter-hp-track').boundingBox())!;
-    await expect(scene.locator('.encounter-hp')).toHaveText('HP');
-    expect(hp.width).toBeGreaterThan(plate.width * 0.35);
-    expect(hp.y).toBeGreaterThanOrEqual(identity.y + identity.height - 1);
-    expect(hp.x + hp.width).toBeLessThan(plate.x + plate.width);
-    expect(hp.y + hp.height).toBeLessThan(plate.y + plate.height);
+    await expect(scene.locator('.encounter-hp')).toHaveCount(0);
+    expect(identity.x).toBeGreaterThanOrEqual(plate.x);
+    expect(identity.y).toBeGreaterThanOrEqual(plate.y);
+    expect(identity.x + identity.width).toBeLessThanOrEqual(plate.x + plate.width);
+    expect(identity.y + identity.height).toBeLessThanOrEqual(plate.y + plate.height);
     await expectGameScreen();
     const caption = (await page.locator('.encounter-caption').boundingBox())!;
     for (const selector of ['.encounter-nameplate', '.encounter-sprite', '.encounter-trainer']) {

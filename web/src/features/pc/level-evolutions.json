@@ -1,0 +1,4075 @@
+{
+  "source": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon_evolution.csv",
+  "sourceSha256": "a7a57fe79c076264e4895c889a736114ee57061d539ead236d8ab2e9ac3a5efa",
+  "rules": [
+    {
+      "from": 1,
+      "level": 16,
+      "pokemon": {
+        "id": 2,
+        "name": "Ivysaur",
+        "type1": "grass",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 13.0
+      }
+    },
+    {
+      "from": 2,
+      "level": 32,
+      "pokemon": {
+        "id": 3,
+        "name": "Venusaur",
+        "type1": "grass",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 2.0,
+        "weightKg": 100.0
+      }
+    },
+    {
+      "from": 4,
+      "level": 16,
+      "pokemon": {
+        "id": 5,
+        "name": "Charmeleon",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.1,
+        "weightKg": 19.0
+      }
+    },
+    {
+      "from": 5,
+      "level": 36,
+      "pokemon": {
+        "id": 6,
+        "name": "Charizard",
+        "type1": "fire",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.7,
+        "weightKg": 90.5
+      }
+    },
+    {
+      "from": 7,
+      "level": 16,
+      "pokemon": {
+        "id": 8,
+        "name": "Wartortle",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 22.5
+      }
+    },
+    {
+      "from": 8,
+      "level": 36,
+      "pokemon": {
+        "id": 9,
+        "name": "Blastoise",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.6,
+        "weightKg": 85.5
+      }
+    },
+    {
+      "from": 10,
+      "level": 7,
+      "pokemon": {
+        "id": 11,
+        "name": "Metapod",
+        "type1": "bug",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 0.7,
+        "weightKg": 9.9
+      }
+    },
+    {
+      "from": 11,
+      "level": 10,
+      "pokemon": {
+        "id": 12,
+        "name": "Butterfree",
+        "type1": "bug",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.1,
+        "weightKg": 32.0
+      }
+    },
+    {
+      "from": 13,
+      "level": 7,
+      "pokemon": {
+        "id": 14,
+        "name": "Kakuna",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 0.6,
+        "weightKg": 10.0
+      }
+    },
+    {
+      "from": 14,
+      "level": 10,
+      "pokemon": {
+        "id": 15,
+        "name": "Beedrill",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 29.5
+      }
+    },
+    {
+      "from": 16,
+      "level": 18,
+      "pokemon": {
+        "id": 17,
+        "name": "Pidgeotto",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.1,
+        "weightKg": 30.0
+      }
+    },
+    {
+      "from": 17,
+      "level": 36,
+      "pokemon": {
+        "id": 18,
+        "name": "Pidgeot",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.5,
+        "weightKg": 39.5
+      }
+    },
+    {
+      "from": 19,
+      "level": 20,
+      "pokemon": {
+        "id": 20,
+        "name": "Raticate",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 0.7,
+        "weightKg": 18.5
+      }
+    },
+    {
+      "from": 21,
+      "level": 20,
+      "pokemon": {
+        "id": 22,
+        "name": "Fearow",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.2,
+        "weightKg": 38.0
+      }
+    },
+    {
+      "from": 23,
+      "level": 22,
+      "pokemon": {
+        "id": 24,
+        "name": "Arbok",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 3.5,
+        "weightKg": 65.0
+      }
+    },
+    {
+      "from": 27,
+      "level": 22,
+      "pokemon": {
+        "id": 28,
+        "name": "Sandslash",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 29.5
+      }
+    },
+    {
+      "from": 29,
+      "level": 16,
+      "pokemon": {
+        "id": 30,
+        "name": "Nidorina",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 0.8,
+        "weightKg": 20.0
+      }
+    },
+    {
+      "from": 32,
+      "level": 16,
+      "pokemon": {
+        "id": 33,
+        "name": "Nidorino",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 0.9,
+        "weightKg": 19.5
+      }
+    },
+    {
+      "from": 41,
+      "level": 22,
+      "pokemon": {
+        "id": 42,
+        "name": "Golbat",
+        "type1": "poison",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.6,
+        "weightKg": 55.0
+      }
+    },
+    {
+      "from": 43,
+      "level": 21,
+      "pokemon": {
+        "id": 44,
+        "name": "Gloom",
+        "type1": "grass",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 0.8,
+        "weightKg": 8.6
+      }
+    },
+    {
+      "from": 46,
+      "level": 24,
+      "pokemon": {
+        "id": 47,
+        "name": "Parasect",
+        "type1": "bug",
+        "type2": "grass",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 29.5
+      }
+    },
+    {
+      "from": 48,
+      "level": 31,
+      "pokemon": {
+        "id": 49,
+        "name": "Venomoth",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 1.5,
+        "weightKg": 12.5
+      }
+    },
+    {
+      "from": 50,
+      "level": 26,
+      "pokemon": {
+        "id": 51,
+        "name": "Dugtrio",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 0.7,
+        "weightKg": 33.3
+      }
+    },
+    {
+      "from": 52,
+      "level": 28,
+      "pokemon": {
+        "id": 53,
+        "name": "Persian",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 32.0
+      }
+    },
+    {
+      "from": 54,
+      "level": 33,
+      "pokemon": {
+        "id": 55,
+        "name": "Golduck",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.7,
+        "weightKg": 76.6
+      }
+    },
+    {
+      "from": 56,
+      "level": 28,
+      "pokemon": {
+        "id": 57,
+        "name": "Primeape",
+        "type1": "fighting",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 32.0
+      }
+    },
+    {
+      "from": 60,
+      "level": 25,
+      "pokemon": {
+        "id": 61,
+        "name": "Poliwhirl",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 20.0
+      }
+    },
+    {
+      "from": 63,
+      "level": 16,
+      "pokemon": {
+        "id": 64,
+        "name": "Kadabra",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.3,
+        "weightKg": 56.5
+      }
+    },
+    {
+      "from": 66,
+      "level": 28,
+      "pokemon": {
+        "id": 67,
+        "name": "Machoke",
+        "type1": "fighting",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.5,
+        "weightKg": 70.5
+      }
+    },
+    {
+      "from": 69,
+      "level": 21,
+      "pokemon": {
+        "id": 70,
+        "name": "Weepinbell",
+        "type1": "grass",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 6.4
+      }
+    },
+    {
+      "from": 72,
+      "level": 30,
+      "pokemon": {
+        "id": 73,
+        "name": "Tentacruel",
+        "type1": "water",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 1.6,
+        "weightKg": 55.0
+      }
+    },
+    {
+      "from": 74,
+      "level": 25,
+      "pokemon": {
+        "id": 75,
+        "name": "Graveler",
+        "type1": "rock",
+        "type2": "ground",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 105.0
+      }
+    },
+    {
+      "from": 77,
+      "level": 40,
+      "pokemon": {
+        "id": 78,
+        "name": "Rapidash",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.7,
+        "weightKg": 95.0
+      }
+    },
+    {
+      "from": 79,
+      "level": 37,
+      "pokemon": {
+        "id": 80,
+        "name": "Slowbro",
+        "type1": "water",
+        "type2": "psychic",
+        "generationId": 1,
+        "heightM": 1.6,
+        "weightKg": 78.5
+      }
+    },
+    {
+      "from": 81,
+      "level": 30,
+      "pokemon": {
+        "id": 82,
+        "name": "Magneton",
+        "type1": "electric",
+        "type2": "steel",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 60.0
+      }
+    },
+    {
+      "from": 84,
+      "level": 31,
+      "pokemon": {
+        "id": 85,
+        "name": "Dodrio",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 1.8,
+        "weightKg": 85.2
+      }
+    },
+    {
+      "from": 86,
+      "level": 34,
+      "pokemon": {
+        "id": 87,
+        "name": "Dewgong",
+        "type1": "water",
+        "type2": "ice",
+        "generationId": 1,
+        "heightM": 1.7,
+        "weightKg": 120.0
+      }
+    },
+    {
+      "from": 88,
+      "level": 38,
+      "pokemon": {
+        "id": 89,
+        "name": "Muk",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.2,
+        "weightKg": 30.0
+      }
+    },
+    {
+      "from": 92,
+      "level": 25,
+      "pokemon": {
+        "id": 93,
+        "name": "Haunter",
+        "type1": "ghost",
+        "type2": "poison",
+        "generationId": 1,
+        "heightM": 1.6,
+        "weightKg": 0.1
+      }
+    },
+    {
+      "from": 96,
+      "level": 26,
+      "pokemon": {
+        "id": 97,
+        "name": "Hypno",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.6,
+        "weightKg": 75.6
+      }
+    },
+    {
+      "from": 98,
+      "level": 28,
+      "pokemon": {
+        "id": 99,
+        "name": "Kingler",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.3,
+        "weightKg": 60.0
+      }
+    },
+    {
+      "from": 100,
+      "level": 30,
+      "pokemon": {
+        "id": 101,
+        "name": "Electrode",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.2,
+        "weightKg": 66.6
+      }
+    },
+    {
+      "from": 104,
+      "level": 28,
+      "pokemon": {
+        "id": 105,
+        "name": "Marowak",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 45.0
+      }
+    },
+    {
+      "from": 109,
+      "level": 35,
+      "pokemon": {
+        "id": 110,
+        "name": "Weezing",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.2,
+        "weightKg": 9.5
+      }
+    },
+    {
+      "from": 111,
+      "level": 42,
+      "pokemon": {
+        "id": 112,
+        "name": "Rhydon",
+        "type1": "ground",
+        "type2": "rock",
+        "generationId": 1,
+        "heightM": 1.9,
+        "weightKg": 120.0
+      }
+    },
+    {
+      "from": 116,
+      "level": 32,
+      "pokemon": {
+        "id": 117,
+        "name": "Seadra",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.2,
+        "weightKg": 25.0
+      }
+    },
+    {
+      "from": 118,
+      "level": 33,
+      "pokemon": {
+        "id": 119,
+        "name": "Seaking",
+        "type1": "water",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.3,
+        "weightKg": 39.0
+      }
+    },
+    {
+      "from": 238,
+      "level": 30,
+      "pokemon": {
+        "id": 124,
+        "name": "Jynx",
+        "type1": "ice",
+        "type2": "psychic",
+        "generationId": 1,
+        "heightM": 1.4,
+        "weightKg": 40.6
+      }
+    },
+    {
+      "from": 239,
+      "level": 30,
+      "pokemon": {
+        "id": 125,
+        "name": "Electabuzz",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.1,
+        "weightKg": 30.0
+      }
+    },
+    {
+      "from": 240,
+      "level": 30,
+      "pokemon": {
+        "id": 126,
+        "name": "Magmar",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 1.3,
+        "weightKg": 44.5
+      }
+    },
+    {
+      "from": 129,
+      "level": 20,
+      "pokemon": {
+        "id": 130,
+        "name": "Gyarados",
+        "type1": "water",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 6.5,
+        "weightKg": 235.0
+      }
+    },
+    {
+      "from": 138,
+      "level": 40,
+      "pokemon": {
+        "id": 139,
+        "name": "Omastar",
+        "type1": "rock",
+        "type2": "water",
+        "generationId": 1,
+        "heightM": 1.0,
+        "weightKg": 35.0
+      }
+    },
+    {
+      "from": 140,
+      "level": 40,
+      "pokemon": {
+        "id": 141,
+        "name": "Kabutops",
+        "type1": "rock",
+        "type2": "water",
+        "generationId": 1,
+        "heightM": 1.3,
+        "weightKg": 40.5
+      }
+    },
+    {
+      "from": 147,
+      "level": 30,
+      "pokemon": {
+        "id": 148,
+        "name": "Dragonair",
+        "type1": "dragon",
+        "type2": null,
+        "generationId": 1,
+        "heightM": 4.0,
+        "weightKg": 16.5
+      }
+    },
+    {
+      "from": 148,
+      "level": 55,
+      "pokemon": {
+        "id": 149,
+        "name": "Dragonite",
+        "type1": "dragon",
+        "type2": "flying",
+        "generationId": 1,
+        "heightM": 2.2,
+        "weightKg": 210.0
+      }
+    },
+    {
+      "from": 152,
+      "level": 16,
+      "pokemon": {
+        "id": 153,
+        "name": "Bayleef",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.2,
+        "weightKg": 15.8
+      }
+    },
+    {
+      "from": 153,
+      "level": 32,
+      "pokemon": {
+        "id": 154,
+        "name": "Meganium",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.8,
+        "weightKg": 100.5
+      }
+    },
+    {
+      "from": 155,
+      "level": 14,
+      "pokemon": {
+        "id": 156,
+        "name": "Quilava",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 0.9,
+        "weightKg": 19.0
+      }
+    },
+    {
+      "from": 156,
+      "level": 36,
+      "pokemon": {
+        "id": 157,
+        "name": "Typhlosion",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.7,
+        "weightKg": 79.5
+      }
+    },
+    {
+      "from": 158,
+      "level": 18,
+      "pokemon": {
+        "id": 159,
+        "name": "Croconaw",
+        "type1": "water",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.1,
+        "weightKg": 25.0
+      }
+    },
+    {
+      "from": 159,
+      "level": 30,
+      "pokemon": {
+        "id": 160,
+        "name": "Feraligatr",
+        "type1": "water",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 2.3,
+        "weightKg": 88.8
+      }
+    },
+    {
+      "from": 161,
+      "level": 15,
+      "pokemon": {
+        "id": 162,
+        "name": "Furret",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.8,
+        "weightKg": 32.5
+      }
+    },
+    {
+      "from": 163,
+      "level": 20,
+      "pokemon": {
+        "id": 164,
+        "name": "Noctowl",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 2,
+        "heightM": 1.6,
+        "weightKg": 40.8
+      }
+    },
+    {
+      "from": 165,
+      "level": 18,
+      "pokemon": {
+        "id": 166,
+        "name": "Ledian",
+        "type1": "bug",
+        "type2": "flying",
+        "generationId": 2,
+        "heightM": 1.4,
+        "weightKg": 35.6
+      }
+    },
+    {
+      "from": 167,
+      "level": 22,
+      "pokemon": {
+        "id": 168,
+        "name": "Ariados",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 2,
+        "heightM": 1.1,
+        "weightKg": 33.5
+      }
+    },
+    {
+      "from": 170,
+      "level": 27,
+      "pokemon": {
+        "id": 171,
+        "name": "Lanturn",
+        "type1": "water",
+        "type2": "electric",
+        "generationId": 2,
+        "heightM": 1.2,
+        "weightKg": 22.5
+      }
+    },
+    {
+      "from": 177,
+      "level": 25,
+      "pokemon": {
+        "id": 178,
+        "name": "Xatu",
+        "type1": "psychic",
+        "type2": "flying",
+        "generationId": 2,
+        "heightM": 1.5,
+        "weightKg": 15.0
+      }
+    },
+    {
+      "from": 179,
+      "level": 15,
+      "pokemon": {
+        "id": 180,
+        "name": "Flaaffy",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 0.8,
+        "weightKg": 13.3
+      }
+    },
+    {
+      "from": 180,
+      "level": 30,
+      "pokemon": {
+        "id": 181,
+        "name": "Ampharos",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.4,
+        "weightKg": 61.5
+      }
+    },
+    {
+      "from": 183,
+      "level": 18,
+      "pokemon": {
+        "id": 184,
+        "name": "Azumarill",
+        "type1": "water",
+        "type2": "fairy",
+        "generationId": 2,
+        "heightM": 0.8,
+        "weightKg": 28.5
+      }
+    },
+    {
+      "from": 187,
+      "level": 18,
+      "pokemon": {
+        "id": 188,
+        "name": "Skiploom",
+        "type1": "grass",
+        "type2": "flying",
+        "generationId": 2,
+        "heightM": 0.6,
+        "weightKg": 1.0
+      }
+    },
+    {
+      "from": 188,
+      "level": 27,
+      "pokemon": {
+        "id": 189,
+        "name": "Jumpluff",
+        "type1": "grass",
+        "type2": "flying",
+        "generationId": 2,
+        "heightM": 0.8,
+        "weightKg": 3.0
+      }
+    },
+    {
+      "from": 194,
+      "level": 20,
+      "pokemon": {
+        "id": 195,
+        "name": "Quagsire",
+        "type1": "water",
+        "type2": "ground",
+        "generationId": 2,
+        "heightM": 1.4,
+        "weightKg": 75.0
+      }
+    },
+    {
+      "from": 360,
+      "level": 15,
+      "pokemon": {
+        "id": 202,
+        "name": "Wobbuffet",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.3,
+        "weightKg": 28.5
+      }
+    },
+    {
+      "from": 204,
+      "level": 31,
+      "pokemon": {
+        "id": 205,
+        "name": "Forretress",
+        "type1": "bug",
+        "type2": "steel",
+        "generationId": 2,
+        "heightM": 1.2,
+        "weightKg": 125.8
+      }
+    },
+    {
+      "from": 209,
+      "level": 23,
+      "pokemon": {
+        "id": 210,
+        "name": "Granbull",
+        "type1": "fairy",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.4,
+        "weightKg": 48.7
+      }
+    },
+    {
+      "from": 216,
+      "level": 30,
+      "pokemon": {
+        "id": 217,
+        "name": "Ursaring",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.8,
+        "weightKg": 125.8
+      }
+    },
+    {
+      "from": 218,
+      "level": 38,
+      "pokemon": {
+        "id": 219,
+        "name": "Magcargo",
+        "type1": "fire",
+        "type2": "rock",
+        "generationId": 2,
+        "heightM": 0.8,
+        "weightKg": 55.0
+      }
+    },
+    {
+      "from": 220,
+      "level": 33,
+      "pokemon": {
+        "id": 221,
+        "name": "Piloswine",
+        "type1": "ice",
+        "type2": "ground",
+        "generationId": 2,
+        "heightM": 1.1,
+        "weightKg": 55.8
+      }
+    },
+    {
+      "from": 223,
+      "level": 25,
+      "pokemon": {
+        "id": 224,
+        "name": "Octillery",
+        "type1": "water",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 0.9,
+        "weightKg": 28.5
+      }
+    },
+    {
+      "from": 228,
+      "level": 24,
+      "pokemon": {
+        "id": 229,
+        "name": "Houndoom",
+        "type1": "dark",
+        "type2": "fire",
+        "generationId": 2,
+        "heightM": 1.4,
+        "weightKg": 35.0
+      }
+    },
+    {
+      "from": 231,
+      "level": 25,
+      "pokemon": {
+        "id": 232,
+        "name": "Donphan",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 2,
+        "heightM": 1.1,
+        "weightKg": 120.0
+      }
+    },
+    {
+      "from": 246,
+      "level": 30,
+      "pokemon": {
+        "id": 247,
+        "name": "Pupitar",
+        "type1": "rock",
+        "type2": "ground",
+        "generationId": 2,
+        "heightM": 1.2,
+        "weightKg": 152.0
+      }
+    },
+    {
+      "from": 247,
+      "level": 55,
+      "pokemon": {
+        "id": 248,
+        "name": "Tyranitar",
+        "type1": "rock",
+        "type2": "dark",
+        "generationId": 2,
+        "heightM": 2.0,
+        "weightKg": 202.0
+      }
+    },
+    {
+      "from": 252,
+      "level": 16,
+      "pokemon": {
+        "id": 253,
+        "name": "Grovyle",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 0.9,
+        "weightKg": 21.6
+      }
+    },
+    {
+      "from": 253,
+      "level": 36,
+      "pokemon": {
+        "id": 254,
+        "name": "Sceptile",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.7,
+        "weightKg": 52.2
+      }
+    },
+    {
+      "from": 255,
+      "level": 16,
+      "pokemon": {
+        "id": 256,
+        "name": "Combusken",
+        "type1": "fire",
+        "type2": "fighting",
+        "generationId": 3,
+        "heightM": 0.9,
+        "weightKg": 19.5
+      }
+    },
+    {
+      "from": 256,
+      "level": 36,
+      "pokemon": {
+        "id": 257,
+        "name": "Blaziken",
+        "type1": "fire",
+        "type2": "fighting",
+        "generationId": 3,
+        "heightM": 1.9,
+        "weightKg": 52.0
+      }
+    },
+    {
+      "from": 258,
+      "level": 16,
+      "pokemon": {
+        "id": 259,
+        "name": "Marshtomp",
+        "type1": "water",
+        "type2": "ground",
+        "generationId": 3,
+        "heightM": 0.7,
+        "weightKg": 28.0
+      }
+    },
+    {
+      "from": 259,
+      "level": 36,
+      "pokemon": {
+        "id": 260,
+        "name": "Swampert",
+        "type1": "water",
+        "type2": "ground",
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 81.9
+      }
+    },
+    {
+      "from": 261,
+      "level": 18,
+      "pokemon": {
+        "id": 262,
+        "name": "Mightyena",
+        "type1": "dark",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.0,
+        "weightKg": 37.0
+      }
+    },
+    {
+      "from": 263,
+      "level": 20,
+      "pokemon": {
+        "id": 264,
+        "name": "Linoone",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 0.5,
+        "weightKg": 32.5
+      }
+    },
+    {
+      "from": 266,
+      "level": 10,
+      "pokemon": {
+        "id": 267,
+        "name": "Beautifly",
+        "type1": "bug",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 1.0,
+        "weightKg": 28.4
+      }
+    },
+    {
+      "from": 268,
+      "level": 10,
+      "pokemon": {
+        "id": 269,
+        "name": "Dustox",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 3,
+        "heightM": 1.2,
+        "weightKg": 31.6
+      }
+    },
+    {
+      "from": 270,
+      "level": 14,
+      "pokemon": {
+        "id": 271,
+        "name": "Lombre",
+        "type1": "water",
+        "type2": "grass",
+        "generationId": 3,
+        "heightM": 1.2,
+        "weightKg": 32.5
+      }
+    },
+    {
+      "from": 273,
+      "level": 14,
+      "pokemon": {
+        "id": 274,
+        "name": "Nuzleaf",
+        "type1": "grass",
+        "type2": "dark",
+        "generationId": 3,
+        "heightM": 1.0,
+        "weightKg": 28.0
+      }
+    },
+    {
+      "from": 276,
+      "level": 22,
+      "pokemon": {
+        "id": 277,
+        "name": "Swellow",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 0.7,
+        "weightKg": 19.8
+      }
+    },
+    {
+      "from": 278,
+      "level": 25,
+      "pokemon": {
+        "id": 279,
+        "name": "Pelipper",
+        "type1": "water",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 1.2,
+        "weightKg": 28.0
+      }
+    },
+    {
+      "from": 280,
+      "level": 20,
+      "pokemon": {
+        "id": 281,
+        "name": "Kirlia",
+        "type1": "psychic",
+        "type2": "fairy",
+        "generationId": 3,
+        "heightM": 0.8,
+        "weightKg": 20.2
+      }
+    },
+    {
+      "from": 281,
+      "level": 30,
+      "pokemon": {
+        "id": 282,
+        "name": "Gardevoir",
+        "type1": "psychic",
+        "type2": "fairy",
+        "generationId": 3,
+        "heightM": 1.6,
+        "weightKg": 48.4
+      }
+    },
+    {
+      "from": 283,
+      "level": 22,
+      "pokemon": {
+        "id": 284,
+        "name": "Masquerain",
+        "type1": "bug",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 0.8,
+        "weightKg": 3.6
+      }
+    },
+    {
+      "from": 285,
+      "level": 23,
+      "pokemon": {
+        "id": 286,
+        "name": "Breloom",
+        "type1": "grass",
+        "type2": "fighting",
+        "generationId": 3,
+        "heightM": 1.2,
+        "weightKg": 39.2
+      }
+    },
+    {
+      "from": 287,
+      "level": 18,
+      "pokemon": {
+        "id": 288,
+        "name": "Vigoroth",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.4,
+        "weightKg": 46.5
+      }
+    },
+    {
+      "from": 288,
+      "level": 36,
+      "pokemon": {
+        "id": 289,
+        "name": "Slaking",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 2.0,
+        "weightKg": 130.5
+      }
+    },
+    {
+      "from": 290,
+      "level": 20,
+      "pokemon": {
+        "id": 291,
+        "name": "Ninjask",
+        "type1": "bug",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 0.8,
+        "weightKg": 12.0
+      }
+    },
+    {
+      "from": 293,
+      "level": 20,
+      "pokemon": {
+        "id": 294,
+        "name": "Loudred",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.0,
+        "weightKg": 40.5
+      }
+    },
+    {
+      "from": 294,
+      "level": 40,
+      "pokemon": {
+        "id": 295,
+        "name": "Exploud",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 84.0
+      }
+    },
+    {
+      "from": 296,
+      "level": 24,
+      "pokemon": {
+        "id": 297,
+        "name": "Hariyama",
+        "type1": "fighting",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 2.3,
+        "weightKg": 253.8
+      }
+    },
+    {
+      "from": 304,
+      "level": 32,
+      "pokemon": {
+        "id": 305,
+        "name": "Lairon",
+        "type1": "steel",
+        "type2": "rock",
+        "generationId": 3,
+        "heightM": 0.9,
+        "weightKg": 120.0
+      }
+    },
+    {
+      "from": 305,
+      "level": 42,
+      "pokemon": {
+        "id": 306,
+        "name": "Aggron",
+        "type1": "steel",
+        "type2": "rock",
+        "generationId": 3,
+        "heightM": 2.1,
+        "weightKg": 360.0
+      }
+    },
+    {
+      "from": 307,
+      "level": 37,
+      "pokemon": {
+        "id": 308,
+        "name": "Medicham",
+        "type1": "fighting",
+        "type2": "psychic",
+        "generationId": 3,
+        "heightM": 1.3,
+        "weightKg": 31.5
+      }
+    },
+    {
+      "from": 309,
+      "level": 26,
+      "pokemon": {
+        "id": 310,
+        "name": "Manectric",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 40.2
+      }
+    },
+    {
+      "from": 316,
+      "level": 26,
+      "pokemon": {
+        "id": 317,
+        "name": "Swalot",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.7,
+        "weightKg": 80.0
+      }
+    },
+    {
+      "from": 318,
+      "level": 30,
+      "pokemon": {
+        "id": 319,
+        "name": "Sharpedo",
+        "type1": "water",
+        "type2": "dark",
+        "generationId": 3,
+        "heightM": 1.8,
+        "weightKg": 88.8
+      }
+    },
+    {
+      "from": 320,
+      "level": 40,
+      "pokemon": {
+        "id": 321,
+        "name": "Wailord",
+        "type1": "water",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 14.5,
+        "weightKg": 398.0
+      }
+    },
+    {
+      "from": 322,
+      "level": 33,
+      "pokemon": {
+        "id": 323,
+        "name": "Camerupt",
+        "type1": "fire",
+        "type2": "ground",
+        "generationId": 3,
+        "heightM": 1.9,
+        "weightKg": 220.0
+      }
+    },
+    {
+      "from": 325,
+      "level": 32,
+      "pokemon": {
+        "id": 326,
+        "name": "Grumpig",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 0.9,
+        "weightKg": 71.5
+      }
+    },
+    {
+      "from": 328,
+      "level": 35,
+      "pokemon": {
+        "id": 329,
+        "name": "Vibrava",
+        "type1": "ground",
+        "type2": "dragon",
+        "generationId": 3,
+        "heightM": 1.1,
+        "weightKg": 15.3
+      }
+    },
+    {
+      "from": 329,
+      "level": 45,
+      "pokemon": {
+        "id": 330,
+        "name": "Flygon",
+        "type1": "ground",
+        "type2": "dragon",
+        "generationId": 3,
+        "heightM": 2.0,
+        "weightKg": 82.0
+      }
+    },
+    {
+      "from": 331,
+      "level": 32,
+      "pokemon": {
+        "id": 332,
+        "name": "Cacturne",
+        "type1": "grass",
+        "type2": "dark",
+        "generationId": 3,
+        "heightM": 1.3,
+        "weightKg": 77.4
+      }
+    },
+    {
+      "from": 333,
+      "level": 35,
+      "pokemon": {
+        "id": 334,
+        "name": "Altaria",
+        "type1": "dragon",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 1.1,
+        "weightKg": 20.6
+      }
+    },
+    {
+      "from": 339,
+      "level": 30,
+      "pokemon": {
+        "id": 340,
+        "name": "Whiscash",
+        "type1": "water",
+        "type2": "ground",
+        "generationId": 3,
+        "heightM": 0.9,
+        "weightKg": 23.6
+      }
+    },
+    {
+      "from": 341,
+      "level": 30,
+      "pokemon": {
+        "id": 342,
+        "name": "Crawdaunt",
+        "type1": "water",
+        "type2": "dark",
+        "generationId": 3,
+        "heightM": 1.1,
+        "weightKg": 32.8
+      }
+    },
+    {
+      "from": 343,
+      "level": 36,
+      "pokemon": {
+        "id": 344,
+        "name": "Claydol",
+        "type1": "ground",
+        "type2": "psychic",
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 108.0
+      }
+    },
+    {
+      "from": 345,
+      "level": 40,
+      "pokemon": {
+        "id": 346,
+        "name": "Cradily",
+        "type1": "rock",
+        "type2": "grass",
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 60.4
+      }
+    },
+    {
+      "from": 347,
+      "level": 40,
+      "pokemon": {
+        "id": 348,
+        "name": "Armaldo",
+        "type1": "rock",
+        "type2": "bug",
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 68.2
+      }
+    },
+    {
+      "from": 353,
+      "level": 37,
+      "pokemon": {
+        "id": 354,
+        "name": "Banette",
+        "type1": "ghost",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.1,
+        "weightKg": 12.5
+      }
+    },
+    {
+      "from": 355,
+      "level": 37,
+      "pokemon": {
+        "id": 356,
+        "name": "Dusclops",
+        "type1": "ghost",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.6,
+        "weightKg": 30.6
+      }
+    },
+    {
+      "from": 361,
+      "level": 42,
+      "pokemon": {
+        "id": 362,
+        "name": "Glalie",
+        "type1": "ice",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 256.5
+      }
+    },
+    {
+      "from": 363,
+      "level": 32,
+      "pokemon": {
+        "id": 364,
+        "name": "Sealeo",
+        "type1": "ice",
+        "type2": "water",
+        "generationId": 3,
+        "heightM": 1.1,
+        "weightKg": 87.6
+      }
+    },
+    {
+      "from": 364,
+      "level": 44,
+      "pokemon": {
+        "id": 365,
+        "name": "Walrein",
+        "type1": "ice",
+        "type2": "water",
+        "generationId": 3,
+        "heightM": 1.4,
+        "weightKg": 150.6
+      }
+    },
+    {
+      "from": 371,
+      "level": 30,
+      "pokemon": {
+        "id": 372,
+        "name": "Shelgon",
+        "type1": "dragon",
+        "type2": null,
+        "generationId": 3,
+        "heightM": 1.1,
+        "weightKg": 110.5
+      }
+    },
+    {
+      "from": 372,
+      "level": 50,
+      "pokemon": {
+        "id": 373,
+        "name": "Salamence",
+        "type1": "dragon",
+        "type2": "flying",
+        "generationId": 3,
+        "heightM": 1.5,
+        "weightKg": 102.6
+      }
+    },
+    {
+      "from": 374,
+      "level": 20,
+      "pokemon": {
+        "id": 375,
+        "name": "Metang",
+        "type1": "steel",
+        "type2": "psychic",
+        "generationId": 3,
+        "heightM": 1.2,
+        "weightKg": 202.5
+      }
+    },
+    {
+      "from": 375,
+      "level": 45,
+      "pokemon": {
+        "id": 376,
+        "name": "Metagross",
+        "type1": "steel",
+        "type2": "psychic",
+        "generationId": 3,
+        "heightM": 1.6,
+        "weightKg": 550.0
+      }
+    },
+    {
+      "from": 387,
+      "level": 18,
+      "pokemon": {
+        "id": 388,
+        "name": "Grotle",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.1,
+        "weightKg": 97.0
+      }
+    },
+    {
+      "from": 388,
+      "level": 32,
+      "pokemon": {
+        "id": 389,
+        "name": "Torterra",
+        "type1": "grass",
+        "type2": "ground",
+        "generationId": 4,
+        "heightM": 2.2,
+        "weightKg": 310.0
+      }
+    },
+    {
+      "from": 390,
+      "level": 14,
+      "pokemon": {
+        "id": 391,
+        "name": "Monferno",
+        "type1": "fire",
+        "type2": "fighting",
+        "generationId": 4,
+        "heightM": 0.9,
+        "weightKg": 22.0
+      }
+    },
+    {
+      "from": 391,
+      "level": 36,
+      "pokemon": {
+        "id": 392,
+        "name": "Infernape",
+        "type1": "fire",
+        "type2": "fighting",
+        "generationId": 4,
+        "heightM": 1.2,
+        "weightKg": 55.0
+      }
+    },
+    {
+      "from": 393,
+      "level": 16,
+      "pokemon": {
+        "id": 394,
+        "name": "Prinplup",
+        "type1": "water",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 0.8,
+        "weightKg": 23.0
+      }
+    },
+    {
+      "from": 394,
+      "level": 36,
+      "pokemon": {
+        "id": 395,
+        "name": "Empoleon",
+        "type1": "water",
+        "type2": "steel",
+        "generationId": 4,
+        "heightM": 1.7,
+        "weightKg": 84.5
+      }
+    },
+    {
+      "from": 396,
+      "level": 14,
+      "pokemon": {
+        "id": 397,
+        "name": "Staravia",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 4,
+        "heightM": 0.6,
+        "weightKg": 15.5
+      }
+    },
+    {
+      "from": 397,
+      "level": 34,
+      "pokemon": {
+        "id": 398,
+        "name": "Staraptor",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 4,
+        "heightM": 1.2,
+        "weightKg": 24.9
+      }
+    },
+    {
+      "from": 399,
+      "level": 15,
+      "pokemon": {
+        "id": 400,
+        "name": "Bibarel",
+        "type1": "normal",
+        "type2": "water",
+        "generationId": 4,
+        "heightM": 1.0,
+        "weightKg": 31.5
+      }
+    },
+    {
+      "from": 401,
+      "level": 10,
+      "pokemon": {
+        "id": 402,
+        "name": "Kricketune",
+        "type1": "bug",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.0,
+        "weightKg": 25.5
+      }
+    },
+    {
+      "from": 403,
+      "level": 15,
+      "pokemon": {
+        "id": 404,
+        "name": "Luxio",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 0.9,
+        "weightKg": 30.5
+      }
+    },
+    {
+      "from": 404,
+      "level": 30,
+      "pokemon": {
+        "id": 405,
+        "name": "Luxray",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.4,
+        "weightKg": 42.0
+      }
+    },
+    {
+      "from": 408,
+      "level": 30,
+      "pokemon": {
+        "id": 409,
+        "name": "Rampardos",
+        "type1": "rock",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.6,
+        "weightKg": 102.5
+      }
+    },
+    {
+      "from": 410,
+      "level": 30,
+      "pokemon": {
+        "id": 411,
+        "name": "Bastiodon",
+        "type1": "rock",
+        "type2": "steel",
+        "generationId": 4,
+        "heightM": 1.3,
+        "weightKg": 149.5
+      }
+    },
+    {
+      "from": 418,
+      "level": 26,
+      "pokemon": {
+        "id": 419,
+        "name": "Floatzel",
+        "type1": "water",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.1,
+        "weightKg": 33.5
+      }
+    },
+    {
+      "from": 420,
+      "level": 25,
+      "pokemon": {
+        "id": 421,
+        "name": "Cherrim",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 0.5,
+        "weightKg": 9.3
+      }
+    },
+    {
+      "from": 425,
+      "level": 28,
+      "pokemon": {
+        "id": 426,
+        "name": "Drifblim",
+        "type1": "ghost",
+        "type2": "flying",
+        "generationId": 4,
+        "heightM": 1.2,
+        "weightKg": 15.0
+      }
+    },
+    {
+      "from": 431,
+      "level": 38,
+      "pokemon": {
+        "id": 432,
+        "name": "Purugly",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.0,
+        "weightKg": 43.8
+      }
+    },
+    {
+      "from": 434,
+      "level": 34,
+      "pokemon": {
+        "id": 435,
+        "name": "Skuntank",
+        "type1": "poison",
+        "type2": "dark",
+        "generationId": 4,
+        "heightM": 1.0,
+        "weightKg": 38.0
+      }
+    },
+    {
+      "from": 436,
+      "level": 33,
+      "pokemon": {
+        "id": 437,
+        "name": "Bronzong",
+        "type1": "steel",
+        "type2": "psychic",
+        "generationId": 4,
+        "heightM": 1.3,
+        "weightKg": 187.0
+      }
+    },
+    {
+      "from": 443,
+      "level": 24,
+      "pokemon": {
+        "id": 444,
+        "name": "Gabite",
+        "type1": "dragon",
+        "type2": "ground",
+        "generationId": 4,
+        "heightM": 1.4,
+        "weightKg": 56.0
+      }
+    },
+    {
+      "from": 444,
+      "level": 48,
+      "pokemon": {
+        "id": 445,
+        "name": "Garchomp",
+        "type1": "dragon",
+        "type2": "ground",
+        "generationId": 4,
+        "heightM": 1.9,
+        "weightKg": 95.0
+      }
+    },
+    {
+      "from": 449,
+      "level": 34,
+      "pokemon": {
+        "id": 450,
+        "name": "Hippowdon",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 2.0,
+        "weightKg": 300.0
+      }
+    },
+    {
+      "from": 451,
+      "level": 40,
+      "pokemon": {
+        "id": 452,
+        "name": "Drapion",
+        "type1": "poison",
+        "type2": "dark",
+        "generationId": 4,
+        "heightM": 1.3,
+        "weightKg": 61.5
+      }
+    },
+    {
+      "from": 453,
+      "level": 37,
+      "pokemon": {
+        "id": 454,
+        "name": "Toxicroak",
+        "type1": "poison",
+        "type2": "fighting",
+        "generationId": 4,
+        "heightM": 1.3,
+        "weightKg": 44.4
+      }
+    },
+    {
+      "from": 456,
+      "level": 31,
+      "pokemon": {
+        "id": 457,
+        "name": "Lumineon",
+        "type1": "water",
+        "type2": null,
+        "generationId": 4,
+        "heightM": 1.2,
+        "weightKg": 24.0
+      }
+    },
+    {
+      "from": 459,
+      "level": 40,
+      "pokemon": {
+        "id": 460,
+        "name": "Abomasnow",
+        "type1": "grass",
+        "type2": "ice",
+        "generationId": 4,
+        "heightM": 2.2,
+        "weightKg": 135.5
+      }
+    },
+    {
+      "from": 495,
+      "level": 17,
+      "pokemon": {
+        "id": 496,
+        "name": "Servine",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.8,
+        "weightKg": 16.0
+      }
+    },
+    {
+      "from": 496,
+      "level": 36,
+      "pokemon": {
+        "id": 497,
+        "name": "Serperior",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 3.3,
+        "weightKg": 63.0
+      }
+    },
+    {
+      "from": 498,
+      "level": 17,
+      "pokemon": {
+        "id": 499,
+        "name": "Pignite",
+        "type1": "fire",
+        "type2": "fighting",
+        "generationId": 5,
+        "heightM": 1.0,
+        "weightKg": 55.5
+      }
+    },
+    {
+      "from": 499,
+      "level": 36,
+      "pokemon": {
+        "id": 500,
+        "name": "Emboar",
+        "type1": "fire",
+        "type2": "fighting",
+        "generationId": 5,
+        "heightM": 1.6,
+        "weightKg": 150.0
+      }
+    },
+    {
+      "from": 501,
+      "level": 17,
+      "pokemon": {
+        "id": 502,
+        "name": "Dewott",
+        "type1": "water",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.8,
+        "weightKg": 24.5
+      }
+    },
+    {
+      "from": 502,
+      "level": 36,
+      "pokemon": {
+        "id": 503,
+        "name": "Samurott",
+        "type1": "water",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.5,
+        "weightKg": 94.6
+      }
+    },
+    {
+      "from": 504,
+      "level": 20,
+      "pokemon": {
+        "id": 505,
+        "name": "Watchog",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.1,
+        "weightKg": 27.0
+      }
+    },
+    {
+      "from": 506,
+      "level": 16,
+      "pokemon": {
+        "id": 507,
+        "name": "Herdier",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.9,
+        "weightKg": 14.7
+      }
+    },
+    {
+      "from": 507,
+      "level": 32,
+      "pokemon": {
+        "id": 508,
+        "name": "Stoutland",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 61.0
+      }
+    },
+    {
+      "from": 509,
+      "level": 20,
+      "pokemon": {
+        "id": 510,
+        "name": "Liepard",
+        "type1": "dark",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.1,
+        "weightKg": 37.5
+      }
+    },
+    {
+      "from": 519,
+      "level": 21,
+      "pokemon": {
+        "id": 520,
+        "name": "Tranquill",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 5,
+        "heightM": 0.6,
+        "weightKg": 15.0
+      }
+    },
+    {
+      "from": 520,
+      "level": 32,
+      "pokemon": {
+        "id": 521,
+        "name": "Unfezant",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 29.0
+      }
+    },
+    {
+      "from": 522,
+      "level": 27,
+      "pokemon": {
+        "id": 523,
+        "name": "Zebstrika",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.6,
+        "weightKg": 79.5
+      }
+    },
+    {
+      "from": 524,
+      "level": 25,
+      "pokemon": {
+        "id": 525,
+        "name": "Boldore",
+        "type1": "rock",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.9,
+        "weightKg": 102.0
+      }
+    },
+    {
+      "from": 529,
+      "level": 31,
+      "pokemon": {
+        "id": 530,
+        "name": "Excadrill",
+        "type1": "ground",
+        "type2": "steel",
+        "generationId": 5,
+        "heightM": 0.7,
+        "weightKg": 40.4
+      }
+    },
+    {
+      "from": 532,
+      "level": 25,
+      "pokemon": {
+        "id": 533,
+        "name": "Gurdurr",
+        "type1": "fighting",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 40.0
+      }
+    },
+    {
+      "from": 535,
+      "level": 25,
+      "pokemon": {
+        "id": 536,
+        "name": "Palpitoad",
+        "type1": "water",
+        "type2": "ground",
+        "generationId": 5,
+        "heightM": 0.8,
+        "weightKg": 17.0
+      }
+    },
+    {
+      "from": 536,
+      "level": 36,
+      "pokemon": {
+        "id": 537,
+        "name": "Seismitoad",
+        "type1": "water",
+        "type2": "ground",
+        "generationId": 5,
+        "heightM": 1.5,
+        "weightKg": 62.0
+      }
+    },
+    {
+      "from": 540,
+      "level": 20,
+      "pokemon": {
+        "id": 541,
+        "name": "Swadloon",
+        "type1": "bug",
+        "type2": "grass",
+        "generationId": 5,
+        "heightM": 0.5,
+        "weightKg": 7.3
+      }
+    },
+    {
+      "from": 543,
+      "level": 22,
+      "pokemon": {
+        "id": 544,
+        "name": "Whirlipede",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 58.5
+      }
+    },
+    {
+      "from": 544,
+      "level": 30,
+      "pokemon": {
+        "id": 545,
+        "name": "Scolipede",
+        "type1": "bug",
+        "type2": "poison",
+        "generationId": 5,
+        "heightM": 2.5,
+        "weightKg": 200.5
+      }
+    },
+    {
+      "from": 551,
+      "level": 29,
+      "pokemon": {
+        "id": 552,
+        "name": "Krokorok",
+        "type1": "ground",
+        "type2": "dark",
+        "generationId": 5,
+        "heightM": 1.0,
+        "weightKg": 33.4
+      }
+    },
+    {
+      "from": 552,
+      "level": 40,
+      "pokemon": {
+        "id": 553,
+        "name": "Krookodile",
+        "type1": "ground",
+        "type2": "dark",
+        "generationId": 5,
+        "heightM": 1.5,
+        "weightKg": 96.3
+      }
+    },
+    {
+      "from": 554,
+      "level": 35,
+      "pokemon": {
+        "id": 555,
+        "name": "Darmanitan",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.3,
+        "weightKg": 92.9
+      }
+    },
+    {
+      "from": 557,
+      "level": 34,
+      "pokemon": {
+        "id": 558,
+        "name": "Crustle",
+        "type1": "bug",
+        "type2": "rock",
+        "generationId": 5,
+        "heightM": 1.4,
+        "weightKg": 200.0
+      }
+    },
+    {
+      "from": 559,
+      "level": 39,
+      "pokemon": {
+        "id": 560,
+        "name": "Scrafty",
+        "type1": "dark",
+        "type2": "fighting",
+        "generationId": 5,
+        "heightM": 1.1,
+        "weightKg": 30.0
+      }
+    },
+    {
+      "from": 562,
+      "level": 34,
+      "pokemon": {
+        "id": 563,
+        "name": "Cofagrigus",
+        "type1": "ghost",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.7,
+        "weightKg": 76.5
+      }
+    },
+    {
+      "from": 564,
+      "level": 37,
+      "pokemon": {
+        "id": 565,
+        "name": "Carracosta",
+        "type1": "water",
+        "type2": "rock",
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 81.0
+      }
+    },
+    {
+      "from": 566,
+      "level": 37,
+      "pokemon": {
+        "id": 567,
+        "name": "Archeops",
+        "type1": "rock",
+        "type2": "flying",
+        "generationId": 5,
+        "heightM": 1.4,
+        "weightKg": 32.0
+      }
+    },
+    {
+      "from": 568,
+      "level": 36,
+      "pokemon": {
+        "id": 569,
+        "name": "Garbodor",
+        "type1": "poison",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.9,
+        "weightKg": 107.3
+      }
+    },
+    {
+      "from": 570,
+      "level": 30,
+      "pokemon": {
+        "id": 571,
+        "name": "Zoroark",
+        "type1": "dark",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.6,
+        "weightKg": 81.1
+      }
+    },
+    {
+      "from": 574,
+      "level": 32,
+      "pokemon": {
+        "id": 575,
+        "name": "Gothorita",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.7,
+        "weightKg": 18.0
+      }
+    },
+    {
+      "from": 575,
+      "level": 41,
+      "pokemon": {
+        "id": 576,
+        "name": "Gothitelle",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.5,
+        "weightKg": 44.0
+      }
+    },
+    {
+      "from": 577,
+      "level": 32,
+      "pokemon": {
+        "id": 578,
+        "name": "Duosion",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.6,
+        "weightKg": 8.0
+      }
+    },
+    {
+      "from": 578,
+      "level": 41,
+      "pokemon": {
+        "id": 579,
+        "name": "Reuniclus",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.0,
+        "weightKg": 20.1
+      }
+    },
+    {
+      "from": 580,
+      "level": 35,
+      "pokemon": {
+        "id": 581,
+        "name": "Swanna",
+        "type1": "water",
+        "type2": "flying",
+        "generationId": 5,
+        "heightM": 1.3,
+        "weightKg": 24.2
+      }
+    },
+    {
+      "from": 582,
+      "level": 35,
+      "pokemon": {
+        "id": 583,
+        "name": "Vanillish",
+        "type1": "ice",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.1,
+        "weightKg": 41.0
+      }
+    },
+    {
+      "from": 583,
+      "level": 47,
+      "pokemon": {
+        "id": 584,
+        "name": "Vanilluxe",
+        "type1": "ice",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.3,
+        "weightKg": 57.5
+      }
+    },
+    {
+      "from": 590,
+      "level": 39,
+      "pokemon": {
+        "id": 591,
+        "name": "Amoonguss",
+        "type1": "grass",
+        "type2": "poison",
+        "generationId": 5,
+        "heightM": 0.6,
+        "weightKg": 10.5
+      }
+    },
+    {
+      "from": 592,
+      "level": 40,
+      "pokemon": {
+        "id": 593,
+        "name": "Jellicent",
+        "type1": "water",
+        "type2": "ghost",
+        "generationId": 5,
+        "heightM": 2.2,
+        "weightKg": 135.0
+      }
+    },
+    {
+      "from": 595,
+      "level": 36,
+      "pokemon": {
+        "id": 596,
+        "name": "Galvantula",
+        "type1": "bug",
+        "type2": "electric",
+        "generationId": 5,
+        "heightM": 0.8,
+        "weightKg": 14.3
+      }
+    },
+    {
+      "from": 597,
+      "level": 40,
+      "pokemon": {
+        "id": 598,
+        "name": "Ferrothorn",
+        "type1": "grass",
+        "type2": "steel",
+        "generationId": 5,
+        "heightM": 1.0,
+        "weightKg": 110.0
+      }
+    },
+    {
+      "from": 599,
+      "level": 38,
+      "pokemon": {
+        "id": 600,
+        "name": "Klang",
+        "type1": "steel",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.6,
+        "weightKg": 51.0
+      }
+    },
+    {
+      "from": 600,
+      "level": 49,
+      "pokemon": {
+        "id": 601,
+        "name": "Klinklang",
+        "type1": "steel",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 0.6,
+        "weightKg": 81.0
+      }
+    },
+    {
+      "from": 602,
+      "level": 39,
+      "pokemon": {
+        "id": 603,
+        "name": "Eelektrik",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 22.0
+      }
+    },
+    {
+      "from": 605,
+      "level": 42,
+      "pokemon": {
+        "id": 606,
+        "name": "Beheeyem",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.0,
+        "weightKg": 34.5
+      }
+    },
+    {
+      "from": 607,
+      "level": 41,
+      "pokemon": {
+        "id": 608,
+        "name": "Lampent",
+        "type1": "ghost",
+        "type2": "fire",
+        "generationId": 5,
+        "heightM": 0.6,
+        "weightKg": 13.0
+      }
+    },
+    {
+      "from": 610,
+      "level": 38,
+      "pokemon": {
+        "id": 611,
+        "name": "Fraxure",
+        "type1": "dragon",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.0,
+        "weightKg": 36.0
+      }
+    },
+    {
+      "from": 611,
+      "level": 48,
+      "pokemon": {
+        "id": 612,
+        "name": "Haxorus",
+        "type1": "dragon",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.8,
+        "weightKg": 105.5
+      }
+    },
+    {
+      "from": 613,
+      "level": 37,
+      "pokemon": {
+        "id": 614,
+        "name": "Beartic",
+        "type1": "ice",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 2.6,
+        "weightKg": 260.0
+      }
+    },
+    {
+      "from": 619,
+      "level": 50,
+      "pokemon": {
+        "id": 620,
+        "name": "Mienshao",
+        "type1": "fighting",
+        "type2": null,
+        "generationId": 5,
+        "heightM": 1.4,
+        "weightKg": 35.5
+      }
+    },
+    {
+      "from": 622,
+      "level": 43,
+      "pokemon": {
+        "id": 623,
+        "name": "Golurk",
+        "type1": "ground",
+        "type2": "ghost",
+        "generationId": 5,
+        "heightM": 2.8,
+        "weightKg": 330.0
+      }
+    },
+    {
+      "from": 624,
+      "level": 52,
+      "pokemon": {
+        "id": 625,
+        "name": "Bisharp",
+        "type1": "dark",
+        "type2": "steel",
+        "generationId": 5,
+        "heightM": 1.6,
+        "weightKg": 70.0
+      }
+    },
+    {
+      "from": 627,
+      "level": 54,
+      "pokemon": {
+        "id": 628,
+        "name": "Braviary",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 5,
+        "heightM": 1.5,
+        "weightKg": 41.0
+      }
+    },
+    {
+      "from": 629,
+      "level": 54,
+      "pokemon": {
+        "id": 630,
+        "name": "Mandibuzz",
+        "type1": "dark",
+        "type2": "flying",
+        "generationId": 5,
+        "heightM": 1.2,
+        "weightKg": 39.5
+      }
+    },
+    {
+      "from": 633,
+      "level": 50,
+      "pokemon": {
+        "id": 634,
+        "name": "Zweilous",
+        "type1": "dark",
+        "type2": "dragon",
+        "generationId": 5,
+        "heightM": 1.4,
+        "weightKg": 50.0
+      }
+    },
+    {
+      "from": 634,
+      "level": 64,
+      "pokemon": {
+        "id": 635,
+        "name": "Hydreigon",
+        "type1": "dark",
+        "type2": "dragon",
+        "generationId": 5,
+        "heightM": 1.8,
+        "weightKg": 160.0
+      }
+    },
+    {
+      "from": 636,
+      "level": 59,
+      "pokemon": {
+        "id": 637,
+        "name": "Volcarona",
+        "type1": "bug",
+        "type2": "fire",
+        "generationId": 5,
+        "heightM": 1.6,
+        "weightKg": 46.0
+      }
+    },
+    {
+      "from": 661,
+      "level": 17,
+      "pokemon": {
+        "id": 662,
+        "name": "Fletchinder",
+        "type1": "fire",
+        "type2": "flying",
+        "generationId": 6,
+        "heightM": 0.7,
+        "weightKg": 16.0
+      }
+    },
+    {
+      "from": 662,
+      "level": 35,
+      "pokemon": {
+        "id": 663,
+        "name": "Talonflame",
+        "type1": "fire",
+        "type2": "flying",
+        "generationId": 6,
+        "heightM": 1.2,
+        "weightKg": 24.5
+      }
+    },
+    {
+      "from": 653,
+      "level": 16,
+      "pokemon": {
+        "id": 654,
+        "name": "Braixen",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 1.0,
+        "weightKg": 14.5
+      }
+    },
+    {
+      "from": 654,
+      "level": 36,
+      "pokemon": {
+        "id": 655,
+        "name": "Delphox",
+        "type1": "fire",
+        "type2": "psychic",
+        "generationId": 6,
+        "heightM": 1.5,
+        "weightKg": 39.0
+      }
+    },
+    {
+      "from": 650,
+      "level": 16,
+      "pokemon": {
+        "id": 651,
+        "name": "Quilladin",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 0.7,
+        "weightKg": 29.0
+      }
+    },
+    {
+      "from": 692,
+      "level": 37,
+      "pokemon": {
+        "id": 693,
+        "name": "Clawitzer",
+        "type1": "water",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 1.3,
+        "weightKg": 35.3
+      }
+    },
+    {
+      "from": 651,
+      "level": 36,
+      "pokemon": {
+        "id": 652,
+        "name": "Chesnaught",
+        "type1": "grass",
+        "type2": "fighting",
+        "generationId": 6,
+        "heightM": 1.6,
+        "weightKg": 90.0
+      }
+    },
+    {
+      "from": 656,
+      "level": 16,
+      "pokemon": {
+        "id": 657,
+        "name": "Frogadier",
+        "type1": "water",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 0.6,
+        "weightKg": 10.9
+      }
+    },
+    {
+      "from": 657,
+      "level": 36,
+      "pokemon": {
+        "id": 658,
+        "name": "Greninja",
+        "type1": "water",
+        "type2": "dark",
+        "generationId": 6,
+        "heightM": 1.5,
+        "weightKg": 40.0
+      }
+    },
+    {
+      "from": 679,
+      "level": 35,
+      "pokemon": {
+        "id": 680,
+        "name": "Doublade",
+        "type1": "steel",
+        "type2": "ghost",
+        "generationId": 6,
+        "heightM": 0.8,
+        "weightKg": 4.5
+      }
+    },
+    {
+      "from": 704,
+      "level": 40,
+      "pokemon": {
+        "id": 705,
+        "name": "Sliggoo",
+        "type1": "dragon",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 0.8,
+        "weightKg": 17.5
+      }
+    },
+    {
+      "from": 688,
+      "level": 39,
+      "pokemon": {
+        "id": 689,
+        "name": "Barbaracle",
+        "type1": "rock",
+        "type2": "water",
+        "generationId": 6,
+        "heightM": 1.3,
+        "weightKg": 96.0
+      }
+    },
+    {
+      "from": 659,
+      "level": 20,
+      "pokemon": {
+        "id": 660,
+        "name": "Diggersby",
+        "type1": "normal",
+        "type2": "ground",
+        "generationId": 6,
+        "heightM": 1.0,
+        "weightKg": 42.4
+      }
+    },
+    {
+      "from": 690,
+      "level": 48,
+      "pokemon": {
+        "id": 691,
+        "name": "Dragalge",
+        "type1": "poison",
+        "type2": "dragon",
+        "generationId": 6,
+        "heightM": 1.8,
+        "weightKg": 81.5
+      }
+    },
+    {
+      "from": 712,
+      "level": 37,
+      "pokemon": {
+        "id": 713,
+        "name": "Avalugg",
+        "type1": "ice",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 2.0,
+        "weightKg": 505.0
+      }
+    },
+    {
+      "from": 667,
+      "level": 35,
+      "pokemon": {
+        "id": 668,
+        "name": "Pyroar",
+        "type1": "fire",
+        "type2": "normal",
+        "generationId": 6,
+        "heightM": 1.5,
+        "weightKg": 81.5
+      }
+    },
+    {
+      "from": 672,
+      "level": 32,
+      "pokemon": {
+        "id": 673,
+        "name": "Gogoat",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 6,
+        "heightM": 1.7,
+        "weightKg": 91.0
+      }
+    },
+    {
+      "from": 714,
+      "level": 48,
+      "pokemon": {
+        "id": 715,
+        "name": "Noivern",
+        "type1": "flying",
+        "type2": "dragon",
+        "generationId": 6,
+        "heightM": 1.5,
+        "weightKg": 85.0
+      }
+    },
+    {
+      "from": 722,
+      "level": 17,
+      "pokemon": {
+        "id": 723,
+        "name": "Dartrix",
+        "type1": "grass",
+        "type2": "flying",
+        "generationId": 7,
+        "heightM": 0.7,
+        "weightKg": 16.0
+      }
+    },
+    {
+      "from": 723,
+      "level": 34,
+      "pokemon": {
+        "id": 724,
+        "name": "Decidueye",
+        "type1": "grass",
+        "type2": "ghost",
+        "generationId": 7,
+        "heightM": 1.6,
+        "weightKg": 36.6
+      }
+    },
+    {
+      "from": 725,
+      "level": 17,
+      "pokemon": {
+        "id": 726,
+        "name": "Torracat",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 7,
+        "heightM": 0.7,
+        "weightKg": 25.0
+      }
+    },
+    {
+      "from": 726,
+      "level": 34,
+      "pokemon": {
+        "id": 727,
+        "name": "Incineroar",
+        "type1": "fire",
+        "type2": "dark",
+        "generationId": 7,
+        "heightM": 1.8,
+        "weightKg": 83.0
+      }
+    },
+    {
+      "from": 728,
+      "level": 17,
+      "pokemon": {
+        "id": 729,
+        "name": "Brionne",
+        "type1": "water",
+        "type2": null,
+        "generationId": 7,
+        "heightM": 0.6,
+        "weightKg": 17.5
+      }
+    },
+    {
+      "from": 729,
+      "level": 34,
+      "pokemon": {
+        "id": 730,
+        "name": "Primarina",
+        "type1": "water",
+        "type2": "fairy",
+        "generationId": 7,
+        "heightM": 1.8,
+        "weightKg": 44.0
+      }
+    },
+    {
+      "from": 731,
+      "level": 14,
+      "pokemon": {
+        "id": 732,
+        "name": "Trumbeak",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 7,
+        "heightM": 0.6,
+        "weightKg": 14.8
+      }
+    },
+    {
+      "from": 732,
+      "level": 28,
+      "pokemon": {
+        "id": 733,
+        "name": "Toucannon",
+        "type1": "normal",
+        "type2": "flying",
+        "generationId": 7,
+        "heightM": 1.1,
+        "weightKg": 26.0
+      }
+    },
+    {
+      "from": 736,
+      "level": 20,
+      "pokemon": {
+        "id": 737,
+        "name": "Charjabug",
+        "type1": "bug",
+        "type2": "electric",
+        "generationId": 7,
+        "heightM": 0.5,
+        "weightKg": 10.5
+      }
+    },
+    {
+      "from": 742,
+      "level": 25,
+      "pokemon": {
+        "id": 743,
+        "name": "Ribombee",
+        "type1": "bug",
+        "type2": "fairy",
+        "generationId": 7,
+        "heightM": 0.2,
+        "weightKg": 0.5
+      }
+    },
+    {
+      "from": 747,
+      "level": 38,
+      "pokemon": {
+        "id": 748,
+        "name": "Toxapex",
+        "type1": "poison",
+        "type2": "water",
+        "generationId": 7,
+        "heightM": 0.7,
+        "weightKg": 14.5
+      }
+    },
+    {
+      "from": 749,
+      "level": 30,
+      "pokemon": {
+        "id": 750,
+        "name": "Mudsdale",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 7,
+        "heightM": 2.5,
+        "weightKg": 920.0
+      }
+    },
+    {
+      "from": 751,
+      "level": 22,
+      "pokemon": {
+        "id": 752,
+        "name": "Araquanid",
+        "type1": "water",
+        "type2": "bug",
+        "generationId": 7,
+        "heightM": 1.8,
+        "weightKg": 82.0
+      }
+    },
+    {
+      "from": 755,
+      "level": 24,
+      "pokemon": {
+        "id": 756,
+        "name": "Shiinotic",
+        "type1": "grass",
+        "type2": "fairy",
+        "generationId": 7,
+        "heightM": 1.0,
+        "weightKg": 11.5
+      }
+    },
+    {
+      "from": 759,
+      "level": 27,
+      "pokemon": {
+        "id": 760,
+        "name": "Bewear",
+        "type1": "normal",
+        "type2": "fighting",
+        "generationId": 7,
+        "heightM": 2.1,
+        "weightKg": 135.0
+      }
+    },
+    {
+      "from": 761,
+      "level": 18,
+      "pokemon": {
+        "id": 762,
+        "name": "Steenee",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 7,
+        "heightM": 0.7,
+        "weightKg": 8.2
+      }
+    },
+    {
+      "from": 767,
+      "level": 30,
+      "pokemon": {
+        "id": 768,
+        "name": "Golisopod",
+        "type1": "bug",
+        "type2": "water",
+        "generationId": 7,
+        "heightM": 2.0,
+        "weightKg": 108.0
+      }
+    },
+    {
+      "from": 769,
+      "level": 42,
+      "pokemon": {
+        "id": 770,
+        "name": "Palossand",
+        "type1": "ghost",
+        "type2": "ground",
+        "generationId": 7,
+        "heightM": 1.3,
+        "weightKg": 250.0
+      }
+    },
+    {
+      "from": 782,
+      "level": 35,
+      "pokemon": {
+        "id": 783,
+        "name": "Hakamo-o",
+        "type1": "dragon",
+        "type2": "fighting",
+        "generationId": 7,
+        "heightM": 1.2,
+        "weightKg": 47.0
+      }
+    },
+    {
+      "from": 783,
+      "level": 45,
+      "pokemon": {
+        "id": 784,
+        "name": "Kommo-o",
+        "type1": "dragon",
+        "type2": "fighting",
+        "generationId": 7,
+        "heightM": 1.6,
+        "weightKg": 78.2
+      }
+    },
+    {
+      "from": 789,
+      "level": 43,
+      "pokemon": {
+        "id": 790,
+        "name": "Cosmoem",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 7,
+        "heightM": 0.1,
+        "weightKg": 999.9
+      }
+    },
+    {
+      "from": 810,
+      "level": 16,
+      "pokemon": {
+        "id": 811,
+        "name": "Thwackey",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.7,
+        "weightKg": 14.0
+      }
+    },
+    {
+      "from": 811,
+      "level": 35,
+      "pokemon": {
+        "id": 812,
+        "name": "Rillaboom",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 2.1,
+        "weightKg": 90.0
+      }
+    },
+    {
+      "from": 813,
+      "level": 16,
+      "pokemon": {
+        "id": 814,
+        "name": "Raboot",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.6,
+        "weightKg": 9.0
+      }
+    },
+    {
+      "from": 814,
+      "level": 35,
+      "pokemon": {
+        "id": 815,
+        "name": "Cinderace",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 1.4,
+        "weightKg": 33.0
+      }
+    },
+    {
+      "from": 816,
+      "level": 16,
+      "pokemon": {
+        "id": 817,
+        "name": "Drizzile",
+        "type1": "water",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.7,
+        "weightKg": 11.5
+      }
+    },
+    {
+      "from": 817,
+      "level": 35,
+      "pokemon": {
+        "id": 818,
+        "name": "Inteleon",
+        "type1": "water",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 1.9,
+        "weightKg": 45.2
+      }
+    },
+    {
+      "from": 819,
+      "level": 24,
+      "pokemon": {
+        "id": 820,
+        "name": "Greedent",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.6,
+        "weightKg": 6.0
+      }
+    },
+    {
+      "from": 821,
+      "level": 18,
+      "pokemon": {
+        "id": 822,
+        "name": "Corvisquire",
+        "type1": "flying",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.8,
+        "weightKg": 16.0
+      }
+    },
+    {
+      "from": 822,
+      "level": 38,
+      "pokemon": {
+        "id": 823,
+        "name": "Corviknight",
+        "type1": "flying",
+        "type2": "steel",
+        "generationId": 8,
+        "heightM": 2.2,
+        "weightKg": 75.0
+      }
+    },
+    {
+      "from": 824,
+      "level": 10,
+      "pokemon": {
+        "id": 825,
+        "name": "Dottler",
+        "type1": "bug",
+        "type2": "psychic",
+        "generationId": 8,
+        "heightM": 0.4,
+        "weightKg": 19.5
+      }
+    },
+    {
+      "from": 825,
+      "level": 30,
+      "pokemon": {
+        "id": 826,
+        "name": "Orbeetle",
+        "type1": "bug",
+        "type2": "psychic",
+        "generationId": 8,
+        "heightM": 0.4,
+        "weightKg": 40.8
+      }
+    },
+    {
+      "from": 827,
+      "level": 18,
+      "pokemon": {
+        "id": 828,
+        "name": "Thievul",
+        "type1": "dark",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 1.2,
+        "weightKg": 19.9
+      }
+    },
+    {
+      "from": 829,
+      "level": 20,
+      "pokemon": {
+        "id": 830,
+        "name": "Eldegoss",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.5,
+        "weightKg": 2.5
+      }
+    },
+    {
+      "from": 831,
+      "level": 24,
+      "pokemon": {
+        "id": 832,
+        "name": "Dubwool",
+        "type1": "normal",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 1.3,
+        "weightKg": 43.0
+      }
+    },
+    {
+      "from": 833,
+      "level": 22,
+      "pokemon": {
+        "id": 834,
+        "name": "Drednaw",
+        "type1": "water",
+        "type2": "rock",
+        "generationId": 8,
+        "heightM": 1.0,
+        "weightKg": 115.5
+      }
+    },
+    {
+      "from": 835,
+      "level": 25,
+      "pokemon": {
+        "id": 836,
+        "name": "Boltund",
+        "type1": "electric",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 1.0,
+        "weightKg": 34.0
+      }
+    },
+    {
+      "from": 837,
+      "level": 18,
+      "pokemon": {
+        "id": 838,
+        "name": "Carkol",
+        "type1": "rock",
+        "type2": "fire",
+        "generationId": 8,
+        "heightM": 1.1,
+        "weightKg": 78.0
+      }
+    },
+    {
+      "from": 838,
+      "level": 34,
+      "pokemon": {
+        "id": 839,
+        "name": "Coalossal",
+        "type1": "rock",
+        "type2": "fire",
+        "generationId": 8,
+        "heightM": 2.8,
+        "weightKg": 310.5
+      }
+    },
+    {
+      "from": 843,
+      "level": 36,
+      "pokemon": {
+        "id": 844,
+        "name": "Sandaconda",
+        "type1": "ground",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 3.8,
+        "weightKg": 65.5
+      }
+    },
+    {
+      "from": 846,
+      "level": 26,
+      "pokemon": {
+        "id": 847,
+        "name": "Barraskewda",
+        "type1": "water",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 1.3,
+        "weightKg": 30.0
+      }
+    },
+    {
+      "from": 850,
+      "level": 28,
+      "pokemon": {
+        "id": 851,
+        "name": "Centiskorch",
+        "type1": "fire",
+        "type2": "bug",
+        "generationId": 8,
+        "heightM": 3.0,
+        "weightKg": 120.0
+      }
+    },
+    {
+      "from": 856,
+      "level": 32,
+      "pokemon": {
+        "id": 857,
+        "name": "Hattrem",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 0.6,
+        "weightKg": 4.8
+      }
+    },
+    {
+      "from": 857,
+      "level": 42,
+      "pokemon": {
+        "id": 858,
+        "name": "Hatterene",
+        "type1": "psychic",
+        "type2": "fairy",
+        "generationId": 8,
+        "heightM": 2.1,
+        "weightKg": 5.1
+      }
+    },
+    {
+      "from": 859,
+      "level": 32,
+      "pokemon": {
+        "id": 860,
+        "name": "Morgrem",
+        "type1": "dark",
+        "type2": "fairy",
+        "generationId": 8,
+        "heightM": 0.8,
+        "weightKg": 12.5
+      }
+    },
+    {
+      "from": 860,
+      "level": 42,
+      "pokemon": {
+        "id": 861,
+        "name": "Grimmsnarl",
+        "type1": "dark",
+        "type2": "fairy",
+        "generationId": 8,
+        "heightM": 1.5,
+        "weightKg": 61.0
+      }
+    },
+    {
+      "from": 878,
+      "level": 34,
+      "pokemon": {
+        "id": 879,
+        "name": "Copperajah",
+        "type1": "steel",
+        "type2": null,
+        "generationId": 8,
+        "heightM": 3.0,
+        "weightKg": 650.0
+      }
+    },
+    {
+      "from": 885,
+      "level": 50,
+      "pokemon": {
+        "id": 886,
+        "name": "Drakloak",
+        "type1": "dragon",
+        "type2": "ghost",
+        "generationId": 8,
+        "heightM": 1.4,
+        "weightKg": 11.0
+      }
+    },
+    {
+      "from": 886,
+      "level": 60,
+      "pokemon": {
+        "id": 887,
+        "name": "Dragapult",
+        "type1": "dragon",
+        "type2": "ghost",
+        "generationId": 8,
+        "heightM": 3.0,
+        "weightKg": 50.0
+      }
+    },
+    {
+      "from": 906,
+      "level": 16,
+      "pokemon": {
+        "id": 907,
+        "name": "Floragato",
+        "type1": "grass",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 0.9,
+        "weightKg": 12.2
+      }
+    },
+    {
+      "from": 907,
+      "level": 36,
+      "pokemon": {
+        "id": 908,
+        "name": "Meowscarada",
+        "type1": "grass",
+        "type2": "dark",
+        "generationId": 9,
+        "heightM": 1.5,
+        "weightKg": 31.2
+      }
+    },
+    {
+      "from": 909,
+      "level": 16,
+      "pokemon": {
+        "id": 910,
+        "name": "Crocalor",
+        "type1": "fire",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 1.0,
+        "weightKg": 30.7
+      }
+    },
+    {
+      "from": 910,
+      "level": 36,
+      "pokemon": {
+        "id": 911,
+        "name": "Skeledirge",
+        "type1": "fire",
+        "type2": "ghost",
+        "generationId": 9,
+        "heightM": 1.6,
+        "weightKg": 326.5
+      }
+    },
+    {
+      "from": 912,
+      "level": 16,
+      "pokemon": {
+        "id": 913,
+        "name": "Quaxwell",
+        "type1": "water",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 1.2,
+        "weightKg": 21.5
+      }
+    },
+    {
+      "from": 913,
+      "level": 36,
+      "pokemon": {
+        "id": 914,
+        "name": "Quaquaval",
+        "type1": "water",
+        "type2": "fighting",
+        "generationId": 9,
+        "heightM": 1.8,
+        "weightKg": 61.9
+      }
+    },
+    {
+      "from": 917,
+      "level": 15,
+      "pokemon": {
+        "id": 918,
+        "name": "Spidops",
+        "type1": "bug",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 1.0,
+        "weightKg": 16.5
+      }
+    },
+    {
+      "from": 919,
+      "level": 24,
+      "pokemon": {
+        "id": 920,
+        "name": "Lokix",
+        "type1": "bug",
+        "type2": "dark",
+        "generationId": 9,
+        "heightM": 1.0,
+        "weightKg": 17.5
+      }
+    },
+    {
+      "from": 921,
+      "level": 18,
+      "pokemon": {
+        "id": 922,
+        "name": "Pawmo",
+        "type1": "electric",
+        "type2": "fighting",
+        "generationId": 9,
+        "heightM": 0.4,
+        "weightKg": 6.5
+      }
+    },
+    {
+      "from": 926,
+      "level": 26,
+      "pokemon": {
+        "id": 927,
+        "name": "Dachsbun",
+        "type1": "fairy",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 0.5,
+        "weightKg": 14.9
+      }
+    },
+    {
+      "from": 928,
+      "level": 25,
+      "pokemon": {
+        "id": 929,
+        "name": "Dolliv",
+        "type1": "grass",
+        "type2": "normal",
+        "generationId": 9,
+        "heightM": 0.6,
+        "weightKg": 11.9
+      }
+    },
+    {
+      "from": 929,
+      "level": 35,
+      "pokemon": {
+        "id": 930,
+        "name": "Arboliva",
+        "type1": "grass",
+        "type2": "normal",
+        "generationId": 9,
+        "heightM": 1.4,
+        "weightKg": 48.2
+      }
+    },
+    {
+      "from": 932,
+      "level": 24,
+      "pokemon": {
+        "id": 933,
+        "name": "Naclstack",
+        "type1": "rock",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 0.6,
+        "weightKg": 105.0
+      }
+    },
+    {
+      "from": 933,
+      "level": 38,
+      "pokemon": {
+        "id": 934,
+        "name": "Garganacl",
+        "type1": "rock",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 2.3,
+        "weightKg": 240.0
+      }
+    },
+    {
+      "from": 940,
+      "level": 25,
+      "pokemon": {
+        "id": 941,
+        "name": "Kilowattrel",
+        "type1": "electric",
+        "type2": "flying",
+        "generationId": 9,
+        "heightM": 1.4,
+        "weightKg": 38.6
+      }
+    },
+    {
+      "from": 942,
+      "level": 30,
+      "pokemon": {
+        "id": 943,
+        "name": "Mabosstiff",
+        "type1": "dark",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 1.1,
+        "weightKg": 61.0
+      }
+    },
+    {
+      "from": 944,
+      "level": 28,
+      "pokemon": {
+        "id": 945,
+        "name": "Grafaiai",
+        "type1": "poison",
+        "type2": "normal",
+        "generationId": 9,
+        "heightM": 0.7,
+        "weightKg": 27.2
+      }
+    },
+    {
+      "from": 948,
+      "level": 30,
+      "pokemon": {
+        "id": 949,
+        "name": "Toedscruel",
+        "type1": "ground",
+        "type2": "grass",
+        "generationId": 9,
+        "heightM": 1.9,
+        "weightKg": 58.0
+      }
+    },
+    {
+      "from": 955,
+      "level": 35,
+      "pokemon": {
+        "id": 956,
+        "name": "Espathra",
+        "type1": "psychic",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 1.9,
+        "weightKg": 90.0
+      }
+    },
+    {
+      "from": 957,
+      "level": 24,
+      "pokemon": {
+        "id": 958,
+        "name": "Tinkatuff",
+        "type1": "fairy",
+        "type2": "steel",
+        "generationId": 9,
+        "heightM": 0.7,
+        "weightKg": 59.1
+      }
+    },
+    {
+      "from": 958,
+      "level": 38,
+      "pokemon": {
+        "id": 959,
+        "name": "Tinkaton",
+        "type1": "fairy",
+        "type2": "steel",
+        "generationId": 9,
+        "heightM": 0.7,
+        "weightKg": 112.8
+      }
+    },
+    {
+      "from": 960,
+      "level": 26,
+      "pokemon": {
+        "id": 961,
+        "name": "Wugtrio",
+        "type1": "water",
+        "type2": null,
+        "generationId": 9,
+        "heightM": 1.2,
+        "weightKg": 5.4
+      }
+    },
+    {
+      "from": 965,
+      "level": 40,
+      "pokemon": {
+        "id": 966,
+        "name": "Revavroom",
+        "type1": "steel",
+        "type2": "poison",
+        "generationId": 9,
+        "heightM": 1.8,
+        "weightKg": 120.0
+      }
+    },
+    {
+      "from": 969,
+      "level": 35,
+      "pokemon": {
+        "id": 970,
+        "name": "Glimmora",
+        "type1": "rock",
+        "type2": "poison",
+        "generationId": 9,
+        "heightM": 1.5,
+        "weightKg": 45.0
+      }
+    },
+    {
+      "from": 996,
+      "level": 35,
+      "pokemon": {
+        "id": 997,
+        "name": "Arctibax",
+        "type1": "dragon",
+        "type2": "ice",
+        "generationId": 9,
+        "heightM": 0.8,
+        "weightKg": 30.0
+      }
+    },
+    {
+      "from": 997,
+      "level": 54,
+      "pokemon": {
+        "id": 998,
+        "name": "Baxcalibur",
+        "type1": "dragon",
+        "type2": "ice",
+        "generationId": 9,
+        "heightM": 2.1,
+        "weightKg": 210.0
+      }
+    }
+  ]
+}

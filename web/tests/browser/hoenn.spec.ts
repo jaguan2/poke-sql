@@ -3,16 +3,19 @@ import { createSafariSession } from '../../src/features/safari/model';
 import type { SafariSession } from '../../src/features/safari/types';
 import { regionPortals } from '../../src/features/safari/regions';
 import { zoneById } from '../../src/features/safari/zones';
-import { routePath, nearSafariGrass, openSafariQuery } from '../fixtures/safari';
+import { waitForFlight, routePath, nearSafariGrass, openSafariQuery } from '../fixtures/safari';
 import { collectionSnapshot } from '../fixtures/pc';
 
-async function open(page: Page) { await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); }
+async function open(page: Page) {
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
+  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); }
 async function saved(page: Page): Promise<SafariSession> { return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!)); }
 async function switchRegion(page: Page, name: string) {
   await page.locator('.region-map > summary').click();
   await page.getByRole('navigation', { name: 'Regions' }).getByRole('button', { name, exact: true }).click();
   const resume = page.getByRole('button', { name: `Continue ${name}`, exact: true });
   await (await resume.count() ? resume : page.locator('.region-travel-actions .btn-primary')).click();
+  await waitForFlight(page);
 }
 async function seed(page: Page, session: SafariSession) {
   await page.addInitScript(session => {
@@ -96,7 +99,7 @@ test('active Hoenn encounters disable region travel and preserve the current SQL
   await open(page);
   await page.locator('.region-map > summary').click();
   await page.getByRole('navigation', { name: 'Regions' }).getByRole('button', { name: 'Kanto', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Travel to Pallet Town', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Fly to Pallet Town', exact: true })).toBeDisabled();
   await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   expect(await saved(page)).toMatchObject({ zoneId: 'rusturf-tunnel', draft: 'SELECT id, name FROM pokedex;', encounter: { id: 'hoenn-active', attempts: 2, outcome: 'active' } });

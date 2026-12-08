@@ -43,6 +43,7 @@ for (const assignmentId of ['field-notes', 'tracking'] as const) {
         await page.getByRole('button', { name: 'Catch Pokémon', exact: true }).click();
       }
       await expect(page.getByRole('button', { name: 'Keep exploring', exact: true })).toBeVisible({ timeout: 15000 });
+      await expect(page.locator('.safari-pokedex-entry footer')).toBeVisible();
       expect((await collectionSnapshot(page)).captures.map(item => item.pokemon.name)).toEqual([species.name]);
       await app.close(); app = await launch(); page = await app.firstWindow();
       await page.getByRole('button', { name: 'Explore', exact: true }).click();

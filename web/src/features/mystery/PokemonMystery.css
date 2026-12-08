@@ -56,3 +56,16 @@
   .mystery-clue .clue-label { display: block; margin: 0 0 6px; color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
   .mystery-clue span { white-space: normal; }
 }
+
+.daily-progress { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--panel-raised); }
+.daily-progress h3 { flex-basis:100%; margin:0; font-size:14px; }
+.daily-progress-stats { flex:1 0 240px; display:flex; flex-wrap:wrap; gap:12px 32px; margin:0; }
+.daily-progress-stats dt { color:var(--text-dim); font-size:11px; }
+.daily-progress-stats dd { margin:3px 0 0; font-size:18px; font-weight:700; }
+.daily-milestones { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0; list-style:none; }
+.daily-milestones li { display:flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid var(--border); border-radius:6px; font-size:12px; }
+.daily-milestones li[data-earned=true] { border-color:var(--highlight); }
+.daily-milestones li[data-earned=false] img { filter:grayscale(1); opacity:.45; }
+.daily-milestones img { image-rendering:pixelated; }
+.daily-milestones small { display:block; margin-top:2px; color:var(--text-dim); font-size:10px; }
+.daily-progress > p { flex-basis:100%; margin:0; font-size:12px; line-height:1.5; }

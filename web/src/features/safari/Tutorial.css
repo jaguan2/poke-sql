@@ -1,0 +1,7 @@
+.tutorial-walking { position:absolute; inset:10px 10px auto; z-index:10000; pointer-events:none; image-rendering:auto; }
+.tutorial-walk-card { max-width:380px; margin-left:auto; padding:12px; background:var(--panel); color:var(--text); font-size:12px; line-height:1.5; pointer-events:auto; }
+.tutorial-walk-card p { margin:6px 0; }.tutorial-walk-card progress { display:block; max-width:100%; margin-bottom:8px; accent-color:var(--highlight); }.tutorial-walk-card .btn { min-height:44px; }
+.tutorial-sql-guide { border:1px solid var(--highlight); border-radius:10px; padding:12px; margin:12px 0; font-size:12px; line-height:1.6; }.tutorial-sql-guide h4 { margin:0 0 8px; }.tutorial-sql-guide p { margin:8px 0; }.tutorial-sql-guide pre { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }.tutorial-sql-guide > div { display:flex; flex-wrap:wrap; gap:8px; }.tutorial-sql-guide .btn { min-height:44px; }
+.tutorial-game-tip { margin:0; padding:12px; font-size:13px; line-height:1.5; background:var(--panel-raised); }
+.safari-map:has(.tutorial-walking) .safari-controls-popup { visibility:hidden; }
+@container (max-width:550px) { .tutorial-walking { inset:6px 6px auto; }.tutorial-walk-card { max-width:230px; padding:8px; font-size:11px; } }

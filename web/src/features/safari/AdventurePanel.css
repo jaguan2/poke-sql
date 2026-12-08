@@ -1,0 +1,24 @@
+.adventure-objective { border:1px solid var(--border); border-radius:12px; padding:10px 14px; margin-bottom:12px; background:var(--panel-raised); font-size:12px; line-height:1.6; }
+.adventure-objective p { margin:3px 0; color:var(--text-dim); }.adventure-objective details { margin-top:6px; }.adventure-objective summary { cursor:pointer; color:var(--text-dim); }
+.adventure-objective .adventure-badges { color:var(--highlight); }
+.adventure-route { margin:0; padding:10px 14px; border-bottom:1px solid var(--border); background:var(--panel); color:var(--highlight); font-size:12px; line-height:1.5; }
+.adventure-reward { border-left:3px solid var(--highlight); padding:8px 12px; background:var(--panel-raised); }
+.adventure-sql-help { margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:8px; font-size:12px; line-height:1.6; }
+.adventure-sql-help summary { cursor:pointer; font-weight:600; }.adventure-sql-help pre { white-space:pre-wrap; overflow-wrap:anywhere; }.adventure-sql-help .btn { min-height:44px; }
+.hall-of-fame-party { list-style:none; padding:0; margin:12px 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.hall-of-fame-party li { display:flex; flex-direction:column; align-items:center; padding:8px; background:var(--panel-raised); border:1px solid var(--border); border-radius:8px; font-size:12px; text-align:center; }
+.hall-of-fame-party img { image-rendering:pixelated; max-width:100%; height:auto; }.hall-of-fame-party span { color:var(--text-dim); }
+.safari-exit[data-quest=true] { background:#ffeb9c; border:2px solid #5b421a; box-shadow:0 0 0 2px #fff8dc; z-index:2; }
+.adventure-gameplay { position:absolute; inset:auto 12px 12px; z-index:10000; image-rendering:auto; }
+.adventure-gameplay:not(.is-open) { inset:8px 8px auto auto; max-width:calc(100% - 16px); }
+.adventure-gameplay.is-open { inset:0; display:flex; align-items:center; justify-content:center; padding:16px; background:#152f235c; }
+.adventure-dialogue { width:min(100%,640px); max-height:100%; overflow:auto; overscroll-behavior:contain; touch-action:pan-y; padding:16px; outline:none; background:var(--panel); line-height:1.5; }
+.adventure-dialogue h3 { font-size:18px; margin:0 0 8px; }.adventure-dialogue p { font-size:14px; margin:8px 0 12px; }
+.adventure-dialogue .btn,.adventure-talk { min-height:44px; }.adventure-dialogue-close { display:block; margin-top:12px; }
+.adventure-starters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.adventure-starter { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px 6px; border:2px solid var(--border); border-radius:8px; color:var(--text); background:var(--panel-raised); cursor:pointer; font:inherit; font-size:13px; text-align:center; }
+.adventure-starter:hover { border-color:var(--highlight); }.adventure-starter:focus-visible { outline:3px solid var(--highlight); outline-offset:2px; }.adventure-starter:disabled { opacity:.55; cursor:default; }
+.adventure-starter img { image-rendering:pixelated; max-width:100%; height:auto; }.adventure-starter span { font-size:11px; color:var(--text-dim); }
+.safari-map:has([data-gameplay-overlay=true]) .safari-controls-popup { visibility:hidden; }
+.safari-map:has([data-gameplay-overlay=true]) { touch-action:pan-y; }
+@container (max-width:550px) { .adventure-gameplay.is-open { padding:8px; }.adventure-dialogue { padding:10px; }.adventure-dialogue h3 { font-size:15px; }.adventure-dialogue p { font-size:12px; margin:4px 0 8px; }.adventure-starters { gap:6px; }.adventure-starter { font-size:11px; padding:8px 3px; }.adventure-starter img { width:64px; }.adventure-dialogue-close { margin-top:8px; } }

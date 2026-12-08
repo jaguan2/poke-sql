@@ -37,8 +37,10 @@ export function readLegacyCollection(): LegacyImport {
 }
 
 export function collectionDiscoveries(collection: Collection | null): PokemonEncounter[] {
-  return recordCollectionEncounters([], collection?.captures.map(capture => ({ pokemon: capture.pokemon, firstFoundAt: capture.firstRecordedAt,
-    bestGuessCount: capture.attempts, sources: [...capture.sources] })) ?? []);
+  return recordCollectionEncounters([], collection?.captures.flatMap(capture => [
+    { pokemon: capture.pokemon, firstFoundAt: capture.firstRecordedAt },
+    ...(capture.training?.evolutions.map(e => ({ pokemon: e.pokemon, firstFoundAt: e.evolvedAt ?? capture.firstRecordedAt })) ?? []),
+  ].map(entry => ({ ...entry, bestGuessCount: capture.attempts, sources: [...capture.sources] }))) ?? []);
 }
 
 // A committed capture can restore an interrupted game-save update without SQL replay.
@@ -47,4 +49,14 @@ export function restoreSolvedRound<T extends MysteryRound>(round: T, capture: Ca
   const solved = recordMysteryGuess(round, capture.sql ?? "", { pokemon: capture.pokemon, matched: true,
     type1: "correct", type2: "correct", generation: "correct", height: "correct", weight: "correct" });
   return { ...round, ...solved, guessCount: capture.attempts };
+}
+
+
+/** Only committed daily rewards and known completed legacy rounds grant credit. */
+export function completedDailyDates(collection: Collection): string[] {
+  const ids = [...collection.legacyRewardIds, ...collection.captures.filter(capture => capture.source === "daily").map(capture => capture.id)];
+  return ids.flatMap(id => {
+    const date = /^daily:[1-9]\d*:(\d{4}-\d{2}-\d{2})$/.exec(id)?.[1];
+    return date ? [date] : [];
+  });
 }

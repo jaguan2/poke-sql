@@ -22,7 +22,7 @@ function isMusicPreferences(value: unknown): value is MusicPreferences {
     && (settings.followArea === undefined || typeof settings.followArea === "boolean");
 }
 
-export function MusicPlayer({ areaMusic }: { areaMusic?: string }) {
+export function MusicPlayer({ enabled, areaMusic, areaRegion }: { enabled: boolean; areaMusic?: string; areaRegion?: string }) {
   const [preferences, setPreferences] = useState(() => {
     const saved = readLocal("music", {
       trackId: tracks[0].id, volume: 0.25, muted: false, repeat: false, followArea: true,
@@ -33,7 +33,9 @@ export function MusicPlayer({ areaMusic }: { areaMusic?: string }) {
   const [playbackError, setPlaybackError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const continuePlayback = useRef(false);
-  const regional = preferences.followArea !== false ? areaTrack(areaMusic) : undefined;
+  const regional = preferences.followArea !== false ? areaTrack(areaMusic, areaRegion) : undefined;
+  const quietArea = preferences.followArea !== false && areaMusic === "MUS_NONE";
+  const silent = !enabled || quietArea;
   const track = regional ?? tracks.find(item => item.id === preferences.trackId)!;
 
   const updatePreferences = (changes: Partial<MusicPreferences>) => {
@@ -52,9 +54,10 @@ export function MusicPlayer({ areaMusic }: { areaMusic?: string }) {
     const player = audio.current!;
     // Read playback before replacing src. Browser-generated pause events during
     // a source change must not be mistaken for a trainer choosing Pause.
-    const resume = continuePlayback.current || !player.paused;
-    continuePlayback.current = false;
+    const resume = enabled && (continuePlayback.current || !player.paused);
+    continuePlayback.current = enabled && quietArea && resume;
     player.pause();
+    if (silent) { player.removeAttribute("src"); player.load(); setPlaybackError(false); return; }
     player.src = `${import.meta.env.BASE_URL}music/${track.file}`;
     player.load();
     setPlaybackError(false);
@@ -64,7 +67,7 @@ export function MusicPlayer({ areaMusic }: { areaMusic?: string }) {
       if (!cancelled && error.name !== "AbortError") setPlaybackError(true);
     });
     return () => { cancelled = true; };
-  }, [track.id, track.file]);
+  }, [track.id, track.file, silent, enabled, quietArea]);
 
   const selectTrack = (trackId: string) => {
     audio.current?.pause();
@@ -77,24 +80,26 @@ export function MusicPlayer({ areaMusic }: { areaMusic?: string }) {
     <div className="music-controls">
       <div className="music-heading"><strong>♫ Music</strong><span>{regional ? `${regional.region} area music` : "Pokémon game music"}</span></div>
       <label className="music-track"><span className="sr-only">Music track</span>
-        <select value={track.id} onChange={event => selectTrack(event.target.value)}>
+        <select disabled={!enabled} value={track.id} onChange={event => selectTrack(event.target.value)}>
           {musicRegions.map(region => <optgroup key={region} label={region}>{tracks.filter(item => item.region === region).map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>)}
         </select>
       </label>
       {/* CORS mode is required for cached media ranges, even on our own origin. */}
-      <audio ref={audio} controls crossOrigin="anonymous" loop={!!regional || preferences.repeat} preload="none" aria-label="Music playback"
+      <audio ref={audio} hidden={silent} controls={!silent} crossOrigin="anonymous" loop={!!regional || preferences.repeat} preload="none" aria-label="Music playback"
         onVolumeChange={event => {
           const { volume, muted } = event.currentTarget;
           if (volume !== preferences.volume || muted !== preferences.muted) updatePreferences({ volume, muted });
         }}
-        onPlaying={() => setPlaybackError(false)} onError={() => setPlaybackError(true)}
+        onPlay={event => { if (silent) event.currentTarget.pause(); }}
+        onPlaying={event => { if (silent) event.currentTarget.pause(); else setPlaybackError(false); }} onError={() => { if (!silent) setPlaybackError(true); }}
         onEnded={() => {
-          if (regional) return;
+          if (silent || regional) return;
           continuePlayback.current = true;
           updatePreferences({ trackId: tracks[(tracks.findIndex(item => item.id === track.id) + 1) % tracks.length].id });
         }} />
-      <label className="music-repeat"><input type="checkbox" checked={preferences.followArea !== false} onChange={event => updatePreferences({ followArea: event.target.checked })} />Follow area music</label>
-      {regional ? <span className="music-repeat">Area theme repeats</span> : <label className="music-repeat"><input type="checkbox" checked={preferences.repeat} onChange={event => updatePreferences({ repeat: event.target.checked })} />Repeat track</label>}
+      {silent && <span className="music-repeat">{enabled ? "Quiet area" : "Music off · Enable in Settings"}</span>}
+      <label className="music-repeat"><input type="checkbox" disabled={!enabled} checked={preferences.followArea !== false} onChange={event => updatePreferences({ followArea: event.target.checked })} />Follow area music</label>
+      {regional ? <span className="music-repeat">Area theme repeats</span> : <label className="music-repeat"><input type="checkbox" disabled={!enabled} checked={preferences.repeat} onChange={event => updatePreferences({ repeat: event.target.checked })} />Repeat track</label>}
     </div>
     <div className="music-credit"><span>{track.theme}</span><span>{track.artist} · <a href={track.creditUrl} target="_blank" rel="noreferrer">{track.provider}</a></span></div>
     <details className="music-about"><summary>Music credits</summary>

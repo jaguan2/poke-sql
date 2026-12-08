@@ -2,9 +2,9 @@ import type { safariAssignment } from "./assignments";
 import type { QueryResult } from "../../shared/sql/types";
 import { QueryResults } from "../../shared/ui/QueryResults";
 
-export function SafariFledSummary({ name, attempts, assignment, draft, feedback, results, onLeave }: {
+export function SafariFledSummary({ name, attempts, assignment, draft, feedback, results }: {
   name?: string; attempts: number; assignment: ReturnType<typeof safariAssignment>;
-  draft: string; feedback: string; results: QueryResult[]; onLeave: () => void;
+  draft: string; feedback: string; results: QueryResult[];
 }) {
   return <div className="safari-fled-summary">
     <h3>{name ?? "The Pokémon"} slipped away.</h3>
@@ -17,6 +17,5 @@ export function SafariFledSummary({ name, attempts, assignment, draft, feedback,
       <p>Other SQL approaches that return the requested results also work.</p>
     </details>
     {results.length > 0 && <details><summary>Review your last results</summary><QueryResults results={results} /></details>}
-    <button className="btn btn-primary" onClick={onLeave}>Keep exploring</button>
   </div>;
 }

@@ -10,6 +10,7 @@ export function useCollection(readLegacy: () => LegacyImport) {
   const [pendingCount, setPendingCount] = useState(0);
   const pending = useRef(new Map<string, CaptureReceipt>());
   const channel = useRef<BroadcastChannel | null>(null);
+  const latest = useRef<Collection | null>(null);
   const chain = useRef<Promise<unknown>>(Promise.resolve());
   const workCount = useRef(0);
   const enqueue = useCallback((work: () => Promise<boolean>) => {
@@ -27,7 +28,7 @@ export function useCollection(readLegacy: () => LegacyImport) {
     try {
       const next = await updateCollection(readLegacy(), { type: "deposit", receipts });
       for (const receipt of receipts) { acknowledgeCapture(receipt); pending.current.delete(receipt.id); }
-      setCollection(next); setError("");
+      latest.current = next; setCollection(next); setError("");
       if (receipts.length) channel.current?.postMessage("changed");
       return true;
     } catch (cause) {
@@ -43,7 +44,7 @@ export function useCollection(readLegacy: () => LegacyImport) {
   const command = useCallback((action: CollectionCommand) => enqueue(async () => {
     try {
       const next = await updateCollection(readLegacy(), action);
-      setCollection(next); setError(""); channel.current?.postMessage("changed");
+      latest.current = next; setCollection(next); setError(""); channel.current?.postMessage("changed");
       return true;
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "PC changes could not be saved.");
@@ -58,5 +59,6 @@ export function useCollection(readLegacy: () => LegacyImport) {
     void retry();
     return () => { connection?.close(); channel.current = null; };
   }, [retry]);
-  return { collection, error, busy, pendingCount, award, command, retry };
+  const committedCapture = useCallback((id: string) => latest.current?.captures.find(capture => capture.id === id), []);
+  return { collection, error, busy, pendingCount, award, command, retry, committedCapture };
 }

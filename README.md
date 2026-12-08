@@ -4,9 +4,63 @@ Practice real SQL with 1,025 Pokémon from Generations I–IX. Explore types,
 stats, evolutions, Mega and regional forms, abilities, and the type-effectiveness chart in a web app
 or a Windows desktop application. No account, cloud database, or backend.
 
-Browse the [current screenshot gallery](docs/screenshots/README.md) for the
-practice pages, all eight Poké Ball themes, Kanto, Hoenn, Johto and Sinnoh exploration, Safari catches, Trainer ID,
-Pokédex and iPad-sized layouts.
+**Explore** starts in Adventure mode with Professor Oak’s introduction, walking
+practice, a choice of Bulbasaur, Charmander or Squirtle, and a guided SQL catch.
+Tutorial progress saves between visits, and the tips can be skipped. Follow Kanto
+from Pallet Town through all eight badges, the Elite Four, Champion and Hall of Fame.
+Research earns field abilities and XP for your active party; supported level evolutions are
+available in PC Boxes. Choose Free Roam for unrestricted exploration.
+
+New journeys include a **Kanto story sample**: Oak → Route 1 rival → Viridian
+researcher → forest ranger → Brock inside Pewter Gym. Walk the connected routes
+and follow the quest directions. Rival and Brock use your owned Kanto party in
+turn-based SQL battles: choose attacks, switch Pokémon or use a Potion. Inspect
+`battle_moves`, then return one legal `action` from `battle_actions`. Assisted
+commands run the same SQL. Victory trains your party and Brock awards the Boulder
+Badge; opponents stay with their Trainers. Existing saves can choose **Play Kanto
+story sample** in Explore without losing captures or completed milestones.
+
+This is a battle sample, with simplified damage and damaging level-up moves.
+Later Gyms, story events and other regions still use SQL research milestones.
+Battles resume after reload; errors, inspection queries and Stop spend no turn.
+
+Use **Region map → Find Pokémon** to browse catch locations, encounter methods,
+base chances, discoveries and story restrictions. Pin a destination for walking
+directions. **Find a Pokémon** beside the game runs read-only SQL against
+`encounter_locations`; results containing `location_id` and `pokemon_id` can be
+pinned. Research reveals locations without awarding captures.
+
+**Play style → Assisted** lets Catch run the encounter's SQL for you. Show SQL
+explains the command; PC records label assisted catches. Switch back to Write SQL
+at any time. Both settings share Adventure/Free Roam, party, badges and ownership;
+assisted actions do not complete practice exercises.
+
+**Safari Zone** has its own navigation entry and saved expedition. Choose your
+first partner with Oak to enter. Six habitats open per expedition, drawn from
+nine existing environments, with familiar residents and rotating visitors from
+all nine generations. The ordinary visitor catalog covers 931 species, including
+668 without a regional encounter location. Habitat decks advance when you choose
+Start new expedition or a new UTC day. The six-area layout also shuffles;
+reloading on the same day keeps the lineup. Active encounters wait until you
+finish or leave before the daily refresh. Legendary/Mythical Pokémon retain their existing special visits and story
+research rules.
+
+The Safari lodge's park map connects the habitat visits. Research the actual
+saved lineup with `safari_sightings` beside the game and pin a result to its
+habitat. SQL and Assisted catches share your PC collection. Regional positions,
+active encounters and unfinished queries remain parked independently. Safari
+has unlimited exploration and retries. Today’s sightings show silhouettes for
+unknown Pokémon, with caught species revealed; expand the preview for all six habitats. Rebuild its visitor metadata with
+`py scripts/build_safari_catalog.py` after rebuilding the Pokédex database.
+
+Your current quest stays above the game. Directions identify the next reachable
+exit, and research walkthroughs help with the SQL beside it. The Route 2 Cut
+clearing and four postgame Legendary research tasks are optional. Brock unlocks return flights in Kanto; Misty unlocks Surf
+and journeys to the other regions.
+
+Browse the [18-view screenshot gallery](docs/screenshots/README.md) for all eight
+Poké Ball themes, SQL practice, Adventure battles, the rotating Safari Zone,
+regional maps, catches, PC Boxes, Trainer ID and tablet layouts.
 
 Designed primarily for desktop/laptop browsers and iPads in portrait or landscape.
 Touch screens get larger editor text and controls. A narrow-screen fallback is
@@ -73,40 +127,45 @@ See [releasing and testing updates](docs/RELEASING.md).
 
 ## Practice tools
 
-- **Explore Kanto:** begin in Pallet Town and walk between 15 connected places:
-  Route 1, Viridian City, Route 22, Route 2, both Viridian Forest gates,
-  Viridian Forest, Pewter City, Route 3, Route 4, all three Mt. Moon floors,
-  and Cerulean City. This is the first Kanto journey, not the entire region.
-  Original FireRed map geometry, doors, ladders and one-way ledges connect the
-  locations. Hold WASD/arrow keys to walk, or swipe and hold on a touchscreen.
-  Open **Region map** to choose a region and any included **Area**, then select **Travel to**
-  to drop there. Towns and forest gates have no encounters, and town
-  guides provide PC/Pokédex access. Routes, forest and caves have curated
-  Generation I encounter tables. Correct SQL catches enter your PC with the
-  actual route name; entering a new map never grants a catch. Visited places
-  and your exact position save locally and work offline. Existing Safari saves
-  keep their habitat, active encounter, draft and catches. **Safari habitats**
-  retains the nine original areas and their scheduled event visitors.
-- **Explore Hoenn:** start in Littleroot Town and walk through Route 101,
-  Oldale Town, Route 103, Route 102, Petalburg City, Route 104, Petalburg Woods,
-  Rustboro City, Route 116, Rusturf Tunnel, Verdanturf Town, Route 117 and
-  Mauville City. These 14 native Emerald maps form the first Hoenn journey.
-  Open **Region map → Hoenn**, choose an **Area**, then **Travel to**. Each region remembers
-  your exact location and position; use **Continue** to return. All regions
-  share your trainer, catches and PC collection. Towns are safe; routes,
-  woods and the tunnel have their own encounter tables and SQL catch tasks.
-- **Explore Johto:** 17 connected Crystal maps run from New Bark Town through
-  Routes 29–34, Cherrygrove, Violet and Azalea to Goldenrod City, including
-  Union Cave 1F, Slowpoke Well B1F, Ilex Forest and three connecting gates.
-  Choose **Region map → Johto → Area → Travel to** to start at any included
-  location, including unvisited routes and caves. Travel grants no catches
-  and stays disabled during encounters. Native floor ledges and cliff edges
-  retain their movement rules; Cut trees are cleared for free exploration.
-  Towns are safe. Johto pools combine Crystal's daytime and nighttime land
-  tables equally, with 30 ordinary Generation I–II species; cave and forest
-  encounters can occur throughout the walkable floor. The first journey ends
-  in Goldenrod; later towns, surfing, NPC battles and story progression are
-  not included.
+- **Explore Kanto:** walk through 155 connected FireRed locations, including
+  all main towns and Routes 1–25, Gym interiors, S.S. Anne, Rock Tunnel,
+  Pokémon Tower, Rocket Hideout, Silph Co., the Safari Zone, Pokémon Mansion,
+  Seafoam Islands, the Power Plant, Victory Road, the League and Cerulean Cave.
+  Adventure has 26 main SQL milestones, eight badges and five optional tasks.
+  Earn the Champion record and enter the Hall of Fame to view your saved winning
+  party. Articuno, Zapdos, Moltres and Mewtwo have optional postgame research.
+  Native doors, ladders and one-way ledges connect the maps. Classic supports
+  Surf with Lapras; Smooth supports outdoor maps and Interact enters native
+  interiors in Classic. Hold WASD/arrows to walk, or use touch controls.
+  Visiting maps never grants a catch: only correct SQL commits ownership, XP
+  and quest progress. Positions, unfinished queries and rewards save locally
+  and work offline. Free Roam removes story gates. The nine original Safari
+  habitats and their scheduled visitors remain available.
+- **Explore Hoenn:** after the Cascade Badge, choose **Region map → Hoenn →
+  Start Hoenn journey**. Meet Birch in Littleroot and choose Treecko, Torchic
+  or Mudkip through an in-game SQL catch. Follow 32 main milestones through
+  all eight badges, the Aqua/Magma story, Champion Wallace and a separate
+  Hoenn Hall of Fame. The catalog has 209 connected Emerald locations,
+  including Routes 101–134, ocean/underwater areas, Gyms and major dungeons.
+  Classic supports Surf; marked passages adapt Dive, the cable car, tides
+  and ferries. Use real Rock Smash and Strength actions in the caves.
+  Eight optional Legendary studies and a Frontier research task open after
+  Champion. Both regions retain their starter choices, badges and winning-party
+  records while sharing the same trainer, PC collection and party training.
+- **Explore Johto:** 146 connected native Crystal locations cover New Bark Town,
+  all eight Gyms, the Rocket hideout/Radio Tower, Ice Path, Dragon’s Den,
+  Tohjo Falls, the League and Hall of Fame. Meet Elm and choose Chikorita,
+  Cyndaquil or Totodile inside the game window. Thirty main SQL milestones
+  advance the chapter; eight optional studies cover Unown, Tyrogue, the three
+  Legendary beasts, Lugia, Ho-Oh and Red at Mt. Silver. The Lake of Rage study
+  awards the red Gyarados. Starters, badges and Champion party records are
+  separate from Kanto and Hoenn; ownership and training remain shared.
+  Region map travel respects the quest gates. Classic Surf connects the sea
+  routes and islands. Existing curated grass pools stay intact; new pools use
+  Crystal’s daytime slots and local Surf tables. Native ice, waterfall,
+  Whirlpool and switch scripts are adapted for SQL exploration rather than
+  reproduced as timing puzzles or separate HM systems. Johto uses Classic
+  movement; conventional NPC battles and the Crystal Kanto sequel are not built.
 - **Explore Sinnoh:** start in Twinleaf Town and walk through 16 connected
   locations, including Lake Verity, Valley Windworks, Eterna Forest, Mount
   Coronet and Lake Acuity. Choose **Region map → Sinnoh** to drop into an area
@@ -118,21 +177,16 @@ See [releasing and testing updates](docs/RELEASING.md).
   On Route 204, at Valley Windworks and in Eterna Forest, walk beside a
   golden Honey Tree and check it for an immediate encounter. The trees share
   their own catch pool, with a rare chance to find Munchlax.
-- **Explore Unova:** start in Nuvema Town or choose one of 17 locations in
-  **Region map → Unova**. Land encounter pools combine Black and White data
-  with PokéSQL weights. Expanded regional sightings make all 156 native species
-  catchable, including starters, evolved forms, Legendary and Mythical Pokémon.
-  Open **Unova Pokédex** in the region map to see the regional total and find
-  a location for each species. **Sound effects** enables short encounter and catch cues.
-  The Unova layouts use the existing local tiles and area music. Rebuild them
-  with `py scripts/build_region_assets.py unova` and regenerate the original
-  notification tones with `py scripts/build_safari_sounds.py`.
-  Town architecture and route landscapes draw on Bulbapedia's location
-  descriptions. Their original PokéSQL layouts include gardens, warehouses,
-  harbor piers, amusement grounds and desert construction sites. Reference
-  links live in `scripts/unova_routes.json`. Towns in Sinnoh also have distinct
-  architecture. Older saves on rebuilt maps return to a safe trailhead while
-  retaining their active encounter, SQL draft and collection.
+- **Unova Pokémon:** all 156 Generation V species remain in SQL, the National
+  Pokédex and mystery encounters, with their local sprites and existing PC
+  catches. Unova exploration and its map assets are currently removed.
+  Expeditions saved there return to Pallet Town, retaining catches, step counts,
+  Bag effects and SQL drafts. The original expedition, including any unfinished
+  encounter, is archived in the Safari save's `retiredUnova` field. Existing
+  Unova visits/bookmarks are removed from live travel navigation.
+- **Sound effects:** enable short encounter and catch cues while exploring any
+  supported region or habitat. Rebuild the original notification tones with
+  `py scripts/build_safari_sounds.py`.
 - **Bag and game menus:** the framed navigation groups Explore, Pokédex, PC Boxes,
   Bag, Trainer ID and Options. The Bag has Items and Key Items pockets, local
   PokéAPI item icons and a description window. The Bag window and menu icon use
@@ -142,7 +196,7 @@ See [releasing and testing updates](docs/RELEASING.md).
   walking steps. Walls, menus, SQL and direct map travel do not spend steps;
   walking through an exit does. An active Repel cannot stack; use another when
   it wears off. At ten Safari catches, unlock a reusable Shiny Charm and activate
-  it to double future shiny chances from 1/128 to 1/64. These are PokéSQL learning
+  it to double future shiny chances from 1/64 to 1/32. These are PokéSQL learning
   rewards and odds, adapted from the games. Items cannot be used mid-encounter.
   Effects save with the expedition; SQL database reset does not touch them.
   Old saves, including depleted supplies, keep their encounter, draft and effects.
@@ -215,7 +269,7 @@ See [releasing and testing updates](docs/RELEASING.md).
   [Pokémon Emerald assets](https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/data/tilesets).
   Red's walking/back sprites, battle platforms, window frames and pixel lettering
   use [FireRed/LeafGreen assets](https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/graphics).
-  Grass encounters pair native platforms with a warm striped backdrop; a light
+  Grass encounters use the original FireRed background and palette; a native
   dialogue window and compact Dex/status plate follow the supplied game references.
   Pokémon keep their native proportions, with transparent margins removed at display time
   so their feet sit on the platform. The plate shows the name, a random level
@@ -246,6 +300,8 @@ See [releasing and testing updates](docs/RELEASING.md).
   a mouse, pen or finger to any slot; hover a box arrow to change boxes while
   holding a Pokémon. Select a Pokémon and use Move for keyboard controls. Capture
   details retain the encounter level, ball, location, date and successful SQL.
+  Filter by favorites, shiny Pokémon, duplicate species or active party; sort
+  by box/slot, name, highest recorded level or newest capture.
   New encounters roll levels 5–10 on a trainer's first day. Both ends of the
   range rise by one for each full day since the Trainer ID was issued, up to
   levels 45–50. The Pokémon keeps the level it had when the encounter began.
@@ -295,9 +351,15 @@ See [releasing and testing updates](docs/RELEASING.md).
   **New Pokémon** starts another random round. Both modes work offline, using
   the device's UTC clock for the daily schedule. Only the latest opened daily
   round is retained; past-day puzzle archives are not included.
-- **Game music:** seven FireRed/LeafGreen themes cover all 15 Kanto locations
-  and nine Ruby/Sapphire/Emerald themes cover the first 14 Hoenn locations.
-  Ten Gold/Silver/Crystal themes cover Johto's 17 included maps. **Follow
+  **Daily progress** shows your current streak, best streak and total daily wins.
+  Earn streak milestones at 3, 7, 14 and 30 consecutive UTC puzzle dates. Each
+  date counts once; random practice does not count. Missing a day resets only
+  the current streak. Finishing an older saved round credits its original date.
+  Progress comes from saved daily rewards and known legacy completion dates;
+  older journal entries without puzzle dates cannot reconstruct a full history.
+- **Game music:** 23 FireRed/LeafGreen themes cover all 155 Kanto locations
+  and 37 Ruby/Sapphire/Emerald recordings cover Hoenn.
+  Twenty-seven Gold/Silver/Crystal themes cover Johto's 146 maps. **Follow
   area music** is enabled initially: Viridian Forest plays its own theme;
   towns, routes, forest gates and Mt. Moon use their original shared themes.
   Press Play once in the music player; the **♫ Music** link on the map opens its
@@ -402,38 +464,61 @@ close all PokéSQL tabs and reopen the site.
 
 ## Data and assets
 
-The first Kanto journey vendors 15 complete maps from the pinned
+Kanto vendors 155 selected maps from the pinned
 [FireRed reconstruction](https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps).
-Art, collisions and native connections are generated together by
-`py scripts/build_region_assets.py kanto` from `kanto-routes.json`; Pillow is required.
-No ROM or runtime download is required. Water remains impassable and buildings
-without a connected interior stay closed. NPC battles and story progression
-are outside this first journey. Encounter weights combine familiar early
-Kanto species for SQL practice rather than reproducing a particular game's
-version-exclusive encounter table. Every available Kanto species has a local
-normal and shiny sprite from [PokeAPI/sprites](https://github.com/PokeAPI/sprites).
+Run `py scripts/build_kanto_catalog.py`, then
+`py scripts/build_region_assets.py kanto` to regenerate recipes, art, collision
+and native connections. Pillow is required. New encounter pools retain FireRed
+slot weights, filtered to ordinary Generation I species; the opening pools are
+curated for practice. Water uses local native pools where supplied.
 
-Hoenn adds 14 complete maps from the pinned
+Outside the Kanto opening battle sample, the SQL adventure replaces conventional battles and event scripts. Rocket
+conveyors are walkable; Mansion switch passages and League thresholds are
+opened during import, with quest milestones controlling access. Surf, Strength
+and Cut are real field interactions, but forced currents, ice puzzles, HM
+acquisition, Game Corner games and every original NPC script are not recreated.
+Nonincluded houses remain closed; Sevii Islands are outside this catalog.
+Rebuild layered outdoors with `py scripts/export_world_maps.py all`, then the
+region overviews, route trainers and field obstacles using their build scripts.
+`py scripts/build_kanto_music.py --ffmpeg <path>` adds missing pinned FireRed
+recordings. The app uses bundled assets exclusively at runtime.
+Every available Kanto species has a local normal and shiny sprite from
+[PokeAPI/sprites](https://github.com/PokeAPI/sprites).
+
+Hoenn includes 209 selected maps from the pinned
 [Emerald reconstruction](https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/data/maps).
-Run `py scripts/build_region_assets.py hoenn` to regenerate their art and
-geometry from `hoenn-routes.json`. The first journey ends in Mauville; later
-towns, surfing, story events and NPC battles are not included. Encounter
-tables combine Generation I–III species, with local normal and shiny sprites.
-Rusturf Tunnel contains only Whismur, which remains available after a catch.
+Run `py scripts/build_hoenn_catalog.py` followed by
+`py scripts/build_region_assets.py hoenn`, then the shared world, overview,
+trainer and obstacle generators. The original fourteen IDs and curated land
+pools remain stable. Surf uses local native pools. New ordinary pools retain native Emerald slot weights and
+Generation I–III species; Legendary rewards require their authored SQL task.
+Rusturf Tunnel still contains only Whismur.
 
-Johto's 17 complete maps come from the pinned
+Marked passages replace script-driven Dive, cable-car and ferry transport.
+Both Shoal Cave tide layouts remain accessible. Sky Pillar uses the native
+story-ready layouts and an explicit drop into 3F's central chamber; fly back to
+visited Sootopolis after the summit task. Terra/Marine cave research uses fixed
+entrances on Routes 114/129. Frontier grounds provide a SQL study; original
+battle facilities, bike timing, weather relocation, minigames and event-ticket
+systems are not recreated. Build missing Hoenn music with
+`py scripts/build_hoenn_music.py --ffmpeg <path>`; its manifest records native
+song IDs and original GSF selector provenance alongside source/output hashes.
+
+
+Johto's 146 native maps come from the pinned
 [Crystal disassembly](https://github.com/pret/pokecrystal/tree/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482).
-Run `py scripts/build_region_assets.py johto` (Pillow required). The Crystal
+Expand the catalog with `py scripts/build_johto_catalog.py`, then run
+`py scripts/build_region_assets.py johto` (Pillow required). The Crystal
 adapter decodes native block maps, tiles, palette maps, per-town roofs and
 16-pixel collision quadrants, then feeds the same connected-map validation
 and asset manifest as Kanto/Hoenn. Recipes live in `johto-routes.json`.
-All Johto encounter species have bundled normal and shiny sprites.
+All Johto species use bundled normal sprites; shiny rolls use the existing bundled-shiny availability check.
 
-Sinnoh uses original PokéSQL layouts and an atlas with the app's bundled terrain
+Sinnoh uses authored PokéSQL field layouts with native Gen III terrain/building artwork and an original Platinum town map; the field maps use the app's bundled terrain
 tiles, trainer sprites and area music. Edit `scripts/sinnoh_routes.json` and run
 `py scripts/build_region_assets.py sinnoh` (Pillow required) to rebuild the art,
 collision maps, capture pools, decorative trainers and asset manifests. The
-generator works offline with the checked-in map art.
+generator reuses cached pinned source archives after its first download.
 
 Safari offers 72 regular species plus nine Legendary and six Mythical event
 visitors across nine habitats (87 distinct species and 90 habitat slots,
@@ -478,17 +563,20 @@ FFmpeg 9.0.2 (`--ffmpeg PATH`) or `imageio-ffmpeg`. These seven tracks add about
 generated directly from the pinned FireRed map music IDs, and every Kanto map
 must resolve exactly one theme before a production build can pass.
 
-Hoenn's nine matching area themes use the shared Ruby/Sapphire/Emerald
-soundtrack recordings from [Zophar's Sapphire archive](https://www.zophar.net/music/gameboy-advance-gsf/pokemon-sapphire).
-`hoenn-tracks.json` pins the source URLs and source/output hashes. Rebuild with
-`py scripts/vendor_region_music.py hoenn --refresh`; these recordings use the
-same 128 kbps MP3 conversion and add about 14 MB. Native Emerald map music IDs
-select the themes, including Petalburg Woods and Rusturf Tunnel's shared music.
+Hoenn's 37 area themes use shared Ruby/Sapphire/Emerald soundtrack recordings
+from [Zophar's Sapphire archive](https://www.zophar.net/music/gameboy-advance-gsf/pokemon-sapphire)
+and [Emerald archive](https://www.zophar.net/music/gameboy-advance-gsf/pokemon-emerald).
+`hoenn-tracks.json` pins source URLs, original GSF selector provenance and
+source/output hashes. Build missing tracks with
+`py scripts/build_hoenn_music.py --ffmpeg <path>`. The local 128 kbps recordings
+total about 65 MB. Native Emerald music IDs select themes; Route 118 follows its
+native east/west split, and Cave of Origin stays quiet.
 
-Johto's ten area themes use shared Gold/Silver/Crystal recordings from
+Johto's 27 area themes use shared Gold/Silver/Crystal recordings from
 [Zophar's Gold archive](https://www.zophar.net/music/gameboy-gbs/pokemon-gold),
 selected by native Crystal map music IDs. `johto-tracks.json` pins source URLs
-and both hashes. Rebuild with `py scripts/vendor_region_music.py johto --refresh`;
+and both hashes. Add missing native themes with `py scripts/build_johto_music.py --ffmpeg <path>`;
+rebuild pinned recordings with `py scripts/vendor_region_music.py johto --refresh`;
 the same 128 kbps MP3 conversion keeps playback local and offline.
 
 Pokémon sprites come from the [PokeAPI sprites collection](https://github.com/PokeAPI/sprites).
@@ -536,6 +624,25 @@ directories. The build checks dependency boundaries and runtime import cycles.
 
 See the [architecture guide](docs/ARCHITECTURE.md) for ownership rules and how to
 add a feature, and the [test guide](web/tests/README.md) for focused checks.
+
+The 104 included outdoor Kanto and Hoenn towns, routes and forests use layered
+Canvas terrain from native Generation III map data. Adjacent layered assets
+preload through a bounded decoded-asset cache. Rebuild both outdoor regions with
+`python scripts/export_world_maps.py all` from the repository root. See
+[World maps](docs/WORLD_MAPS.md) for the format, source provenance and outdoor-only
+  scope; Classic renders the included Kanto interiors. Explore → Movement → Smooth overworld enables
+  continuous walking/running, Surf and visible Pokémon in those outdoor maps.
+  See [Overworld exploration](docs/OVERWORLD_EXPLORATION.md) for controls,
+  architecture and the prototype's limits.
+
+PC Boxes also has a collapsible **Active party** panel with two columns and three
+rows for a full party. Select an owned Pokémon
+and choose **Add to party**. Drag a Pokémon onto another party member to change
+its position, or use the arrow buttons. The first member is the leader. This is
+separate from the Trainer ID showcase. Party membership survives
+box moves and offline reloads. Training, followers and evolution remain planned;
+see [Gameplay foundation](docs/GAMEPLAY_FOUNDATION.md) for the assessment,
+architecture choices, save migration, research and implementation order.
 
 ## Verification
 
@@ -593,6 +700,10 @@ and rebuilding the same version do not update installed copies. See
 [Windows updates](docs/RELEASING.md).
 
 Regional maps also include decorative Youngsters, Lasses, Bug Catchers and Hikers
-at 92 original object-event positions across Kanto, Hoenn and Johto. These NPCs
+at 268 original object-event positions across Kanto, Hoenn and Johto. These NPCs
 use pinned FireRed sprites; they do not start battles or change walking paths.
 Rebuild them with `py scripts/build_route_trainers.py`.
+
+Game-facing artwork and remaining authored assets are listed in
+[the asset inventory](docs/NATIVE_ASSETS.md). Rebuild the original-game UI,
+PC wallpapers, badges and Platinum town map with `py scripts/build_game_ui.py`.

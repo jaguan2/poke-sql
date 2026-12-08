@@ -267,7 +267,7 @@ test('Safari save validation rejects impossible positions, forged pools and brok
   for (const value of [null, {}, { ...initial, position: { x: 0, y: 0 } }, { ...initial, zoneId: 'unknown' },
     { ...initial, steps: -1 }, { ...active, encounter: { ...active.encounter, pokemonId: 1025 } },
     { ...active, encounter: { ...active.encounter, assignmentId: 'unknown' } },
-    ...[null, '12', 4, 51, 12.5].map(level => ({ ...active, encounter: { ...active.encounter, level } })),
+    ...[null, '12', 4, 101, 12.5].map(level => ({ ...active, encounter: { ...active.encounter, level } })),
     { ...active, encounter: { ...active.encounter, outcome: "caught", fleeAfter: null } }]) expect(isSafariSession(value)).toBe(false);
   const [entry] = await entriesFor([10]);
   const caught = { ...active, encounter: { ...active.encounter!, outcome: "caught", fleeAfter: null, attempts: 1 }, catches: 1,

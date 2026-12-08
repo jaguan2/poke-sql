@@ -1,0 +1,86 @@
+{
+  "oak": {
+    "location": "pallet-town",
+    "pokemon": {
+      "id": 1,
+      "name": "Bulbasaur"
+    },
+    "choices": [
+      [
+        1,
+        "Bulbasaur"
+      ],
+      [
+        4,
+        "Charmander"
+      ],
+      [
+        7,
+        "Squirtle"
+      ]
+    ]
+  },
+  "viridian": {
+    "location": "viridian-city",
+    "pokemon": {
+      "id": 16,
+      "name": "Pidgey"
+    }
+  },
+  "forest": {
+    "location": "viridian-forest",
+    "pokemon": {
+      "id": 10,
+      "name": "Caterpie"
+    }
+  },
+  "pewter": {
+    "location": "pewter-city",
+    "pokemon": {
+      "id": 95,
+      "name": "Onix"
+    }
+  },
+  "moon": {
+    "location": "mt-moon-b2f",
+    "pokemon": {
+      "id": 35,
+      "name": "Clefairy"
+    }
+  },
+  "cerulean": {
+    "location": "cerulean-city",
+    "pokemon": {
+      "id": 121,
+      "name": "Starmie"
+    }
+  },
+  "hoenn-birch": {
+    "location": "littleroot-town",
+    "pokemon": {
+      "id": 252,
+      "name": "Treecko"
+    },
+    "choices": [
+      [
+        252,
+        "Treecko"
+      ],
+      [
+        255,
+        "Torchic"
+      ],
+      [
+        258,
+        "Mudkip"
+      ]
+    ]
+  },
+  "clearing": {
+    "location": "route-2",
+    "pokemon": {
+      "id": 25,
+      "name": "Pikachu"
+    }
+  }
+}

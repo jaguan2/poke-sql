@@ -1,11 +1,11 @@
 import items from "./bag-items.json" with { type: "json" };
 
-export type BagItemId = "repel" | "super-repel" | "max-repel" | "shiny-charm";
+export type BagItemId = "repel" | "super-repel" | "max-repel" | "shiny-charm" | "eon-flute";
 export interface BagState {
   repelSteps: number;
   charmEnabled: boolean;
 }
-export const SHINY_ODDS = 128;
+export const SHINY_ODDS = 64;
 export const CHARM_UNLOCK_CATCHES = 10;
 export const BAG_ITEMS = items as readonly (Omit<typeof items[number], "id"> & { id: BagItemId })[];
 export function createBag(): BagState {
@@ -19,6 +19,7 @@ export function isBagState(value: unknown): value is BagState {
 }
 /** Unlimited quantities are derived UI values, never serialized into the save. */
 export function itemQuantity(catches: number, id: BagItemId): number {
+  if (id === "eon-flute") return 1;
   return id === "shiny-charm" ? catches >= CHARM_UNLOCK_CATCHES ? 1 : 0 : Infinity;
 }
 export function shinyOdds(bag: BagState, catches: number): number {
@@ -26,6 +27,7 @@ export function shinyOdds(bag: BagState, catches: number): number {
 }
 /** Both item use and the step counter commit with the expedition in one save. */
 export function useBagItem(bag: BagState, catches: number, id: BagItemId): BagState {
+  if (id === "eon-flute") return bag; // Navigation action; never changes Repel/Charm state.
   if (!itemQuantity(catches, id)) return bag;
   if (id === "shiny-charm") return { ...bag, charmEnabled: !bag.charmEnabled };
   if (bag.repelSteps) return bag;

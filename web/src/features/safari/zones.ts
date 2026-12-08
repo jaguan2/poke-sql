@@ -1,8 +1,15 @@
+import johtoStory from "./johto-story.json" with { type: "json" };
+import { isParkSpecies, parkVisitors, parkResidents } from "./safari-rotation";
+import type { SafariSession } from "./types";
+import hoennStory from "./hoenn-story.json" with { type: "json" };
+import kantoStory from "./kanto-story.json" with { type: "json" };
 import maps from "./maps.json" with { type: "json" };
+import unovaSpecies from "./unova-species.json" with { type: "json" };
 import { SAFARI_EVENT_VISITORS, safariEvents } from "./events";
-import { DIRECTION_STEP, REGIONS, isRegionLocation, regionTravel } from "./regions";
+import { REGIONS } from "./regions";
 import type { RegionLocationId } from "./regions";
 import type { SafariEncounter } from "./types";
+import { regionalWaterSpecies } from "./water-encounters";
 
 export type SafariHabitatId = keyof typeof maps;
 export type ZoneId = SafariHabitatId | RegionLocationId;
@@ -18,6 +25,7 @@ export interface SafariZoneDefinition {
   battleTerrain: "grass" | "sand" | "cave" | "water";
   map: readonly string[]; start: Position; rustle: Position; routeName: string;
   species: readonly SafariSpecies[];
+  waterSpecies?: readonly SafariSpecies[];
   honeyTree?: HoneyTree;
   music?: string;
   layoutRevision?: number;
@@ -111,8 +119,16 @@ export const EXPLORATION_LOCATIONS: readonly SafariZoneDefinition[] = [...REGION
 export const zoneById = (id: ZoneId): SafariZoneDefinition => EXPLORATION_LOCATIONS.find(zone => zone.id === id)!;
 export const isZoneId = (id: unknown): id is ZoneId => EXPLORATION_LOCATIONS.some(zone => zone.id === id);
 export const encounterSpecies = (zone: SafariZoneDefinition, source: SafariEncounter["source"]) =>
-  source === "honey-tree" ? zone.honeyTree?.species ?? [] : zone.species;
-export const isSafariSpecies = (id: unknown): boolean => EXPLORATION_LOCATIONS.some(zone =>
+  source === "honey-tree" ? zone.honeyTree?.species ?? [] : source === "overworld-water" ? waterSpeciesFor(zone) : zone.species;
+export const waterSpecies = REGULAR_ZONES.find(zone => zone.id === "wetlands")!.species;
+export const waterSpeciesFor = (zone: SafariZoneDefinition): readonly SafariSpecies[] => {
+  if (zone.waterSpecies) return zone.waterSpecies;
+  const region = REGIONS.find(region => region.locations.some(location => location.id === zone.id));
+  return region ? regionalWaterSpecies(region.id, zone.id) ?? waterSpecies : waterSpecies;
+};
+// Historical catches and verified rewards remain valid after retiring a region.
+const storySpeciesIds = new Set(Object.values({ ...kantoStory, ...hoennStory, ...johtoStory }).map(task => task.pokemon.id));
+export const isSafariSpecies = (id: unknown): boolean => isParkSpecies(id) || storySpeciesIds.has(id as number) || typeof id === "number" && [1, 4, 7, 252, 255, 258, 95, 116, 121, 170].includes(id) || unovaSpecies.some(species => species.id === id) || EXPLORATION_LOCATIONS.some(zone =>
   zone.species.some(species => species.id === id) || zone.honeyTree?.species.some(species => species.id === id));
 
 export function isBesideHoneyTree(tree: Position, position: Position): boolean {
@@ -120,69 +136,9 @@ export function isBesideHoneyTree(tree: Position, position: Position): boolean {
   const dy = Math.max(tree.y - position.y, position.y - tree.y - 1, 0);
   return dx + dy === 1;
 }
-export const tileAt = (zone: SafariZoneDefinition, position: Position): string | undefined => zone.map[position.y]?.[position.x];
-const isIce = (tile: string | undefined) => tile === "i" || tile === "I";
-export const isEncounterTile = (tile: string | undefined) => tile === "g" || tile === "I";
-export const hasIce = (zone: SafariZoneDefinition) => zone.map.some(row => /[iI]/.test(row));
-export function routeCamera(zone: SafariZoneDefinition, position: Position) {
-  const width = Math.min(isRegionLocation(zone.id) ? 20 : 15, zone.map[0].length), height = Math.min(isRegionLocation(zone.id) ? 13 : 10, zone.map.length);
-  return { width, height,
-    x: Math.max(0, Math.min(position.x - Math.floor(width / 2), zone.map[0].length - width)),
-    y: Math.max(0, Math.min(position.y - Math.floor(height / 2), zone.map.length - height)) };
-}
-/** A stable hotspot for this expedition, moving to fresh grass after each catch.
- * Derived from existing saved progress so older sessions need no migration. */
-export function rustlingPatch(zone: SafariZoneDefinition, catches: number, position: Position = zone.start): Position | null {
-  // Ledges and ice can make individual cells unreachable as stopping points.
-  let reachable: Set<string> | undefined;
-  if (isRegionLocation(zone.id) || hasIce(zone)) {
-    reachable = new Set([`${position.x},${position.y}`]);
-    const queue = [position];
-    for (const point of queue) for (const direction of ["up", "down", "left", "right"] as const) {
-      if (regionTravel(zone.id, point, direction)) continue;
-      const next = movePosition(zone, point, direction), key = `${next.x},${next.y}`;
-      if (!reachable.has(key)) { reachable.add(key); queue.push(next); }
-    }
-  }
-  const grass = zone.map.flatMap((row, y) => [...row].flatMap((tile, x) => isEncounterTile(tile) && (!reachable || reachable.has(`${x},${y}`)) ? [{ x, y }] : []));
-  if (grass.length === 0) return null;
-  const start = Math.max(0, grass.findIndex(tile => tile.x === zone.rustle.x && tile.y === zone.rustle.y));
-  return grass[(start + (catches % grass.length) * 17) % grass.length];
-}
-// Crystal's native ledge low bits (0-7) mark walkable floor: jump from the
-// current cell. Advance ledges (><^v) instead jump across the next cell.
-const FLOOR_LEDGES: Readonly<Record<string, readonly Direction[]>> = {
-  "0": ["right"], "1": ["left"], "2": ["up"], "3": ["down"],
-  "4": ["right", "down"], "5": ["left", "down"], "6": ["up", "right"], "7": ["up", "left"],
-};
-const WALKABLE_TILES = [".", "g", "i", "I", "S", "U", ...Object.keys(FLOOR_LEDGES)];
-export const isWalkable = (zone: SafariZoneDefinition, position: Position): boolean => WALKABLE_TILES.includes(tileAt(zone, position) ?? "");
-function stepPosition(zone: SafariZoneDefinition, position: Position, direction: Direction): Position {
-  const delta = DIRECTION_STEP[direction];
-  let next = { x: position.x + delta.x, y: position.y + delta.y };
-  // U is walkable beside a wall on its north edge; crossing that edge is blocked.
-  if (direction === "up" && tileAt(zone, position) === "U" || direction === "down" && tileAt(zone, next) === "U") return position;
-  if (FLOOR_LEDGES[tileAt(zone, position) ?? ""]?.includes(direction)) next = { x: next.x + delta.x, y: next.y + delta.y };
-  if (tileAt(zone, next) === { up: "^", down: "v", left: "<", right: ">" }[direction]) {
-    next = { x: next.x + delta.x, y: next.y + delta.y };
-  }
-  return isWalkable(zone, next) ? next : position;
-}
+// Public feature entry points retain their imports; navigation has one owner.
+export { tileAt, isEncounterTile, hasIce, routeCamera, rustlingPatch, isWalkable, resolveMovement, movePosition } from "./map-navigation";
 
-export function resolveMovement(zone: SafariZoneDefinition, from: Position, direction: Direction) {
-  let position = stepPosition(zone, from, direction);
-  let steps = position === from ? 0 : 1;
-  while (steps > 0 && isIce(tileAt(zone, position)) && !regionTravel(zone.id, position, direction)) {
-    const next = stepPosition(zone, position, direction);
-    if (next === position) break;
-    position = next;
-    steps++;
-  }
-  return { position, steps };
-}
-
-export const movePosition = (zone: SafariZoneDefinition, from: Position, direction: Direction) =>
-  resolveMovement(zone, from, direction).position;
 export function chooseSpecies(zone: SafariZoneDefinition, roll: number, previousId?: number, weather: WeatherId = "clear", date?: string): SafariSpecies {
   return rollEncounter(encounterTable(zone, weather, previousId, date), roll);
 }
@@ -233,3 +189,24 @@ export function weatherFor(zone: SafariZoneDefinition, date: string): WeatherId 
   return zone.weather[((day + offset) % zone.weather.length + zone.weather.length) % zone.weather.length];
 }
 const encounterWeight = (species: SafariSpecies, weather: WeatherId): number => species.weight * (species.favoredWeather.includes(weather) ? 2 : 1);
+
+const parkZones = new WeakMap<NonNullable<SafariSession["park"]>, Map<ZoneId, SafariZoneDefinition>>();
+export function sessionZone(session: Pick<SafariSession, "zoneId" | "park">): SafariZoneDefinition {
+  const base = zoneById(session.zoneId);
+  if (!session.park) return base;
+  let zones = parkZones.get(session.park);
+  if (!zones) { zones = new Map(); parkZones.set(session.park, zones); }
+  let zone = zones.get(base.id);
+  if (!zone) {
+    const residents = parkResidents(session.park, base.id);
+    const visitors = parkVisitors(session.park, base.id);
+    const species = [...new Map([...residents, ...visitors].map(p => [p.id, p])).values(), ...base.species.filter(p => p.weight === 0)];
+    zone = { ...base, species }; zones.set(base.id, zone);
+  }
+  return zone;
+}
+export function validParkTarget(session: Pick<SafariSession, "park">, value: unknown): value is { zoneId: ZoneId; pokemonId: number } {
+  if (!session.park || !value || typeof value !== "object") return false;
+  const target = value as { zoneId: ZoneId; pokemonId: number };
+  return session.park.habitats.some(h => h.id === target.zoneId) && sessionZone({ zoneId: target.zoneId, park: session.park }).species.some(p => p.id === target.pokemonId);
+}

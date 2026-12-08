@@ -1,0 +1,7169 @@
+{
+  "version": 1,
+  "revisions": {
+    "firered": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+    "emerald": "9103e529c2fbdd7add4a1ff3350c6c1f92112c42",
+    "crystal": "9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482"
+  },
+  "generatorSha256": "45bd416bc9323a433547a7c667537974a83974cc2b0546fefd0523ce5089e157",
+  "trainerSha256": "c797950b1e9bf368b1cfd0f898c230df37d8e5fbef4394b4597c772a1da94779",
+  "sources": {
+    "emerald:graphics/object_events/pics/misc/cuttable_tree.png": "7777b5b630cb9a430d1313e6d9603a6e2e4829c5954f08dc1f11b4a0a4f5eac1",
+    "emerald:graphics/object_events/pics/misc/breakable_rock.png": "accf417ec0b1958af56e2964eda5dadd1ba97a52def6bbf6057d11f4a02be316",
+    "emerald:graphics/object_events/pics/misc/pushable_boulder.png": "9ff11e929fbc9c221dd5228e342be51a04b19591b7248ad12aa698e60221e663",
+    "firered:data/maps/PalletTown/map.json": "2816338934241bac34f52dae8b101ac3add59e0ebdde3e3fb6575f3b525b01c3",
+    "firered:data/maps/Route1/map.json": "11b1ad78ae12d7a61c35756281fd5127929f5f5155dc20022fbae147424c4869",
+    "firered:data/maps/ViridianCity/map.json": "5ce922b65f76335556ace9a047feeb1968854b604c8469c39cbbd60985f61bc1",
+    "firered:data/maps/Route22/map.json": "3d77705fd405402183c292d15d47d698f96cd9cdf2e4e7534c2833032b6e7951",
+    "firered:data/maps/Route2/map.json": "2562e3736b600c95b8c0a4c2a1bb3fb062f5c50208bebc43cd4303328ccda7ea",
+    "firered:data/maps/Route2_ViridianForest_SouthEntrance/map.json": "e00af0f21d008868ed5b9b183e38d86e8b516c0d4d632abe527b5bb96a32d655",
+    "firered:data/maps/ViridianForest/map.json": "6d6f082604d3c220eeb2c72cb6a606403330df44c58d9ed2523cd81c53fdaba2",
+    "firered:data/maps/Route2_ViridianForest_NorthEntrance/map.json": "8404cb80094b615571abb1332e65fa9b88f7331810b8d317b268b5f53caaf008",
+    "firered:data/maps/PewterCity/map.json": "3ac96ddc080696a68ee46babc5db239aef29b45147614470f085f8ba72a5809d",
+    "firered:data/maps/Route3/map.json": "7a5ca63e9f21f0a3beaab0e5970f84ebaa70f55fe9928b0105207886eb3c3815",
+    "firered:data/maps/Route4/map.json": "5b0b84cb73ecc6597470d01d5933ca36d5e4410cdda53dddb72922689e5653ac",
+    "firered:data/maps/MtMoon_1F/map.json": "312b2de23d9942d3326da9fe9597b25ef7c3537bcedfcafa7922d5c8b8e8d8fc",
+    "firered:data/maps/MtMoon_B1F/map.json": "f654d2cbc3983a0e0d161f7d4505d855aa7f06f7f614cdcc116ba029e275d36d",
+    "firered:data/maps/MtMoon_B2F/map.json": "451a05df92c5df570c121affa75c846996d3561c12e7e5d67d91814482a37ff3",
+    "firered:data/maps/CeruleanCity/map.json": "0aac1538194aad4cbe4fd605ef025529557d6c2e6b2305b0c21784eedec31c9b",
+    "firered:data/maps/LavenderTown/map.json": "04e22f2d03b5823e1a517491167cff7f4792406c9907401fde33fe392a5df122",
+    "firered:data/maps/VermilionCity/map.json": "b109631c9791cd330d4073ab183a283380ec25e9145c5e6e591b8111a38f1f4c",
+    "firered:data/maps/CeladonCity/map.json": "5d1891d99fdb71875373dbfaec5f3fce8840acb7e8c93beab93bd6baed0fe71c",
+    "firered:data/maps/FuchsiaCity/map.json": "a13226ab375e13f781c4cf08dff498cce0e43c2c47fd6e6406bfc97ccc1b01a3",
+    "firered:data/maps/CinnabarIsland/map.json": "8afe411bd471c797da763d606cd7d7fd68191201c0c00924f32b8dd258e07b73",
+    "firered:data/maps/IndigoPlateau_Exterior/map.json": "f619c99de846ca45fce180d7d27d16637b33ef2349bb06429e39878622a82147",
+    "firered:data/maps/SaffronCity/map.json": "91eca619ed54685dc8d940688dd30ccdc2590d920b5ca8e23d96dbb6c7fcf661",
+    "firered:data/maps/Route5_SouthEntrance/map.json": "94b0384b5a76614515134afd56af1c81f2b33d190267b3c631009af812858e96",
+    "firered:data/maps/Route6_NorthEntrance/map.json": "918f996bbe0c77cab076aa4fd7d3d94defeec40008cfe96cc149d4c97d7cb0f7",
+    "firered:data/maps/Route7_EastEntrance/map.json": "9b89389ffe5074fa9dd3f9022dff0a4d3d6a6f2989e2e65408e44b37b725a26e",
+    "firered:data/maps/Route8_WestEntrance/map.json": "fd23c74dee6c47d0df07c28c6b0362dff4d7684a2dc80abd5ec5ead47614061b",
+    "firered:data/maps/Route11_EastEntrance_1F/map.json": "83f039a9264897da1a69c654d19f99d89727c8da48f04ad64643eaf1075e3c7e",
+    "firered:data/maps/Route12_NorthEntrance_1F/map.json": "8592442ec19d882c9ccd3ed431761af5fdb146a1efb8a265be54510d1f88266b",
+    "firered:data/maps/Route15_WestEntrance_1F/map.json": "52fab830e76f7f2b3ed368db476d79e9d8fa2fe20df2a57d663a7ce7c868804f",
+    "firered:data/maps/Route16_NorthEntrance_1F/map.json": "3d67f5e367e86eaacf29b7350db39bc6d679e8b588a23e4213332cade10d5e89",
+    "firered:data/maps/Route18_EastEntrance_1F/map.json": "357707a7e94a7e3ca860e1b06c46d29e1c84ec390ad56dae33cd677bd7109a8f",
+    "firered:data/maps/Route22_NorthEntrance/map.json": "f40d76ae1ab199e7a3ea7105a782b1cdde05de50cb89243bb967e3201db6560a",
+    "firered:data/maps/Route25_SeaCottage/map.json": "7ca1ad221cad25ede8a81d78d300bdac2a6b0bd6c35b80aebeaa91a1f23c08b4",
+    "firered:data/maps/IndigoPlateau_PokemonCenter_1F/map.json": "f65a06b840b4a3601474ec1614ef44d89f6de0e32267cbe7b540a03677ed7d1e",
+    "firered:data/maps/CeladonCity_GameCorner/map.json": "e0924467ae57d2fce051f3959bf1526bcb0befce6a6c39a51162aa2089f555ee",
+    "firered:data/maps/FuchsiaCity_SafariZone_Entrance/map.json": "b63632f187dd8202a59dcf306fb1d20d9d85bc937da6676c1fd16ba4cf96c08f",
+    "firered:data/maps/PewterCity_Gym/map.json": "097c4a35212ef28a7fae2974ee4ce5e3d87dbc1f9ad7c3b1aceacacaed65ad10",
+    "firered:data/maps/CeruleanCity_Gym/map.json": "9f3810130c8ebb39285389f53f23c2c6f5d71d34ee2438beffa9cb9a2d230495",
+    "firered:data/maps/VermilionCity_Gym/map.json": "01d27c5e20de5459f676ed56cf85d1b8a3aac995ea7c330cf3ed065a476f9576",
+    "firered:data/maps/CeladonCity_Gym/map.json": "eb9eb76fef8c1c6544b3846908a04b6ed7bd21785335b46b08f8aa3c7bca4a5d",
+    "firered:data/maps/FuchsiaCity_Gym/map.json": "f78970bdcb6d46797cc85354fbe085a4bad591eb1b77a10e0f26fd91880b4f6a",
+    "firered:data/maps/SaffronCity_Gym/map.json": "4d6acadeb367361febd096e568db251bfa6d6b08eaf6821732040bdf60738fa5",
+    "firered:data/maps/CinnabarIsland_Gym/map.json": "2c74a5355d854c67203b2430e0140399ca32154518616db5ad5e8286a15ecac6",
+    "firered:data/maps/ViridianCity_Gym/map.json": "dfcf38b622c0f6bdacfbd3ed9f16b995586206e37ee6a9969ae57814e9d505e3",
+    "firered:data/maps/Route5/map.json": "741445d5c51691b6bce421326f5fe21d01b1cf88e3a92340ca3a865dac94b70a",
+    "firered:data/maps/Route6/map.json": "7c16394fc3ed6474aa7d11340f4b5bff96b6c596937401949ee08932887d42cc",
+    "firered:data/maps/Route7/map.json": "d0d7fd8960fa4c16527a07a490370329af5c53ef0f86b320f70d68bf5e63d1da",
+    "firered:data/maps/Route8/map.json": "414c45024763d0eecdd4f1e4d25c2ee093f312dc30b40e1260e6e15ea4df6c4c",
+    "firered:data/maps/Route9/map.json": "0a8b7cfd3028e15d59903f3f5dfc503f98712e5592d8d6a99a26cddc430d5270",
+    "firered:data/maps/Route10/map.json": "2a150cbfeb76e832d6b3d7f0c5f2023efb3e6df5084f445863dc7bf6e679e7ee",
+    "firered:data/maps/Route11/map.json": "9626c6641d153831486cec66e04e91e846f66982aab569fed1e23269475cf826",
+    "firered:data/maps/Route12/map.json": "86372c00db4ef7616d129e41b2ee512764a8b5b4ced4cef19e60453e8813f3a7",
+    "firered:data/maps/Route13/map.json": "c03c1ca9a198b9abbd9bb92477e148350c3521d1311de0c46fa447b2f3033d7a",
+    "firered:data/maps/Route14/map.json": "b95b47919b7a39ad82acf47c7a2d633d47cd960e093c291ae1188f77ac2f8199",
+    "firered:data/maps/Route15/map.json": "3bf1bf214171aac3e9caf32c521f1405323aceabec2be117a46fb43f13c37207",
+    "firered:data/maps/Route16/map.json": "40b6d9e1ce68a55b44dfd91e2915e3a12d2a2582b141556cfb90c71214b014d3",
+    "firered:data/maps/Route17/map.json": "e55dfcfe88655df1a1e13ce89faea218f868889d788dc4c3314f8992cab467cd",
+    "firered:data/maps/Route18/map.json": "77a644ccd811a90ef1b122db3461df7c4a6012a5381292bf94e42918ad8af057",
+    "firered:data/maps/Route19/map.json": "993d8e5b7b1d39f5492347743092fe23d2e35a95421eeabd8ddfebe757151159",
+    "firered:data/maps/Route20/map.json": "65a43cfd83957c1521b6cdff9abe1146396be119552a68bfc572c85cde57e27f",
+    "firered:data/maps/Route21_North/map.json": "0b5c53b1ba5849fc9a6a836f99064ac0043d2c6e2eb1af2fdd5523658793e54b",
+    "firered:data/maps/Route21_South/map.json": "74ea53367d3420d9b5d8560e8d1b945f27383c6f8c6c3212e07df619f80e2d88",
+    "firered:data/maps/Route23/map.json": "cdcca456f3bbf7c5b591815b21611fddde631e55829ae588883f55627ed9cfe4",
+    "firered:data/maps/Route24/map.json": "f844a16ec16a9aa725bcabf8862ec7b08be16b511f10664ef6e15f2448dd90a8",
+    "firered:data/maps/Route25/map.json": "a4b412784121ae753cb88e5a1be6db1b5575e77946ba3c6b87aca8087b1dfcb6",
+    "firered:data/maps/SSAnne_Exterior/map.json": "b61c2239d951708715a265802796df7c18adaeff8a277e90db1fe341d7c1c543",
+    "firered:data/maps/SSAnne_1F_Corridor/map.json": "5e38eb169c99c7cf0bc571702fc761a93e9e9475c5a1d2774ca98e3bed443940",
+    "firered:data/maps/SSAnne_2F_Corridor/map.json": "f01af2f316a184b89145a21e0fbb4d31b9222279c95f55a84cfc05a296313bb7",
+    "firered:data/maps/SSAnne_3F_Corridor/map.json": "5abe650c1c590ced0e5a8336a70f82e2327ace45a62c246319d616e3a6c6ca6a",
+    "firered:data/maps/SSAnne_B1F_Corridor/map.json": "d461b347e81b72229e2869fcc6122c4fe2cb9880d79a2dc548450a4e77201797",
+    "firered:data/maps/SSAnne_Deck/map.json": "f73efcf1ae6de12e4c0a5c9c704c8274b485bf0232b45e06cbe69b6468d04be1",
+    "firered:data/maps/SSAnne_Kitchen/map.json": "30e2de2146a0009c7dfb6d1f0140ee67f9aead914c0988bd6887e50528a41726",
+    "firered:data/maps/SSAnne_CaptainsOffice/map.json": "aaf2356e01c1f2f5cdf79d6309513cbcd07a627cb442eb7aac2a5a782fdc9970",
+    "firered:data/maps/SSAnne_1F_Room1/map.json": "73b8d0c04f3015ff4e01d2ad59484913a17ae63af9977bdb8c190bc112eb5ea7",
+    "firered:data/maps/SSAnne_1F_Room2/map.json": "c2711d8c2de8213e5fd8d6fcb89ccb9875a878529f4a29b0b5f31d941a7576c3",
+    "firered:data/maps/SSAnne_1F_Room3/map.json": "c61e4204a41797fb2a75dfe22601ae1dd253b0b25572a91c268d4f1c79c8d308",
+    "firered:data/maps/SSAnne_1F_Room4/map.json": "875debfa9a9f3b689829a5985f3cb90c86220bb9bb5657dd4340173d1841262b",
+    "firered:data/maps/SSAnne_1F_Room5/map.json": "60fd6f0adc2f7907611713b511f0607d7e69afb39523343110b7e34bccfc8471",
+    "firered:data/maps/SSAnne_1F_Room7/map.json": "d52c89114d37af0877b74b6a09f5c48d8632d0cc14601ef467af9be33273b0b2",
+    "firered:data/maps/SSAnne_2F_Room1/map.json": "dc549fa707c381bed030d207fc0be18c9fe461cfed0fb7346d0ddffd0f24c7f0",
+    "firered:data/maps/SSAnne_2F_Room2/map.json": "0006381f503e0ad2e3f62a40b6a4cf5c15ebc4625c80e25d0c1676a9362cabd2",
+    "firered:data/maps/SSAnne_2F_Room3/map.json": "54402e0926fc1ef63c8955944a4c7643f7ec9e33d7e2c8ce73a478aca3330dd1",
+    "firered:data/maps/SSAnne_2F_Room4/map.json": "d2ff41a019082575957a94df125fdeea787872d3cf2bacbcbb5a9e71d4e3f49a",
+    "firered:data/maps/SSAnne_2F_Room5/map.json": "d19834601be2c5c81632af5f0adf8e88743d1e1ef2d2f03f4fd450a845f77569",
+    "firered:data/maps/SSAnne_2F_Room6/map.json": "74e8f753087458b9a8307d5f115c79b7e460500e218f472bbf80401129093a02",
+    "firered:data/maps/SSAnne_B1F_Room1/map.json": "7b2e8e622aafe5fe6f2ff78df98cf6bf01e0c96f4d8ae3a0131be9699c94344b",
+    "firered:data/maps/SSAnne_B1F_Room2/map.json": "63224893d6625b292254bf5de4d61772ecb48f43e95738abf51aed11fe54a823",
+    "firered:data/maps/SSAnne_B1F_Room3/map.json": "dac6bc49a289fd673f555d540f7498ee87d962a660cdac8ccb66302cdf89ddfc",
+    "firered:data/maps/SSAnne_B1F_Room4/map.json": "628c81e6abe7f7ffc270fbdc42b6cc3d65b8af95a18475cb413a57404c613e29",
+    "firered:data/maps/SSAnne_B1F_Room5/map.json": "5dedef6a108304fc0c9bb510d8357b0aea55e8f5c96b270abec1e8ae22a8ad86",
+    "firered:data/maps/SSAnne_1F_Room6/map.json": "0315f7aa57c6e7b20dc0cbd4c7f588f502554b3c8b674629540223de142a9d62",
+    "firered:data/maps/UndergroundPath_NorthEntrance/map.json": "731e37960c93513faf06382d8764e5f5dd080d9f5529aa7c68bc14949959116d",
+    "firered:data/maps/UndergroundPath_NorthSouthTunnel/map.json": "113f18e16ecca84b244ed0dd108e17b5be1ea3dde88d66cb6be41ad4549e2962",
+    "firered:data/maps/UndergroundPath_SouthEntrance/map.json": "a2e4c30c2713596f4725378d98251b09fa26deef6442c2ea834b1a24115ff225",
+    "firered:data/maps/UndergroundPath_WestEntrance/map.json": "80e80da762403fa0da59beeb86a8e85e713ead8831b6fcca42de35c7679841b3",
+    "firered:data/maps/UndergroundPath_EastWestTunnel/map.json": "8c386780d2c6bd30cfa02a02f586c9b05edb134fa4fff0fc5f9a83471dc4d025",
+    "firered:data/maps/UndergroundPath_EastEntrance/map.json": "6858c815bb83fc9d16a371e335519c992cf1af6c8a9f0328b2263371112b4f95",
+    "firered:data/maps/DiglettsCave_NorthEntrance/map.json": "6e7a37b76da2a80c95b0c69e5a286f725f9a0314ad17e366627c919ecaa25674",
+    "firered:data/maps/DiglettsCave_B1F/map.json": "329777a717cccb8a139dd74e7a6b4eb2b508dd0f181e09471a8f9557e7d4c5b5",
+    "firered:data/maps/DiglettsCave_SouthEntrance/map.json": "4e4c942bc48ac11bb7f1737f1436c5a837edae0a11d2df7b7764df81a28d1e85",
+    "firered:data/maps/VictoryRoad_1F/map.json": "3885d2cac79afe4ce663b776dca2b4b758a680a49c8c23dbb69bfcf9d9951d2e",
+    "firered:data/maps/VictoryRoad_2F/map.json": "4fc48795f3cf7a945e46bb0358dba23c50a6ede35c2875210f75b2195cc450d2",
+    "firered:data/maps/VictoryRoad_3F/map.json": "99d3c7bbcdd381ff3ce756cb0c6012ecde1d407ad436d1255f2348b83d95d03a",
+    "firered:data/maps/RocketHideout_B1F/map.json": "29ba997e9bc1a96276c8988c14a3d51f7746ca1ed7b202f360b7d61ac9cd4f59",
+    "firered:data/maps/RocketHideout_B2F/map.json": "752bd46e5ba811b3051936c7459341f68f1b1e28334da9a68bf82e884b82994f",
+    "firered:data/maps/RocketHideout_B3F/map.json": "bab8e306f05ad3a7ef46050e05f20dc593581b9d99d1652e77a3e060b7c4bef4",
+    "firered:data/maps/RocketHideout_B4F/map.json": "2a40922d464585b7fdf3d6bfaaf54458586488ade634303953a8339168148235",
+    "firered:data/maps/SilphCo_1F/map.json": "65a659d9d28b7ff09cd4a30bfc7858b2f9ce90b2977749327ff44bf5bfaafbb5",
+    "firered:data/maps/SilphCo_2F/map.json": "9351a47d3569cd858c3eb3d80e24c7e8fd0a06aa1e1893fcfd547b2051ede6b1",
+    "firered:data/maps/SilphCo_3F/map.json": "7d57a23b7dfeadb66571ebf7e5d1418f25476c30d7145d236bdc5d82af8eca8e",
+    "firered:data/maps/SilphCo_4F/map.json": "2cb1fc75d1979bc26d16d35de2a7b0933a6325fcb1c9ae6783b4dab164515ae5",
+    "firered:data/maps/SilphCo_5F/map.json": "e9570461cb5efd30022a6b2645637dafc7ea39021718cff7c0aea1c508504fc4",
+    "firered:data/maps/SilphCo_6F/map.json": "c0663bfddabda69315c48f7a1945641aa61f18d0d84db215f3e1d10f5ab78659",
+    "firered:data/maps/SilphCo_7F/map.json": "827925311231f67dd5cafbd5fd970672c92bf5b0aa5cfd9e0875757733f65252",
+    "firered:data/maps/SilphCo_8F/map.json": "3a5a5354b589664c1b2de9d4fa9d08b165ebea91f18656102003c58b73940435",
+    "firered:data/maps/SilphCo_9F/map.json": "90c4e8711d3c757f1b586e44df03e0aa94ebd457b83d8df439a2357805d92bc7",
+    "firered:data/maps/SilphCo_10F/map.json": "8fc43eb2b395065f3c08d3b10c664fbc9abcfa02dab0a6c6460c7722ea70f8b5",
+    "firered:data/maps/SilphCo_11F/map.json": "04b6985ab83eb0d0cd98a4c325a75e27bb1b1b67ded28e99b607aced72ccac69",
+    "firered:data/maps/PokemonMansion_1F/map.json": "96788cd5e8758bbd19423cd153a2034e1b89b2f66b5463acb4a28e90d3cde019",
+    "firered:data/maps/PokemonMansion_2F/map.json": "5dd26a290a4a605e280049c57c41d72d4043063234fea346c143fcdd9b3f48ce",
+    "firered:data/maps/PokemonMansion_3F/map.json": "fcea30babbe644b0e71b3cda5ce34a4359719c15564a4350a5df40de9dec0ff4",
+    "firered:data/maps/PokemonMansion_B1F/map.json": "4c4c7322e422d1a1fcf39d0bd86e10c0ee01eb6ea1e02f32c3c7824860fab1e2",
+    "firered:data/maps/SafariZone_Center/map.json": "03ca14271cb2f59a14dafaa82d198398fe6567754e83a9a6730b92417c2ec41b",
+    "firered:data/maps/SafariZone_East/map.json": "36ac6653707e5452c5eda9921f3577d0bb3d89164a0cb2a7d79bfc87bc475873",
+    "firered:data/maps/SafariZone_North/map.json": "2bbf67fc842382dbe2fe88467f0824be955c99c3b4315a356173ce2384b3849c",
+    "firered:data/maps/SafariZone_West/map.json": "6d386dbe03990c3fa57c1f67149841dd629f5258567408f8d3d456f4168cf328",
+    "firered:data/maps/SafariZone_Center_RestHouse/map.json": "2a5ff23bc0261b8697390f969f5d49bf334d950fbba2a3e3aa8a9640e0bf72a8",
+    "firered:data/maps/SafariZone_East_RestHouse/map.json": "84d46b906470815c5acf8f8881af341006d44bb7221dcdcf21d0dd4ea00c9b9d",
+    "firered:data/maps/SafariZone_North_RestHouse/map.json": "a20c0a0d836ce8bad0aa7d7dab5742447863bd3346c6ec834c3e59f24f238109",
+    "firered:data/maps/SafariZone_West_RestHouse/map.json": "297b2852d7ab57390f55812397643bf4ebc80304a269d9251e6759c4722e69f2",
+    "firered:data/maps/SafariZone_SecretHouse/map.json": "808c21e155dbff4fbfa3bdca9664b1a3022d799579a0ed60ec1623f434667e5e",
+    "firered:data/maps/CeruleanCave_1F/map.json": "42a7d49479544125aa08209126948e3f57ff6040a2f6c1b5289e498de39d4e5c",
+    "firered:data/maps/CeruleanCave_2F/map.json": "2c6e7f32daefb68be4a39c7219682c3bb7b8c8ddb079db21226de4afa556f6ae",
+    "firered:data/maps/CeruleanCave_B1F/map.json": "771c69cd177d040c0048fc9a4729525141d1844e18460448d48e1a1af405986a",
+    "firered:data/maps/PokemonLeague_LoreleisRoom/map.json": "a2b8bb4b9cce0e3b3315e9349effdee63dca9ad122ede73747ec8d7ca0085706",
+    "firered:data/maps/PokemonLeague_BrunosRoom/map.json": "0525e368548dbb1c44f581761aa261265230f9dd2f00144dc9f9bb3d3e3450f6",
+    "firered:data/maps/PokemonLeague_AgathasRoom/map.json": "683f62a5c0380c831bbcda362e24600bd53a8403aa8716cec12c94c530a42e3c",
+    "firered:data/maps/PokemonLeague_LancesRoom/map.json": "866bbf1d4635541c2c83794af4948f0383bf4cef639225b0383be3f079254575",
+    "firered:data/maps/PokemonLeague_ChampionsRoom/map.json": "71e69e9d2a2b3f9e93d950dcf169f7e14849201b9065eb51fa872f302738dd67",
+    "firered:data/maps/PokemonLeague_HallOfFame/map.json": "2ba33310b9e31c305bef45421a65486cb46ed3e0bc43e2623f811319df12d753",
+    "firered:data/maps/RockTunnel_1F/map.json": "bf89c9e78f7373691783428c0143b6ecaa52be67edf508859ec175c79701a468",
+    "firered:data/maps/RockTunnel_B1F/map.json": "668c7ede675ec83008984303faafef1d0b4d6ec5f11bcfb852e73a6280ad3cb8",
+    "firered:data/maps/SeafoamIslands_1F/map.json": "76786fb01119319edbff73be801d687106b0a73e31815b51e9eb12a56552d7f4",
+    "firered:data/maps/SeafoamIslands_B1F/map.json": "222fb2c418959a1a7c7530ec2d32eb1d3765f18eb5b095521b9f66346b9b5946",
+    "firered:data/maps/SeafoamIslands_B2F/map.json": "155cbdbd34193d1d8cd9cbc6a0aeb2e117e12159a5c6a86991a971c0a3ed2b52",
+    "firered:data/maps/SeafoamIslands_B3F/map.json": "804c345bc4567176ebfc14f5bbaba324b955989316388f08f32865406695bd0b",
+    "firered:data/maps/SeafoamIslands_B4F/map.json": "34d63e32310a54b52f0e188f0c06a05e5a57f6e57a46598e24137d16af30df71",
+    "firered:data/maps/PokemonTower_1F/map.json": "c4b52c52ec9232d9fa05dcc2735d41ab186f0b5e0d6ad8835a863596ac5720f9",
+    "firered:data/maps/PokemonTower_2F/map.json": "6247fdef34a71ce450d97af0d2ca854c6dee7573f46a112ec2287977ed2f66ab",
+    "firered:data/maps/PokemonTower_3F/map.json": "1f00493afb6cd414d753bd05a49357cd2acb08dc3f78e579d57e3ab884284835",
+    "firered:data/maps/PokemonTower_4F/map.json": "db07e0e9f3498875dd82e4d7a2258fe25704c7e079b4c0bc4843bf111cd5f051",
+    "firered:data/maps/PokemonTower_5F/map.json": "6a7c648e7afbac0ec863e42622588871b5705fc93750841a15e922984f30ce52",
+    "firered:data/maps/PokemonTower_6F/map.json": "ed2db6909d066de716c74286527e59a17c0c9487eb689044f9f918b84f46a34e",
+    "firered:data/maps/PokemonTower_7F/map.json": "f58f5339a3acf0cafe66162f500093fed33c6a8e395260e3f4580a77f2340a55",
+    "firered:data/maps/PowerPlant/map.json": "2a33bb77406ca5fefc99b9adc48ef640f4143d990e9b02c4ba2e96f17be0a8cb",
+    "emerald:data/maps/PetalburgCity/map.json": "0018ee193173c55b295f46a11a82dad9db0f37e7717a18261efc587c71d7d20e",
+    "emerald:data/maps/SlateportCity/map.json": "09e84e6a32f1ab831eef187356c2fc3ef4ba6e196f44753d59c04eca957b38cd",
+    "emerald:data/maps/MauvilleCity/map.json": "086e31cb9a0f80ca10c58faf92738f1746581a0943632e976cf48fa392104eca",
+    "emerald:data/maps/RustboroCity/map.json": "72db80f88de45b45dec9d2e589510ebe716e32c6470852d6a9993aa0b3fc2186",
+    "emerald:data/maps/FortreeCity/map.json": "05c2f36faa50184b34ba2314ccc5026599e9d39d52077b1d5c2428cf26bef241",
+    "emerald:data/maps/LilycoveCity/map.json": "66023f4f76ef25110320c6d9deded15941e168d286daaf3aaa9da2a8b582794e",
+    "emerald:data/maps/MossdeepCity/map.json": "fda5544ee758bd5cec94849632f7ad759d341c6fda8651e6d9867326254ca502",
+    "emerald:data/maps/SootopolisCity/map.json": "a52d1e949c4960259b58f8934e6764add6951000ba41ce1442a677359a6c9e00",
+    "emerald:data/maps/EverGrandeCity/map.json": "ae120c94d4f0d2d211805c9c311f988d62623784f3eaeae5214360c05b57cdbd",
+    "emerald:data/maps/LittlerootTown/map.json": "5bdd4157ca532864c0ba4bc8d0246e4b9e55c82e52b4d373d58270836ae9330f",
+    "emerald:data/maps/OldaleTown/map.json": "8521b74ceafe0a85c637205db2e9afb04746bfb1f7531ab8e71147e767e95996",
+    "emerald:data/maps/DewfordTown/map.json": "8220ac4088ddebb37b3f6a695d42f99f7117c239a4b28cfa0931267c0f1c7f25",
+    "emerald:data/maps/LavaridgeTown/map.json": "9d81860e58517e6f7860f09bddea8b9134852c1bebfa1917411293a4ef247f4c",
+    "emerald:data/maps/FallarborTown/map.json": "1e2f213e0aa88abbe229763ec86f8d1022121319daaea67d866ae2983cbca5d9",
+    "emerald:data/maps/VerdanturfTown/map.json": "d6c989eb9341629f0f50efbd5741bd6918e4a75bca524070b2836cf54d6d39d3",
+    "emerald:data/maps/PacifidlogTown/map.json": "f6c02a6c4debc102f6a3d83abf88b8a56179b2f15f97223443cfc303365fea93",
+    "emerald:data/maps/Route101/map.json": "d66cd8eeed6b6f164ed28060de85262476e016b668a6d9b26cf434efdb1d69f9",
+    "emerald:data/maps/Route102/map.json": "b5dee9994c80f4983c997121d05fe408141e97a022915d3c867a541514348f50",
+    "emerald:data/maps/Route103/map.json": "bd478d1cb62d54fe14f1f8d0c41e5809b208e953fba097afd2b9f1629e5d653c",
+    "emerald:data/maps/Route104/map.json": "a508508e63e83ad350d6dec54ce5ddba8305e51215f477bb035d21a532994d9a",
+    "emerald:data/maps/Route105/map.json": "ec12cf349f7c958dcfb6d7f932b2025ece5ed37bf6893172e5e8920329c1a2f4",
+    "emerald:data/maps/Route106/map.json": "6236f72add4c53f0c674b9c9fd8a1d22c5aa468fab70820442f2179da98aed01",
+    "emerald:data/maps/Route107/map.json": "1838b650ea57ac2f9fae5f5a9cc0602d3859503ba3ad3f9877fccc11a59899b3",
+    "emerald:data/maps/Route108/map.json": "b2ecb8b34fa602bcd215c563bb7e422738c9c3c7091704ba858a79486b3d84f9",
+    "emerald:data/maps/Route109/map.json": "491911e4fac7cf4b31ba9ec43e3986dbe7d7657230a133b3ce8586509cab34ad",
+    "emerald:data/maps/Route110/map.json": "9db58a604f4b1d2ff29cefd71dc64bbc9fdcf2111ced099f2e09be29bd804534",
+    "emerald:data/maps/Route111/map.json": "b67f107c8b1d2a893d8b9be5d7df5e3a57ee9b4b2db6bc9a63e5f11e67db400c",
+    "emerald:data/maps/Route112/map.json": "5e933051643357fce46bb380a4dec683be1da527dc355cb8570dca53dcda5008",
+    "emerald:data/maps/Route113/map.json": "61f8187babe350821ad8c165226fb8ff3688dc885f1e39e6cd970c56854fac4d",
+    "emerald:data/maps/Route114/map.json": "33d58b138f17894ca603d5f67ed2829cb9f5ae9eda73bb0619857aadd7f93230",
+    "emerald:data/maps/Route115/map.json": "ba9968d8ae79bc999d5c2b807c6bf70e388524bc9e364ee38783572036ebbce6",
+    "emerald:data/maps/Route116/map.json": "1b5dfe9feb2f098cd73e272510b89896c71ddecefe38e575cca71818531715f6",
+    "emerald:data/maps/Route117/map.json": "17ac8608077d307cd12fd59eead5362021d92a8642cad9d3c17a72636ae3815d",
+    "emerald:data/maps/Route118/map.json": "d01e13a672111a8074fd9220d66bdebe97fedd4e25281c970d73ea8bb983c117",
+    "emerald:data/maps/Route119/map.json": "9650ad4b2284dd2b48894818b21ad91acc27647f4d3ec2ed6de6d62516a1faac",
+    "emerald:data/maps/Route120/map.json": "8c46d32905904c3c0e37fb8b768e4c496c6894a46e06a31b547c977ee1f21883",
+    "emerald:data/maps/Route121/map.json": "b28f7d5a1193144e24e568f500b3bfa34f3c1e3fd99eddc6d98f02ec73ff5d04",
+    "emerald:data/maps/Route122/map.json": "8d0ffc43e90ff62f63320d7f92b92fd6eb75871faf5d74f2035ff31f69bf3154",
+    "emerald:data/maps/Route123/map.json": "84de2f7830e408d5fefb08ac63582e440d5d8b8d9826ccc9c58db766af8dd804",
+    "emerald:data/maps/Route124/map.json": "f181ec372af206de25c2d971f5dfce80eee6c2de15ef13ef777e98b4df6b925a",
+    "emerald:data/maps/Route125/map.json": "f0acb746ca0b5544cf2cdea9a7ef24bedb83e4d28331902e349ff56612558c8f",
+    "emerald:data/maps/Route126/map.json": "6ac4550f4d24869abce87d434d4140e0c95e6dc703ae4b968b179f6dbeff52a9",
+    "emerald:data/maps/Route127/map.json": "dd97b00a67b3bc852359997223a2a30787de18b41e1652dfa911bb661b789168",
+    "emerald:data/maps/Route128/map.json": "d24ca27ff9e0103afb8d0a9829019097f6fcfea0e8884e2fffb89cfcc71b9d5d",
+    "emerald:data/maps/Route129/map.json": "cc3794ed331aee68511fc4ee741afa98b04f1441e53ba8464ac16093212d5bf7",
+    "emerald:data/maps/Route130/map.json": "1a3dff7b4f3ac3d9fa7d80edfa5793aab1e298e0a37b58fbd678690f88bd662b",
+    "emerald:data/maps/Route131/map.json": "913932c86c127e1fe069b3a7e32002bb2a0224ab5d57535423ea92d472d6aac6",
+    "emerald:data/maps/Route132/map.json": "bb5c6072f7ba4ef570748887deaa199cbe0ef3bb7e43bc35ca5f49eeb240b6bd",
+    "emerald:data/maps/Route133/map.json": "69f0dd46ecf65505679ed64eccdb5cd4cc79abd38255e14d0d5fc8f8cbab3456",
+    "emerald:data/maps/Route134/map.json": "fc6b9f8055daa23484e5d7afb3455a66dce06f0138f1b6f72dfe5afbb406e61f",
+    "emerald:data/maps/Underwater_Route124/map.json": "fff10274ccf738b881727873972da8aba83ee633a855f617e2b87ad6382b903d",
+    "emerald:data/maps/Underwater_Route126/map.json": "1941db48638f3ee7fe58e41e2637e9ed133936b2901bbc61ad98a1afd28846c2",
+    "emerald:data/maps/Underwater_Route127/map.json": "fa22cee31403278ee1bded961d77646276ea32bc5e8779c97718ce0fa2bc8a09",
+    "emerald:data/maps/Underwater_Route128/map.json": "597775b990d3434f57c6799fdb1be32abcbc67a19e928715a84ef6670b126c38",
+    "emerald:data/maps/Underwater_Route129/map.json": "42508acbfde2cfe1fce91bbf14ad174b3858d4871f3ab2f028e5524354f41c3b",
+    "emerald:data/maps/Underwater_Route105/map.json": "e53bcc1dd480f670b618d838dd9ace9b5dfe4352d235ebc2066c8f56adeb6705",
+    "emerald:data/maps/Underwater_Route125/map.json": "89d83594b0d263501e373165f7bc63c3cc6f8a730399419e34371d906c8d96bf",
+    "emerald:data/maps/LittlerootTown_ProfessorBirchsLab/map.json": "13a03483c8fac9a7a6b169ce70bcdc389d86f652529e2b2bfb9cf29e306c5984",
+    "emerald:data/maps/RustboroCity_DevonCorp_1F/map.json": "c6e155e276a99d63856feb211682331cfc89a409fe566f860615d2773cd5b193",
+    "emerald:data/maps/RustboroCity_DevonCorp_2F/map.json": "8fccc0122798e97175808ee923a19b2be63388aa953d00e6ca8231f971486238",
+    "emerald:data/maps/RustboroCity_DevonCorp_3F/map.json": "71023ec30790fb8ff43db6fadc7180fb2ffcb50ffb8ed9b0107895d0f3b93846",
+    "emerald:data/maps/SlateportCity_OceanicMuseum_1F/map.json": "9a70cc7e080012523517e2e4a125d14d1212bc6b9f663f2a9c831e3e81af6b32",
+    "emerald:data/maps/SlateportCity_OceanicMuseum_2F/map.json": "e284a946fca97ba0e50e6c24457274be6d79d47365fd0b07c5e5a5cffebf2c78",
+    "emerald:data/maps/SlateportCity_Harbor/map.json": "d593e1587e5389366b64bbecdd5f05f2994d0ad0bab12dc338c3ccd45accfd7d",
+    "emerald:data/maps/LilycoveCity_Harbor/map.json": "7f0b783d0b4c975cb8e2fc17c508a67b1c0567dde93415fbb67ab26d1d488a62",
+    "emerald:data/maps/MossdeepCity_SpaceCenter_1F/map.json": "ca6143783caffcc6e5a61a5d8e0ef39d73961c7267f83a010fadf3a92919d7f8",
+    "emerald:data/maps/MossdeepCity_SpaceCenter_2F/map.json": "e25a9329986617e3349ff603b1e508ff3dff715a584962a5a39b1a0948e39929",
+    "emerald:data/maps/MossdeepCity_StevensHouse/map.json": "a99b1a2f8d5c404839e9889cd717b4d12c8d846de5e42749926beeeb9abeb247",
+    "emerald:data/maps/Route112_CableCarStation/map.json": "fa11fc67696cbd70373c56f85c57045a688b18d52caceb86e3c8b2d7a90f482a",
+    "emerald:data/maps/MtChimney_CableCarStation/map.json": "5609025c4e1544e5019c60b014a7de8391f4cfc0ecd7bec32901b2eef8b578d9",
+    "emerald:data/maps/Route119_WeatherInstitute_1F/map.json": "5806d1cba91cfcea58253d369d041de049c10dd7d5a658d82800d2a5ec28799f",
+    "emerald:data/maps/Route119_WeatherInstitute_2F/map.json": "74df71f200b2d2408abaafff1e33286e6fbb2301998a86a1813b66805663ad76",
+    "emerald:data/maps/Route121_SafariZoneEntrance/map.json": "c847b4770b709bd04ff48a56b2f6483ca44be71e40b726b132af8f91476ebe04",
+    "emerald:data/maps/Route114_FossilManiacsHouse/map.json": "c47ef81fec3786dcc56781eeb867acfc2d424afaf06623c3b22a860d87d5ab30",
+    "emerald:data/maps/Route114_FossilManiacsTunnel/map.json": "b279a0324c4695fc1d6318642fa929b51ba7f7d12e6785a80986e5351d2e4c08",
+    "emerald:data/maps/BattleFrontier_OutsideWest/map.json": "1c1774eff96153b098dfdb6967e7ed2809fd30f2d836b3018b3724ca488ce5da",
+    "emerald:data/maps/BattleFrontier_OutsideEast/map.json": "5b5bf1dbe63d26e0ae838addca8c26b899c0788242ee4d4ccde4aeaca964d900",
+    "emerald:data/maps/BattleFrontier_ReceptionGate/map.json": "8ba4771b19d1b4c84e58150c48a97581ddb7282ce312869591438b2a2c54c2a6",
+    "emerald:data/maps/SouthernIsland_Exterior/map.json": "f0222789ba17d17e7e98dd8eea1fd59378a2bdbe914340d5661c71c89a4c3978",
+    "emerald:data/maps/SouthernIsland_Interior/map.json": "5891d4bc75d7a3770456925da2d76ad26f590f1d8567fe23e1be803bd4a31ebd",
+    "emerald:data/maps/DewfordTown_Gym/map.json": "2bf127803b6b5a856ba848cd7f36922a89a719cdf3ddeee67855ffb41f218a80",
+    "emerald:data/maps/LavaridgeTown_Gym_1F/map.json": "cbf2b1d344279b5fd9f43ad350df899eec2e15a52960ee48023941867834aaac",
+    "emerald:data/maps/LavaridgeTown_Gym_B1F/map.json": "821e9c60b4a23d24abddd0e7ed7e9805215090845cf4a109dae8aae62bbb127a",
+    "emerald:data/maps/PetalburgCity_Gym/map.json": "a99a35b91e701a64e70f59a988a97816f57b6b4c4c6fd1705d67cfec37fb015e",
+    "emerald:data/maps/MauvilleCity_Gym/map.json": "7af7b1b03dcb9f6a988bfd9a784d3e275e7f0924d0e6f6f9935b286dcf3434e6",
+    "emerald:data/maps/RustboroCity_Gym/map.json": "1dab794623cf0d1eecd07abf2e4836071cd5386eb3daeb71bb6aac2f4b234fcf",
+    "emerald:data/maps/FortreeCity_Gym/map.json": "3e01027ebdc02779667b52d39315c47f436a0d2bc7aa3d15a19c52f53a449452",
+    "emerald:data/maps/MossdeepCity_Gym/map.json": "b3befcab8e8f232b83e71a159de9265289222e196bd2ecae9f73fa95720d98a3",
+    "emerald:data/maps/SootopolisCity_Gym_1F/map.json": "1aed3ac263e26614fe73ea346fe112a7c36e2c16afb4b0ac4207bca99692a132",
+    "emerald:data/maps/SootopolisCity_Gym_B1F/map.json": "f935f01408fd9d9bc06dd5432b8eb42bcf81d02287444ef4eac7da923bc4b015",
+    "emerald:data/maps/EverGrandeCity_SidneysRoom/map.json": "47ef3cefeeffb24a9381e2fc82b6513182681d08adb00c01e616fc2e9e10de49",
+    "emerald:data/maps/EverGrandeCity_PhoebesRoom/map.json": "e2abba89ba6c50a777d02276b1d61632f962f00419069c9070f2691abebb8f59",
+    "emerald:data/maps/EverGrandeCity_GlaciasRoom/map.json": "31f92c77fb8d15f2ec1f2500189b8203b1ec08e7b6775d7bdff19381c33804f5",
+    "emerald:data/maps/EverGrandeCity_DrakesRoom/map.json": "906cdfa8c4f50e7ac7fe37f47aca37b88f79c5ab8d7131f560086e0896715965",
+    "emerald:data/maps/EverGrandeCity_ChampionsRoom/map.json": "c29d97cba606a5b3651ebdad5d41be46fd0d05fd0cce6407e9c2f31c6d5bad2a",
+    "emerald:data/maps/EverGrandeCity_Hall1/map.json": "d61b51933873822ea822524e630a214668275eac2e53e651e867884f2c385f62",
+    "emerald:data/maps/EverGrandeCity_Hall2/map.json": "17808751af8dbb6661c334ca52489ad0dabe4580198e17c36aff648870b0bbb0",
+    "emerald:data/maps/EverGrandeCity_Hall3/map.json": "0d9c733a28efc0f2b3e11c9b9f878e83765f64fe30a831f67f046b083a37a57f",
+    "emerald:data/maps/EverGrandeCity_Hall4/map.json": "f357d69faeb8449050e32e5c540147b6b58d0354f8ae24c0b488db661b67117b",
+    "emerald:data/maps/EverGrandeCity_Hall5/map.json": "60cb6b198c7d561a584cc0aa8a9d04430590e9d272fb4a268a065559ccfafe13",
+    "emerald:data/maps/EverGrandeCity_PokemonLeague_1F/map.json": "6d8a027fac0ccf299b8d9dacde7709a8f7841e0f4ea5d862fcbe8724af9315a2",
+    "emerald:data/maps/EverGrandeCity_HallOfFame/map.json": "d3b869a7509c3727b6250cd68f8cea7dad0210eb99a782a60577a607169d533a",
+    "emerald:data/maps/EverGrandeCity_PokemonCenter_1F/map.json": "cee3baa5640ce68ef1d3b7fb62540e04b8adc831aa51cd08f71c289c40f2ae91",
+    "emerald:data/maps/MeteorFalls_1F_1R/map.json": "5d4282c12fd25b687019314dabbb221b60d23894907ef37bdd64caa99ec7e698",
+    "emerald:data/maps/MeteorFalls_1F_2R/map.json": "68e089e2c264c06e805e9bc99fe6e1d5033658b6905741b4ed17337a53495f05",
+    "emerald:data/maps/MeteorFalls_B1F_1R/map.json": "15efb012118930919a39f78a60edd5df7d0f54c6cdb4e77c9dd28d899b8bbf25",
+    "emerald:data/maps/MeteorFalls_B1F_2R/map.json": "e1f24b70f5c1ae107ec2263ab7800b96038b6c1dccb9599c6861e2e6a2a49033",
+    "emerald:data/maps/Underwater_SootopolisCity/map.json": "98ae2acb2bbf5d593c571e2815059768919bb74f242edeca43dbb1d68452137f",
+    "emerald:data/maps/DesertRuins/map.json": "a41f4e249ff1e5e02ff59641adfdd08db7ae19c28aec4590af94fcbec60c1bfb",
+    "emerald:data/maps/GraniteCave_1F/map.json": "5ad0450ea4d4ae781d7df801fde9bac05087d1d6dfe468afaaaf263615a2a6c4",
+    "emerald:data/maps/GraniteCave_B1F/map.json": "2e3b75f8923a3a31eb7aadb58a26f211dbb5043ae1765bf35afebb3024144b5b",
+    "emerald:data/maps/GraniteCave_B2F/map.json": "afafb57b22e5c74242fc8115885f41f643df001bd59500adaff631e6518b5203",
+    "emerald:data/maps/GraniteCave_StevensRoom/map.json": "1966f8fb9181e43e697e4950dd0060fd5418c5c3f6cc6ab8c1f167a631a90abe",
+    "emerald:data/maps/MtChimney/map.json": "7c1580368584d9db9c82839b5792ebd6cd38503189981ad6d49312993f178e32",
+    "emerald:data/maps/JaggedPass/map.json": "b204228bbc7d1ace64ba9eed17defba2dcc5f3fed188b5049c0f27aba14883aa",
+    "emerald:data/maps/FieryPath/map.json": "bf653cd692bbbed0515763be02f2107c7f96e783f43a90a289b92d5a89ff9cc2",
+    "emerald:data/maps/MtPyre_1F/map.json": "0f87133fd376306abb94e5513a1493a2e1747f42c388b77d3b9122d3cd537f31",
+    "emerald:data/maps/MtPyre_2F/map.json": "31005e9680811e8c53b1a67560ba41ddd443cbe32890c5f4b1ec597dd9900517",
+    "emerald:data/maps/MtPyre_3F/map.json": "488e276fe8b9bb3048ff17a8020bc1a0697eeb2e1e4df246f1cfba3b8cc9db86",
+    "emerald:data/maps/MtPyre_4F/map.json": "4fbad13a9f00a705701ff609900439eaae2b517fcfe26f8f3412b405b224a737",
+    "emerald:data/maps/MtPyre_5F/map.json": "67f5496801898e428df13c7ae7598811afde1c797788df0850e2d57acba6c4cc",
+    "emerald:data/maps/MtPyre_6F/map.json": "dd85eb14c84850bf5dfad01f92e21291148c28452ac521a048b17b9c34c88924",
+    "emerald:data/maps/MtPyre_Exterior/map.json": "c56a6200164a680d8ccac875b5a01e734316f7cc6c531059046c397b3ae64814",
+    "emerald:data/maps/MtPyre_Summit/map.json": "f5cfc34eae2a67d044f630a01b444485817de96f648b12499dba123ff172965b",
+    "emerald:data/maps/AquaHideout_1F/map.json": "6ec246c578ea536393362ae1eddc232d7188b5ad324cd353cb4a468cab0fcef5",
+    "emerald:data/maps/AquaHideout_B1F/map.json": "48a1f2f36c407070ec4ce1d52a838010848838cb4d31816f7ee119fe781b58f8",
+    "emerald:data/maps/AquaHideout_B2F/map.json": "3f4b53943739589979f38f50921bf7f1285f87e24f715356d0748d341d429cf3",
+    "emerald:data/maps/Underwater_SeafloorCavern/map.json": "27be93d8764cc3d4e8f767b4c689365045fd9dfb85f65b2bfd7f1ee8f8ef14a7",
+    "emerald:data/maps/SeafloorCavern_Entrance/map.json": "b97df1a9e30a2cfb9a738e05f6269eab7311940dea1f1e1c698597bd190a37f3",
+    "emerald:data/maps/SeafloorCavern_Room1/map.json": "bb475b8a9859cc171aac8d9c31b2527eee3dbbc7085eed8e07b65b1cf6a120ac",
+    "emerald:data/maps/SeafloorCavern_Room2/map.json": "37ba895486e86e4447a754e6bfefbcdadf7aff87c1ebb022867de435e1ab9c6b",
+    "emerald:data/maps/SeafloorCavern_Room3/map.json": "5f5720d4dd65905cd84dc51266e560c51dad7b4e0a797e29acef8f8b208a01ff",
+    "emerald:data/maps/SeafloorCavern_Room4/map.json": "182431fee7ff180f831aacf5f10f54a4b30d0b1dc406f5042ee4dba8aa3a3d65",
+    "emerald:data/maps/SeafloorCavern_Room5/map.json": "2793bbe2865dbbc368226de142b5dcfaed00f7e6ebadb3364ad34561482282db",
+    "emerald:data/maps/SeafloorCavern_Room6/map.json": "285e315c5dc76ebd1b00202d6b290648b3b0c03d4abcf11bfb252993ea249a3d",
+    "emerald:data/maps/SeafloorCavern_Room7/map.json": "28b6c0bd63e08d758cb341538ff88b5055a15a872221280884269183871fe72a",
+    "emerald:data/maps/SeafloorCavern_Room8/map.json": "8bb03fe262d3211f62c5868b1d866ff74821a68ff2cdd3b34ac3760f5af01c1c",
+    "emerald:data/maps/SeafloorCavern_Room9/map.json": "07edf45587afb5c4dab4a1c688e0ebe898391ed09c15b79a6371241f6cb1c9ac",
+    "emerald:data/maps/CaveOfOrigin_Entrance/map.json": "c1ad15c416c36f5e8caecd592814acf77bc0decdc6c1f3be0d6c4dccf3b375a0",
+    "emerald:data/maps/CaveOfOrigin_1F/map.json": "8e97b5684167fbca5bb6633c0ea6757f75507fb7414cb51d7583f19b619edb6a",
+    "emerald:data/maps/CaveOfOrigin_B1F/map.json": "e03dabccf192b6cf20d3972e135349a18d8b087346a987405124ae1921d49383",
+    "emerald:data/maps/VictoryRoad_1F/map.json": "8d0e5656222769b6944b5bcc3eeac6b212015d2743d86f0b1e8a4b6b2c05a982",
+    "emerald:data/maps/VictoryRoad_B1F/map.json": "f7fc13a3be1dc9c0a38c44cd7f5856bd578404091717327a19c357b60c3b0fdf",
+    "emerald:data/maps/VictoryRoad_B2F/map.json": "fc0e3ab323da7961396e543badb684dd001f95511934bbcdce25aa9c90e199f8",
+    "emerald:data/maps/ShoalCave_LowTideEntranceRoom/map.json": "9b353a19d5cadfdbbfbcb9a5b26dc7aa35f0ce0789098ec8be3afb8f39ea675a",
+    "emerald:data/maps/ShoalCave_LowTideInnerRoom/map.json": "1792933073f5f3313195feda36a3d9fbd9d066f06dc8d9b7a5e0eea5a017838e",
+    "emerald:data/maps/ShoalCave_LowTideStairsRoom/map.json": "d32f5c86c5ff2985021af7299916d4f4a84de45b01a3b044ab16f1afb66a4b8b",
+    "emerald:data/maps/ShoalCave_LowTideLowerRoom/map.json": "f93e773ba387ea046d6194e22ff416a7c2716bc580e7df4e23cb0ef7d13cf321",
+    "emerald:data/maps/ShoalCave_HighTideEntranceRoom/map.json": "85f9833d69f03057fcc07014c057a1de197c053ee479d42f7d83e7755e851672",
+    "emerald:data/maps/ShoalCave_HighTideInnerRoom/map.json": "7799fdffc076aaa477062bc4a5d1a0d5a023ec38e2cfbb44338b1501b4c42e10",
+    "emerald:data/maps/NewMauville_Entrance/map.json": "c9136f5855a677d06be1fdf15337bba770c2ff51bc687fbbed786bea794ef05f",
+    "emerald:data/maps/NewMauville_Inside/map.json": "9b9d08ee4fe6b30e948397d7e0d3341d1323907e030c8b12eb6f0489dfb28da8",
+    "emerald:data/maps/AbandonedShip_Deck/map.json": "9a360c317104066b17a35e8723325657bd746edd4ed4f3f5088510b3a99f6c6d",
+    "emerald:data/maps/AbandonedShip_Corridors_1F/map.json": "27795991ce8559ee3e515504579d0120478ff780e8386c8023bbb41bc010fd2d",
+    "emerald:data/maps/AbandonedShip_Rooms_1F/map.json": "bba0e5a88e924e85a236864c9b09bd95d1def75acc7f1b4fd4771d60750f6072",
+    "emerald:data/maps/AbandonedShip_Corridors_B1F/map.json": "d7a64d74acb735a3f4e344dc7a918793d91eb4f8262bcac8987fde5c078e0204",
+    "emerald:data/maps/AbandonedShip_Rooms_B1F/map.json": "5cde8ede340f5d4b324b2ae34a8e8e924c7adf3840adfebd3f406643e35a74ba",
+    "emerald:data/maps/AbandonedShip_Rooms2_B1F/map.json": "f9563c04a18de358f2b4590965059f758c028e7d752b1f6a9585da06238321e6",
+    "emerald:data/maps/AbandonedShip_Underwater1/map.json": "7d8511374c8de52680a871193e276481160c5db682e27c8bc932a2ddbc6149da",
+    "emerald:data/maps/AbandonedShip_Room_B1F/map.json": "a029041cac48ee911a8dabb61187d619e2bbf52602f52c03e68d143f514761b5",
+    "emerald:data/maps/AbandonedShip_Rooms2_1F/map.json": "a82c13ef343b37456101fc136d92a44cbc887565a0db2b54df3564bf027300ff",
+    "emerald:data/maps/AbandonedShip_CaptainsOffice/map.json": "10b644925b47ac8236afb5437c51a90ce99cf92c2badb784c24b0757059273e9",
+    "emerald:data/maps/AbandonedShip_Underwater2/map.json": "4a5c52a51a05b3731a4b739e72b9f0e35d8058b7d4749a4c14f0ff6715578205",
+    "emerald:data/maps/AbandonedShip_HiddenFloorCorridors/map.json": "79b717a5c5c52bcfad3cb561d5770e406e3fbe984d681afb3d237fefe6f97bb8",
+    "emerald:data/maps/AbandonedShip_HiddenFloorRooms/map.json": "9a6a405ee47cd7015f8564dc41d867046fe4668d54b35ae52885904eb999023a",
+    "emerald:data/maps/IslandCave/map.json": "8f09a8bbb70ffa6a165550dbbe878050805924e3394a9cacf9894161690f8254",
+    "emerald:data/maps/AncientTomb/map.json": "6364af498f2cf074818c662dda6a2f9795aa0d46911eef835dee14d9e8e57c95",
+    "emerald:data/maps/Underwater_Route134/map.json": "2cc4ae43859ee2ba1b5532ab90d3a10b361d49c79dc1d8ef768b4c59bc124dea",
+    "emerald:data/maps/Underwater_SealedChamber/map.json": "97d5464267b01119c598d751a2d7f2df5654d2489f65b93b0bccad5962449804",
+    "emerald:data/maps/SealedChamber_OuterRoom/map.json": "ebce0f8e6664992f28cab37b9a3dec7a7776bf211617fd4e590e54ef2543b994",
+    "emerald:data/maps/SealedChamber_InnerRoom/map.json": "fb2bc1294ba4b49822a8a9f45aa10789a2ddde7c8528667194eaf05e44b40afa",
+    "emerald:data/maps/ScorchedSlab/map.json": "1edcc0fcc914a002564e1f2f1caf459ecfb98ba3c0b56a7983f4439b3a0b5f67",
+    "emerald:data/maps/SkyPillar_Entrance/map.json": "cbca52fb2c5312e9ffb039e318f2e591fccb9bcb173dfdda6a05c142ae6b9605",
+    "emerald:data/maps/SkyPillar_Outside/map.json": "e16284813dddefd3061afbb31a777755f240a1e16298f7d1d462f530b73b045c",
+    "emerald:data/maps/SkyPillar_1F/map.json": "f61d51d2831fbfebca9d425c5e73c08555284e8929de2f5cb38b4f9dbb5b20d3",
+    "emerald:data/maps/SkyPillar_2F/map.json": "e598159536161a0150e0a13feb32f78a61254e938ba89667c798930f727dbd12",
+    "emerald:data/maps/SkyPillar_3F/map.json": "e6229a5c4b8be72a131f8379ac5848bb88b0b1fa3b1f969f65279d5c2b043520",
+    "emerald:data/maps/SkyPillar_4F/map.json": "ed37f6a455365e024f11138ec2f6fcf116d6470714723771586b6cf6b8916135",
+    "emerald:data/maps/ShoalCave_LowTideIceRoom/map.json": "1ccb5030d22f42e5d6dbe5b89879c8561e0c5a455e56ce11f9e68f0b96153b81",
+    "emerald:data/maps/SkyPillar_5F/map.json": "81c4b25c9fda2808181e680bf177bdf148f5fd87dbe73dfad148e738adaa5c79",
+    "emerald:data/maps/SkyPillar_Top/map.json": "56153e4a61ec170596cf37a58ff9665dda4e21511ff7e7d09f5968ff572cd878",
+    "emerald:data/maps/MagmaHideout_1F/map.json": "9ee0a44d0178f2603fd56b899a11a2f21f893a0c11cbe780df3204a0f11c3118",
+    "emerald:data/maps/MagmaHideout_2F_1R/map.json": "c8a05bf571632bc47b6f5be6b4bd686b09ab9a69f678eb66172329d2f0bcad73",
+    "emerald:data/maps/MagmaHideout_2F_2R/map.json": "4af7d8669d824fa7cd725dc83b6ef6ed69ddbae102a8348f79302ed3e7c8eefa",
+    "emerald:data/maps/MagmaHideout_3F_1R/map.json": "a0bfa55f01a63a423f5858d65e0e4ef8ef4ffc99b936cd1693a21db958d5658a",
+    "emerald:data/maps/MagmaHideout_3F_2R/map.json": "157c0420627acc19ca475a56bf28ec4a7536e8c2cee89bfec918437c61291fbb",
+    "emerald:data/maps/MagmaHideout_4F/map.json": "fd4ecac64e535427f1acb27088e7cb55df107d0694ce469f93922024b7abe8d6",
+    "emerald:data/maps/MagmaHideout_3F_3R/map.json": "dbf85827ed081e7567a765da7e378201b287775ba43c8eafee50bfaf17a86f6d",
+    "emerald:data/maps/MagmaHideout_2F_3R/map.json": "3fcc126c112a6b0709cf8e712d7f21f16a7892f4d5cf383973f2faadf753ddd4",
+    "emerald:data/maps/MirageTower_1F/map.json": "c89733cde9ae4890707ef92615e66061a2dfdb42cb6bddf43e65c9baa529eccb",
+    "emerald:data/maps/MirageTower_2F/map.json": "4b90b7084b5efe362b6d8cfac011f52c4da375e900c1a0d1d123c656bbaf45ce",
+    "emerald:data/maps/MirageTower_3F/map.json": "b0cdac31e8e8317948ac2509b74b3fdb5d7e4aee18ba709e6179913933a894ee",
+    "emerald:data/maps/MirageTower_4F/map.json": "a1a10aad4812b87ba1ecd7036a61dcd953099eebe42f31f6ae6e0ff5c591aafa",
+    "emerald:data/maps/DesertUnderpass/map.json": "21a9eb52878ba946f60e8253cb7e3a36f7ce02cc8f1baafba5171ff7b6d60853",
+    "emerald:data/maps/Underwater_MarineCave/map.json": "c8e128ea9e0f14ff03d62583ae38378b56df1f962da6d8f641f7ae9e2a430436",
+    "emerald:data/maps/MarineCave_Entrance/map.json": "d8228a5a8ac1b525512bb5b4aea4f0113a38b92339ef70198fe7ba398f36ede1",
+    "emerald:data/maps/MarineCave_End/map.json": "c0fac35975c555c16f96cb7280afce1a62c1018f397c6dc4b03840869ffb61fa",
+    "emerald:data/maps/TerraCave_Entrance/map.json": "d09876e752c42cf8d4abd3829b2a3e25f5f8476799f9af21e266ec5a1c28984b",
+    "emerald:data/maps/TerraCave_End/map.json": "857df0dbcbcd8758e43e37aa45f8bfe24e9e0de29423c8f79b3ceebc26bc72a8",
+    "emerald:data/maps/MeteorFalls_StevensCave/map.json": "3cf54c86a0a1b2a73a65c256e70c407d46e8d5d0e4fa61c8e8e338c0e745ca0f",
+    "emerald:data/maps/SafariZone_Northwest/map.json": "5d9bd9a441d1669ea11beb183c17ece2a5b0456b24d51215d1b12bc8ff071657",
+    "emerald:data/maps/SafariZone_North/map.json": "54d1a97748edc067a90c6cb506506f51091c175260cfab1133baa92aac8177e1",
+    "emerald:data/maps/SafariZone_Southwest/map.json": "f3de18ea838756e08401eb137d71788f954f6bdefb3fc0f50290e1f3a4c2004c",
+    "emerald:data/maps/SafariZone_South/map.json": "915de548b8b5f0dddd5224455ac174ed18334b4dbd135c23424650bd48fa5d35",
+    "emerald:data/maps/SafariZone_RestHouse/map.json": "7d606d7e75c320553aed5788e0d9c6a5c079173317faa6b62452e5a0edf46e46",
+    "emerald:data/maps/SafariZone_Northeast/map.json": "bc6d2d499b6a55d7d734c4806a0f1f2b5437b4c0b1707e5e92ea8841a757e321",
+    "emerald:data/maps/SafariZone_Southeast/map.json": "4435408c3ab764b130ec22f17a511ce44d7982a2687cb25375573a7f6153146e",
+    "emerald:data/maps/RusturfTunnel/map.json": "ade833d8a4f0809628ab2f1ab4f17506880fb6fc27ce3dda5fb1524aea366d37",
+    "emerald:data/maps/PetalburgWoods/map.json": "31038be29e39c493a1e3cdf74a7cccaae7f9d024e55112973528813b5d24b45a",
+    "crystal:maps/OlivineGym.asm": "9804a691015cf113383fb02e85e0e1533364083b69e884895c0b8a100507a9e9",
+    "crystal:maps/Route38EcruteakGate.asm": "fcc263589b3b47012adb32d23727492f96f0ff381052ea68c26e92c621826fe6",
+    "crystal:maps/Route38.asm": "ade202c2099b054d68f89e2878a1c52e4094905bf027dc2111734b8069a87739",
+    "crystal:maps/Route39.asm": "ab61cdae77205ab4589d8b35bc8ed1495b0845a72419e192fdca05e21c849baf",
+    "crystal:maps/OlivineCity.asm": "2ba9eb403c7e1ddf132364ff39c5989f3b33b120e850222cd15a7e40dff08fcc",
+    "crystal:maps/MahoganyGym.asm": "dbfab010448519dd2f32ec89755ebaebf99fc1c54a1e00f78c6ae440cd7a9f01",
+    "crystal:maps/Route42EcruteakGate.asm": "116a4386072b6b425e8ee0f15f459b7530d0a2794c2b243a8e8d0ba8fae2dbc5",
+    "crystal:maps/Route42.asm": "d0fe2e9938c5bf87b6f408445fef1827deb529472be3b63f03ad27a72ff79656",
+    "crystal:maps/Route44.asm": "1ae8d452634fd0c248fed167792dbed6be093b760b1a2b57abb17edd572b0f8f",
+    "crystal:maps/MahoganyTown.asm": "908281b3dbb4c60408ce839e798a58f04b3fa3bcb811f3eeda897bae640b9516",
+    "crystal:maps/SproutTower1F.asm": "db94c6433cedc742a4b89f77dc9129c62366f7581288347a15a765ff10280536",
+    "crystal:maps/SproutTower2F.asm": "56cc17e8e7f7e5fc754f1795a0ea0046bdb586017fdfbe8bba5baf23d5787cd3",
+    "crystal:maps/SproutTower3F.asm": "eec2f4466fc64ba912288300c884e558b32e287ea593fa7668dd6524eee9a1b4",
+    "crystal:maps/TinTower1F.asm": "232a9c243862a0e87f2f748d222065094687abed796ce354a72bccba33ca5a7d",
+    "crystal:maps/TinTower2F.asm": "3456021ca708e79e3993850534584c51c28f79821d85cdfa330ddcb4cf4c441b",
+    "crystal:maps/TinTower3F.asm": "0355f338ccf786aec1f74e439e554410d6490300529496f57c89278b6c3c103d",
+    "crystal:maps/TinTower4F.asm": "4ff3f7cdd67965520ae3780099fcdf46ee5d4552f9dcd8f21b20a78a987a9410",
+    "crystal:maps/TinTower5F.asm": "d1fa91a8f3941f8ddfc9b22ba63efd5f712340f346f1db5e0e8a463a53cfbb47",
+    "crystal:maps/TinTower6F.asm": "0044c6626aebe1bf7e390bc46131356da01afea99b7e75deb577e7695b772a7e",
+    "crystal:maps/TinTower7F.asm": "214042eac23a6af1d3ca4e9856bf0a1f9909eb484b0647ece9be4ba669efdc8d",
+    "crystal:maps/TinTower8F.asm": "d06f94d0364c552bd2b03f5cea99ea0307b8d0095e0b234a62dae0a813f9f3d2",
+    "crystal:maps/TinTower9F.asm": "0538dbf7c4853caaa887f5ef5d817ec4ccb9bb3d05c83231e67ec75afbb6cd36",
+    "crystal:maps/BurnedTower1F.asm": "138d9f8347dabb4f3ae6e29091bb11e1fec7292855d93ab03424a06973d2bf98",
+    "crystal:maps/BurnedTowerB1F.asm": "996aedeb084d8a75de19d2b7fb7bccfc0750378501d237309370bacffcbec6b1",
+    "crystal:maps/NationalPark.asm": "f84eea5f509aa21a89654450754fb911909be44f0aee422a27bce1d126b10254",
+    "crystal:maps/RadioTower1F.asm": "ea7e425fc306cf4628b6d9f5c0338a62495956fac61dceaaedf1811bce41ddf6",
+    "crystal:maps/RadioTower2F.asm": "e7ef4c37b6373e0ce34c42fb8c8359e09734120788e9642c2b21c7826d149475",
+    "crystal:maps/RadioTower3F.asm": "c53909825889dba1c3e8b71c3792ef08f348a5d1b1121cb2d0e42ad3b4cd6998",
+    "crystal:maps/RadioTower4F.asm": "606909bdf387395381df3fcccd9171227ad02fe0f49c7eeb93c5f537fe714882",
+    "crystal:maps/RadioTower5F.asm": "ebeea5a0531b7cf33e79b58109dce25d2788eaec3af390df97de0952a39084f7",
+    "crystal:maps/RuinsOfAlphOutside.asm": "bc2e6fac55c6c8b04b1afb9d1d3916b975be5e3fc2c84abd8aae13fa7b920f9d",
+    "crystal:maps/RuinsOfAlphHoOhChamber.asm": "f11bfa2516e9503805fc24eada3a1d63843fd6195a7b7e50c2aad6f8bc73334b",
+    "crystal:maps/RuinsOfAlphKabutoChamber.asm": "4e422355bc93a67b9a3acb61f96ab882429ee92644ac08ec5119f2509ec85ee4",
+    "crystal:maps/RuinsOfAlphOmanyteChamber.asm": "3ce114320827304d06899fd56101c3b8b7b5c74ed94d05b07e84ef0769eb3f76",
+    "crystal:maps/RuinsOfAlphAerodactylChamber.asm": "ac6be5d7d5002949e7f78015453333f6b7f109293df30056370a004cc182474a",
+    "crystal:maps/RuinsOfAlphInnerChamber.asm": "9b0458a9ef676dbb4b5cf62c4b130633e142b629de6f33799b87dc32572fcdfd",
+    "crystal:maps/RuinsOfAlphResearchCenter.asm": "7053918ce830c6e079f3c10e66ab0c52e411025521b2bd847de5acf2ea485ff5",
+    "crystal:maps/UnionCave1F.asm": "0424ec4f54b1a198a6bcfefa9c23e535b110e80a8d82d92ec1f723fe130caa11",
+    "crystal:maps/UnionCaveB1F.asm": "20ecd12a04d5479a9e290d0a33b2190bc1904b3bb5081f1d7ee11b8ff859d498",
+    "crystal:maps/UnionCaveB2F.asm": "86f171291d1b4e80498e19ed3abfba95e0b9d1cbddf106614a0d461f97f8df52",
+    "crystal:maps/SlowpokeWellB1F.asm": "e7c670e4a57fa5cee45ec4d40f7e5ace23f07aa3a38251ee0024b27cdb10c4ae",
+    "crystal:maps/SlowpokeWellB2F.asm": "7375893d13f380fbb6e0a52c9c1fc0a89ec4ec1cf76fafef41a4bab7d7b67085",
+    "crystal:maps/OlivineLighthouse1F.asm": "d82ac5efd7c98decb47bee7b9a66483e060bc72ffcacdea2f6c9e9d1716d0b0f",
+    "crystal:maps/OlivineLighthouse2F.asm": "11e7394ae3001530208d06becf65dddc673f6643250a7eb919637f8352e65f6d",
+    "crystal:maps/OlivineLighthouse3F.asm": "96b1a0266ee3c223de177dc1f0290c0c87d9fff0b719260e1e40a2e9fb4a5609",
+    "crystal:maps/OlivineLighthouse4F.asm": "f837e7c9209642821c44862b6c571b57431527e7271ce212a1f2477149117051",
+    "crystal:maps/OlivineLighthouse5F.asm": "7195776e9b5124c5d742e8f58284e26d13f1c6f17616ebbbf3114cb814da7ab3",
+    "crystal:maps/OlivineLighthouse6F.asm": "bb40a15bc79d2e53e1c3e12790805a803b1ae1ec173c870ec81f44d731c9a140",
+    "crystal:maps/MahoganyMart1F.asm": "3f0641f568580732583f6868f0d10a5fd5b9c5cbb64e5c1d20e3f44a3cf61b63",
+    "crystal:maps/TeamRocketBaseB1F.asm": "fc2fed419ca14697b8ab39637bc4c4fbe8cc379d7c87a1d7b4ca0ee2a96f2459",
+    "crystal:maps/TeamRocketBaseB2F.asm": "acd2ab4c1710059288b9518dd8f4ea54c3908eae10b582afef6ea0b6b74b3ce6",
+    "crystal:maps/TeamRocketBaseB3F.asm": "a4c26ae17b817edcdceb9a899dc53c9271d21c476ac5046c577bfb1c05c0f095",
+    "crystal:maps/IlexForest.asm": "c18d2e3db31a1cea2ac0780c1ef746f1eebff27e7eeb577e147a30022efd9f26",
+    "crystal:maps/GoldenrodUnderground.asm": "e7d15eee8b3c5a126137c541ef6da149a97ed158a8f812f43be17f270176a7d6",
+    "crystal:maps/GoldenrodUndergroundSwitchRoomEntrances.asm": "6c6cbae7d2eec67354f70f850a0acdb58342cc0c3facd7b133ab691e3c3ad717",
+    "crystal:maps/GoldenrodUndergroundWarehouse.asm": "1fc20d64c3f2bb081bdbe8e7f7ad98029fa6c2d2a0082e3d57d218215e8c06b1",
+    "crystal:maps/MountMortar1FOutside.asm": "1179fcd8e4d82b65a3a50ad47f09088bad53939738986177eed5cfb74b79241b",
+    "crystal:maps/MountMortar1FInside.asm": "f441aba2b3bb9af67906aa5b0a09d08a9ce720692f944e2125e7061b084be405",
+    "crystal:maps/MountMortar2FInside.asm": "6146a40fa11aba2a29106e3381fbc5e035f7ad9c91e126e856dd1ffaf796b8ff",
+    "crystal:maps/MountMortarB1F.asm": "c656ab331b5e7b52fab78c4b947879ed6023e5a4e8f79764a7dfb2766c30650a",
+    "crystal:maps/IcePath1F.asm": "b8168ad96b03324e6f35fa044baba959f8435baf8cf0ee5348bd1a3dbde209aa",
+    "crystal:maps/IcePathB1F.asm": "006737d899e1153790f14431f183553540f8d2579f27f01cc97fd7201e55be19",
+    "crystal:maps/IcePathB2FMahoganySide.asm": "b7ae0ff0492f3bc36bf23ca7923a9813dd630a472b983abd4099e862dc3d7545",
+    "crystal:maps/IcePathB2FBlackthornSide.asm": "7de09b026f1f9c7c720c998b86ed31127e6ed1d3532860b50402e9ca009158f6",
+    "crystal:maps/IcePathB3F.asm": "35565da4c962e66e01f879719e14f53a1d99b5e5cddc8ca2cab8b19cae5c15c9",
+    "crystal:maps/WhirlIslandNW.asm": "55bd6ec900798f08aa51ea40c4050427e517d514c09b2462fb400d8690c54817",
+    "crystal:maps/WhirlIslandNE.asm": "f522680588f5e7011de5e68b6afb24dc12289a949b9350b70d94112fdc13b878",
+    "crystal:maps/WhirlIslandSW.asm": "a3625a1afdb22f5e297589fb5f5f6298144b7a9d294ba6cea21844f43568144e",
+    "crystal:maps/WhirlIslandCave.asm": "9ba1fae1faa4b86785163abed7827d3909d6cde75ed8d306e16340e26d67a5dc",
+    "crystal:maps/WhirlIslandSE.asm": "77873b014e44a0f097093065c09f9a05fa63e561741cec50523f21e767738c7a",
+    "crystal:maps/WhirlIslandB1F.asm": "fc9b02c04bc531c1df296ecac4874d626d81a1bafd16d839a4ea41143a2ef53c",
+    "crystal:maps/WhirlIslandB2F.asm": "1e4bdf0b30538da3600a808b53094ed6f9ac46a1b614ce4b391491639aac94c6",
+    "crystal:maps/WhirlIslandLugiaChamber.asm": "b94b8b4d47df830e76a1cfa66549f5460f3100b2cfcd1743a98025b6d27890cd",
+    "crystal:maps/SilverCaveRoom1.asm": "ebc6f27c749a36df84b0efe17d9475775494102c9488a22c949f1cde4443c73b",
+    "crystal:maps/SilverCaveRoom2.asm": "525b1677ee09623fcff91f505b4f12db192f9619f88a2678ae6cfe76d823b624",
+    "crystal:maps/SilverCaveRoom3.asm": "6ee2d65d1f81873e3b3bf8b59b6c305696f8d15405c195a80d5e75c82b2524e8",
+    "crystal:maps/SilverCaveItemRooms.asm": "9cec71c041d8352991b8ce0a8e5989115a8aecffdcf847f535260302828fcc94",
+    "crystal:maps/DarkCaveVioletEntrance.asm": "88f3b6c913523e0b1b49607a58b6a88878dfb092277f94722c3b6f57d448864b",
+    "crystal:maps/DarkCaveBlackthornEntrance.asm": "ae8a09454c514293862acec85cf36cdb3930e5a13375521264ea645bad04adfd",
+    "crystal:maps/DragonsDen1F.asm": "b8b200306ffedaeb71a095a08f6dfb1cef4a7eb6a286d995319c86644d4085d3",
+    "crystal:maps/DragonsDenB1F.asm": "72d5867986f959a77a33057f615c9e115cf69e962fbead25beb909045fcdd24a",
+    "crystal:maps/DragonShrine.asm": "ab278f7969edc1797f9ab74ef365c7e74a7849205cf57aab7440ca642b196fe7",
+    "crystal:maps/TohjoFalls.asm": "fb7feb0d15378369a705a999e4fedf4a3689f68bb68c744da4ad631ebec6c76b",
+    "crystal:maps/VictoryRoad.asm": "6f14d54690d403c08c004c49ee04ee779d915bf194623c22535128d892468735",
+    "crystal:maps/EcruteakTinTowerEntrance.asm": "39f8df4719cd6013563b383fb78e78475da8cea11404005339345bf411628372",
+    "crystal:maps/WiseTriosRoom.asm": "a6529924ad42ebe13e953969315e4d5fc2fd08df0bb3bd0c48eb560b58c72cbf",
+    "crystal:maps/DanceTheater.asm": "ab09361cab5e038adba0bdea3d594e05127a2fc6e972c910c28530cd39acacb5",
+    "crystal:maps/EcruteakGym.asm": "1657d8e971a1379894ead1e87ccb029cade08279266793535f4523c67ddc49f8",
+    "crystal:maps/EcruteakCity.asm": "bcca94dee0c2e0eb64603a5b9d79c8da9b2f9958a24af0873edafc21eb63fa7a",
+    "crystal:maps/BlackthornGym1F.asm": "c686af2650601ab310f2628554e318c2f1a4505efa91fde9f2b91975a7c339e0",
+    "crystal:maps/BlackthornGym2F.asm": "60a7f828c23279a0120785ebbae8f3b1d76894d89f66aed34e7f5c0f3f35a1a0",
+    "crystal:maps/Route45.asm": "454098aa02b4b4df1aece01e998a6a3f6e1658f89a73fc6733fe1d2712117efb",
+    "crystal:maps/Route46.asm": "4f628053d47575f33f3bc746b4d9cdca3821f82b458a9d9dc9ea57073a3d092c",
+    "crystal:maps/BlackthornCity.asm": "aedaea09bc9d9c0a3a69c1147ae5167f392ae893c50bda6dc52928e3bb0a08bc",
+    "crystal:maps/AzaleaGym.asm": "ba044ce1be9d8b3597159de9891f0740d85fe75e32d0ebe4b099907fd7fc1fa7",
+    "crystal:maps/Route33.asm": "deff008928b6a328aa5752e3c9d58ebd79a9f89c89937a7d999e58a0e48901b8",
+    "crystal:maps/AzaleaTown.asm": "8737b84581b295c71c703183950faa659ec00a624196668c5469d76a96d1a9a5",
+    "crystal:maps/Route43MahoganyGate.asm": "a17921da75a904662b0237f4aa6eb8722bac40da2f90a70165147e8566df0bc2",
+    "crystal:maps/Route43Gate.asm": "7d3ea1225d3a68d8953c4a76a92df23f3401cbb0cf77e80b0d5340fd5a7021a3",
+    "crystal:maps/Route43.asm": "f78cdee5812444e984880f27236405f5aae614363fa33f6cb2f0cf9d0691f8d0",
+    "crystal:maps/LakeOfRage.asm": "d21a3126b0e068d2aa43e9d3ba157d06d217efdb5eada27a58dafe9c57ded3c1",
+    "crystal:maps/Route32.asm": "d50f7cda3d6ad391a9039c90355608decc67749ebfa75a6e61fda3cd0e47103d",
+    "crystal:maps/Route35.asm": "776c14b963afd3a8dc378cac2da28b1f857b9bd86ef8080ff8d0f368ebe5c5ee",
+    "crystal:maps/Route36.asm": "a882d128eae96b18b15d256c867c62f711dfd3d0161af6940938899d2cc68bb8",
+    "crystal:maps/Route37.asm": "e76349b578d3f081cca09be07cac02cc9a0e86785734af75c2bf5565a3438837",
+    "crystal:maps/VioletCity.asm": "11b47cc94b08d06ad7356d59278711bfe4251be505b5292421ef24b5ec920931",
+    "crystal:maps/VioletGym.asm": "ae409447ad445418629513ae2a5c65ac2a8d564cc4cb356ad5899321be208625",
+    "crystal:maps/Route32RuinsOfAlphGate.asm": "461f2065de24d7ce48e68843a74760a775d3d98ca2bd5bd39e39ae238326ba4d",
+    "crystal:maps/Route35GoldenrodGate.asm": "3efc79d647dfb4a3f730d843173832e01469be9003487cb64617e6f4415dfb44",
+    "crystal:maps/Route35NationalParkGate.asm": "41e4cb1312f70f53511f7fe7ef2bb17779ce630d275c17afc0a1cb2ac8caca85",
+    "crystal:maps/Route36RuinsOfAlphGate.asm": "2d6e4d58c126e281168185d18b94ce1576e51dc9eb45ed195e46af4c17d3e04a",
+    "crystal:maps/Route36NationalParkGate.asm": "5ae68359480d2b718788c9cc4bda6576ecb1de7d3046c39bb744c5a0241ccf1a",
+    "crystal:maps/Route34.asm": "868f21da5a8a1db70f118b9b2a218a477de0f0b9999c1aeeedb20043f72429f3",
+    "crystal:maps/GoldenrodCity.asm": "4bf0c95929d17bcebfe86e4f1d73ac4243df98ffb2975bbb4258d720cabe6238",
+    "crystal:maps/GoldenrodGym.asm": "3a1e974e32de8312676c2aaa3dbfd993b2810f6c1b9ae9392814f1e12d2893a5",
+    "crystal:maps/IlexForestAzaleaGate.asm": "d74b3c411146cc57fa64ecc281c823a8f1e6e10b4a9a6e4abd1893b4c2dd5f2d",
+    "crystal:maps/Route34IlexForestGate.asm": "b9771a8a976bde199cb3bea183ab101ae30dcbc44f4b39a10283830ec9be6784",
+    "crystal:maps/TinTowerRoof.asm": "e7313befeb5c60f4d96581f8c56da10af3fbb1849af963af8cd2a7c8ca3fda6a",
+    "crystal:maps/Route23.asm": "bbc210a1d37a5071e64ca889f108bd2b579903acad3d7e078fd0f4d85e306c18",
+    "crystal:maps/IndigoPlateauPokecenter1F.asm": "aa79fb0c8139f06e8cf75b5252ea96a27d0e7df5454d2c2699f4d391feae22a2",
+    "crystal:maps/WillsRoom.asm": "10811c80b98dd417b8fc3323282496bb6e9c177dc8bf23d7448422d569947027",
+    "crystal:maps/KogasRoom.asm": "a7e14aa55d1a5848350baf88f0cd2c43736d0d4f7d30eaaf4e396b50eafea7ea",
+    "crystal:maps/BrunosRoom.asm": "35ee3e394222fc07cd0d9b08bfabab7fc4bd1e0a85d4c73a93521e6ee36e7f40",
+    "crystal:maps/KarensRoom.asm": "ab79770fffce285eefec9d50e1ac23a96096d5be2c54b8a94934a0287b37c01f",
+    "crystal:maps/LancesRoom.asm": "f424cf6c22486c896c86ec20272a00e8bd433536f89b58ebf214593948afc79c",
+    "crystal:maps/HallOfFame.asm": "e445aa93c20f2da2c6372517596e3c041adfec5d619736cd4d7ef86a8815ac59",
+    "crystal:maps/Route28.asm": "ce103b0ab11da5ed48286b509e5579ca1d9da37ff491bbfa1508ffa1c8a4abb8",
+    "crystal:maps/SilverCaveOutside.asm": "f50614a49799da871763ac9e7751977d390e36bfc5de2853a6bcf5af5656b2f3",
+    "crystal:maps/Route40.asm": "e5d347df57203649cc257138e5df352bff08f33405b4a92fc3212229d15d9dd5",
+    "crystal:maps/Route41.asm": "585bc64e75a4f20b8881a5efc8dcd18d2070a0dad1fc74619f8142d70d771499",
+    "crystal:maps/CianwoodCity.asm": "91f41f41a72afabe06ac649518c1671edacbb7efab414b4e5f88d59a80439684",
+    "crystal:maps/CianwoodGym.asm": "04709105a30464bbcd25db7a5a8fa3bd010859548f2b436db83e6f5e1d39fb79",
+    "crystal:maps/CianwoodPharmacy.asm": "d131c38cd44bfd1df4343de933cc93133425f0adcee22c595f6cf8f922c557e2",
+    "crystal:maps/Route40BattleTowerGate.asm": "80520ae6a6b810f1935f26db4f88461df5c2694bd22fccac3a997cef2c1104c3",
+    "crystal:maps/VictoryRoadGate.asm": "3eea0188cad635493e22f4356fabf3cf3f1f482aaf7873454db91efb3b6b09dd",
+    "crystal:maps/Route26.asm": "5fb888b380429862c3fd6f0a765d981d0e00a333a7119610dfb4de77cbbdbe5a",
+    "crystal:maps/Route27.asm": "8a51c05f24f77876e71e727467bc54241fd41576ea4d1756095db8488e0f26ab",
+    "crystal:maps/Route29.asm": "807f5b4cc8d0f0a5da1a8acdcfb2653b569ba87a973e85015053f40226d69f43",
+    "crystal:maps/NewBarkTown.asm": "398eb846b3775a5530b3a439abcf37eea2624fffb5c826db8aa8e2a1618b0c0d",
+    "crystal:maps/ElmsLab.asm": "bbbb3fa2ae9309bed8559fa07b92c1e995c73788d46f718657d588a10a62a51e",
+    "crystal:maps/Route29Route46Gate.asm": "3203171a6faef15777c1244bdb0fbb63b9becf6c3867bccd91f6887ca7cd1c22",
+    "crystal:maps/Route30.asm": "f525a04ea9131e5458f1349782c7f0ab0807e357d4ea0ad83cb17b3e183092f7",
+    "crystal:maps/Route31.asm": "edfb92c77e810107671f88e2d477dea438e3622dac3e94f3efa025ba382db795",
+    "crystal:maps/CherrygroveCity.asm": "323e51304944f5df03946535b4f8734629c493d3b9990e5b426856b97f5ba3bc",
+    "crystal:maps/MrPokemonsHouse.asm": "4058b5e9c55c7ac804cfea92c7d14a8e39b7cf6a23587b46338305b20041dc0b",
+    "crystal:maps/Route31VioletGate.asm": "aa9c42680a0d05e129c1586487375b8612266c4dcda44ff6050c22993ab0eeea"
+  },
+  "assets": [
+    {
+      "file": "obstacles/cut.png",
+      "width": 64,
+      "height": 16,
+      "sha256": "ee84ee73a8cd2dbb553ea78f1a7cf4305b3d5088de25a62cfa2ac2663bf7f8d9"
+    },
+    {
+      "file": "obstacles/smash.png",
+      "width": 64,
+      "height": 16,
+      "sha256": "3f1f89e5d1ffc908c7a9036cb8b9453fe813c44372f5d170a632aa2bef5319db"
+    },
+    {
+      "file": "obstacles/strength.png",
+      "width": 16,
+      "height": 16,
+      "sha256": "18046f75c0d57b0ef44676dcee3c38d1e8153cbea42c7bc15750bfb0bca1f28e"
+    },
+    {
+      "file": "obstacles/CREDITS.txt",
+      "sha256": "8136404e005d044f7195a29170ed00b0394c6a50241d9b6e770d8bd6d7105870"
+    }
+  ],
+  "maps": {
+    "viridian-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "35bd23a734ae8579dc38366892a1076bac6988a60d0071df96c85e6caa32389e",
+      "recipeSha256": "9eec05308ff2b9faa4eab6cdc1f56cc34cf5017feebb36a9ebe62c57319ea364",
+      "revision": "c4eaaa88e9f22c5de1f5452142b9fdb5445e412c4cdac32277ef62805cdb7c89",
+      "obstacles": [
+        {
+          "id": "event-1",
+          "kind": "cut",
+          "x": 11,
+          "y": 24,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-7",
+          "kind": "cut",
+          "x": 18,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 16
+        },
+        {
+          "x": -1,
+          "y": 17
+        },
+        {
+          "x": -1,
+          "y": 18
+        },
+        {
+          "x": -1,
+          "y": 19
+        },
+        {
+          "x": 0,
+          "y": 16
+        },
+        {
+          "x": 0,
+          "y": 17
+        },
+        {
+          "x": 0,
+          "y": 18
+        },
+        {
+          "x": 0,
+          "y": 19
+        },
+        {
+          "x": 19,
+          "y": -1
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 20,
+          "y": -1
+        },
+        {
+          "x": 20,
+          "y": 0
+        },
+        {
+          "x": 21,
+          "y": -1
+        },
+        {
+          "x": 21,
+          "y": 0
+        },
+        {
+          "x": 22,
+          "y": -1
+        },
+        {
+          "x": 22,
+          "y": 0
+        },
+        {
+          "x": 22,
+          "y": 39
+        },
+        {
+          "x": 22,
+          "y": 40
+        },
+        {
+          "x": 23,
+          "y": -1
+        },
+        {
+          "x": 23,
+          "y": 0
+        },
+        {
+          "x": 23,
+          "y": 39
+        },
+        {
+          "x": 23,
+          "y": 40
+        },
+        {
+          "x": 24,
+          "y": 39
+        },
+        {
+          "x": 24,
+          "y": 40
+        },
+        {
+          "x": 25,
+          "y": 39
+        },
+        {
+          "x": 25,
+          "y": 40
+        },
+        {
+          "x": 26,
+          "y": 32
+        },
+        {
+          "x": 33,
+          "y": 26
+        },
+        {
+          "x": 36,
+          "y": 10
+        }
+      ]
+    },
+    "route-2": {
+      "width": 24,
+      "height": 80,
+      "layoutSha256": "454f11f88e3d9716277d66ed5b8a39df4eec8698c6c4d5c91e1aa47ff6fd9c29",
+      "recipeSha256": "37e1cd2a5ff15d38d93c1ed175602934b8d43879d95b08802ea639eb8830d445",
+      "revision": "ab20837a266f6897484c8b5c5b30469d5998e562d7d9be3351c02a47a12e1567",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "cut",
+          "x": 16,
+          "y": 62,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-1",
+          "kind": "cut",
+          "x": 15,
+          "y": 69,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-2",
+          "kind": "cut",
+          "x": 11,
+          "y": 13,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-3",
+          "kind": "cut",
+          "x": 18,
+          "y": 26,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 13
+        },
+        {
+          "x": 5,
+          "y": 51
+        },
+        {
+          "x": 6,
+          "y": 13
+        },
+        {
+          "x": 6,
+          "y": 51
+        },
+        {
+          "x": 7,
+          "y": 79
+        },
+        {
+          "x": 7,
+          "y": 80
+        },
+        {
+          "x": 8,
+          "y": -1
+        },
+        {
+          "x": 8,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 79
+        },
+        {
+          "x": 8,
+          "y": 80
+        },
+        {
+          "x": 9,
+          "y": -1
+        },
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 79
+        },
+        {
+          "x": 9,
+          "y": 80
+        },
+        {
+          "x": 10,
+          "y": -1
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 79
+        },
+        {
+          "x": 10,
+          "y": 80
+        },
+        {
+          "x": 11,
+          "y": -1
+        },
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 79
+        },
+        {
+          "x": 11,
+          "y": 80
+        },
+        {
+          "x": 12,
+          "y": 78
+        },
+        {
+          "x": 17,
+          "y": 11
+        }
+      ]
+    },
+    "pewter-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "a03e9f7a33a4bbfee6ba919ab6509f158740706d2f7f9d6bcdbe00cc9e86c21f",
+      "recipeSha256": "8d513545b0c6a580dc143bbc5a8cc752ea97ce34e06fd6c41688f4ae80ac403f",
+      "revision": "5b22d8c62f8d0929fa172b9f0e9ec881a199c1d7909df6625a9a1c5ff068ef3d",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "cut",
+          "x": 30,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 6,
+          "y": 15
+        },
+        {
+          "x": 15,
+          "y": 16
+        },
+        {
+          "x": 20,
+          "y": 39
+        },
+        {
+          "x": 20,
+          "y": 40
+        },
+        {
+          "x": 21,
+          "y": 39
+        },
+        {
+          "x": 21,
+          "y": 40
+        },
+        {
+          "x": 22,
+          "y": 39
+        },
+        {
+          "x": 22,
+          "y": 40
+        },
+        {
+          "x": 23,
+          "y": 39
+        },
+        {
+          "x": 23,
+          "y": 40
+        },
+        {
+          "x": 26,
+          "y": 34
+        },
+        {
+          "x": 33,
+          "y": 27
+        },
+        {
+          "x": 47,
+          "y": 20
+        },
+        {
+          "x": 47,
+          "y": 21
+        },
+        {
+          "x": 47,
+          "y": 22
+        },
+        {
+          "x": 48,
+          "y": 20
+        },
+        {
+          "x": 48,
+          "y": 21
+        },
+        {
+          "x": 48,
+          "y": 22
+        }
+      ]
+    },
+    "cerulean-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "1e7044a07cb5a3e2c5c8d4d92745f737998db5a148841448b0855affd66623d5",
+      "recipeSha256": "b7eba679b9a5870dd8e56ef0910f2615b49ae94b17c4c39dc3095822dc17d5f3",
+      "revision": "8ef97d0a0677ad1ed757f7abe5daf376b945b9df638fd5fbd333c4b843ea8ef3",
+      "obstacles": [
+        {
+          "id": "event-8",
+          "kind": "cut",
+          "x": 26,
+          "y": 32,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 13
+        },
+        {
+          "x": -1,
+          "y": 14
+        },
+        {
+          "x": -1,
+          "y": 16
+        },
+        {
+          "x": -1,
+          "y": 17
+        },
+        {
+          "x": -1,
+          "y": 18
+        },
+        {
+          "x": -1,
+          "y": 20
+        },
+        {
+          "x": -1,
+          "y": 21
+        },
+        {
+          "x": -1,
+          "y": 22
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 14
+        },
+        {
+          "x": 0,
+          "y": 16
+        },
+        {
+          "x": 0,
+          "y": 17
+        },
+        {
+          "x": 0,
+          "y": 18
+        },
+        {
+          "x": 0,
+          "y": 20
+        },
+        {
+          "x": 0,
+          "y": 21
+        },
+        {
+          "x": 0,
+          "y": 22
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 1,
+          "y": 20
+        },
+        {
+          "x": 15,
+          "y": 39
+        },
+        {
+          "x": 15,
+          "y": 40
+        },
+        {
+          "x": 16,
+          "y": -1
+        },
+        {
+          "x": 16,
+          "y": 0
+        },
+        {
+          "x": 16,
+          "y": 39
+        },
+        {
+          "x": 16,
+          "y": 40
+        },
+        {
+          "x": 17,
+          "y": -1
+        },
+        {
+          "x": 17,
+          "y": 0
+        },
+        {
+          "x": 17,
+          "y": 39
+        },
+        {
+          "x": 17,
+          "y": 40
+        },
+        {
+          "x": 18,
+          "y": -1
+        },
+        {
+          "x": 18,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": 39
+        },
+        {
+          "x": 18,
+          "y": 40
+        },
+        {
+          "x": 19,
+          "y": -1
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 20,
+          "y": -1
+        },
+        {
+          "x": 20,
+          "y": 0
+        },
+        {
+          "x": 20,
+          "y": 39
+        },
+        {
+          "x": 20,
+          "y": 40
+        },
+        {
+          "x": 21,
+          "y": 39
+        },
+        {
+          "x": 21,
+          "y": 40
+        },
+        {
+          "x": 22,
+          "y": -1
+        },
+        {
+          "x": 22,
+          "y": 0
+        },
+        {
+          "x": 22,
+          "y": 39
+        },
+        {
+          "x": 22,
+          "y": 40
+        },
+        {
+          "x": 23,
+          "y": -1
+        },
+        {
+          "x": 23,
+          "y": 0
+        },
+        {
+          "x": 23,
+          "y": 39
+        },
+        {
+          "x": 23,
+          "y": 40
+        },
+        {
+          "x": 24,
+          "y": -1
+        },
+        {
+          "x": 24,
+          "y": 0
+        },
+        {
+          "x": 24,
+          "y": 39
+        },
+        {
+          "x": 24,
+          "y": 40
+        },
+        {
+          "x": 25,
+          "y": 39
+        },
+        {
+          "x": 25,
+          "y": 40
+        },
+        {
+          "x": 26,
+          "y": -1
+        },
+        {
+          "x": 26,
+          "y": 0
+        },
+        {
+          "x": 26,
+          "y": 39
+        },
+        {
+          "x": 26,
+          "y": 40
+        },
+        {
+          "x": 27,
+          "y": -1
+        },
+        {
+          "x": 27,
+          "y": 0
+        },
+        {
+          "x": 27,
+          "y": 39
+        },
+        {
+          "x": 27,
+          "y": 40
+        },
+        {
+          "x": 28,
+          "y": -1
+        },
+        {
+          "x": 28,
+          "y": 0
+        },
+        {
+          "x": 29,
+          "y": 39
+        },
+        {
+          "x": 29,
+          "y": 40
+        },
+        {
+          "x": 30,
+          "y": 39
+        },
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 31,
+          "y": 21
+        },
+        {
+          "x": 31,
+          "y": 39
+        },
+        {
+          "x": 31,
+          "y": 40
+        },
+        {
+          "x": 32,
+          "y": 39
+        },
+        {
+          "x": 32,
+          "y": 40
+        },
+        {
+          "x": 33,
+          "y": 29
+        },
+        {
+          "x": 34,
+          "y": 22
+        },
+        {
+          "x": 47,
+          "y": 18
+        },
+        {
+          "x": 47,
+          "y": 19
+        },
+        {
+          "x": 48,
+          "y": 18
+        },
+        {
+          "x": 48,
+          "y": 19
+        }
+      ]
+    },
+    "vermilion-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "68426c0b7dc1781529b13d594ecf28e798362ddbb6b477a50e6c89e328fce0d2",
+      "recipeSha256": "1392b18b9a009bc39e71f4cfdc3b3776b16aa4044c5e7e35e9c65621ed087ad5",
+      "revision": "caa6dca81c74174ce791ca3cd3dca2dc040a1fc000b898464d1b31c145363f83",
+      "obstacles": [
+        {
+          "id": "event-6",
+          "kind": "cut",
+          "x": 19,
+          "y": 24,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 14,
+          "y": 25
+        },
+        {
+          "x": 22,
+          "y": -1
+        },
+        {
+          "x": 22,
+          "y": 0
+        },
+        {
+          "x": 22,
+          "y": 34
+        },
+        {
+          "x": 23,
+          "y": -1
+        },
+        {
+          "x": 23,
+          "y": 0
+        },
+        {
+          "x": 23,
+          "y": 34
+        },
+        {
+          "x": 24,
+          "y": -1
+        },
+        {
+          "x": 24,
+          "y": 0
+        },
+        {
+          "x": 24,
+          "y": 34
+        },
+        {
+          "x": 47,
+          "y": 18
+        },
+        {
+          "x": 47,
+          "y": 19
+        },
+        {
+          "x": 47,
+          "y": 20
+        },
+        {
+          "x": 47,
+          "y": 21
+        },
+        {
+          "x": 47,
+          "y": 22
+        },
+        {
+          "x": 47,
+          "y": 23
+        },
+        {
+          "x": 48,
+          "y": 18
+        },
+        {
+          "x": 48,
+          "y": 19
+        },
+        {
+          "x": 48,
+          "y": 20
+        },
+        {
+          "x": 48,
+          "y": 21
+        },
+        {
+          "x": 48,
+          "y": 22
+        },
+        {
+          "x": 48,
+          "y": 23
+        }
+      ]
+    },
+    "celadon-city": {
+      "width": 60,
+      "height": 40,
+      "layoutSha256": "3c7b1ee3da8f6fd2e416b96394a5cf01ec5775e40bfe12607de3984d54e5a091",
+      "recipeSha256": "25b8cc9fcb6edb9a2b38633e42847690f6105aa7bedc42b3ee90d9b3bcb80af3",
+      "revision": "9b530917b0214c5fb4e325f7f4bdce5f6bdc4291cafecc8356c00928fd75f3d6",
+      "obstacles": [
+        {
+          "id": "event-9",
+          "kind": "cut",
+          "x": 52,
+          "y": 22,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 40,
+          "y": 35,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 22
+        },
+        {
+          "x": -1,
+          "y": 23
+        },
+        {
+          "x": -1,
+          "y": 24
+        },
+        {
+          "x": 0,
+          "y": 22
+        },
+        {
+          "x": 0,
+          "y": 23
+        },
+        {
+          "x": 0,
+          "y": 24
+        },
+        {
+          "x": 11,
+          "y": 30
+        },
+        {
+          "x": 34,
+          "y": 21
+        },
+        {
+          "x": 59,
+          "y": 12
+        },
+        {
+          "x": 59,
+          "y": 13
+        },
+        {
+          "x": 59,
+          "y": 14
+        },
+        {
+          "x": 59,
+          "y": 15
+        },
+        {
+          "x": 60,
+          "y": 12
+        },
+        {
+          "x": 60,
+          "y": 13
+        },
+        {
+          "x": 60,
+          "y": 14
+        },
+        {
+          "x": 60,
+          "y": 15
+        }
+      ]
+    },
+    "fuchsia-city": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "e8ef90c6d0601530719365158bf36719e474492932294f91b9b37b43bc30102d",
+      "recipeSha256": "f29a86b4154bc7df57394e44d5828f3bc26744708903bad7c90966dc8b05924a",
+      "revision": "c3e03f889e0f41995fc2acb14adb6c4cafd22d8d1ed3be9dd039fc31cf24ab85",
+      "obstacles": [
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 30,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-11",
+          "kind": "cut",
+          "x": 21,
+          "y": 13,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-12",
+          "kind": "cut",
+          "x": 32,
+          "y": 16,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-13",
+          "kind": "cut",
+          "x": 24,
+          "y": 22,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 18
+        },
+        {
+          "x": -1,
+          "y": 19
+        },
+        {
+          "x": -1,
+          "y": 20
+        },
+        {
+          "x": 0,
+          "y": 18
+        },
+        {
+          "x": 0,
+          "y": 19
+        },
+        {
+          "x": 0,
+          "y": 20
+        },
+        {
+          "x": 9,
+          "y": 32
+        },
+        {
+          "x": 15,
+          "y": 11
+        },
+        {
+          "x": 19,
+          "y": 39
+        },
+        {
+          "x": 19,
+          "y": 40
+        },
+        {
+          "x": 20,
+          "y": 39
+        },
+        {
+          "x": 20,
+          "y": 40
+        },
+        {
+          "x": 21,
+          "y": 39
+        },
+        {
+          "x": 21,
+          "y": 40
+        },
+        {
+          "x": 22,
+          "y": 39
+        },
+        {
+          "x": 22,
+          "y": 40
+        },
+        {
+          "x": 23,
+          "y": 39
+        },
+        {
+          "x": 23,
+          "y": 40
+        },
+        {
+          "x": 24,
+          "y": 5
+        },
+        {
+          "x": 24,
+          "y": 39
+        },
+        {
+          "x": 24,
+          "y": 40
+        },
+        {
+          "x": 25,
+          "y": 39
+        },
+        {
+          "x": 25,
+          "y": 40
+        },
+        {
+          "x": 26,
+          "y": 39
+        },
+        {
+          "x": 26,
+          "y": 40
+        },
+        {
+          "x": 27,
+          "y": 39
+        },
+        {
+          "x": 27,
+          "y": 40
+        },
+        {
+          "x": 28,
+          "y": 39
+        },
+        {
+          "x": 28,
+          "y": 40
+        },
+        {
+          "x": 33,
+          "y": 11
+        },
+        {
+          "x": 40,
+          "y": 6
+        },
+        {
+          "x": 47,
+          "y": 20
+        },
+        {
+          "x": 47,
+          "y": 21
+        },
+        {
+          "x": 47,
+          "y": 22
+        },
+        {
+          "x": 48,
+          "y": 20
+        },
+        {
+          "x": 48,
+          "y": 21
+        },
+        {
+          "x": 48,
+          "y": 22
+        }
+      ]
+    },
+    "celadon-gym": {
+      "width": 13,
+      "height": 20,
+      "layoutSha256": "4a67ef75c8c6aa3e738fc3273a3e7392db1356f09b6e7b0580e2176539aa9759",
+      "recipeSha256": "4a49934fa61ee314f8a11b2e04be50c7e7fc1590f065fc446005ee869e8bd55e",
+      "revision": "906426f599328310dde3a297acf57bafb9748f7bd22559dde4f47b33a9bdacea",
+      "obstacles": [
+        {
+          "id": "event-8",
+          "kind": "cut",
+          "x": 6,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-9",
+          "kind": "cut",
+          "x": 3,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 9,
+          "y": 6,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 11
+        },
+        {
+          "x": 4,
+          "y": 18
+        },
+        {
+          "x": 5,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 18
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 18
+        }
+      ]
+    },
+    "route-8": {
+      "width": 72,
+      "height": 20,
+      "layoutSha256": "656e09d2fffe3da0ccbfd8c5ffb09b66c67638e42bd705c595181e522a87ae56",
+      "recipeSha256": "722a8f570fe94ab28c146c6a8cea7659958f8c7db5d565281f7fda64607d0281",
+      "revision": "30be20363775e7c01c1f1c4140128f18b8af7eefa27534f99465913ffda34d54",
+      "obstacles": [
+        {
+          "id": "event-9",
+          "kind": "cut",
+          "x": 33,
+          "y": 15,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 47,
+          "y": 12,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 7,
+          "y": 10
+        },
+        {
+          "x": 13,
+          "y": 4
+        },
+        {
+          "x": 29,
+          "y": 3
+        },
+        {
+          "x": 29,
+          "y": 5
+        },
+        {
+          "x": 29,
+          "y": 6
+        },
+        {
+          "x": 62,
+          "y": 14
+        },
+        {
+          "x": 71,
+          "y": 9
+        },
+        {
+          "x": 71,
+          "y": 10
+        },
+        {
+          "x": 71,
+          "y": 11
+        },
+        {
+          "x": 72,
+          "y": 9
+        },
+        {
+          "x": 72,
+          "y": 10
+        },
+        {
+          "x": 72,
+          "y": 11
+        }
+      ]
+    },
+    "route-9": {
+      "width": 72,
+      "height": 20,
+      "layoutSha256": "6aa1bed7013ac2244263d36cce9d294e1b19f2e0e086cc50f91c2654eb0879cd",
+      "recipeSha256": "0267332f760684ba9cf1ed9ba0197acdd9894a85c5112d0a9a839791ad67b617",
+      "revision": "2297f1cc8dbbe3b87d6944e225c22dfb6327ad698b17d92b73abdadaecee3951",
+      "obstacles": [
+        {
+          "id": "event-9",
+          "kind": "cut",
+          "x": 2,
+          "y": 8,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 20,
+          "y": 17
+        },
+        {
+          "x": 26,
+          "y": 1
+        },
+        {
+          "x": 36,
+          "y": 17
+        },
+        {
+          "x": 49,
+          "y": 7
+        },
+        {
+          "x": 53,
+          "y": 2
+        },
+        {
+          "x": 61,
+          "y": 16
+        },
+        {
+          "x": 71,
+          "y": 8
+        },
+        {
+          "x": 71,
+          "y": 9
+        },
+        {
+          "x": 71,
+          "y": 10
+        },
+        {
+          "x": 72,
+          "y": 8
+        },
+        {
+          "x": 72,
+          "y": 9
+        },
+        {
+          "x": 72,
+          "y": 10
+        }
+      ]
+    },
+    "route-10": {
+      "width": 24,
+      "height": 80,
+      "layoutSha256": "d3fa15960e0a90d667f384f7eafd0ebb5083d660c4a235b701ed3ecb8d231a55",
+      "recipeSha256": "9cb80633c833abe8daaff6ea5d6805a93b8881a88acf3861fd81a8ace0149a80",
+      "revision": "f8b88500ccf6f7faf1407f78a0f01a24f7f90717a7019de9b8e6f64d70d79481",
+      "obstacles": [
+        {
+          "id": "event-6",
+          "kind": "cut",
+          "x": 10,
+          "y": 20,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-7",
+          "kind": "cut",
+          "x": 10,
+          "y": 22,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-8",
+          "kind": "cut",
+          "x": 10,
+          "y": 24,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-9",
+          "kind": "cut",
+          "x": 10,
+          "y": 26,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 2,
+          "y": 37
+        },
+        {
+          "x": 4,
+          "y": 62
+        },
+        {
+          "x": 4,
+          "y": 68
+        },
+        {
+          "x": 7,
+          "y": 40
+        },
+        {
+          "x": 8,
+          "y": 19
+        },
+        {
+          "x": 8,
+          "y": 57
+        },
+        {
+          "x": 8,
+          "y": 79
+        },
+        {
+          "x": 8,
+          "y": 80
+        },
+        {
+          "x": 9,
+          "y": 79
+        },
+        {
+          "x": 9,
+          "y": 80
+        },
+        {
+          "x": 10,
+          "y": 79
+        },
+        {
+          "x": 10,
+          "y": 80
+        },
+        {
+          "x": 11,
+          "y": 79
+        },
+        {
+          "x": 11,
+          "y": 80
+        },
+        {
+          "x": 12,
+          "y": 79
+        },
+        {
+          "x": 12,
+          "y": 80
+        }
+      ]
+    },
+    "route-12": {
+      "width": 24,
+      "height": 120,
+      "layoutSha256": "c7cca7ad7c27767809f28f18e368ce8fd9167d7d232fd216cf1c58aaba93ca54",
+      "recipeSha256": "588efc056941131214073e92b9724995df4ed4374d2ae18d1fcfc829447d0633",
+      "revision": "213107a72cae273378de3de421a06c0f8213763dee625821520a838ba1b7b79c",
+      "obstacles": [
+        {
+          "id": "event-8",
+          "kind": "cut",
+          "x": 11,
+          "y": 100,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-13",
+          "kind": "cut",
+          "x": 12,
+          "y": 111,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 69
+        },
+        {
+          "x": -1,
+          "y": 70
+        },
+        {
+          "x": -1,
+          "y": 71
+        },
+        {
+          "x": 0,
+          "y": 69
+        },
+        {
+          "x": 0,
+          "y": 70
+        },
+        {
+          "x": 0,
+          "y": 71
+        },
+        {
+          "x": 11,
+          "y": -1
+        },
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": -1
+        },
+        {
+          "x": 12,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 87
+        },
+        {
+          "x": 14,
+          "y": 15
+        },
+        {
+          "x": 14,
+          "y": 21
+        },
+        {
+          "x": 14,
+          "y": 119
+        },
+        {
+          "x": 14,
+          "y": 120
+        },
+        {
+          "x": 15,
+          "y": 15
+        },
+        {
+          "x": 15,
+          "y": 119
+        },
+        {
+          "x": 15,
+          "y": 120
+        },
+        {
+          "x": 16,
+          "y": 119
+        },
+        {
+          "x": 16,
+          "y": 120
+        },
+        {
+          "x": 17,
+          "y": 119
+        },
+        {
+          "x": 17,
+          "y": 120
+        },
+        {
+          "x": 18,
+          "y": 119
+        },
+        {
+          "x": 18,
+          "y": 120
+        },
+        {
+          "x": 19,
+          "y": 119
+        },
+        {
+          "x": 19,
+          "y": 120
+        }
+      ]
+    },
+    "route-13": {
+      "width": 72,
+      "height": 20,
+      "layoutSha256": "aa19ea5a8cdf7debed24d407b62a25e98db4daf79029dacf31c08bc42cfda19d",
+      "recipeSha256": "3cfb1bd4aab0c61e10fd8072461c68807b100ea733a73d0df7d2fbf904f03731",
+      "revision": "e8486353d5b3f53838d035241488038dbe36a2d3ea9635314d54f5c5faac43cd",
+      "obstacles": [
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 44,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 5
+        },
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 36,
+          "y": 13
+        },
+        {
+          "x": 62,
+          "y": -1
+        },
+        {
+          "x": 62,
+          "y": 0
+        },
+        {
+          "x": 63,
+          "y": -1
+        },
+        {
+          "x": 63,
+          "y": 0
+        },
+        {
+          "x": 64,
+          "y": -1
+        },
+        {
+          "x": 64,
+          "y": 0
+        },
+        {
+          "x": 65,
+          "y": -1
+        },
+        {
+          "x": 65,
+          "y": 0
+        },
+        {
+          "x": 66,
+          "y": -1
+        },
+        {
+          "x": 66,
+          "y": 0
+        },
+        {
+          "x": 67,
+          "y": -1
+        },
+        {
+          "x": 67,
+          "y": 0
+        }
+      ]
+    },
+    "route-14": {
+      "width": 24,
+      "height": 60,
+      "layoutSha256": "89acfb0f9630bb312d3963e85c61dfc76f0ca951046b4043c63cd5399f514719",
+      "recipeSha256": "a2291cfbb5b23fec257218d593cd3a72114e6e2c4d0f5a75cb44614e13ab4ecd",
+      "revision": "b12e39a415bef7007b1941895d2b94a474d422bc11b77a4315fc8bdefd61188c",
+      "obstacles": [
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 7,
+          "y": 26,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-11",
+          "kind": "cut",
+          "x": 12,
+          "y": 35,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-12",
+          "kind": "cut",
+          "x": 1,
+          "y": 47,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 47
+        },
+        {
+          "x": -1,
+          "y": 48
+        },
+        {
+          "x": -1,
+          "y": 50
+        },
+        {
+          "x": -1,
+          "y": 51
+        },
+        {
+          "x": -1,
+          "y": 52
+        },
+        {
+          "x": -1,
+          "y": 53
+        },
+        {
+          "x": -1,
+          "y": 54
+        },
+        {
+          "x": 0,
+          "y": 47
+        },
+        {
+          "x": 0,
+          "y": 48
+        },
+        {
+          "x": 0,
+          "y": 50
+        },
+        {
+          "x": 0,
+          "y": 51
+        },
+        {
+          "x": 0,
+          "y": 52
+        },
+        {
+          "x": 0,
+          "y": 53
+        },
+        {
+          "x": 0,
+          "y": 54
+        },
+        {
+          "x": 12,
+          "y": 54
+        },
+        {
+          "x": 23,
+          "y": 5
+        },
+        {
+          "x": 23,
+          "y": 7
+        },
+        {
+          "x": 23,
+          "y": 9
+        },
+        {
+          "x": 23,
+          "y": 11
+        },
+        {
+          "x": 24,
+          "y": 5
+        },
+        {
+          "x": 24,
+          "y": 7
+        },
+        {
+          "x": 24,
+          "y": 9
+        },
+        {
+          "x": 24,
+          "y": 11
+        }
+      ]
+    },
+    "route-16": {
+      "width": 48,
+      "height": 20,
+      "layoutSha256": "a9e1ab74b0c77a6ac22c5033d4ed891e239bbfc497affea124e400043dfb7d33",
+      "recipeSha256": "692c3e9da62cec411575ccc08077016af2e715d80687b323301b19c6f3610ac4",
+      "revision": "b33c52147399c94cf453f1f893a4af76d1de0ba60257f4845f38833746c5702d",
+      "obstacles": [
+        {
+          "id": "event-6",
+          "kind": "cut",
+          "x": 41,
+          "y": 11,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 2,
+          "y": 19
+        },
+        {
+          "x": 2,
+          "y": 20
+        },
+        {
+          "x": 3,
+          "y": 19
+        },
+        {
+          "x": 3,
+          "y": 20
+        },
+        {
+          "x": 4,
+          "y": 19
+        },
+        {
+          "x": 4,
+          "y": 20
+        },
+        {
+          "x": 5,
+          "y": 19
+        },
+        {
+          "x": 5,
+          "y": 20
+        },
+        {
+          "x": 6,
+          "y": 19
+        },
+        {
+          "x": 6,
+          "y": 20
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 7,
+          "y": 20
+        },
+        {
+          "x": 8,
+          "y": 19
+        },
+        {
+          "x": 8,
+          "y": 20
+        },
+        {
+          "x": 9,
+          "y": 19
+        },
+        {
+          "x": 9,
+          "y": 20
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 19
+        },
+        {
+          "x": 10,
+          "y": 20
+        },
+        {
+          "x": 11,
+          "y": 19
+        },
+        {
+          "x": 11,
+          "y": 20
+        },
+        {
+          "x": 12,
+          "y": 19
+        },
+        {
+          "x": 12,
+          "y": 20
+        },
+        {
+          "x": 13,
+          "y": 19
+        },
+        {
+          "x": 13,
+          "y": 20
+        },
+        {
+          "x": 14,
+          "y": 19
+        },
+        {
+          "x": 14,
+          "y": 20
+        },
+        {
+          "x": 20,
+          "y": 6
+        },
+        {
+          "x": 20,
+          "y": 13
+        },
+        {
+          "x": 27,
+          "y": 6
+        },
+        {
+          "x": 27,
+          "y": 13
+        },
+        {
+          "x": 47,
+          "y": 12
+        },
+        {
+          "x": 47,
+          "y": 13
+        },
+        {
+          "x": 47,
+          "y": 14
+        },
+        {
+          "x": 48,
+          "y": 12
+        },
+        {
+          "x": 48,
+          "y": 13
+        },
+        {
+          "x": 48,
+          "y": 14
+        }
+      ]
+    },
+    "route-25": {
+      "width": 72,
+      "height": 20,
+      "layoutSha256": "5ff63376eed86426fce995c2a32ffa27b417496bf8c4a1fb5ce04699bf5fd25a",
+      "recipeSha256": "1e9b03448e5d6fe1c562cf79d0b320463626cd8ee9f4baa457187890647ff011",
+      "revision": "0280bf9ee4fe06c4caf3b419812c09eb0eccf5ec75dca08102bb080b64038a22",
+      "obstacles": [
+        {
+          "id": "event-10",
+          "kind": "cut",
+          "x": 30,
+          "y": 3,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 3
+        },
+        {
+          "x": -1,
+          "y": 4
+        },
+        {
+          "x": -1,
+          "y": 5
+        },
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 18,
+          "y": 2
+        },
+        {
+          "x": 22,
+          "y": 4
+        },
+        {
+          "x": 27,
+          "y": 9
+        },
+        {
+          "x": 36,
+          "y": 4
+        },
+        {
+          "x": 42,
+          "y": 5
+        },
+        {
+          "x": 51,
+          "y": 4
+        }
+      ]
+    },
+    "victory-road-1-f": {
+      "width": 48,
+      "height": 22,
+      "layoutSha256": "039040a66abbef5210dbf81c2b055856d2c52d6d0a77ebd69e81fb83927d3ee9",
+      "recipeSha256": "c71f9b9b150725fd849d86968a170b767f23b7ed07f43612eed6ccff0dc2bac0",
+      "revision": "3c0cdd379f6fc38b820ac94200e33f9af3459453ac6965af2946333ae7e22d2d",
+      "obstacles": [
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 7,
+          "y": 18,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 4,
+          "y": 12,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 16,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 20
+        }
+      ]
+    },
+    "victory-road-2-f": {
+      "width": 51,
+      "height": 22,
+      "layoutSha256": "88a6ac721f3436a7e1c044641760c6ef75ac43be7ceadf9d0fc474514fa36a6d",
+      "recipeSha256": "f57315b9cc695477a807d45da44d8bb79240cc886d7e87b500a7ccb2418104b4",
+      "revision": "f7bd5ba74f0b8dccfc3a5ce8847f741c780c24fa7b9b1348ae8013e64632f7f1",
+      "obstacles": [
+        {
+          "id": "event-9",
+          "kind": "strength",
+          "x": 8,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-10",
+          "kind": "strength",
+          "x": 6,
+          "y": 17,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-11",
+          "kind": "strength",
+          "x": 33,
+          "y": 19,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 34,
+          "y": 9
+        },
+        {
+          "x": 34,
+          "y": 19
+        },
+        {
+          "x": 36,
+          "y": 17
+        },
+        {
+          "x": 38,
+          "y": 9
+        },
+        {
+          "x": 47,
+          "y": 13
+        },
+        {
+          "x": 48,
+          "y": 12
+        },
+        {
+          "x": 49,
+          "y": 13
+        }
+      ]
+    },
+    "victory-road-3-f": {
+      "width": 45,
+      "height": 22,
+      "layoutSha256": "b9de7f6d742baf37f0938aee6a8331b24ffa74c77e0d24110ea054b801223f6c",
+      "recipeSha256": "51bdd0500fe26a69340dd1b6c9f0810787532096302f2ad2a9af569b64dd8d1d",
+      "revision": "f8592144ecb64ebfa175a7dcd5a41ddefc3b168bd11b40b71cc1dff7a9284415",
+      "obstacles": [
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 19,
+          "y": 15,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 33,
+          "y": 18,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "strength",
+          "x": 35,
+          "y": 13,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-9",
+          "kind": "strength",
+          "x": 32,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 34,
+          "y": 9
+        },
+        {
+          "x": 34,
+          "y": 18
+        },
+        {
+          "x": 37,
+          "y": 10
+        },
+        {
+          "x": 39,
+          "y": 17
+        }
+      ]
+    },
+    "cerulean-cave-1-f": {
+      "width": 40,
+      "height": 23,
+      "layoutSha256": "5e59ecc2b687402275719f757a5b7717797a537f578e8ff03b618fe00c2c7c0e",
+      "recipeSha256": "ca697fabd51c33b632804ae184fdc0a25fd55d21f60e6385a507c031dacce754",
+      "revision": "7ccc98e50b329f157d52ea01f9d91b851c25ac3adac94bd85db77db39f3b15d1",
+      "obstacles": [
+        {
+          "id": "event-3",
+          "kind": "smash",
+          "x": 7,
+          "y": 21,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 13,
+          "y": 21,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 5,
+          "y": 20,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 14,
+          "y": 20,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 11,
+          "y": 21,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "smash",
+          "x": 9,
+          "y": 18,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 24,
+          "y": 11
+        },
+        {
+          "x": 30,
+          "y": 10
+        },
+        {
+          "x": 33,
+          "y": 21
+        },
+        {
+          "x": 34,
+          "y": 2
+        }
+      ]
+    },
+    "cerulean-cave-2-f": {
+      "width": 40,
+      "height": 23,
+      "layoutSha256": "1d3b4b8dfa8e3563838545384b7ae609ebc65ed2a726b14cb4ca46b77e3543cb",
+      "recipeSha256": "1d2ccbc1e2dae3c8f9f25a42b2112ed81462bc0b47e86e6594cfc3f81e8b7063",
+      "revision": "a292ecdf1a2357181c05ad6973c9cb14ad95a2792b1b82c94e0d279a75cc68da",
+      "obstacles": [
+        {
+          "id": "event-3",
+          "kind": "smash",
+          "x": 33,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 33,
+          "y": 9,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 25,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 28,
+          "y": 20,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 30,
+          "y": 20,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "smash",
+          "x": 9,
+          "y": 13,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-9",
+          "kind": "smash",
+          "x": 23,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-10",
+          "kind": "smash",
+          "x": 13,
+          "y": 6,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-11",
+          "kind": "smash",
+          "x": 4,
+          "y": 12,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-12",
+          "kind": "smash",
+          "x": 10,
+          "y": 20,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 14
+        },
+        {
+          "x": 13,
+          "y": 4
+        },
+        {
+          "x": 23,
+          "y": 10
+        },
+        {
+          "x": 26,
+          "y": 9
+        },
+        {
+          "x": 33,
+          "y": 4
+        }
+      ]
+    },
+    "cerulean-cave-b1-f": {
+      "width": 40,
+      "height": 23,
+      "layoutSha256": "9e03b03c027b30bb9c25ffbbfc673cdd599752b173b634301fa73c08015b5fe8",
+      "recipeSha256": "d1b614845e4e8b885634aa2110d049954c4913fb4e90c4f45d24ba1120ab6256",
+      "revision": "5938a33e286143560a2ff89db4250ad1e348cd3df3fbb2913a8718b46fcaf84f",
+      "obstacles": [
+        {
+          "id": "event-3",
+          "kind": "smash",
+          "x": 37,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 38,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 35,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 37,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 35,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "smash",
+          "x": 2,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-9",
+          "kind": "smash",
+          "x": 4,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-10",
+          "kind": "smash",
+          "x": 6,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-11",
+          "kind": "smash",
+          "x": 3,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 7
+        }
+      ]
+    },
+    "rock-tunnel-b1-f": {
+      "width": 48,
+      "height": 40,
+      "layoutSha256": "2b87b070aac4c099933700a5395c6de192782c246871b456bbc0c08efcde4a89",
+      "recipeSha256": "ec15004a8ce57221cbfb8f37efbacf089c726ea6504207cd31b73db454c885a0",
+      "revision": "3de247fb4b803657bd7ae411bec931c52d6b27c036dd9a8613d9220827d8bdd7",
+      "obstacles": [
+        {
+          "id": "event-11",
+          "kind": "smash",
+          "x": 1,
+          "y": 20,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-12",
+          "kind": "smash",
+          "x": 1,
+          "y": 22,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-13",
+          "kind": "smash",
+          "x": 4,
+          "y": 23,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-14",
+          "kind": "smash",
+          "x": 2,
+          "y": 23,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-15",
+          "kind": "smash",
+          "x": 39,
+          "y": 26,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-16",
+          "kind": "smash",
+          "x": 42,
+          "y": 26,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-17",
+          "kind": "smash",
+          "x": 43,
+          "y": 28,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-18",
+          "kind": "smash",
+          "x": 45,
+          "y": 30,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-19",
+          "kind": "smash",
+          "x": 45,
+          "y": 33,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-20",
+          "kind": "smash",
+          "x": 25,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-21",
+          "kind": "smash",
+          "x": 27,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-22",
+          "kind": "smash",
+          "x": 23,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-23",
+          "kind": "smash",
+          "x": 26,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-24",
+          "kind": "smash",
+          "x": 24,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-25",
+          "kind": "smash",
+          "x": 27,
+          "y": 6,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 29
+        },
+        {
+          "x": 5,
+          "y": 11
+        },
+        {
+          "x": 27,
+          "y": 12
+        },
+        {
+          "x": 33,
+          "y": 3
+        },
+        {
+          "x": 36,
+          "y": 11
+        },
+        {
+          "x": 38,
+          "y": 28
+        },
+        {
+          "x": 41,
+          "y": 5
+        }
+      ]
+    },
+    "seafoam-islands-1-f": {
+      "width": 38,
+      "height": 24,
+      "layoutSha256": "7b4e011d4d8f58918d00787f4456dc721cbe05dfd93bf4a1c6d784bd98c6aef3",
+      "recipeSha256": "4ff9034547762a60c7e84492a18c7592dac9f201bd2b83cbfc3a4f81e973a9f0",
+      "revision": "09aee3711a066386893cd466a3ccea71eb18f34c7aae1642ea45a6aac9e2f021",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 22,
+          "y": 12,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 32,
+          "y": 9,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 6,
+          "y": 21
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 21,
+          "y": 8
+        },
+        {
+          "x": 28,
+          "y": 19
+        },
+        {
+          "x": 30,
+          "y": 8
+        },
+        {
+          "x": 31,
+          "y": 4
+        },
+        {
+          "x": 32,
+          "y": 21
+        }
+      ]
+    },
+    "seafoam-islands-b1-f": {
+      "width": 38,
+      "height": 23,
+      "layoutSha256": "e4a3f5057c035f6f4f6a5fc4862ce1ee3928d56cb25298c119b774f35ace73b4",
+      "recipeSha256": "70a6f5e0ee89ea9e29d4e7c140d6e73822dc2d7e17c6244ba5d510db03e88fe5",
+      "revision": "1f9e1ff776dd375a58803fe301ed8626fd057f546c86e86cd21a14691f9ea0f5",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 22,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 30,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 9
+        },
+        {
+          "x": 21,
+          "y": 8
+        },
+        {
+          "x": 23,
+          "y": 8
+        },
+        {
+          "x": 25,
+          "y": 19
+        },
+        {
+          "x": 28,
+          "y": 8
+        },
+        {
+          "x": 28,
+          "y": 19
+        },
+        {
+          "x": 29,
+          "y": 8
+        },
+        {
+          "x": 31,
+          "y": 4
+        },
+        {
+          "x": 32,
+          "y": 14
+        }
+      ]
+    },
+    "seafoam-islands-b2-f": {
+      "width": 38,
+      "height": 24,
+      "layoutSha256": "136bc3f1f7092f70adc7b4e0b9627a9c764d1e658f7c28cda169e9b1ab842f77",
+      "recipeSha256": "712a4f2c0eb8751a3c557474475aaf141c454ec51ba344448f0d5b41f280c035",
+      "revision": "018570301276454d0e2ccfe3a0cfca9bb574ba5c197b982e23b63847ddae9d10",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 22,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 30,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 17,
+          "y": 9
+        },
+        {
+          "x": 22,
+          "y": 7
+        },
+        {
+          "x": 24,
+          "y": 8
+        },
+        {
+          "x": 25,
+          "y": 19
+        },
+        {
+          "x": 27,
+          "y": 8
+        },
+        {
+          "x": 29,
+          "y": 8
+        },
+        {
+          "x": 31,
+          "y": 17
+        },
+        {
+          "x": 32,
+          "y": 4
+        },
+        {
+          "x": 32,
+          "y": 14
+        }
+      ]
+    },
+    "seafoam-islands-b3-f": {
+      "width": 38,
+      "height": 24,
+      "layoutSha256": "42c893fc8a645699ae38a09b0183a629763ec6846e1d84e2e9733c650fa847cd",
+      "recipeSha256": "73242828206981f2b9007c67fdc05c65bcd3f0dd7a836b5cbf0b514365dbd8d5",
+      "revision": "e3f1f7c80cbc1d221ff1a22ede774de408ba626d28eb3e528aac08b79deae944",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 23,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 24,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 12,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 13,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 9,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 6,
+          "y": 17,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 6,
+          "y": 18
+        },
+        {
+          "x": 8,
+          "y": 14
+        },
+        {
+          "x": 9,
+          "y": 18
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 23,
+          "y": 9
+        },
+        {
+          "x": 24,
+          "y": 9
+        },
+        {
+          "x": 29,
+          "y": 5
+        },
+        {
+          "x": 31,
+          "y": 4
+        },
+        {
+          "x": 31,
+          "y": 16
+        }
+      ]
+    },
+    "seafoam-islands-b4-f": {
+      "width": 38,
+      "height": 24,
+      "layoutSha256": "de48a50f58fe8320e1fbaa855eb494e344ec5c9379ac739431d19c407eb49a05",
+      "recipeSha256": "2c172f663d7ffeb45d83ace5a95951c0bf9edb94559253e1a099b7fc7a06a5ab",
+      "revision": "328799fcc05ac448350fde096560df04bd60c83342f90d2ed4da75fd043e5fab",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 8,
+          "y": 18,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 9,
+          "y": 18,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 8,
+          "y": 17
+        },
+        {
+          "x": 9,
+          "y": 17
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 32,
+          "y": 5
+        }
+      ]
+    },
+    "route-103": {
+      "width": 80,
+      "height": 22,
+      "layoutSha256": "a85995921958e3b34cef516f67c6c7f3b11c5301669680b603aecd956ef7f95e",
+      "recipeSha256": "d0b8b48fde381c47d099ebf19579c64c73a14d96647dd8051df07007880e0184",
+      "revision": "8ffe5767a779178b5c81113124b8dc06e4952d16f3700de9362c3a2e74cbc858",
+      "obstacles": [
+        {
+          "id": "event-13",
+          "kind": "cut",
+          "x": 67,
+          "y": 7,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-14",
+          "kind": "cut",
+          "x": 72,
+          "y": 8,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 8,
+          "y": 21
+        },
+        {
+          "x": 8,
+          "y": 22
+        },
+        {
+          "x": 9,
+          "y": 21
+        },
+        {
+          "x": 9,
+          "y": 22
+        },
+        {
+          "x": 10,
+          "y": 21
+        },
+        {
+          "x": 10,
+          "y": 22
+        },
+        {
+          "x": 11,
+          "y": 21
+        },
+        {
+          "x": 11,
+          "y": 22
+        },
+        {
+          "x": 20,
+          "y": 10
+        },
+        {
+          "x": 79,
+          "y": 7
+        },
+        {
+          "x": 79,
+          "y": 8
+        },
+        {
+          "x": 79,
+          "y": 9
+        },
+        {
+          "x": 79,
+          "y": 10
+        },
+        {
+          "x": 79,
+          "y": 11
+        },
+        {
+          "x": 80,
+          "y": 7
+        },
+        {
+          "x": 80,
+          "y": 8
+        },
+        {
+          "x": 80,
+          "y": 9
+        },
+        {
+          "x": 80,
+          "y": 10
+        },
+        {
+          "x": 80,
+          "y": 11
+        }
+      ]
+    },
+    "route-104": {
+      "width": 40,
+      "height": 80,
+      "layoutSha256": "aa0b96f13d51a5420b649f8b2f6dd52bbb9d72a522e04ce5ef4f700b7c1144bf",
+      "recipeSha256": "7b50609cf487ab1af477420f8f632b684bacf3fc5413192a7a9b058bccfcece9",
+      "revision": "c110aeb4eeb8f5f08f878fbdd290dad031a6569c54ccde5b64a2b716253f0fb1",
+      "obstacles": [
+        {
+          "id": "event-29",
+          "kind": "cut",
+          "x": 35,
+          "y": 22,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 26
+        },
+        {
+          "x": 9,
+          "y": 79
+        },
+        {
+          "x": 9,
+          "y": 80
+        },
+        {
+          "x": 10,
+          "y": 30
+        },
+        {
+          "x": 10,
+          "y": 38
+        },
+        {
+          "x": 10,
+          "y": 79
+        },
+        {
+          "x": 10,
+          "y": 80
+        },
+        {
+          "x": 11,
+          "y": 30
+        },
+        {
+          "x": 11,
+          "y": 38
+        },
+        {
+          "x": 11,
+          "y": 79
+        },
+        {
+          "x": 11,
+          "y": 80
+        },
+        {
+          "x": 12,
+          "y": -1
+        },
+        {
+          "x": 12,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 79
+        },
+        {
+          "x": 12,
+          "y": 80
+        },
+        {
+          "x": 13,
+          "y": -1
+        },
+        {
+          "x": 13,
+          "y": 0
+        },
+        {
+          "x": 13,
+          "y": 79
+        },
+        {
+          "x": 13,
+          "y": 80
+        },
+        {
+          "x": 14,
+          "y": -1
+        },
+        {
+          "x": 14,
+          "y": 0
+        },
+        {
+          "x": 14,
+          "y": 79
+        },
+        {
+          "x": 14,
+          "y": 80
+        },
+        {
+          "x": 15,
+          "y": -1
+        },
+        {
+          "x": 15,
+          "y": 0
+        },
+        {
+          "x": 15,
+          "y": 60
+        },
+        {
+          "x": 15,
+          "y": 79
+        },
+        {
+          "x": 15,
+          "y": 80
+        },
+        {
+          "x": 16,
+          "y": -1
+        },
+        {
+          "x": 16,
+          "y": 0
+        },
+        {
+          "x": 16,
+          "y": 79
+        },
+        {
+          "x": 16,
+          "y": 80
+        },
+        {
+          "x": 17,
+          "y": -1
+        },
+        {
+          "x": 17,
+          "y": 0
+        },
+        {
+          "x": 17,
+          "y": 79
+        },
+        {
+          "x": 17,
+          "y": 80
+        },
+        {
+          "x": 18,
+          "y": -1
+        },
+        {
+          "x": 18,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": 67
+        },
+        {
+          "x": 18,
+          "y": 79
+        },
+        {
+          "x": 18,
+          "y": 80
+        },
+        {
+          "x": 19,
+          "y": -1
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 19,
+          "y": 79
+        },
+        {
+          "x": 19,
+          "y": 80
+        },
+        {
+          "x": 20,
+          "y": 79
+        },
+        {
+          "x": 20,
+          "y": 80
+        },
+        {
+          "x": 21,
+          "y": 79
+        },
+        {
+          "x": 21,
+          "y": 80
+        },
+        {
+          "x": 22,
+          "y": 79
+        },
+        {
+          "x": 22,
+          "y": 80
+        },
+        {
+          "x": 23,
+          "y": 79
+        },
+        {
+          "x": 23,
+          "y": 80
+        },
+        {
+          "x": 24,
+          "y": 79
+        },
+        {
+          "x": 24,
+          "y": 80
+        },
+        {
+          "x": 25,
+          "y": 49
+        },
+        {
+          "x": 25,
+          "y": 79
+        },
+        {
+          "x": 25,
+          "y": 80
+        },
+        {
+          "x": 27,
+          "y": 62
+        },
+        {
+          "x": 31,
+          "y": 24
+        },
+        {
+          "x": 32,
+          "y": 42
+        },
+        {
+          "x": 33,
+          "y": -1
+        },
+        {
+          "x": 33,
+          "y": 0
+        },
+        {
+          "x": 33,
+          "y": 42
+        },
+        {
+          "x": 39,
+          "y": 62
+        },
+        {
+          "x": 39,
+          "y": 63
+        },
+        {
+          "x": 40,
+          "y": 62
+        },
+        {
+          "x": 40,
+          "y": 63
+        }
+      ]
+    },
+    "route-111": {
+      "width": 40,
+      "height": 140,
+      "layoutSha256": "ecc30e4b09e046e5bfa83efcfcc2b158cecad0df74baf044f5a5b52f45658064",
+      "recipeSha256": "ecbc0f62f59fc5878c7112a76e2aa2a3bf07d9b24f0ff6baa507d4ba9e7dd70c",
+      "revision": "4a7a9a2eee61b99d4922a0ab1f183cdd23fa0c397e4dbab9fa7b9cd2a85f42b0",
+      "obstacles": [
+        {
+          "id": "event-14",
+          "kind": "smash",
+          "x": 18,
+          "y": 101,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-15",
+          "kind": "smash",
+          "x": 19,
+          "y": 100,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-26",
+          "kind": "cut",
+          "x": 22,
+          "y": 21,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 28
+        },
+        {
+          "x": -1,
+          "y": 29
+        },
+        {
+          "x": -1,
+          "y": 30
+        },
+        {
+          "x": -1,
+          "y": 31
+        },
+        {
+          "x": -1,
+          "y": 66
+        },
+        {
+          "x": -1,
+          "y": 67
+        },
+        {
+          "x": -1,
+          "y": 68
+        },
+        {
+          "x": -1,
+          "y": 69
+        },
+        {
+          "x": -1,
+          "y": 70
+        },
+        {
+          "x": -1,
+          "y": 71
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 28
+        },
+        {
+          "x": 0,
+          "y": 29
+        },
+        {
+          "x": 0,
+          "y": 30
+        },
+        {
+          "x": 0,
+          "y": 31
+        },
+        {
+          "x": 0,
+          "y": 66
+        },
+        {
+          "x": 0,
+          "y": 67
+        },
+        {
+          "x": 0,
+          "y": 68
+        },
+        {
+          "x": 0,
+          "y": 69
+        },
+        {
+          "x": 0,
+          "y": 70
+        },
+        {
+          "x": 0,
+          "y": 71
+        },
+        {
+          "x": 13,
+          "y": 20
+        },
+        {
+          "x": 13,
+          "y": 114
+        },
+        {
+          "x": 13,
+          "y": 139
+        },
+        {
+          "x": 13,
+          "y": 140
+        },
+        {
+          "x": 14,
+          "y": 56
+        },
+        {
+          "x": 14,
+          "y": 139
+        },
+        {
+          "x": 14,
+          "y": 140
+        },
+        {
+          "x": 15,
+          "y": 139
+        },
+        {
+          "x": 15,
+          "y": 140
+        },
+        {
+          "x": 16,
+          "y": 139
+        },
+        {
+          "x": 16,
+          "y": 140
+        },
+        {
+          "x": 17,
+          "y": 139
+        },
+        {
+          "x": 17,
+          "y": 140
+        },
+        {
+          "x": 18,
+          "y": 139
+        },
+        {
+          "x": 18,
+          "y": 140
+        },
+        {
+          "x": 19,
+          "y": 58
+        },
+        {
+          "x": 19,
+          "y": 139
+        },
+        {
+          "x": 19,
+          "y": 140
+        },
+        {
+          "x": 23,
+          "y": 8
+        },
+        {
+          "x": 27,
+          "y": 69
+        },
+        {
+          "x": 29,
+          "y": 77
+        },
+        {
+          "x": 29,
+          "y": 87
+        }
+      ]
+    },
+    "route-114": {
+      "width": 40,
+      "height": 80,
+      "layoutSha256": "e3f22e951150ec4e613a609ca5986c128c647ed8f739a4aac252243df624f718",
+      "recipeSha256": "b24358287446aae4a5bbd00e50ff2de4f4037b0dd7cff653a099e510579c98d0",
+      "revision": "9d287f25710a18c17237e7a7dad26c68e3505da4a39e9b7cea4f9789e9709bcd",
+      "obstacles": [
+        {
+          "id": "event-10",
+          "kind": "smash",
+          "x": 12,
+          "y": 43,
+          "classic": true,
+          "smooth": true,
+          "elevation": 4
+        },
+        {
+          "id": "event-17",
+          "kind": "smash",
+          "x": 29,
+          "y": 53,
+          "classic": true,
+          "smooth": true,
+          "elevation": 5
+        },
+        {
+          "id": "event-18",
+          "kind": "smash",
+          "x": 30,
+          "y": 54,
+          "classic": true,
+          "smooth": true,
+          "elevation": 5
+        },
+        {
+          "id": "event-19",
+          "kind": "smash",
+          "x": 22,
+          "y": 69,
+          "classic": true,
+          "smooth": true,
+          "elevation": 7
+        },
+        {
+          "id": "event-20",
+          "kind": "smash",
+          "x": 11,
+          "y": 64,
+          "classic": true,
+          "smooth": true,
+          "elevation": 5
+        }
+      ],
+      "reserved": [
+        {
+          "x": 6,
+          "y": 46
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 63
+        },
+        {
+          "x": 8,
+          "y": 64
+        },
+        {
+          "x": 15,
+          "y": 65
+        },
+        {
+          "x": 23,
+          "y": 44
+        },
+        {
+          "x": 24,
+          "y": 44
+        },
+        {
+          "x": 29,
+          "y": 5
+        },
+        {
+          "x": 30,
+          "y": 72
+        },
+        {
+          "x": 39,
+          "y": 7
+        },
+        {
+          "x": 39,
+          "y": 8
+        },
+        {
+          "x": 39,
+          "y": 9
+        },
+        {
+          "x": 39,
+          "y": 10
+        },
+        {
+          "x": 39,
+          "y": 11
+        },
+        {
+          "x": 39,
+          "y": 12
+        },
+        {
+          "x": 39,
+          "y": 13
+        },
+        {
+          "x": 39,
+          "y": 14
+        },
+        {
+          "x": 39,
+          "y": 15
+        },
+        {
+          "x": 39,
+          "y": 16
+        },
+        {
+          "x": 40,
+          "y": 7
+        },
+        {
+          "x": 40,
+          "y": 8
+        },
+        {
+          "x": 40,
+          "y": 9
+        },
+        {
+          "x": 40,
+          "y": 10
+        },
+        {
+          "x": 40,
+          "y": 11
+        },
+        {
+          "x": 40,
+          "y": 12
+        },
+        {
+          "x": 40,
+          "y": 13
+        },
+        {
+          "x": 40,
+          "y": 14
+        },
+        {
+          "x": 40,
+          "y": 15
+        },
+        {
+          "x": 40,
+          "y": 16
+        }
+      ]
+    },
+    "route-115": {
+      "width": 40,
+      "height": 80,
+      "layoutSha256": "5b69560ef26f10f3d4b907e70ce2ddf7b876a2d75d2f5db6c9cf4fdeef5d7ce7",
+      "recipeSha256": "5635eedd3a5c9dda99783d891760773dfed78cc3a17229d5a4e734add77c97bf",
+      "revision": "a65640e5b319c21acb7c72c273db7245c0672fc47842d98615669dad579a95c2",
+      "obstacles": [
+        {
+          "id": "event-14",
+          "kind": "smash",
+          "x": 29,
+          "y": 50,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 19,
+          "y": 79
+        },
+        {
+          "x": 19,
+          "y": 80
+        },
+        {
+          "x": 20,
+          "y": 79
+        },
+        {
+          "x": 20,
+          "y": 80
+        },
+        {
+          "x": 21,
+          "y": 6
+        },
+        {
+          "x": 21,
+          "y": 79
+        },
+        {
+          "x": 21,
+          "y": 80
+        },
+        {
+          "x": 22,
+          "y": 79
+        },
+        {
+          "x": 22,
+          "y": 80
+        },
+        {
+          "x": 23,
+          "y": 79
+        },
+        {
+          "x": 23,
+          "y": 80
+        },
+        {
+          "x": 27,
+          "y": 37
+        },
+        {
+          "x": 28,
+          "y": 62
+        },
+        {
+          "x": 36,
+          "y": 10
+        }
+      ]
+    },
+    "route-116": {
+      "width": 100,
+      "height": 20,
+      "layoutSha256": "d1195a0f05c187e5fe0f1a0a4e56b2df41e71a378aa9cdd29883ccf0df96d16e",
+      "recipeSha256": "5bdf77a92d566323bbc41c220eca1198336b0efb9453154fa09d04e2ac22a23b",
+      "revision": "bfc4b31b5ab89b6c355c11ae0ab9508087737248511bc62ac8ca5af331660717",
+      "obstacles": [
+        {
+          "id": "event-3",
+          "kind": "cut",
+          "x": 21,
+          "y": 6,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-4",
+          "kind": "cut",
+          "x": 32,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-11",
+          "kind": "cut",
+          "x": 28,
+          "y": 11,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-13",
+          "kind": "cut",
+          "x": 24,
+          "y": 9,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-25",
+          "kind": "cut",
+          "x": 30,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": -1,
+          "y": 12
+        },
+        {
+          "x": -1,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 17
+        },
+        {
+          "x": 26,
+          "y": 6
+        },
+        {
+          "x": 33,
+          "y": 5
+        },
+        {
+          "x": 36,
+          "y": 13
+        },
+        {
+          "x": 36,
+          "y": 17
+        },
+        {
+          "x": 42,
+          "y": 13
+        },
+        {
+          "x": 47,
+          "y": 8
+        },
+        {
+          "x": 59,
+          "y": 13
+        },
+        {
+          "x": 65,
+          "y": 10
+        },
+        {
+          "x": 79,
+          "y": 6
+        }
+      ]
+    },
+    "route-117": {
+      "width": 60,
+      "height": 20,
+      "layoutSha256": "8d035151254df6d519621b71fff93c097798523e8f9120f1b2ca684b7860d538",
+      "recipeSha256": "39460fad7e4cb9d8e0630ea80041f67fe91a28883c8e80e22c1fa664d03cc0b9",
+      "revision": "e83a492bbed77f7767d9b8d7052b33ba0265c191f72173115d8835fe8e6d590f",
+      "obstacles": [
+        {
+          "id": "event-14",
+          "kind": "cut",
+          "x": 15,
+          "y": 2,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 6
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": -1,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 15,
+          "y": 4
+        },
+        {
+          "x": 42,
+          "y": 6
+        },
+        {
+          "x": 43,
+          "y": 6
+        },
+        {
+          "x": 48,
+          "y": 10
+        },
+        {
+          "x": 59,
+          "y": 7
+        },
+        {
+          "x": 59,
+          "y": 8
+        },
+        {
+          "x": 59,
+          "y": 9
+        },
+        {
+          "x": 59,
+          "y": 10
+        },
+        {
+          "x": 60,
+          "y": 7
+        },
+        {
+          "x": 60,
+          "y": 8
+        },
+        {
+          "x": 60,
+          "y": 9
+        },
+        {
+          "x": 60,
+          "y": 10
+        }
+      ]
+    },
+    "route-118": {
+      "width": 80,
+      "height": 20,
+      "layoutSha256": "02b9776465e81eb56c21bf91cdc3556cdeadc8694478de59b6b6eb02c2752062",
+      "recipeSha256": "9eca6829d3a27e222e863d16b731363536fe69d9b4651c8ddfcad20a69edc579",
+      "revision": "6fb39423e3eac8341aa86394b2455ad6e62c6f4bb688d0fdd2f16f59a6f1f631",
+      "obstacles": [
+        {
+          "id": "event-11",
+          "kind": "cut",
+          "x": 38,
+          "y": 8,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 10
+        },
+        {
+          "x": 42,
+          "y": 6
+        },
+        {
+          "x": 42,
+          "y": 7
+        },
+        {
+          "x": 57,
+          "y": -1
+        },
+        {
+          "x": 57,
+          "y": 0
+        },
+        {
+          "x": 58,
+          "y": -1
+        },
+        {
+          "x": 58,
+          "y": 0
+        },
+        {
+          "x": 59,
+          "y": -1
+        },
+        {
+          "x": 59,
+          "y": 0
+        },
+        {
+          "x": 79,
+          "y": 10
+        },
+        {
+          "x": 79,
+          "y": 11
+        },
+        {
+          "x": 79,
+          "y": 12
+        },
+        {
+          "x": 80,
+          "y": 10
+        },
+        {
+          "x": 80,
+          "y": 11
+        },
+        {
+          "x": 80,
+          "y": 12
+        }
+      ]
+    },
+    "route-120": {
+      "width": 40,
+      "height": 100,
+      "layoutSha256": "4369980d1a0a7994ef9cab06c5d2b536f025fa08310e54411afc40a6cd6df603",
+      "recipeSha256": "6804c804928a59b18562df52896c13c7eac13a9ea3cdea2d45e50cc0fdeb2ade",
+      "revision": "6edfb3fa45896b66c3d9dee8040e06d9bb0370aa70ae9a7fd327924e4f5d1b2c",
+      "obstacles": [
+        {
+          "id": "event-20",
+          "kind": "cut",
+          "x": 35,
+          "y": 32,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-31",
+          "kind": "cut",
+          "x": 20,
+          "y": 1,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-32",
+          "kind": "cut",
+          "x": 15,
+          "y": 1,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 7,
+          "y": 55
+        },
+        {
+          "x": 9,
+          "y": 60
+        },
+        {
+          "x": 19,
+          "y": 23
+        },
+        {
+          "x": 39,
+          "y": 86
+        },
+        {
+          "x": 39,
+          "y": 87
+        },
+        {
+          "x": 39,
+          "y": 88
+        },
+        {
+          "x": 39,
+          "y": 89
+        },
+        {
+          "x": 39,
+          "y": 90
+        },
+        {
+          "x": 39,
+          "y": 91
+        },
+        {
+          "x": 39,
+          "y": 92
+        },
+        {
+          "x": 39,
+          "y": 93
+        },
+        {
+          "x": 40,
+          "y": 86
+        },
+        {
+          "x": 40,
+          "y": 87
+        },
+        {
+          "x": 40,
+          "y": 88
+        },
+        {
+          "x": 40,
+          "y": 89
+        },
+        {
+          "x": 40,
+          "y": 90
+        },
+        {
+          "x": 40,
+          "y": 91
+        },
+        {
+          "x": 40,
+          "y": 92
+        },
+        {
+          "x": 40,
+          "y": 93
+        }
+      ]
+    },
+    "route-121": {
+      "width": 80,
+      "height": 20,
+      "layoutSha256": "459b1792ba7ad8e8d207530cbfec62c7cd0b9495ddcff64af9ebe9e3e7a2d1b3",
+      "recipeSha256": "a37f26933ec490646fcebabc0d21b718f3f43e373d831d325ef18ae54736eba0",
+      "revision": "5d763d8eaf612f5bbe3858626bacd72ddf079a6924c43d68f8e221c7d377e18f",
+      "obstacles": [
+        {
+          "id": "event-14",
+          "kind": "cut",
+          "x": 32,
+          "y": 5,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-15",
+          "kind": "cut",
+          "x": 65,
+          "y": 4,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-21",
+          "kind": "cut",
+          "x": 26,
+          "y": 12,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 6
+        },
+        {
+          "x": -1,
+          "y": 7
+        },
+        {
+          "x": -1,
+          "y": 8
+        },
+        {
+          "x": -1,
+          "y": 9
+        },
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": -1,
+          "y": 12
+        },
+        {
+          "x": -1,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 27,
+          "y": 19
+        },
+        {
+          "x": 27,
+          "y": 20
+        },
+        {
+          "x": 28,
+          "y": 19
+        },
+        {
+          "x": 28,
+          "y": 20
+        },
+        {
+          "x": 29,
+          "y": 19
+        },
+        {
+          "x": 29,
+          "y": 20
+        },
+        {
+          "x": 30,
+          "y": 19
+        },
+        {
+          "x": 30,
+          "y": 20
+        },
+        {
+          "x": 31,
+          "y": 19
+        },
+        {
+          "x": 31,
+          "y": 20
+        },
+        {
+          "x": 32,
+          "y": 19
+        },
+        {
+          "x": 32,
+          "y": 20
+        },
+        {
+          "x": 33,
+          "y": 19
+        },
+        {
+          "x": 33,
+          "y": 20
+        },
+        {
+          "x": 34,
+          "y": 19
+        },
+        {
+          "x": 34,
+          "y": 20
+        },
+        {
+          "x": 35,
+          "y": 19
+        },
+        {
+          "x": 35,
+          "y": 20
+        },
+        {
+          "x": 36,
+          "y": 19
+        },
+        {
+          "x": 36,
+          "y": 20
+        },
+        {
+          "x": 37,
+          "y": 5
+        },
+        {
+          "x": 37,
+          "y": 19
+        },
+        {
+          "x": 37,
+          "y": 20
+        },
+        {
+          "x": 39,
+          "y": 9
+        },
+        {
+          "x": 40,
+          "y": 9
+        },
+        {
+          "x": 79,
+          "y": 5
+        },
+        {
+          "x": 79,
+          "y": 6
+        },
+        {
+          "x": 79,
+          "y": 7
+        },
+        {
+          "x": 80,
+          "y": 5
+        },
+        {
+          "x": 80,
+          "y": 6
+        },
+        {
+          "x": 80,
+          "y": 7
+        }
+      ]
+    },
+    "route-123": {
+      "width": 140,
+      "height": 20,
+      "layoutSha256": "d9746d8605c90e7fe010008a5d68eccff0f45bbb321c675c55d4172b00ef94eb",
+      "recipeSha256": "15b5daf9c16a075a4ac4cafadca353da0505aa0bfe32b4c300f81b112175cd3d",
+      "revision": "101a7267b4ad9e6ef32dd879692ed4507e7f5499e1d5ef768a8ab3e7d0291b4b",
+      "obstacles": [
+        {
+          "id": "event-17",
+          "kind": "cut",
+          "x": 101,
+          "y": 13,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-18",
+          "kind": "cut",
+          "x": 129,
+          "y": 14,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-19",
+          "kind": "cut",
+          "x": 92,
+          "y": 9,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": -1,
+          "y": 10
+        },
+        {
+          "x": -1,
+          "y": 11
+        },
+        {
+          "x": -1,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 14,
+          "y": 12
+        },
+        {
+          "x": 22,
+          "y": 7
+        },
+        {
+          "x": 49,
+          "y": 16
+        },
+        {
+          "x": 119,
+          "y": -1
+        },
+        {
+          "x": 119,
+          "y": 0
+        },
+        {
+          "x": 120,
+          "y": -1
+        },
+        {
+          "x": 120,
+          "y": 0
+        }
+      ]
+    },
+    "granite-cave-b2-f": {
+      "width": 32,
+      "height": 26,
+      "layoutSha256": "375ed0a74882a3f7775b4004c365a0c6f276016a8ad6d220cf0802b4e0514f3a",
+      "recipeSha256": "40c159cce29e15e00caf49e7fbda238c35d0ff6b7d831fafff46ab5d92bec70b",
+      "revision": "26d47d7d2a49e7c2095da562138ce5abd9aeda8a81a8a907a662c8dd91300c29",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "smash",
+          "x": 5,
+          "y": 14,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "smash",
+          "x": 3,
+          "y": 14,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 2,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 7,
+          "y": 12,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 4,
+          "y": 22,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 6,
+          "y": 22,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "smash",
+          "x": 3,
+          "y": 21,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 3
+        },
+        {
+          "x": 28,
+          "y": 21
+        },
+        {
+          "x": 29,
+          "y": 2
+        },
+        {
+          "x": 29,
+          "y": 13
+        }
+      ]
+    },
+    "fiery-path": {
+      "width": 35,
+      "height": 38,
+      "layoutSha256": "6a17619d0f36f4e62e1625b4ef8af8f5a316fb126363b5c009dcda08b0590e3d",
+      "recipeSha256": "0de456fa744e01c3dc3a2c47544a849ca94cfcb303d62547916e584018d669d0",
+      "revision": "36f1ac822aec2b5e3c556282baa1fd76ca822cd29a277f305c0e9f010105ade4",
+      "obstacles": [
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 10,
+          "y": 15,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 17,
+          "y": 15,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 8,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 3,
+          "y": 12,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 6,
+          "y": 23,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 5,
+          "y": 24,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 26,
+          "y": 4
+        },
+        {
+          "x": 26,
+          "y": 36
+        }
+      ]
+    },
+    "seafloor-cavern-room-1": {
+      "width": 20,
+      "height": 21,
+      "layoutSha256": "f0a605a12ac2aa72c9880105cd57dc3eafa2257b64106cfa9fb107a2c6e85035",
+      "recipeSha256": "95c3370bcf58a8084d67fde2114d53d6e72c99c4562e7af5046799e369e3859d",
+      "revision": "549cd02f581cbbd4ca2bc1bc6924c67de251b26b992b46a771efedf85c990c8a",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 5,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 12,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "smash",
+          "x": 5,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 17,
+          "y": 13
+        }
+      ]
+    },
+    "seafloor-cavern-room-2": {
+      "width": 18,
+      "height": 12,
+      "layoutSha256": "a40ba269819c20c05de833b4bad9b9e2a65dfc7f18d893f85b49d0c8017fbd6e",
+      "recipeSha256": "729dd2ce322e9ff069c51b9f537fe2fc1e1adf5303ab0c82f1c014a41a00b78b",
+      "revision": "92faf46fc2dd74abed32ee47b512720f800fdfa356047bd6372769a24dae8666",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 13,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 10,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 13,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 4,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 7,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 8,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 9,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 4,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 1
+        }
+      ]
+    },
+    "seafloor-cavern-room-3": {
+      "width": 16,
+      "height": 17,
+      "layoutSha256": "fc436bf13b0df8afb727e62bf6ee1bb84228a554c157b7776071587c77a79dee",
+      "recipeSha256": "6d136c8361f78a284d8e8ee8a8faa89373eb4b9cfe9600afde1e3e1c95c818f3",
+      "revision": "0630af9fc9172161d5b3666f359dbf9363d2e7239fe540b7ef6632714aafe045",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 13,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 11,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 12,
+          "y": 9,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 12,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 11,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 12,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 13,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 15
+        },
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 13
+        }
+      ]
+    },
+    "seafloor-cavern-room-5": {
+      "width": 20,
+      "height": 20,
+      "layoutSha256": "4c7d3031e79f237457d282b823ea0d196b7c58462487c8f27af5f527a587bae1",
+      "recipeSha256": "3a78b10248d3c3f8a828de9a1cc548c1023ecc54fef19ed5daf2bfd2b92d76b1",
+      "revision": "2bd68fa4fdcd6f6f4b2a1393629f88923458e854ef468d939b50a173aaa7254d",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 3,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 4,
+          "y": 11,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 11,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "smash",
+          "x": 3,
+          "y": 13,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 13,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 12,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 15,
+          "y": 12
+        }
+      ]
+    },
+    "seafloor-cavern-room-8": {
+      "width": 11,
+      "height": 14,
+      "layoutSha256": "6809e3f895fc73fc3aec7d9203fe90b203182b91d4863844b649a615ccd19db8",
+      "recipeSha256": "ecc7a4c89d5ce05429311da284dc14ae0fd789c6562b7b9919ea0d158c8f6dad",
+      "revision": "2d2b9ad04379557cc2b974b40b8cb8883e74cebed542b246b796f239ec73d558",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 4,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 5,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 6,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 3,
+          "y": 6,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 7,
+          "y": 6,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 4,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 5,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 6,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "strength",
+          "x": 3,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-9",
+          "kind": "strength",
+          "x": 4,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-10",
+          "kind": "strength",
+          "x": 6,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-11",
+          "kind": "strength",
+          "x": 7,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 12
+        }
+      ]
+    },
+    "hoenn-victory-road-b1-f": {
+      "width": 46,
+      "height": 31,
+      "layoutSha256": "4cf161730ea355fb376b81661d961f744c54130b15677252d039c67b2939e866",
+      "recipeSha256": "5bedfbae70aeb12fd88a858350300f79a0023f75b9f0035a260292730fb2ac89",
+      "revision": "e96b789a5a9608f22973785e89f2ee544295a3a57e68bbcb7726dae52a805cbc",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 20,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 21,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 4,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 9,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 20,
+          "y": 26,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 21,
+          "y": 25,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 35,
+          "y": 6,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 19,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "smash",
+          "x": 20,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-9",
+          "kind": "smash",
+          "x": 18,
+          "y": 12,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-10",
+          "kind": "smash",
+          "x": 20,
+          "y": 25,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-11",
+          "kind": "smash",
+          "x": 21,
+          "y": 26,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-12",
+          "kind": "strength",
+          "x": 34,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-16",
+          "kind": "smash",
+          "x": 34,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 26
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 17,
+          "y": 16
+        },
+        {
+          "x": 20,
+          "y": 21
+        },
+        {
+          "x": 30,
+          "y": 25
+        },
+        {
+          "x": 42,
+          "y": 2
+        },
+        {
+          "x": 42,
+          "y": 25
+        }
+      ]
+    },
+    "shoal-cave-low-tide-lower-room": {
+      "width": 31,
+      "height": 14,
+      "layoutSha256": "7b648e4f37c53f1bd323dacd9efeab9ec908add828b6fc29cfad6c36d2dbf496",
+      "recipeSha256": "1e6af90dfee7cb6551a97e3c1d0483624fdd5e40e8ff7df4ec2f44d37970a6b6",
+      "revision": "1f23f45e6bab62fae4440dfc55e562bd92e77c3fb4fbfb13b4bcfed5c3474d73",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 25,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 19,
+          "y": 11
+        },
+        {
+          "x": 28,
+          "y": 11
+        }
+      ]
+    },
+    "magma-hideout-1-f": {
+      "width": 37,
+      "height": 38,
+      "layoutSha256": "fd32f9697bcfebc44bd1cb62c1cfda0ec8dcd1a054e18d4f51c541f4e1f2851a",
+      "recipeSha256": "09d505d2af149dbc4bd67ed2f0fbd7f0707d717b1f768160624852ad23c08274",
+      "revision": "6e65ccb1de330ed71d1c754116f2b79c4b52f43ce1c845f71041d9806c6ac413",
+      "obstacles": [
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 5,
+          "y": 22,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 7,
+          "y": 22,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 6,
+          "y": 23,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 10,
+          "y": 34
+        },
+        {
+          "x": 20,
+          "y": 22
+        },
+        {
+          "x": 25,
+          "y": 34
+        },
+        {
+          "x": 31,
+          "y": 3
+        }
+      ]
+    },
+    "mirage-tower-3-f": {
+      "width": 21,
+      "height": 17,
+      "layoutSha256": "3cdb3dc1021e142b22a6e8e5bd448d86deaca2fe82680b140e4a37a159a23076",
+      "recipeSha256": "45cef5d96ce4bc2842602c4b5b01420220e6553010a685be87d040b130920e0f",
+      "revision": "d45651a04f890e375bb4fff8c186c6496db03286a1955616f6b936e11c786fcb",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "smash",
+          "x": 3,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "smash",
+          "x": 4,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 18,
+          "y": 12
+        }
+      ]
+    },
+    "mirage-tower-4-f": {
+      "width": 13,
+      "height": 10,
+      "layoutSha256": "e1870b7b5c8cc8261f33379c9bc0cfccb89a21eed7e7e54950792b89398e2a33",
+      "recipeSha256": "c5e5b291fb0de48b9a5a649c2d880f594ffa630eccae5b757178ff2c4b489098",
+      "revision": "2ef68fdced30605c0da4024321c49796d4a5c73ce9775c96d4feb9ffb9797314",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "smash",
+          "x": 6,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    "hoenn-safari-zone-north": {
+      "width": 40,
+      "height": 40,
+      "layoutSha256": "0c249fef49bc81a16eeeb2b487b252a02fd8aab52ae5d811b562bab67fd76877",
+      "recipeSha256": "af5eb34ba0d0bfa1ba65f2626ba64e360b3bab34959cfa5b9246c83bfd7ef0e3",
+      "revision": "37c5e0dc14d539eae41370bd887a633ef8598abd2da58b6d99c96d3abe477e59",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "smash",
+          "x": 25,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-3",
+          "kind": "smash",
+          "x": 25,
+          "y": 13,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 28,
+          "y": 14,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 23,
+          "y": 6,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 20,
+          "y": 7,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 27,
+          "y": 7,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 16,
+          "y": 37
+        },
+        {
+          "x": 29,
+          "y": 39
+        },
+        {
+          "x": 29,
+          "y": 40
+        },
+        {
+          "x": 30,
+          "y": 39
+        },
+        {
+          "x": 30,
+          "y": 40
+        }
+      ]
+    },
+    "hoenn-safari-zone-northeast": {
+      "width": 40,
+      "height": 40,
+      "layoutSha256": "b3f50987379d2d648ffd267bf7286f451bc742b7ecba6adb7885333803036220",
+      "recipeSha256": "cd9777c3b277436c838ac9da183956fe9d56d39db81988861ab57e6ed161f651",
+      "revision": "cccfef9b3c2389626113983d2c18b96225070b348685e67779eae33e46018dc0",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "smash",
+          "x": 11,
+          "y": 11,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-4",
+          "kind": "smash",
+          "x": 8,
+          "y": 13,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-5",
+          "kind": "smash",
+          "x": 9,
+          "y": 7,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-6",
+          "kind": "smash",
+          "x": 8,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 12,
+          "y": 8,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 6,
+          "y": 39
+        },
+        {
+          "x": 6,
+          "y": 40
+        },
+        {
+          "x": 7,
+          "y": 39
+        },
+        {
+          "x": 7,
+          "y": 40
+        },
+        {
+          "x": 8,
+          "y": 39
+        },
+        {
+          "x": 8,
+          "y": 40
+        },
+        {
+          "x": 20,
+          "y": 35
+        },
+        {
+          "x": 27,
+          "y": 39
+        },
+        {
+          "x": 27,
+          "y": 40
+        },
+        {
+          "x": 28,
+          "y": 39
+        },
+        {
+          "x": 28,
+          "y": 40
+        },
+        {
+          "x": 29,
+          "y": 39
+        },
+        {
+          "x": 29,
+          "y": 40
+        },
+        {
+          "x": 30,
+          "y": 39
+        },
+        {
+          "x": 30,
+          "y": 40
+        },
+        {
+          "x": 31,
+          "y": 39
+        },
+        {
+          "x": 31,
+          "y": 40
+        },
+        {
+          "x": 32,
+          "y": 39
+        },
+        {
+          "x": 32,
+          "y": 40
+        }
+      ]
+    },
+    "rusturf-tunnel": {
+      "width": 36,
+      "height": 24,
+      "layoutSha256": "e18b5ea242efa3cea5f261800edfb47db43e7cbe65fc8e4ee0be9657f694f754",
+      "recipeSha256": "aa6e2b2bc70428a33ec5b6143e91abbbcf7b5c642bf85d6b0651ee3ef0fd8409",
+      "revision": "0749616b432b864e55d90aa8b92c2aff01334a79967ff8fff899afced979ee6e",
+      "obstacles": [
+        {
+          "id": "event-1",
+          "kind": "smash",
+          "x": 24,
+          "y": 5,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "smash",
+          "x": 24,
+          "y": 4,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 18,
+          "y": 20
+        },
+        {
+          "x": 29,
+          "y": 16
+        },
+        {
+          "x": 32,
+          "y": 13
+        }
+      ]
+    },
+    "petalburg-woods": {
+      "width": 48,
+      "height": 44,
+      "layoutSha256": "66e19c887906adfd9af8c0ec1477c9e2e61589d0072b00b6327c34daff4fdd08",
+      "recipeSha256": "1466a812d81dbf1e74d430efdb6fffba5e730911bbbd9839367eb261e7378943",
+      "revision": "c2860cbee000709c89db3feea4fe008c115dc9382a43a7ac0e6cc55de14f2a87",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "cut",
+          "x": 19,
+          "y": 10,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        },
+        {
+          "id": "event-1",
+          "kind": "cut",
+          "x": 19,
+          "y": 11,
+          "classic": true,
+          "smooth": true,
+          "elevation": 3
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 7,
+          "y": 32
+        },
+        {
+          "x": 8,
+          "y": 24
+        },
+        {
+          "x": 14,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 19
+        },
+        {
+          "x": 16,
+          "y": 38
+        },
+        {
+          "x": 17,
+          "y": 38
+        },
+        {
+          "x": 33,
+          "y": 5
+        },
+        {
+          "x": 36,
+          "y": 38
+        },
+        {
+          "x": 37,
+          "y": 38
+        }
+      ]
+    },
+    "burned-tower-b1-f": {
+      "width": 20,
+      "height": 18,
+      "layoutSha256": "139c5e6dd9555cc8bb5fafc8fe8bacdc31c4397b6d664f3e20d23e5da124e793",
+      "recipeSha256": "2f95d35f95d979b7b07b0753a6410e885f1e62efb353a88a094b0f7d91b582ba",
+      "revision": "3b98800c8b2582f37f5a2943523a7126b19a716d2bea50169ccb2c0c4d06e7e1",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 17,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 13
+        },
+        {
+          "x": 7,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 17,
+          "y": 14
+        }
+      ]
+    },
+    "union-cave-b1-f": {
+      "width": 20,
+      "height": 36,
+      "layoutSha256": "f15090f4357c3fcc4a073dc71e9775cae2cd86992806b5d11ec5dc76c55b3b38",
+      "recipeSha256": "75341deebc54cb9a2fcaeb9617da0ef9a066d0d12bf65a0795e8f6068cd9ce22",
+      "revision": "86031c2a5d7381b10a2b6e9efa9633648617259b7b66aee4fa631fada7fd761a",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 7,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 11
+        },
+        {
+          "x": 3,
+          "y": 33
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 17,
+          "y": 31
+        }
+      ]
+    },
+    "slowpoke-well-b1f": {
+      "width": 20,
+      "height": 18,
+      "layoutSha256": "2b3499538c58b52d1ee7b4b198df02caec412be920e9e7575bbff64c813a67ff",
+      "recipeSha256": "fb6b63e56fcc8e08b3a3a68af8accf13058848b3f7d3006b034218867f17b1b0",
+      "revision": "3890554f3890c0f829aa8c3788ccf12f158ff0683e218ef9acecbe383aed5d66",
+      "obstacles": [
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 3,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 7,
+          "y": 11
+        },
+        {
+          "x": 17,
+          "y": 15
+        }
+      ]
+    },
+    "mount-mortar-1-finside": {
+      "width": 40,
+      "height": 54,
+      "layoutSha256": "8416cce7937263df933c5b0a4889924dda0f9dc2cee187083b2b2f1b0d42b963",
+      "recipeSha256": "53b995fc333a6aa0e81f40fb64558674f5155266ddf4f07a7b5b6eee60708e7c",
+      "revision": "896ce09f4ab862d07c1a2451dbaf377baedbb407701c768a6c77b66b61389556",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 21,
+          "y": 43,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 19
+        },
+        {
+          "x": 5,
+          "y": 39
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 47
+        },
+        {
+          "x": 29,
+          "y": 47
+        },
+        {
+          "x": 33,
+          "y": 41
+        }
+      ]
+    },
+    "mount-mortar-b1-f": {
+      "width": 40,
+      "height": 36,
+      "layoutSha256": "5500782d3cb2f6ae1a2f0bf90452d14a3f6e547ff9cf2c20848dc25bb0dcf846",
+      "recipeSha256": "7995549532943d3c6cb5b45db1c19e52deab09d6900879dd1cc207962b4f18e0",
+      "revision": "52a1c8c92de9d2f1196c964b6161ef8afbdddd3a8733cd7f508ec14d65fc5261",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 9,
+          "y": 10,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 19,
+          "y": 29
+        }
+      ]
+    },
+    "ice-path-b1-f": {
+      "width": 20,
+      "height": 36,
+      "layoutSha256": "c5ad8a88c156cddff3e10b27bf22ec2601dc88bd09dd5091918579d93939ae7e",
+      "recipeSha256": "f0fae4f542957a032de4c8b139b0a7ed57f26e8507c87d73419da2edea651494",
+      "revision": "53558887000d3f2300bd32947bb9fc72d3a5ef22d21506435913a595820aa4f5",
+      "obstacles": [
+        {
+          "id": "event-0",
+          "kind": "strength",
+          "x": 11,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-1",
+          "kind": "strength",
+          "x": 7,
+          "y": 8,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 8,
+          "y": 9,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 17,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 3,
+          "y": 15
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 25
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 27
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 17,
+          "y": 3
+        }
+      ]
+    },
+    "whirl-island-b1-f": {
+      "width": 40,
+      "height": 36,
+      "layoutSha256": "97bb7189ee5381670ccfcd5b97956f266015fa6b6569a2026ddc50f3f9cbd615",
+      "recipeSha256": "2460e91cafffd5035ceda4d0c0d2a057d5e83c224e6dde3d11b3923fc0effd48",
+      "revision": "2ba907a04269c1239f539002b04fc1341b423270c646f0489f502105f47d074f",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 23,
+          "y": 26,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 31
+        },
+        {
+          "x": 13,
+          "y": 27
+        },
+        {
+          "x": 17,
+          "y": 21
+        },
+        {
+          "x": 23,
+          "y": 31
+        },
+        {
+          "x": 25,
+          "y": 21
+        },
+        {
+          "x": 29,
+          "y": 9
+        },
+        {
+          "x": 31,
+          "y": 29
+        },
+        {
+          "x": 35,
+          "y": 3
+        }
+      ]
+    },
+    "blackthorn-gym-2-f": {
+      "width": 10,
+      "height": 18,
+      "layoutSha256": "b9780902371947efbff0ce0aebef59d85591efdd44808a3ae50668ae9830f8d7",
+      "recipeSha256": "e88d32a96a9d3c4ce0d94b31f01bf9958315006db0d661537ea7513e079b1189",
+      "revision": "003c3de6df85798a336a3398a13070648ba9bef08a09008149c4e840f2bc741f",
+      "obstacles": [
+        {
+          "id": "event-2",
+          "kind": "strength",
+          "x": 8,
+          "y": 2,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-3",
+          "kind": "strength",
+          "x": 2,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-4",
+          "kind": "strength",
+          "x": 6,
+          "y": 16,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 3,
+          "y": 3,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 6,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 8,
+          "y": 14,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 7
+        }
+      ]
+    },
+    "cianwood-gym": {
+      "width": 10,
+      "height": 18,
+      "layoutSha256": "ac15ecf2ed609228a557de9167919836f2c1251ecb3940792ec569d66805c82a",
+      "recipeSha256": "b01a8b863e008d543709151ae84d28f02e79bf517a00acff6f3785297bb796fb",
+      "revision": "86226ddac2c17d9d3533b334f403610e6aa361f77a927d05699cc0d61f0b8d4b",
+      "obstacles": [
+        {
+          "id": "event-5",
+          "kind": "strength",
+          "x": 5,
+          "y": 1,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-6",
+          "kind": "strength",
+          "x": 3,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-7",
+          "kind": "strength",
+          "x": 4,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        },
+        {
+          "id": "event-8",
+          "kind": "strength",
+          "x": 5,
+          "y": 7,
+          "classic": true,
+          "smooth": false,
+          "elevation": 0
+        }
+      ],
+      "reserved": [
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 17
+        }
+      ]
+    }
+  }
+}

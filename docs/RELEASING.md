@@ -135,3 +135,21 @@ and the new package against the same disposable profile. Set
 `POKESQL_PREVIOUS_EXECUTABLE` and `POKESQL_EXECUTABLE` to test real binary-version
 upgrades, including SQL snapshots/drafts, PC captures, extra imported fields
 and featured Pokémon. This never targets the live user profile.
+
+
+## Local dev rebuild — November 28, 2026
+
+Rebuilt 0.2.7 from dev at 507071e plus the uncommitted regional exploration fixes.
+The root `PokeSQL.exe` and matching `poke-sql-web-0.2.7-x64.nsis.7z` now contain
+this build. Keep them together for a local installation; use the installed
+shortcut afterward. This is a manual local rebuild of the same version, not a
+published automatic update.
+
+The installer is 672,690 bytes, payload 172,666,450 bytes and offline portable
+161,658,751 bytes. Build/release SHA-512 checks, 8 updater unit tests and all 11
+selected packaged desktop checks pass. The latter cover bundled SQL/art/audio,
+renderer isolation, Safari/mystery catches, PC/party persistence, regional travel,
+held walking and Smooth Surf recovery. Profiles are isolated under
+`web/test-results/installer-rebuild`; no live user profile was used. Root copies
+were checked against the validated artifacts by SHA-256. Measured build hashes
+are retained in `web/release/local-build.json`. No release was published.

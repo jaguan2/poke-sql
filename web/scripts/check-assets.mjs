@@ -1,4 +1,8 @@
+import nativeUi from '../src/shared/ui/native-assets.json' with { type: 'json' };
+import travelAssets from '../src/features/safari/travel-assets.json' with { type: 'json' };
+import fieldObstacles from '../src/features/safari/field-obstacles.json' with { type: 'json' };
 import bagItems from '../src/features/safari/bag-items.json' with { type: 'json' };
+import { checkWorldAssets } from './check-world-assets.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import safariMaps from '../src/features/safari/maps.json' with { type: 'json' };
 import safariRoutes from '../src/features/safari/routes.json' with { type: 'json' };
@@ -16,11 +20,6 @@ import sinnohRoutes from '../src/features/safari/sinnoh-routes.json' with { type
 import sinnohManifest from '../src/features/safari/sinnoh-assets.json' with { type: 'json' };
 import sinnohOverview from '../src/features/safari/sinnoh-overview.json' with { type: 'json' };
 import sinnohTrainers from '../src/features/safari/sinnoh-trainers.json' with { type: 'json' };
-import unovaMaps from '../src/features/safari/unova-maps.json' with { type: 'json' };
-import unovaRoutes from '../src/features/safari/unova-routes.json' with { type: 'json' };
-import unovaManifest from '../src/features/safari/unova-assets.json' with { type: 'json' };
-import unovaOverview from '../src/features/safari/unova-overview.json' with { type: 'json' };
-import unovaTrainers from '../src/features/safari/unova-trainers.json' with { type: 'json' };
 import regionOverviews from '../src/features/safari/region-overviews.json' with { type: 'json' };
 import routeTrainers from '../src/features/safari/route-trainers.json' with { type: 'json' };
 import initSqlJs from 'sql.js';
@@ -35,6 +34,28 @@ import spriteBounds from '../src/shared/pokemon/sprite-bounds.json' with { type:
 import pokedex from '../src/shared/pokemon/pokedex-entries.json' with { type: 'json' };
 import { createHash } from 'node:crypto';
 const SQL = await initSqlJs();
+const travelGenerator = await readFile(new URL('../../scripts/build_travel_assets.py', import.meta.url));
+if (createHash('sha256').update(travelGenerator.toString('utf8').replaceAll('\r\n', '\n')).digest('hex') !== travelAssets.generatorSha256) throw new Error('Travel asset generator changed; rebuild travel assets.');
+for (const asset of travelAssets.assets) {
+  const bytes = await readFile(new URL(`../public/safari/${asset.file}`, import.meta.url));
+  if (createHash('sha256').update(asset.file.endsWith('.txt') ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes).digest('hex') !== asset.sha256 || asset.width && (bytes.readUInt32BE(16) !== asset.width || bytes.readUInt32BE(20) !== asset.height)) throw new Error(`Invalid travel asset: ${asset.file}`);
+}
+console.log('Verified pinned Eon flight sheets and derived Lapras atlas.');
+if (createHash('sha256').update((await readFile(new URL('../../scripts/build_field_obstacles.py', import.meta.url), 'utf8')).replaceAll('\r\n', '\n')).digest('hex') !== fieldObstacles.generatorSha256) throw new Error('Field obstacle generator changed; rebuild obstacles.');
+for (const asset of fieldObstacles.assets) {
+  const bytes = await readFile(new URL(`../public/safari/${asset.file}`, import.meta.url));
+  if (createHash('sha256').update(asset.file.endsWith('.txt') ? bytes.toString('utf8').replaceAll('\r\n', '\n') : bytes).digest('hex') !== asset.sha256 || asset.width && (bytes.readUInt32BE(16) !== asset.width || bytes.readUInt32BE(20) !== asset.height)) throw new Error(`Invalid field obstacle asset: ${asset.file}`);
+}
+const fieldLayouts = { ...kantoMaps, ...hoennMaps, ...johtoMaps };
+const fieldRecipes = { ...kantoRoutes, ...hoennRoutes, ...johtoRoutes };
+if (createHash('sha256').update(JSON.stringify(routeTrainers.locations)).digest('hex') !== fieldObstacles.trainerSha256) throw new Error('Obstacle trainer reservations changed; rebuild obstacles.');
+for (const [id, map] of Object.entries(fieldObstacles.maps)) {
+  if (createHash('sha256').update(JSON.stringify(fieldLayouts[id])).digest('hex') !== map.layoutSha256
+    || createHash('sha256').update(JSON.stringify(fieldRecipes[id])).digest('hex') !== map.recipeSha256
+    || new Set(map.obstacles.map(o => o.id)).size !== map.obstacles.length
+    || map.obstacles.some(o => !['cut','smash','strength'].includes(o.kind) || o.x < 0 || o.y < 0 || o.x >= map.width || o.y >= map.height || !o.classic && !o.smooth || map.reserved.some(p => p.x === o.x && p.y === o.y))) throw new Error(`Invalid obstacle catalog: ${id}`);
+}
+console.log(`Verified native field obstacles in ${Object.keys(fieldObstacles.maps).length} areas.`);
 const db = new SQL.Database(await readFile(new URL('../public/pokemon.sqlite', import.meta.url)));
 const species = db.exec('SELECT id, genus FROM pokemon ORDER BY id')[0].values;
 const ids = species.map(row => row[0]);
@@ -47,7 +68,7 @@ if (Object.keys(pokedex.entries).length !== ids.length || species.some(([id, cat
 console.log(`Verified ${ids.length} bundled English Pokédex descriptions.`);
 const missing = [];
 // This JSON is shared with typed gameplay code; reject invalid IDs at build time.
-const bagIds = ['repel', 'super-repel', 'max-repel', 'shiny-charm'];
+const bagIds = ['repel', 'super-repel', 'max-repel', 'shiny-charm', 'eon-flute'];
 if (bagItems.length !== bagIds.length || bagIds.some(id => bagItems.filter(item => item.id === id).length !== 1)
   || bagItems.some(item => !['items', 'key-items'].includes(item.pocket) || !Number.isInteger(item.steps) || item.steps < 0)) {
   throw new Error('Invalid Bag manifest. Keep bag-items.json aligned with bag-model.ts and the bundled item sprites.');
@@ -110,9 +131,13 @@ for (const track of regionalTracks) {
   }
 }
 console.log(`Verified ${regionalTracks.length} game soundtrack recordings; no unused MP3 files.`);
-const regionalLayouts = { ...kantoMaps, ...hoennMaps, ...johtoMaps, ...sinnohMaps, ...unovaMaps };
+const regionalLayouts = { ...kantoMaps, ...hoennMaps, ...johtoMaps, ...sinnohMaps };
+await checkWorldAssets(regionalLayouts, { ...kantoRoutes, ...hoennRoutes });
 for (const [id, layout] of Object.entries(regionalLayouts)) {
-  if (regionalTracks.filter(track => track.nativeMusic === layout.music).length !== 1) throw new Error(`Regional location ${id} needs exactly one matching music theme.`);
+  const tracks = Object.hasOwn(kantoMaps, id) ? kantoTracks : Object.hasOwn(hoennMaps, id) ? hoennTracks : Object.hasOwn(johtoMaps, id) ? johtoTracks : regionalTracks;
+  if (layout.music === "MUS_NONE") continue;
+  const music = layout.music === "MUS_ROUTE118" ? "MUS_ROUTE110" : layout.music;
+  if (tracks.filter(track => track.nativeMusic === music).length !== 1) throw new Error(`Regional location ${id} needs exactly one matching music theme.`);
 }
 for (const [id, recipe] of Object.entries(safariRoutes)) {
   const asset = safariAssets.find(asset => asset.file === `maps/${id}.png`);
@@ -156,7 +181,7 @@ async function verifyRegion(name, routes, maps, manifest, atlas) {
   }
   console.log(`Verified ${manifest.assets.length} bundled ${name} maps and atlas anchors.`);
 }
-for (const [name, manifest] of [['sinnoh', sinnohManifest], ['unova', unovaManifest]]) {
+for (const [name, manifest] of [['sinnoh', sinnohManifest]]) {
   const source = JSON.parse(await readFile(new URL(`../../scripts/${name}_routes.json`, import.meta.url)));
   if (digest(source) !== manifest.sourceSha256) throw new Error(`Run py scripts/build_region_assets.py ${name} after changing its route recipes.`);
 }
@@ -165,9 +190,8 @@ await Promise.all([
   verifyRegion('hoenn', hoennRoutes, hoennMaps, hoennManifest, regionOverviews.hoenn),
   verifyRegion('johto', johtoRoutes, johtoMaps, johtoManifest, regionOverviews.johto),
   verifyRegion('sinnoh', sinnohRoutes, sinnohMaps, sinnohManifest, sinnohOverview),
-  verifyRegion('unova', unovaRoutes, unovaMaps, unovaManifest, unovaOverview),
 ]);
-const regionalTrainers = { ...routeTrainers.locations, ...sinnohTrainers, ...unovaTrainers };
+const regionalTrainers = { ...routeTrainers.locations, ...sinnohTrainers };
 if (Object.keys(regionalTrainers).length !== Object.keys(regionalLayouts).length) throw new Error('Rebuild route trainers for all regional maps.');
 for (const [id, layout] of Object.entries(regionalLayouts)) {
   const trainers = regionalTrainers[id];
@@ -181,3 +205,9 @@ for (const sprite of Object.values(routeTrainers.sprites)) {
   if (data.readUInt32BE(16) !== 64 || data.readUInt32BE(20) !== 32 || createHash('sha256').update(data).digest('hex') !== sprite.sha256) throw new Error(`Invalid decorative trainer sheet ${sprite.file}.`);
 }
 console.log(`Verified ${Object.keys(routeTrainers.sprites).length} decorative trainer sheets and regional object positions.`);
+
+for (const asset of nativeUi.assets) {
+  const bytes = await readFile(new URL(`../public/${asset.file}`, import.meta.url));
+  if (bytes.readUInt32BE(16) !== asset.width || bytes.readUInt32BE(20) !== asset.height || createHash('sha256').update(bytes).digest('hex') !== asset.sha256) throw new Error(`Native UI asset changed: ${asset.file}. Run py scripts/build_game_ui.py.`);
+}
+console.log(`Verified ${nativeUi.assets.length} original game UI assets.`);

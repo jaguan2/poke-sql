@@ -5,7 +5,7 @@ import type { MysteryRound } from "./model";
 import type { TrainerId } from "../../shared/trainer/profile";
 import { CAPTURE_DURATION_MS } from "../../shared/ui/encounter-capture";
 
-export function MysteryEncounter({ round, daily, trainer, ballTheme }: { round: MysteryRound; daily: boolean; trainer: TrainerId; ballTheme: string }) {
+export function MysteryEncounter({ round, daily, trainer, ballTheme, skipCaptures = false }: { round: MysteryRound; daily: boolean; trainer: TrainerId; ballTheme: string; skipCaptures?: boolean }) {
   const scene = useRef<HTMLDivElement>(null);
   const found = round.attempts.find(attempt => attempt.feedback.matched)?.feedback.pokemon;
   const solved = !!found;
@@ -14,9 +14,9 @@ export function MysteryEncounter({ round, daily, trainer, ballTheme }: { round: 
   const phase = solved ? finished ? "caught" : "catching" : null;
   useEffect(() => {
     if (!solved || finished) return;
-    const timer = setTimeout(() => setFinished(true), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : CAPTURE_DURATION_MS);
+    const timer = setTimeout(() => setFinished(true), skipCaptures || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : CAPTURE_DURATION_MS);
     return () => clearTimeout(timer);
-  }, [solved, finished]);
+  }, [solved, finished, skipCaptures]);
   useEffect(() => {
     if (solved) scene.current?.scrollIntoView({ block: "nearest" });
   }, [solved]);

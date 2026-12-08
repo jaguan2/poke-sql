@@ -4,6 +4,8 @@ A SQL practice IDE that runs queries against a Pokédex database — built for
 refreshing SQL skills with data that's actually fun to query. Everything runs
 locally: no cloud database, no backend server.
 
+Current decisions and recent commit context: [project memory](docs/PROJECT_MEMORY.md).
+
 Primary screens are desktop/laptop browsers and iPads in portrait or landscape.
 Prioritize a comfortable SQL editor, touch controls and keyboard access there.
 Phones are a basic responsive fallback, not a primary SQL-writing experience.
@@ -29,8 +31,8 @@ web/
     pokedex/               Encounters, personal journal and achievements
     music/                 Player, styles and curated track manifest
     profiles/              Trainer card, model selection, preferences and palettes
-    pc/                    Individual catches, 30-slot boxes and profile highlights
-    safari/                Biome maps, encounters and SQL catch assignments
+    pc/                    Individual catches, active party, boxes and profile highlights
+    safari/                Regions, Classic/Smooth exploration and SQL catch assignments
   src/shared/
     sql/                   Execution, schema introspection and result types
     storage/               IndexedDB snapshots and localStorage helpers
@@ -56,7 +58,10 @@ one transaction. A per-reward localStorage outbox bridges capture commits and
 the existing game saves. Retry pending captures without rerunning SQL. The app
 reconciles interrupted game/journal updates from committed captures. Preserve
 legacy backups, unknown imported capture fields and the six-owned-Pokémon
-profile limit. SQL practice/reset never changes PC ownership or highlights.
+profile limit. The domain collection schema is version 2 while the IndexedDB
+store version remains 1. Ordered `partyIds` holds up to six owned instances and
+is independent of the six `featuredIds` on Trainer ID; party members keep their
+box placements. SQL practice/reset never changes ownership, party or highlights.
 
 ## Commands
 
@@ -102,7 +107,33 @@ and version group. `pokemon_form_types` and `pokemon_form_abilities` hold form
 links. Main generation is species debut; form introduction is separate. Types
 use form overrides where supplied; stats/abilities inherit from source varieties.
 Older saved practice databases remain intact until the explicit update/reset
-action. `PRAGMA user_version` identifies the bundled schema revision.
+action. `PRAGMA user_version` identifies the bundled dataset revision. Revision 3
+refreshes the encounter catalog for full Johto; older saved databases require
+an explicit update/reset and are never silently overwritten.
+
+Schema revision 2 adds `locations`, `encounters` and `encounter_locations` for
+the four included regional catalogs, using the game's committed route, water,
+Honey Tree and reward recipes. `base_chance` is an ordinary pool fraction before
+runtime modifiers; gift/research rows have NULL chances and `task_id`. Rebuild
+via `scripts/build_db.py` and preserve the runtime/SQLite parity test. Dedicated
+location research uses the original read-only database even before updating an
+older practice snapshot. Adventure/Free Roam is independent of optional
+`playStyle` (SQL or assisted). Assisted commands execute canonical SQL through
+the existing grader/capture transaction and never mark practice exercises done.
+
+The separate Safari Zone uses `pokesql:park`; regional exploration keeps
+`pokesql:safari`. Reuse the parameterized Safari controller, and reconcile both
+active encounters from committed PC receipts. Optional version-1 `session.park`
+stores the expedition seed, counter and exact six-habitat resident/visitor IDs.
+Refresh it once per new UTC day while idle, or on explicit expedition renewal.
+Never reroll an active encounter or reroll on a same-day reload; undated legacy
+saves adopt a date without replacing their current roster. Ordinary
+visitors come from `safari-visitors.json`, rebuilt with
+`scripts/build_safari_catalog.py`; Legendary/Mythical species stay out of those
+decks. `safari_sightings` exists only in an isolated query-only research database
+materialized from the current saved expedition. It must not enter practice
+snapshots. Safari and Adventure share ownership/party and play style, not map,
+encounter, draft or item-effect state.
 
 Deliberate schema choices — keep these unless there's a reason not to:
 - Base stats are **wide columns** on `pokemon` (hp…speed, total_stats), not a
@@ -131,6 +162,12 @@ Deliberate schema choices — keep these unless there's a reason not to:
   are downloaded from the PokeAPI sprites repo by scripts/vendor_sprites.mjs.
   The database's source sprite URLs are mapped to bundled PNGs by ResultsTable;
   do not introduce a runtime network fallback.
+- Keep the public screenshot gallery in `docs/screenshots/` at **20 images or
+  fewer**, mixing application themes and distinct features. Replace redundant
+  views instead of adding regional/theme duplicates. Use the dedicated screenshot
+  project for gallery refreshes; normal browser tests retain evidence only under
+  `web/test-results/` and must not add public gallery images. Functional game
+  sprites/maps are separate assets, not gallery photos.
 - Frontend is plain CSS (`web/src/app/App.css` plus colocated feature CSS)
   with CSS variables — no UI framework. Pokémon type colors live in
   `web/src/shared/pokemon/TypeBadge.tsx`.
@@ -156,11 +193,31 @@ Deliberate schema choices — keep these unless there's a reason not to:
 - Offline assets are generated from the complete dist tree at build time.
   Never hand-maintain a cache list; keep cache cleanup scoped to this deployment.
 
+## Kanto battle sample
+
+New Adventure sessions use optional `openingStory: 1`: Oak, Route 1 rival,
+Viridian/forest research, then Brock inside `pewter-gym`. Legacy saves enter
+explicitly without discarding captures or completed milestones. Other Gyms and
+regions remain research tasks. `features/battle` owns the deterministic rules and
+query-only action projection; gameplay stays inside the game window.
+
+`pokesql:trainer-battle` holds battle-local HP, turn, Potions and draft. Persist a
+won battle before the PC commit; retry its reward without SQL replay. Optional
+collection `trainerVictories` deduplicates rival/Brock XP and badge progress in the
+existing atomic transaction. Trainer opponents never become captures. Preserve
+collection/store versions and legacy Brock rewards. Battle SQL uses a fresh
+original database, never a practice snapshot. Inspection/errors/Stop spend no turn.
+
+Rebuild the compact Kanto move artifact with `py scripts/build_battle_sample.py`.
+Raw PokeAPI move CSVs stay cached in data/raw; only the source JSON subset ships.
+The sample uses damaging FireRed level-up moves and current Pokédex stats/types;
+PP, status effects, abilities and critical hits remain outside its scope.
+
 ## Roadmap / not yet built
 
 - More exercises, database export/import, and
   workspace sync between devices (currently deliberately local and separate).
-- **Moves data**: PokeAPI has `moves.csv` / `pokemon_moves.csv` (~600k rows) —
+- **Full moves data**: the battle sample bundles a Kanto subset; PokeAPI has `moves.csv` / `pokemon_moves.csv` (~600k rows) —
   skipped in v1 to keep the DB small.
 - Alternate-form sprites; form metadata is already available for SQL practice.
 

@@ -1,7 +1,14 @@
+import { useTrainerBattle } from "./use-trainer-battle";
+import type { TrainerBattle } from "../features/battle/model";
+import { canStartOpeningBattle } from "../features/safari/adventure";
+import type { ParkExpedition } from "../features/safari/safari-rotation";
+import { addTrainingXp, currentLevel, currentPokemon } from "../features/pc/progression";
+import { useTrainerPreferences } from "./use-trainer-preferences";
+import { dailyProgressForDates } from "../features/mystery/progress";
 import { useSeenPokemon } from "../features/pokedex/use-seen-pokemon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { encounterLevel, legacyEncounterLevel } from "../shared/pokemon/encounter-level";
-import { cancelQuery, checkChallenge, checkSafari, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
+import { queryTrainerBattle, researchEncounters, cancelQuery, checkChallenge, checkSafari, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
 import type { TableInfo } from "../shared/sql/types";
 import type { AchievementCatalog } from "../features/pokedex/types";
 import { MYSTERY_INITIAL_QUERY, mysterySolved, recordMysteryGuess } from "../features/mystery/model";
@@ -12,28 +19,23 @@ import { useUtcDay } from "../features/mystery/use-utc-day";
 import { useEncounters } from "../features/pokedex/use-encounters";
 import { useSafari } from "./use-safari";
 import type { AssignmentId, SafariCaptureContext, SafariQueryMode } from "../features/safari/types";
-import type { SafariFleeLimit } from "../features/safari/types";
-import { isSafariFleeLimit } from "../features/safari/model";
 import { CHALLENGES } from "../features/practice/challenges";
 import { SAMPLE_QUERIES } from "../features/practice/samples";
 import { isStringArray, readLocal, writeLocal } from "../shared/storage/local";
 import { prepareOffline } from "../shared/offline";
-import ballThemes from "../shared/pokemon/ball-themes.json" with { type: "json" };
-import { isTrainerId, isTrainerName, MAX_TRAINER_NAME } from "../shared/trainer/profile";
 import { POKEDEX_SPECIES_COUNT } from "../features/pokedex/encounters";
-import type { TrainerId } from "../shared/trainer/profile";
-import { createTrainerIdentity, isTrainerIdentity, trainerAgeDays } from "../shared/trainer/identity";
+import { trainerAgeDays } from "../shared/trainer/identity";
 import type { PokedexView } from "../features/pokedex/PersonalPokedex";
 import type { SavedQuery, RunState, PracticeSelection, QueryContext } from "./workspace-types";
 import type { NavigationId, WorkspaceView } from "./navigation";
 import type { CatalogFilters, CatalogKind } from "../features/practice/types";
 import { useCollection } from "../features/pc/use-collection";
-import { collectionDiscoveries, dailyRewardId, randomRewardId, readLegacyCollection, restoreRandomRound, restoreSolvedRound } from "./capture-rewards";
+import { collectionDiscoveries, completedDailyDates, dailyRewardId, randomRewardId, readLegacyCollection, restoreRandomRound, restoreSolvedRound } from "./capture-rewards";
 import { zoneById } from "../features/safari/zones";
+import { adventureTaskFor, isAdventureAssignment } from "../features/safari/adventure";
+import { ADVENTURE_TASKS, adventureRewardId, activityXp, isChampionTask } from "../shared/pokemon/activity";
 
 const INITIAL_QUERY = "SELECT * FROM pokedex LIMIT 15;";
-const isBallTheme = (value: unknown): value is string => typeof value === "string" && ballThemes.some(theme => theme.id === value);
-const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
 const isDrafts = (v: unknown): v is Record<string, string> => !!v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every(x => typeof x === "string");
 const isSaved = (v: unknown): v is SavedQuery[] => Array.isArray(v) && v.every(item => item && typeof item.id === "string" && typeof item.name === "string" && typeof item.sql === "string");
 /** Owns workspace transitions, async query contexts, and persistence. */
@@ -45,19 +47,22 @@ export function useWorkspace() {
   const [randomMysteryRound, setRandomMysteryRound] = useState<MysteryRound | null>(restoreRandomRound);
   const [dailyMysteryRound, setDailyMysteryRound] = useState<DailyMysteryRound | null>(() => readLocal("daily-mystery-round", null, isDailyMysteryRound));
   const [view, setView] = useState<WorkspaceView>("workspace");
-  const referenceContext = useRef<"workspace" | "safari">("workspace");
+  const referenceContext = useRef<"workspace" | "safari" | "park">("workspace");
   const [catalogFilters, setCatalogFilters] = useState<Record<CatalogKind, CatalogFilters>>({ samples: { search: "", category: "all", status: "all" }, challenges: { search: "", category: "all", status: "all" } });
   const personalizationReturn = useRef<Exclude<typeof view, "profiles" | "settings">>("workspace");
   const showPokedex = view === "pokedex";
   const [pokedexView, setPokedexView] = useState<PokedexView>("collection");
-  const showSafari = view === "safari";
+  const lastGame = useRef<"safari" | "park">("safari");
+  if (view === "safari" || view === "park") lastGame.current = view;
+  const parkContext = view === "park" || (view === "schema" ? referenceContext.current === "park" : view !== "safari" && lastGame.current === "park");
+  const showSafari = view === "safari" || view === "park";
   const showProfiles = view === "profiles";
   const showSettings = view === "settings";
   const showPersonalization = showProfiles || showSettings;
   const showWorkspace = view === "workspace";
   const catalogKind: CatalogKind | null = view === "get-started" ? "samples" : view === "challenges" ? "challenges" : null;
   const libraryView = view === "schema" || view === "history" || view === "saved" ? view : null;
-  const safariContext = showSafari || (view === "schema" && referenceContext.current === "safari");
+  const safariContext = showSafari || (view === "schema" && referenceContext.current !== "workspace");
   const [mysteryMode, setMysteryMode] = useState<"daily" | "random">("daily");
   const today = useUtcDay();
   const mysteryRound = mysteryMode === "daily" ? dailyMysteryRound : randomMysteryRound;
@@ -74,14 +79,10 @@ export function useWorkspace() {
   const [notice, setNotice] = useState<string | undefined>();
   const [storageError, setStorageError] = useState(false);
   const [offlineStatus, setOfflineStatus] = useState("");
-  const [ballTheme, setBallTheme] = useState(() => readLocal("ball-theme", "poke-ball", isBallTheme));
-  const [trainer, setTrainer] = useState<TrainerId>(() => readLocal("trainer", "red", isTrainerId));
-  const [trainerName, setTrainerName] = useState(() => readLocal("trainer-name", "", isTrainerName));
-  const [trainerIdentity] = useState(() => readLocal("trainer-id", createTrainerIdentity(), isTrainerIdentity));
-  const [autocomplete, setAutocomplete] = useState(() => readLocal("autocomplete", true, isBoolean));
-  const [safariFleeAfter, setSafariFleeAfter] = useState<SafariFleeLimit>(() => readLocal("safari-flee-after", null, isSafariFleeLimit));
-  const [profileSaveError, setProfileSaveError] = useState(false);
+  const preferences = useTrainerPreferences();
+  const { ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, skipIntroductions, skipCaptures, musicEnabled, profileSaveError } = preferences;
   const pc = useCollection(readLegacyCollection);
+  const dailyProgress = useMemo(() => pc.collection ? dailyProgressForDates(completedDailyDates(pc.collection), today) : null, [pc.collection, today]);
   const activeChallenge = selection?.kind === "challenge" ? selection.id : null;
   const isMystery = selection?.kind === "mystery";
   const challenge = CHALLENGES.find(c => c.id === activeChallenge);
@@ -114,7 +115,6 @@ export function useWorkspace() {
   useEffect(() => { persist("completed", completed); }, [completed, persist]);
   useEffect(() => { persist("mystery-round", randomMysteryRound); }, [randomMysteryRound, persist]);
   useEffect(() => { persist("daily-mystery-round", dailyMysteryRound); }, [dailyMysteryRound, persist]);
-  useEffect(() => { if (!writeLocal("trainer-id", trainerIdentity)) setProfileSaveError(true); }, [trainerIdentity]);
 
   useEffect(() => {
     let disposed = false;
@@ -127,10 +127,6 @@ export function useWorkspace() {
     return () => { disposed = true; };
   }, []);
   useEffect(() => prepareOffline(setOfflineStatus), []);
-  useEffect(() => {
-    document.documentElement.dataset.ballTheme = ballTheme;
-    return () => { delete document.documentElement.dataset.ballTheme; };
-  }, [ballTheme]);
 
   const runSafariCheck = useCallback(async (sql: string, pokemonId: number, assignmentId: AssignmentId, context: SafariCaptureContext, mode: SafariQueryMode) => {
     if (!ready || busyRef.current) throw new Error("Wait for the current query before checking a catch.");
@@ -142,33 +138,81 @@ export function useWorkspace() {
       if (mode === "catch" && !reply.error && reply.passed && reply.safariPokemon?.id === pokemonId) {
         const at = new Date().toISOString();
         const area = zoneById(context.zoneId).name;
-        await pc.award({ id: `safari:${context.id}`, pokemon: reply.safariPokemon, source: "safari", sources: ["safari"],
+        const kind = context.assignmentId ? adventureTaskFor(context.assignmentId) ?? "catch" : "catch";
+        const awarded = await pc.award({ id: `safari:${context.id}`, pokemon: reply.safariPokemon, source: "safari", sources: ["safari"],
           level: context.level, shiny: context.shiny, ball: ballTheme, caughtAt: at, firstRecordedAt: at,
-          location: context.source === "honey-tree" ? `${area} · Honey Tree` : area, attempts: context.attempts + 1, sql });
-        return { ...reply, caughtAt: at };
+          assisted: context.assisted === true,
+          location: context.source === "honey-tree" ? `${area} · Honey Tree` : area, attempts: context.attempts + 1, sql,
+          ...(context.assignmentId && isAdventureAssignment(context.assignmentId) ? { activity: { version: 1, kind, partyIds: [...(pc.collection?.partyIds ?? [])], ...(isChampionTask(kind) ? { hallOfFame: (pc.collection?.partyIds ?? []).flatMap(captureId => {
+            const capture = pc.collection?.captures.find(c => c.id === captureId);
+            return capture ? [{ captureId, pokemon: currentPokemon(capture), level: currentLevel(addTrainingXp(capture, activityXp(kind))), shiny: capture.shiny === true }] : [];
+          }) } : {}) } } : {}) });
+        if (!awarded && context.assignmentId && isAdventureAssignment(context.assignmentId)) throw new Error("Your catch is waiting for a PC save. Use Retry PC save; your SQL does not need to run again.");
+        if (awarded && pc.committedCapture(`safari:${context.id}`)?.pokemon.id !== pokemonId) throw new Error("This adventure reward was already claimed in another tab. Return to the route to continue with your saved partner.");
+        return { ...reply, caughtAt: at, assisted: pc.committedCapture(`safari:${context.id}`)?.assisted === true };
       }
       return reply;
     } catch (error) {
       try { setSchema((await initDb()).schema); } catch { /* The query error stays visible. */ }
       throw error;
     } finally { busyRef.current = false; setBusy(false); }
-  }, [ready, pc.award, ballTheme]);
-  const safari = useSafari(runSafariCheck, safariFleeAfter, trainerIdentity.issuedAt);
+  }, [ready, pc.award, pc.committedCapture, pc.collection, ballTheme]);
+  const runEncounterResearch = useCallback(async (sql: string, expedition?: ParkExpedition) => {
+    if (!ready || busyRef.current) throw new Error("Wait for the current query before researching locations.");
+    busyRef.current = true; setBusy(true);
+    try {
+      const reply = await researchEncounters(sql, expedition, today);
+      setSchema(reply.schema);
+      setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0, 30));
+      return reply;
+    } finally { busyRef.current = false; setBusy(false); }
+  }, [ready, today]);
+  const runBattleQuery = useCallback(async (sql: string, battle: TrainerBattle) => {
+    if (!ready || busyRef.current) throw new Error("Wait for the current query before taking a battle turn.");
+    busyRef.current = true; setBusy(true);
+    setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0,30));
+    try { const reply = await queryTrainerBattle(sql,battle); setSchema(reply.schema); return reply; }
+    finally { busyRef.current = false; setBusy(false); }
+  },[ready]);
+  const adventure = useSafari(runSafariCheck, safariFleeAfter, trainerIdentity.issuedAt, { skipIntroductions, skipCaptures });
+  const park = useSafari(runSafariCheck, null, trainerIdentity.issuedAt, { storageKey: "park", parkDay: today, parkPaused: busy, skipIntroductions, skipCaptures });
+  const safari = parkContext ? park : adventure;
+  const trainerBattle = useTrainerBattle({ session: adventure.session,
+    party: (pc.collection?.partyIds ?? []).flatMap(id => { const p = pc.collection!.captures.find(c=>c.id===id); return p ? [{ id, pokemonId: currentPokemon(p).id, level: currentLevel(p) ?? 5, shiny: p.shiny === true }] : []; }),
+    ownedIds: pc.collection?.captures.map(p=>p.id), victories: pc.collection?.trainerVictories ?? [], run: runBattleQuery,
+    award: victory => pc.command({type:"trainer-victory",victory}) });
+  const battleStage = canStartOpeningBattle(adventure.session,"rival") && !adventure.session.adventure?.rivalWon ? "rival" as const
+    : canStartOpeningBattle(adventure.session,"brock") ? "brock" as const : undefined;
+
+  useEffect(() => {
+    if (park.session.playStyle !== adventure.session.playStyle) park.actions.setPlayStyle(adventure.session.playStyle ?? "sql");
+  }, [adventure.session.playStyle, park.session.playStyle]);
+  const setPlayStyle = (style: "sql" | "assisted") => { adventure.actions.setPlayStyle(style); park.actions.setPlayStyle(style); };
   const discoveries = useMemo(() => collectionDiscoveries(pc.collection), [pc.collection]);
   const { encounters, saveError: encounterSaveError, recovered: encountersRecovered } = useEncounters(dailyMysteryRound, randomMysteryRound, safari.session.lastCatch, discoveries);
-  const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari ? safari.visiblePokemonId : undefined);
-  const restoreSafariCatch = safari.actions.restoreCatch;
+  const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari ? !parkContext && trainerBattle.battle ? trainerBattle.battle.opponents[trainerBattle.battle.opponent].pokemonId : safari.visiblePokemonId : undefined);
+  const syncAdventureProgress = adventure.actions.syncProgress;
+  useEffect(() => {
+    if (!pc.collection) return;
+    const completed = ADVENTURE_TASKS.filter(task => pc.collection!.captures.some(c => c.id === adventureRewardId(task) && c.activity?.kind === task) || task === "pewter" && pc.collection!.trainerVictories?.some(win=>win.stage === "brock"));
+    const starter = pc.collection.captures.find(c => c.id === adventureRewardId("oak"));
+    const hoennStarter = pc.collection.captures.find(c => c.id === adventureRewardId("hoenn-birch"));
+    const johtoStarter = pc.collection.captures.find(c => c.id === adventureRewardId("johto-elm"));
+    syncAdventureProgress({ completed, rivalWon: pc.collection.trainerVictories?.some(win=>win.stage === "rival") === true, ...(johtoStarter ? { johtoStarterId: johtoStarter.pokemon.id } : {}), ...(hoennStarter ? { hoennStarterId: hoennStarter.pokemon.id } : {}), ...(starter ? { starterId: starter.pokemon.id } : {}) });
+  }, [pc.collection, adventure.session.adventure?.active, syncAdventureProgress]);
   useEffect(() => {
     if (!pc.collection || busyRef.current) return;
     const captures = pc.collection.captures;
     setDailyMysteryRound(previous => previous ? restoreSolvedRound(previous, captures.find(capture => capture.id === dailyRewardId(previous.date, previous.scheduleVersion))) : previous);
     setRandomMysteryRound(previous => previous ? restoreSolvedRound(previous, captures.find(capture => capture.id === randomRewardId(previous))) : previous);
-    const encounter = safari.session.encounter;
-    const capture = encounter?.outcome === "active" ? captures.find(item => item.id === `safari:${encounter.id}` && item.source === "safari") : undefined;
-    if (capture?.caughtAt && encounter && (encounter.fleeAfter === null || capture.attempts <= encounter.fleeAfter)) restoreSafariCatch({
-      encounterId: encounter.id, pokemon: capture.pokemon, attempts: capture.attempts, caughtAt: capture.caughtAt,
-    }, capture.shiny === true);
-  }, [pc.collection, busy, safari.session.encounter, restoreSafariCatch]);
+    for (const game of [adventure, park]) {
+      const encounter = game.session.encounter;
+      const capture = encounter?.outcome === "active" ? captures.find(item => item.id === `safari:${encounter.id}` && item.source === "safari") : undefined;
+      if (capture?.caughtAt && encounter && (encounter.fleeAfter === null || capture.attempts <= encounter.fleeAfter)) game.actions.restoreCatch({
+        encounterId: encounter.id, pokemon: capture.pokemon, attempts: capture.attempts, caughtAt: capture.caughtAt, ...(capture.assisted ? { assisted: true } : {}),
+      }, capture.shiny === true);
+    }
+  }, [pc.collection, busy, adventure.session.encounter, park.session.encounter]);
 
   const execute = useCallback(async (sql: string, context: QueryContext) => {
     if (!ready || busyRef.current || !sql.trim()) return;
@@ -299,7 +343,7 @@ export function useWorkspace() {
   const loadGuideSql = (sql: string) => {
     if (busyRef.current) return;
     if (safariContext) {
-      if (safari.phase === "battle") { setView("safari"); safari.actions.editDraft(sql); } else loadSql(sql);
+      if (safari.phase === "battle") { setView(lastGame.current); safari.actions.editDraft(sql); } else loadSql(sql);
       return;
     }
     setView("workspace"); editQuery(sql); setNotice(undefined);
@@ -308,7 +352,7 @@ export function useWorkspace() {
   const previewSql = (sql: string) => {
     if (busyRef.current) return;
     if (safariContext) {
-      if (safari.phase === "battle") { setView("safari"); safari.actions.editDraft(sql); } else loadSql(sql);
+      if (safari.phase === "battle") { setView(lastGame.current); safari.actions.editDraft(sql); } else loadSql(sql);
       return;
     }
     setView("workspace");
@@ -335,27 +379,6 @@ export function useWorkspace() {
     const next = saved.filter(item => item.id !== id); setSaved(next); persist("saved", next);
   };
   const clearHistory = () => { setHistory([]); persist("history", []); };
-  const changeTheme = (theme: string) => {
-    setBallTheme(theme);
-    if (!writeLocal("ball-theme", theme)) setProfileSaveError(true);
-  };
-  const changeAutocomplete = (enabled: boolean) => {
-    setAutocomplete(enabled);
-    if (!writeLocal("autocomplete", enabled)) setProfileSaveError(true);
-  };
-  const changeTrainer = (id: TrainerId) => {
-    setTrainer(id);
-    if (!writeLocal("trainer", id)) setProfileSaveError(true);
-  };
-  const changeTrainerName = (name: string) => {
-    const value = name.slice(0, MAX_TRAINER_NAME);
-    setTrainerName(value);
-    if (!writeLocal("trainer-name", value)) setProfileSaveError(true);
-  };
-  const changeSafariFleeAfter = (limit: SafariFleeLimit) => {
-    setSafariFleeAfter(limit);
-    if (!writeLocal("safari-flee-after", limit)) setProfileSaveError(true);
-  };
   const openPersonalization = (next: "profiles" | "settings") => {
     if (busyRef.current) return;
     if (view !== "profiles" && view !== "settings") personalizationReturn.current = view;
@@ -368,27 +391,27 @@ export function useWorkspace() {
     if (destination === "pokedex") { openPokedex(); return; }
     if (destination === "workspace") { if (selection) selectChallenge(null); else setView("workspace"); return; }
     const origin = showPersonalization ? personalizationReturn.current : view;
-    if (destination === "schema" && origin !== "schema") referenceContext.current = origin === "safari" ? "safari" : "workspace";
+    if (destination === "schema" && origin !== "schema") referenceContext.current = origin === "safari" || origin === "park" ? origin : "workspace";
     setView(destination);
   };
 
   return {
-    ready, loadError, selection, isMystery, challenge, practice, pc, showPc: view === "pc", showBag: view === "bag",
-    query, draftKey, drafts, editorSchema, showWorkspace, activeNavigation, catalogKind, catalogFilters, libraryView, completedCount, challengeCount: CHALLENGES.length, showPokedex, showSafari, showProfiles, showSettings, pokedexView, safari, encounters, seenIds, seenSaveError, achievementCatalog, encounterSaveError, encountersRecovered,
-    datasetUpdateAvailable, busy, notice, storageError, offlineStatus, ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter,
-    profileProgress: { entries: encounters.length, species: achievementCatalog?.speciesCount ?? POKEDEX_SPECIES_COUNT, catches: safari.session.catches,
+    trainerBattle, battleStage, ready, loadError, selection, isMystery, challenge, practice, pc, showPc: view === "pc", showBag: view === "bag",
+    query, draftKey, drafts, editorSchema, researchSchema: challengeSchema, runEncounterResearch, setPlayStyle, parkUnlocked: pc.collection?.captures.some(c => c.id === adventureRewardId("oak") && c.activity?.kind === "oak") === true, showWorkspace, activeNavigation, catalogKind, catalogFilters, libraryView, completedCount, challengeCount: CHALLENGES.length, showPokedex, showSafari, showProfiles, showSettings, pokedexView, safari, encounters, seenIds, seenSaveError, achievementCatalog, encounterSaveError, encountersRecovered,
+    datasetUpdateAvailable, busy, notice, storageError, offlineStatus, ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, skipIntroductions, skipCaptures, musicEnabled,
+    profileProgress: { entries: encounters.length, species: achievementCatalog?.speciesCount ?? POKEDEX_SPECIES_COUNT, catches: adventure.session.catches + park.session.catches,
       challenges: completedCount, challengeTotal: CHALLENGES.length,
       types: new Set(encounters.flatMap(entry => [entry.pokemon.type1, entry.pokemon.type2].filter((type): type is string => type !== null))).size,
       typeTotal: achievementCatalog?.types.length ?? 18 },
-    profileSaveError, mysteryRound, mysteryMode, dailyMysteryRound, today, completed, history,
+    profileSaveError, mysteryRound, mysteryMode, dailyMysteryRound, today, dailyProgress, completed, history,
     saved, runState,
     actions: {
       run, stop: cancelQuery, reset: handleReset, newMystery: handleNewMystery,
-      editQuery: onEditorChange, changeTheme, changeTrainer, changeTrainerName, changeAutocomplete, changeSafariFleeAfter, setPokedexView,
+      editQuery: onEditorChange, ...preferences.actions, setPokedexView,
       openProfiles: () => openPersonalization("profiles"), openSettings: () => openPersonalization("settings"),
       navigate, setCatalogFilters: (kind: CatalogKind, filters: CatalogFilters) => setCatalogFilters(previous => ({ ...previous, [kind]: filters })),
       closePersonalization: () => { if (!busyRef.current) setView(personalizationReturn.current); },
-      openPokedex, openSafari: () => { if (!busyRef.current) setView("safari"); },
+      openPokedex, openSafari: () => { if (!busyRef.current) setView(lastGame.current); },
       returnToWorkspace: () => { if (!busyRef.current) setView("workspace"); }, openDailyMystery, openRandomMystery,
       selectSample, selectChallenge, loadSql, loadGuideSql, previewSql, loadAnswer, leaveMystery,
       leavePractice, deleteSaved, clearHistory,

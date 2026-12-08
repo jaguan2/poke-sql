@@ -355,5 +355,4025 @@
     ],
     "description": "The final town in this first Kanto journey. Visit your PC or return to a place you've explored.",
     "pool": []
+  },
+  "lavender-town": {
+    "native": "LavenderTown",
+    "name": "Lavender Town",
+    "kind": "town",
+    "entrance": [
+      18,
+      6
+    ],
+    "description": "Explore Lavender Town. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": true
+  },
+  "vermilion-city": {
+    "native": "VermilionCity",
+    "name": "Vermilion City",
+    "kind": "town",
+    "entrance": [
+      22,
+      34
+    ],
+    "description": "Explore Vermilion City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "celadon-city": {
+    "native": "CeladonCity",
+    "name": "Celadon City",
+    "kind": "town",
+    "entrance": [
+      34,
+      21
+    ],
+    "description": "Explore Celadon City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        99
+      ],
+      [
+        109,
+        "Koffing",
+        1
+      ]
+    ],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": true
+  },
+  "fuchsia-city": {
+    "native": "FuchsiaCity",
+    "name": "Fuchsia City",
+    "kind": "town",
+    "entrance": [
+      24,
+      5
+    ],
+    "description": "Explore Fuchsia City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "cinnabar-island": {
+    "native": "CinnabarIsland",
+    "name": "Cinnabar Island",
+    "kind": "town",
+    "entrance": [
+      8,
+      3
+    ],
+    "description": "Explore Cinnabar Island. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": true
+  },
+  "indigo-plateau": {
+    "native": "IndigoPlateau_Exterior",
+    "name": "Indigo Plateau · Exterior",
+    "kind": "town",
+    "entrance": [
+      11,
+      6
+    ],
+    "description": "Explore Indigo Plateau · Exterior. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "victory"
+    ],
+    "overview": true
+  },
+  "saffron-city": {
+    "native": "SaffronCity",
+    "name": "Saffron City",
+    "kind": "town",
+    "entrance": [
+      33,
+      30
+    ],
+    "description": "Explore Saffron City. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-5-south-entrance": {
+    "native": "Route5_SouthEntrance",
+    "name": "Route 5 · South Entrance",
+    "kind": "gate",
+    "entrance": [
+      3,
+      9
+    ],
+    "description": "Explore Route 5 · South Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-6-north-entrance": {
+    "native": "Route6_NorthEntrance",
+    "name": "Route 6 · North Entrance",
+    "kind": "gate",
+    "entrance": [
+      4,
+      1
+    ],
+    "description": "Explore Route 6 · North Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-7-east-entrance": {
+    "native": "Route7_EastEntrance",
+    "name": "Route 7 · East Entrance",
+    "kind": "gate",
+    "entrance": [
+      1,
+      5
+    ],
+    "description": "Explore Route 7 · East Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-8-west-entrance": {
+    "native": "Route8_WestEntrance",
+    "name": "Route 8 · West Entrance",
+    "kind": "gate",
+    "entrance": [
+      1,
+      4
+    ],
+    "description": "Explore Route 8 · West Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-11-east-entrance-1-f": {
+    "native": "Route11_EastEntrance_1F",
+    "name": "Route 11 · East Entrance · 1F",
+    "kind": "gate",
+    "entrance": [
+      1,
+      6
+    ],
+    "description": "Explore Route 11 · East Entrance · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "route-12-north-entrance-1-f": {
+    "native": "Route12_NorthEntrance_1F",
+    "name": "Route 12 · North Entrance · 1F",
+    "kind": "gate",
+    "entrance": [
+      5,
+      1
+    ],
+    "description": "Explore Route 12 · North Entrance · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-15-west-entrance-1-f": {
+    "native": "Route15_WestEntrance_1F",
+    "name": "Route 15 · West Entrance · 1F",
+    "kind": "gate",
+    "entrance": [
+      1,
+      6
+    ],
+    "description": "Explore Route 15 · West Entrance · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-16-north-entrance-1-f": {
+    "native": "Route16_NorthEntrance_1F",
+    "name": "Route 16 · North Entrance · 1F",
+    "kind": "gate",
+    "entrance": [
+      1,
+      3
+    ],
+    "description": "Explore Route 16 · North Entrance · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-18-east-entrance-1-f": {
+    "native": "Route18_EastEntrance_1F",
+    "name": "Route 18 · East Entrance · 1F",
+    "kind": "gate",
+    "entrance": [
+      1,
+      6
+    ],
+    "description": "Explore Route 18 · East Entrance · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "route-22-north-entrance": {
+    "native": "Route22_NorthEntrance",
+    "name": "Route 22 · North Entrance",
+    "kind": "gate",
+    "entrance": [
+      7,
+      1
+    ],
+    "description": "Explore Route 22 · North Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "earth"
+    ],
+    "overview": false
+  },
+  "sea-cottage": {
+    "native": "Route25_SeaCottage",
+    "name": "Route 25 · Sea Cottage",
+    "kind": "gate",
+    "entrance": [
+      6,
+      9
+    ],
+    "description": "Explore Route 25 · Sea Cottage. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "indigo-plateau-pokemon-center-1-f": {
+    "native": "IndigoPlateau_PokemonCenter_1F",
+    "name": "Indigo Plateau · Pokémon Center · 1F",
+    "kind": "gate",
+    "entrance": [
+      11,
+      16
+    ],
+    "description": "Explore Indigo Plateau · Pokémon Center · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "victory"
+    ],
+    "overview": false
+  },
+  "celadon-city-game-corner": {
+    "native": "CeladonCity_GameCorner",
+    "name": "Celadon City · Game Corner",
+    "kind": "gate",
+    "entrance": [
+      9,
+      13
+    ],
+    "description": "Explore Celadon City · Game Corner. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "kanto-safari-entrance": {
+    "native": "FuchsiaCity_SafariZone_Entrance",
+    "name": "Fuchsia City · Safari Zone · Entrance",
+    "kind": "gate",
+    "entrance": [
+      4,
+      1
+    ],
+    "description": "Explore Fuchsia City · Safari Zone · Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": false
+  },
+  "pewter-gym": {
+    "native": "PewterCity_Gym",
+    "name": "Pewter City · Gym",
+    "kind": "gate",
+    "entrance": [
+      5,
+      14
+    ],
+    "description": "Explore Pewter City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "cerulean-gym": {
+    "native": "CeruleanCity_Gym",
+    "name": "Cerulean City · Gym",
+    "kind": "gate",
+    "entrance": [
+      7,
+      18
+    ],
+    "description": "Explore Cerulean City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "vermilion-gym": {
+    "native": "VermilionCity_Gym",
+    "name": "Vermilion City · Gym",
+    "kind": "gate",
+    "entrance": [
+      4,
+      19
+    ],
+    "description": "Explore Vermilion City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "celadon-gym": {
+    "native": "CeladonCity_Gym",
+    "name": "Celadon City · Gym",
+    "kind": "gate",
+    "entrance": [
+      5,
+      18
+    ],
+    "description": "Explore Celadon City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "fuchsia-gym": {
+    "native": "FuchsiaCity_Gym",
+    "name": "Fuchsia City · Gym",
+    "kind": "gate",
+    "entrance": [
+      6,
+      21
+    ],
+    "description": "Explore Fuchsia City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": false
+  },
+  "saffron-gym": {
+    "native": "SaffronCity_Gym",
+    "name": "Saffron City · Gym",
+    "kind": "gate",
+    "entrance": [
+      13,
+      23
+    ],
+    "description": "Explore Saffron City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "silph"
+    ],
+    "overview": false
+  },
+  "cinnabar-gym": {
+    "native": "CinnabarIsland_Gym",
+    "name": "Cinnabar Island · Gym",
+    "kind": "gate",
+    "entrance": [
+      24,
+      23
+    ],
+    "description": "Explore Cinnabar Island · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "mansion"
+    ],
+    "overview": false
+  },
+  "viridian-gym": {
+    "native": "ViridianCity_Gym",
+    "name": "Viridian City · Gym",
+    "kind": "gate",
+    "entrance": [
+      16,
+      22
+    ],
+    "description": "Explore Viridian City · Gym. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cinnabar"
+    ],
+    "overview": false
+  },
+  "route-5": {
+    "native": "Route5",
+    "name": "Route 5",
+    "kind": "route",
+    "entrance": [
+      31,
+      31
+    ],
+    "description": "Explore Route 5. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        52,
+        "Meowth",
+        35
+      ],
+      [
+        16,
+        "Pidgey",
+        40
+      ],
+      [
+        43,
+        "Oddish",
+        25
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "route-6": {
+    "native": "Route6",
+    "name": "Route 6",
+    "kind": "route",
+    "entrance": [
+      19,
+      13
+    ],
+    "description": "Explore Route 6. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        52,
+        "Meowth",
+        35
+      ],
+      [
+        16,
+        "Pidgey",
+        40
+      ],
+      [
+        43,
+        "Oddish",
+        25
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "route-7": {
+    "native": "Route7",
+    "name": "Route 7",
+    "kind": "route",
+    "entrance": [
+      7,
+      14
+    ],
+    "description": "Explore Route 7. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        30
+      ],
+      [
+        52,
+        "Meowth",
+        40
+      ],
+      [
+        43,
+        "Oddish",
+        20
+      ],
+      [
+        58,
+        "Growlithe",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": true
+  },
+  "route-8": {
+    "native": "Route8",
+    "name": "Route 8",
+    "kind": "route",
+    "entrance": [
+      13,
+      4
+    ],
+    "description": "Explore Route 8. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        16,
+        "Pidgey",
+        30
+      ],
+      [
+        52,
+        "Meowth",
+        30
+      ],
+      [
+        58,
+        "Growlithe",
+        20
+      ],
+      [
+        23,
+        "Ekans",
+        20
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": true
+  },
+  "route-9": {
+    "native": "Route9",
+    "name": "Route 9",
+    "kind": "route",
+    "entrance": [
+      36,
+      18
+    ],
+    "description": "Explore Route 9. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        21,
+        "Spearow",
+        35
+      ],
+      [
+        19,
+        "Rattata",
+        40
+      ],
+      [
+        23,
+        "Ekans",
+        25
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "surge"
+    ],
+    "overview": true
+  },
+  "route-10": {
+    "native": "Route10",
+    "name": "Route 10",
+    "kind": "route",
+    "entrance": [
+      8,
+      19
+    ],
+    "description": "Explore Route 10. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        21,
+        "Spearow",
+        35
+      ],
+      [
+        100,
+        "Voltorb",
+        40
+      ],
+      [
+        23,
+        "Ekans",
+        25
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "surge"
+    ],
+    "overview": true
+  },
+  "route-11": {
+    "native": "Route11",
+    "name": "Route 11",
+    "kind": "route",
+    "entrance": [
+      6,
+      7
+    ],
+    "description": "Explore Route 11. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        23,
+        "Ekans",
+        40
+      ],
+      [
+        21,
+        "Spearow",
+        35
+      ],
+      [
+        96,
+        "Drowzee",
+        25
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "route-12": {
+    "native": "Route12",
+    "name": "Route 12",
+    "kind": "route",
+    "entrance": [
+      12,
+      86
+    ],
+    "description": "Explore Route 12. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        35
+      ],
+      [
+        48,
+        "Venonat",
+        30
+      ],
+      [
+        16,
+        "Pidgey",
+        30
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-13": {
+    "native": "Route13",
+    "name": "Route 13",
+    "kind": "route",
+    "entrance": [
+      36,
+      18
+    ],
+    "description": "Explore Route 13. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        35
+      ],
+      [
+        48,
+        "Venonat",
+        30
+      ],
+      [
+        16,
+        "Pidgey",
+        20
+      ],
+      [
+        132,
+        "Ditto",
+        5
+      ],
+      [
+        17,
+        "Pidgeotto",
+        5
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-14": {
+    "native": "Route14",
+    "name": "Route 14",
+    "kind": "route",
+    "entrance": [
+      12,
+      58
+    ],
+    "description": "Explore Route 14. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        35
+      ],
+      [
+        48,
+        "Venonat",
+        30
+      ],
+      [
+        132,
+        "Ditto",
+        15
+      ],
+      [
+        16,
+        "Pidgey",
+        10
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ],
+      [
+        17,
+        "Pidgeotto",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-15": {
+    "native": "Route15",
+    "name": "Route 15",
+    "kind": "route",
+    "entrance": [
+      9,
+      11
+    ],
+    "description": "Explore Route 15. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        43,
+        "Oddish",
+        35
+      ],
+      [
+        48,
+        "Venonat",
+        30
+      ],
+      [
+        16,
+        "Pidgey",
+        20
+      ],
+      [
+        132,
+        "Ditto",
+        5
+      ],
+      [
+        17,
+        "Pidgeotto",
+        5
+      ],
+      [
+        44,
+        "Gloom",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-16": {
+    "native": "Route16",
+    "name": "Route 16",
+    "kind": "route",
+    "entrance": [
+      10,
+      5
+    ],
+    "description": "Explore Route 16. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        21,
+        "Spearow",
+        30
+      ],
+      [
+        84,
+        "Doduo",
+        35
+      ],
+      [
+        19,
+        "Rattata",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-17": {
+    "native": "Route17",
+    "name": "Route 17",
+    "kind": "route",
+    "entrance": [
+      12,
+      158
+    ],
+    "description": "Explore Route 17. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        21,
+        "Spearow",
+        30
+      ],
+      [
+        84,
+        "Doduo",
+        35
+      ],
+      [
+        20,
+        "Raticate",
+        25
+      ],
+      [
+        19,
+        "Rattata",
+        5
+      ],
+      [
+        22,
+        "Fearow",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-18": {
+    "native": "Route18",
+    "name": "Route 18",
+    "kind": "route",
+    "entrance": [
+      41,
+      9
+    ],
+    "description": "Explore Route 18. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        21,
+        "Spearow",
+        30
+      ],
+      [
+        84,
+        "Doduo",
+        35
+      ],
+      [
+        20,
+        "Raticate",
+        15
+      ],
+      [
+        22,
+        "Fearow",
+        15
+      ],
+      [
+        19,
+        "Rattata",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "tower"
+    ],
+    "overview": true
+  },
+  "route-19": {
+    "native": "Route19",
+    "name": "Route 19",
+    "kind": "route",
+    "entrance": [
+      12,
+      58
+    ],
+    "description": "Explore Route 19. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": true
+  },
+  "route-20": {
+    "native": "Route20",
+    "name": "Route 20",
+    "kind": "route",
+    "entrance": [
+      60,
+      8
+    ],
+    "description": "Explore Route 20. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": true
+  },
+  "route-21-north": {
+    "native": "Route21_North",
+    "name": "Route 21 · North",
+    "kind": "route",
+    "entrance": [
+      12,
+      48
+    ],
+    "description": "Explore Route 21 · North. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        114,
+        "Tangela",
+        100
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": true
+  },
+  "route-21-south": {
+    "native": "Route21_South",
+    "name": "Route 21 · South",
+    "kind": "route",
+    "entrance": [
+      12,
+      48
+    ],
+    "description": "Explore Route 21 · South. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        114,
+        "Tangela",
+        100
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": true
+  },
+  "route-23": {
+    "native": "Route23",
+    "name": "Route 23",
+    "kind": "route",
+    "entrance": [
+      5,
+      28
+    ],
+    "description": "Explore Route 23. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        56,
+        "Mankey",
+        30
+      ],
+      [
+        22,
+        "Fearow",
+        25
+      ],
+      [
+        21,
+        "Spearow",
+        15
+      ],
+      [
+        23,
+        "Ekans",
+        20
+      ],
+      [
+        57,
+        "Primeape",
+        5
+      ],
+      [
+        24,
+        "Arbok",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "earth"
+    ],
+    "overview": true
+  },
+  "route-24": {
+    "native": "Route24",
+    "name": "Route 24",
+    "kind": "route",
+    "entrance": [
+      12,
+      38
+    ],
+    "description": "Explore Route 24. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        13,
+        "Weedle",
+        20
+      ],
+      [
+        10,
+        "Caterpie",
+        20
+      ],
+      [
+        16,
+        "Pidgey",
+        15
+      ],
+      [
+        43,
+        "Oddish",
+        25
+      ],
+      [
+        63,
+        "Abra",
+        15
+      ],
+      [
+        14,
+        "Kakuna",
+        4
+      ],
+      [
+        11,
+        "Metapod",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "route-25": {
+    "native": "Route25",
+    "name": "Route 25",
+    "kind": "route",
+    "entrance": [
+      51,
+      4
+    ],
+    "description": "Explore Route 25. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        13,
+        "Weedle",
+        20
+      ],
+      [
+        10,
+        "Caterpie",
+        20
+      ],
+      [
+        16,
+        "Pidgey",
+        15
+      ],
+      [
+        43,
+        "Oddish",
+        25
+      ],
+      [
+        63,
+        "Abra",
+        15
+      ],
+      [
+        14,
+        "Kakuna",
+        4
+      ],
+      [
+        11,
+        "Metapod",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "ssanne-exterior": {
+    "native": "SSAnne_Exterior",
+    "name": "S.S. Anne · Exterior",
+    "kind": "gate",
+    "entrance": [
+      31,
+      5
+    ],
+    "description": "Explore S.S. Anne · Exterior. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [
+      [
+        72,
+        "Tentacool",
+        100
+      ]
+    ],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-corridor": {
+    "native": "SSAnne_1F_Corridor",
+    "name": "S.S. Anne · 1F · Corridor",
+    "kind": "gate",
+    "entrance": [
+      3,
+      8
+    ],
+    "description": "Explore S.S. Anne · 1F · Corridor. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-corridor": {
+    "native": "SSAnne_2F_Corridor",
+    "name": "S.S. Anne · 2F · Corridor",
+    "kind": "gate",
+    "entrance": [
+      2,
+      2
+    ],
+    "description": "Explore S.S. Anne · 2F · Corridor. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-3-f-corridor": {
+    "native": "SSAnne_3F_Corridor",
+    "name": "S.S. Anne · 3F · Corridor",
+    "kind": "gate",
+    "entrance": [
+      1,
+      4
+    ],
+    "description": "Explore S.S. Anne · 3F · Corridor. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-b1-f-corridor": {
+    "native": "SSAnne_B1F_Corridor",
+    "name": "S.S. Anne · B1F · Corridor",
+    "kind": "gate",
+    "entrance": [
+      19,
+      3
+    ],
+    "description": "Explore S.S. Anne · B1F · Corridor. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-deck": {
+    "native": "SSAnne_Deck",
+    "name": "S.S. Anne · Deck",
+    "kind": "gate",
+    "entrance": [
+      16,
+      8
+    ],
+    "description": "Explore S.S. Anne · Deck. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-kitchen": {
+    "native": "SSAnne_Kitchen",
+    "name": "S.S. Anne · Kitchen",
+    "kind": "gate",
+    "entrance": [
+      7,
+      1
+    ],
+    "description": "Explore S.S. Anne · Kitchen. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-captains-office": {
+    "native": "SSAnne_CaptainsOffice",
+    "name": "S.S. Anne · Captains Office",
+    "kind": "gate",
+    "entrance": [
+      3,
+      7
+    ],
+    "description": "Explore S.S. Anne · Captains Office. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-1": {
+    "native": "SSAnne_1F_Room1",
+    "name": "S.S. Anne · 1F · Room 1",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 1. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-2": {
+    "native": "SSAnne_1F_Room2",
+    "name": "S.S. Anne · 1F · Room 2",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 2. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-3": {
+    "native": "SSAnne_1F_Room3",
+    "name": "S.S. Anne · 1F · Room 3",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 3. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-4": {
+    "native": "SSAnne_1F_Room4",
+    "name": "S.S. Anne · 1F · Room 4",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 4. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-5": {
+    "native": "SSAnne_1F_Room5",
+    "name": "S.S. Anne · 1F · Room 5",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 5. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-7": {
+    "native": "SSAnne_1F_Room7",
+    "name": "S.S. Anne · 1F · Room 7",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 7. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-room-1": {
+    "native": "SSAnne_2F_Room1",
+    "name": "S.S. Anne · 2F · Room 1",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · 2F · Room 1. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-room-2": {
+    "native": "SSAnne_2F_Room2",
+    "name": "S.S. Anne · 2F · Room 2",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · 2F · Room 2. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-room-3": {
+    "native": "SSAnne_2F_Room3",
+    "name": "S.S. Anne · 2F · Room 3",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · 2F · Room 3. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-room-4": {
+    "native": "SSAnne_2F_Room4",
+    "name": "S.S. Anne · 2F · Room 4",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · 2F · Room 4. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-room-5": {
+    "native": "SSAnne_2F_Room5",
+    "name": "S.S. Anne · 2F · Room 5",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · 2F · Room 5. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-2-f-room-6": {
+    "native": "SSAnne_2F_Room6",
+    "name": "S.S. Anne · 2F · Room 6",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · 2F · Room 6. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-b1-f-room-1": {
+    "native": "SSAnne_B1F_Room1",
+    "name": "S.S. Anne · B1F · Room 1",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · B1F · Room 1. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-b1-f-room-2": {
+    "native": "SSAnne_B1F_Room2",
+    "name": "S.S. Anne · B1F · Room 2",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · B1F · Room 2. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-b1-f-room-3": {
+    "native": "SSAnne_B1F_Room3",
+    "name": "S.S. Anne · B1F · Room 3",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · B1F · Room 3. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-b1-f-room-4": {
+    "native": "SSAnne_B1F_Room4",
+    "name": "S.S. Anne · B1F · Room 4",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · B1F · Room 4. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-b1-f-room-5": {
+    "native": "SSAnne_B1F_Room5",
+    "name": "S.S. Anne · B1F · Room 5",
+    "kind": "gate",
+    "entrance": [
+      4,
+      7
+    ],
+    "description": "Explore S.S. Anne · B1F · Room 5. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "ssanne-1-f-room-6": {
+    "native": "SSAnne_1F_Room6",
+    "name": "S.S. Anne · 1F · Room 6",
+    "kind": "gate",
+    "entrance": [
+      2,
+      1
+    ],
+    "description": "Explore S.S. Anne · 1F · Room 6. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bill"
+    ],
+    "overview": false
+  },
+  "underground-path-north-entrance": {
+    "native": "UndergroundPath_NorthEntrance",
+    "name": "Underground Path · North Entrance",
+    "kind": "gate",
+    "entrance": [
+      5,
+      8
+    ],
+    "description": "Explore Underground Path · North Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "underground-path-north-south-tunnel": {
+    "native": "UndergroundPath_NorthSouthTunnel",
+    "name": "Underground Path · North South Tunnel",
+    "kind": "gate",
+    "entrance": [
+      4,
+      3
+    ],
+    "description": "Explore Underground Path · North South Tunnel. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "underground-path-south-entrance": {
+    "native": "UndergroundPath_SouthEntrance",
+    "name": "Underground Path · South Entrance",
+    "kind": "gate",
+    "entrance": [
+      5,
+      8
+    ],
+    "description": "Explore Underground Path · South Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "underground-path-west-entrance": {
+    "native": "UndergroundPath_WestEntrance",
+    "name": "Underground Path · West Entrance",
+    "kind": "gate",
+    "entrance": [
+      5,
+      8
+    ],
+    "description": "Explore Underground Path · West Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "underground-path-east-west-tunnel": {
+    "native": "UndergroundPath_EastWestTunnel",
+    "name": "Underground Path · East West Tunnel",
+    "kind": "gate",
+    "entrance": [
+      76,
+      3
+    ],
+    "description": "Explore Underground Path · East West Tunnel. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "underground-path-east-entrance": {
+    "native": "UndergroundPath_EastEntrance",
+    "name": "Underground Path · East Entrance",
+    "kind": "gate",
+    "entrance": [
+      5,
+      8
+    ],
+    "description": "Explore Underground Path · East Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "digletts-cave-north-entrance": {
+    "native": "DiglettsCave_NorthEntrance",
+    "name": "Digletts Cave · North Entrance",
+    "kind": "cave",
+    "entrance": [
+      6,
+      4
+    ],
+    "description": "Explore Digletts Cave · North Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "digletts-cave-b1-f": {
+    "native": "DiglettsCave_B1F",
+    "name": "Digletts Cave · B1F",
+    "kind": "cave",
+    "entrance": [
+      3,
+      3
+    ],
+    "description": "Explore Digletts Cave · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        50,
+        "Diglett",
+        95
+      ],
+      [
+        51,
+        "Dugtrio",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": false
+  },
+  "digletts-cave-south-entrance": {
+    "native": "DiglettsCave_SouthEntrance",
+    "name": "Digletts Cave · South Entrance",
+    "kind": "cave",
+    "entrance": [
+      4,
+      6
+    ],
+    "description": "Explore Digletts Cave · South Entrance. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "cerulean"
+    ],
+    "overview": true
+  },
+  "victory-road-1-f": {
+    "native": "VictoryRoad_1F",
+    "name": "Victory Road · 1F",
+    "kind": "cave",
+    "entrance": [
+      3,
+      2
+    ],
+    "description": "Explore Victory Road · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        66,
+        "Machop",
+        20
+      ],
+      [
+        74,
+        "Geodude",
+        20
+      ],
+      [
+        95,
+        "Onix",
+        30
+      ],
+      [
+        41,
+        "Zubat",
+        10
+      ],
+      [
+        24,
+        "Arbok",
+        5
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ],
+      [
+        105,
+        "Marowak",
+        5
+      ],
+      [
+        67,
+        "Machoke",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "earth"
+    ],
+    "overview": false
+  },
+  "victory-road-2-f": {
+    "native": "VictoryRoad_2F",
+    "name": "Victory Road · 2F",
+    "kind": "cave",
+    "entrance": [
+      1,
+      9
+    ],
+    "description": "Explore Victory Road · 2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        66,
+        "Machop",
+        20
+      ],
+      [
+        74,
+        "Geodude",
+        20
+      ],
+      [
+        57,
+        "Primeape",
+        10
+      ],
+      [
+        95,
+        "Onix",
+        20
+      ],
+      [
+        41,
+        "Zubat",
+        10
+      ],
+      [
+        24,
+        "Arbok",
+        5
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ],
+      [
+        105,
+        "Marowak",
+        5
+      ],
+      [
+        67,
+        "Machoke",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "earth"
+    ],
+    "overview": false
+  },
+  "victory-road-3-f": {
+    "native": "VictoryRoad_3F",
+    "name": "Victory Road · 3F",
+    "kind": "cave",
+    "entrance": [
+      5,
+      2
+    ],
+    "description": "Explore Victory Road · 3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        66,
+        "Machop",
+        20
+      ],
+      [
+        74,
+        "Geodude",
+        20
+      ],
+      [
+        95,
+        "Onix",
+        30
+      ],
+      [
+        41,
+        "Zubat",
+        10
+      ],
+      [
+        24,
+        "Arbok",
+        5
+      ],
+      [
+        42,
+        "Golbat",
+        5
+      ],
+      [
+        105,
+        "Marowak",
+        5
+      ],
+      [
+        67,
+        "Machoke",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "earth"
+    ],
+    "overview": false
+  },
+  "rocket-hideout-b1-f": {
+    "native": "RocketHideout_B1F",
+    "name": "Rocket Hideout · B1F",
+    "kind": "gate",
+    "entrance": [
+      12,
+      2
+    ],
+    "description": "Explore Rocket Hideout · B1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "celadon"
+    ],
+    "overview": false,
+    "walkingConveyors": true
+  },
+  "rocket-hideout-b2-f": {
+    "native": "RocketHideout_B2F",
+    "name": "Rocket Hideout · B2F",
+    "kind": "gate",
+    "entrance": [
+      21,
+      2
+    ],
+    "description": "Explore Rocket Hideout · B2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "celadon"
+    ],
+    "overview": false,
+    "walkingConveyors": true
+  },
+  "rocket-hideout-b3-f": {
+    "native": "RocketHideout_B3F",
+    "name": "Rocket Hideout · B3F",
+    "kind": "gate",
+    "entrance": [
+      18,
+      2
+    ],
+    "description": "Explore Rocket Hideout · B3F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "celadon"
+    ],
+    "overview": false,
+    "walkingConveyors": true
+  },
+  "rocket-hideout-b4-f": {
+    "native": "RocketHideout_B4F",
+    "name": "Rocket Hideout · B4F",
+    "kind": "gate",
+    "entrance": [
+      11,
+      15
+    ],
+    "description": "Explore Rocket Hideout · B4F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "celadon"
+    ],
+    "overview": false,
+    "walkingConveyors": true
+  },
+  "silph-co-1-f": {
+    "native": "SilphCo_1F",
+    "name": "Silph Co. · 1F",
+    "kind": "gate",
+    "entrance": [
+      7,
+      21
+    ],
+    "description": "Explore Silph Co. · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-2-f": {
+    "native": "SilphCo_2F",
+    "name": "Silph Co. · 2F",
+    "kind": "gate",
+    "entrance": [
+      28,
+      2
+    ],
+    "description": "Explore Silph Co. · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-3-f": {
+    "native": "SilphCo_3F",
+    "name": "Silph Co. · 3F",
+    "kind": "gate",
+    "entrance": [
+      28,
+      2
+    ],
+    "description": "Explore Silph Co. · 3F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-4-f": {
+    "native": "SilphCo_4F",
+    "name": "Silph Co. · 4F",
+    "kind": "gate",
+    "entrance": [
+      28,
+      2
+    ],
+    "description": "Explore Silph Co. · 4F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-5-f": {
+    "native": "SilphCo_5F",
+    "name": "Silph Co. · 5F",
+    "kind": "gate",
+    "entrance": [
+      28,
+      2
+    ],
+    "description": "Explore Silph Co. · 5F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-6-f": {
+    "native": "SilphCo_6F",
+    "name": "Silph Co. · 6F",
+    "kind": "gate",
+    "entrance": [
+      14,
+      2
+    ],
+    "description": "Explore Silph Co. · 6F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-7-f": {
+    "native": "SilphCo_7F",
+    "name": "Silph Co. · 7F",
+    "kind": "gate",
+    "entrance": [
+      19,
+      2
+    ],
+    "description": "Explore Silph Co. · 7F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-8-f": {
+    "native": "SilphCo_8F",
+    "name": "Silph Co. · 8F",
+    "kind": "gate",
+    "entrance": [
+      16,
+      2
+    ],
+    "description": "Explore Silph Co. · 8F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-9-f": {
+    "native": "SilphCo_9F",
+    "name": "Silph Co. · 9F",
+    "kind": "gate",
+    "entrance": [
+      16,
+      2
+    ],
+    "description": "Explore Silph Co. · 9F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-10-f": {
+    "native": "SilphCo_10F",
+    "name": "Silph Co. · 10F",
+    "kind": "gate",
+    "entrance": [
+      6,
+      2
+    ],
+    "description": "Explore Silph Co. · 10F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "silph-co-11-f": {
+    "native": "SilphCo_11F",
+    "name": "Silph Co. · 11F",
+    "kind": "gate",
+    "entrance": [
+      7,
+      2
+    ],
+    "description": "Explore Silph Co. · 11F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "pokemon-mansion-1-f": {
+    "native": "PokemonMansion_1F",
+    "name": "Pokémon Mansion · 1F",
+    "kind": "cave",
+    "entrance": [
+      7,
+      33
+    ],
+    "description": "Explore Pokémon Mansion · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        109,
+        "Koffing",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        58,
+        "Growlithe",
+        15
+      ],
+      [
+        19,
+        "Rattata",
+        15
+      ],
+      [
+        88,
+        "Grimer",
+        5
+      ],
+      [
+        110,
+        "Weezing",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "saffron"
+    ],
+    "overview": false,
+    "scriptedOpenTiles": [
+      {
+        "x": 22,
+        "y": 10,
+        "metatile": 645
+      },
+      {
+        "x": 23,
+        "y": 10,
+        "metatile": 644
+      },
+      {
+        "x": 24,
+        "y": 10,
+        "metatile": 644
+      },
+      {
+        "x": 22,
+        "y": 11,
+        "metatile": 645
+      },
+      {
+        "x": 23,
+        "y": 11,
+        "metatile": 644
+      },
+      {
+        "x": 24,
+        "y": 11,
+        "metatile": 644
+      },
+      {
+        "x": 27,
+        "y": 25,
+        "metatile": 645
+      },
+      {
+        "x": 28,
+        "y": 25,
+        "metatile": 644
+      },
+      {
+        "x": 29,
+        "y": 25,
+        "metatile": 644
+      },
+      {
+        "x": 27,
+        "y": 26,
+        "metatile": 645
+      },
+      {
+        "x": 28,
+        "y": 26,
+        "metatile": 644
+      },
+      {
+        "x": 29,
+        "y": 26,
+        "metatile": 644
+      },
+      {
+        "x": 32,
+        "y": 25,
+        "metatile": 645
+      },
+      {
+        "x": 33,
+        "y": 25,
+        "metatile": 644
+      },
+      {
+        "x": 34,
+        "y": 25,
+        "metatile": 644
+      },
+      {
+        "x": 32,
+        "y": 26,
+        "metatile": 645
+      },
+      {
+        "x": 33,
+        "y": 26,
+        "metatile": 644
+      },
+      {
+        "x": 34,
+        "y": 26,
+        "metatile": 644
+      },
+      {
+        "x": 31,
+        "y": 18,
+        "metatile": 645
+      },
+      {
+        "x": 32,
+        "y": 18,
+        "metatile": 644
+      },
+      {
+        "x": 33,
+        "y": 18,
+        "metatile": 644
+      },
+      {
+        "x": 31,
+        "y": 19,
+        "metatile": 645
+      },
+      {
+        "x": 32,
+        "y": 19,
+        "metatile": 644
+      },
+      {
+        "x": 33,
+        "y": 19,
+        "metatile": 644
+      }
+    ]
+  },
+  "pokemon-mansion-2-f": {
+    "native": "PokemonMansion_2F",
+    "name": "Pokémon Mansion · 2F",
+    "kind": "cave",
+    "entrance": [
+      9,
+      3
+    ],
+    "description": "Explore Pokémon Mansion · 2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        109,
+        "Koffing",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        58,
+        "Growlithe",
+        15
+      ],
+      [
+        19,
+        "Rattata",
+        15
+      ],
+      [
+        88,
+        "Grimer",
+        5
+      ],
+      [
+        110,
+        "Weezing",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "saffron"
+    ],
+    "overview": false,
+    "scriptedOpenTiles": [
+      {
+        "x": 24,
+        "y": 14,
+        "metatile": 645
+      },
+      {
+        "x": 25,
+        "y": 14,
+        "metatile": 644
+      },
+      {
+        "x": 26,
+        "y": 14,
+        "metatile": 644
+      },
+      {
+        "x": 24,
+        "y": 15,
+        "metatile": 645
+      },
+      {
+        "x": 25,
+        "y": 15,
+        "metatile": 644
+      },
+      {
+        "x": 26,
+        "y": 15,
+        "metatile": 644
+      },
+      {
+        "x": 10,
+        "y": 30,
+        "metatile": 645
+      },
+      {
+        "x": 10,
+        "y": 31,
+        "metatile": 644
+      },
+      {
+        "x": 12,
+        "y": 6,
+        "metatile": 645
+      },
+      {
+        "x": 12,
+        "y": 7,
+        "metatile": 644
+      }
+    ]
+  },
+  "pokemon-mansion-3-f": {
+    "native": "PokemonMansion_3F",
+    "name": "Pokémon Mansion · 3F",
+    "kind": "cave",
+    "entrance": [
+      8,
+      3
+    ],
+    "description": "Explore Pokémon Mansion · 3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        109,
+        "Koffing",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        58,
+        "Growlithe",
+        15
+      ],
+      [
+        19,
+        "Rattata",
+        15
+      ],
+      [
+        88,
+        "Grimer",
+        5
+      ],
+      [
+        110,
+        "Weezing",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "saffron"
+    ],
+    "overview": false,
+    "scriptedOpenTiles": [
+      {
+        "x": 17,
+        "y": 11,
+        "metatile": 645
+      },
+      {
+        "x": 18,
+        "y": 11,
+        "metatile": 644
+      },
+      {
+        "x": 19,
+        "y": 11,
+        "metatile": 644
+      },
+      {
+        "x": 17,
+        "y": 12,
+        "metatile": 645
+      },
+      {
+        "x": 18,
+        "y": 12,
+        "metatile": 644
+      },
+      {
+        "x": 19,
+        "y": 12,
+        "metatile": 644
+      },
+      {
+        "x": 21,
+        "y": 6,
+        "metatile": 645
+      },
+      {
+        "x": 21,
+        "y": 7,
+        "metatile": 644
+      }
+    ]
+  },
+  "pokemon-mansion-b1-f": {
+    "native": "PokemonMansion_B1F",
+    "name": "Pokémon Mansion · B1F",
+    "kind": "cave",
+    "entrance": [
+      34,
+      29
+    ],
+    "description": "Explore Pokémon Mansion · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        109,
+        "Koffing",
+        30
+      ],
+      [
+        20,
+        "Raticate",
+        30
+      ],
+      [
+        132,
+        "Ditto",
+        10
+      ],
+      [
+        58,
+        "Growlithe",
+        15
+      ],
+      [
+        88,
+        "Grimer",
+        5
+      ],
+      [
+        110,
+        "Weezing",
+        5
+      ],
+      [
+        19,
+        "Rattata",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "saffron"
+    ],
+    "overview": false,
+    "scriptedOpenTiles": [
+      {
+        "x": 12,
+        "y": 10,
+        "metatile": 647
+      },
+      {
+        "x": 12,
+        "y": 11,
+        "metatile": 646
+      },
+      {
+        "x": 20,
+        "y": 22,
+        "metatile": 647
+      },
+      {
+        "x": 21,
+        "y": 22,
+        "metatile": 646
+      },
+      {
+        "x": 22,
+        "y": 22,
+        "metatile": 646
+      },
+      {
+        "x": 20,
+        "y": 23,
+        "metatile": 647
+      },
+      {
+        "x": 21,
+        "y": 23,
+        "metatile": 646
+      },
+      {
+        "x": 22,
+        "y": 23,
+        "metatile": 646
+      },
+      {
+        "x": 33,
+        "y": 20,
+        "metatile": 647
+      },
+      {
+        "x": 34,
+        "y": 20,
+        "metatile": 646
+      },
+      {
+        "x": 35,
+        "y": 20,
+        "metatile": 646
+      },
+      {
+        "x": 33,
+        "y": 21,
+        "metatile": 647
+      },
+      {
+        "x": 34,
+        "y": 21,
+        "metatile": 646
+      },
+      {
+        "x": 35,
+        "y": 21,
+        "metatile": 646
+      },
+      {
+        "x": 16,
+        "y": 28,
+        "metatile": 647
+      },
+      {
+        "x": 16,
+        "y": 29,
+        "metatile": 646
+      }
+    ]
+  },
+  "safari-zone-center": {
+    "native": "SafariZone_Center",
+    "name": "Safari Zone · Center",
+    "kind": "forest",
+    "entrance": [
+      25,
+      30
+    ],
+    "description": "Explore Safari Zone · Center. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        111,
+        "Rhyhorn",
+        20
+      ],
+      [
+        32,
+        "Nidoran♂",
+        20
+      ],
+      [
+        102,
+        "Exeggcute",
+        20
+      ],
+      [
+        48,
+        "Venonat",
+        15
+      ],
+      [
+        33,
+        "Nidorino",
+        10
+      ],
+      [
+        30,
+        "Nidorina",
+        5
+      ],
+      [
+        47,
+        "Parasect",
+        5
+      ],
+      [
+        123,
+        "Scyther",
+        4
+      ],
+      [
+        113,
+        "Chansey",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": true
+  },
+  "safari-zone-east": {
+    "native": "SafariZone_East",
+    "name": "Safari Zone · East",
+    "kind": "forest",
+    "entrance": [
+      8,
+      9
+    ],
+    "description": "Explore Safari Zone · East. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        32,
+        "Nidoran♂",
+        20
+      ],
+      [
+        84,
+        "Doduo",
+        20
+      ],
+      [
+        102,
+        "Exeggcute",
+        20
+      ],
+      [
+        46,
+        "Paras",
+        15
+      ],
+      [
+        33,
+        "Nidorino",
+        10
+      ],
+      [
+        29,
+        "Nidoran♀",
+        5
+      ],
+      [
+        47,
+        "Parasect",
+        5
+      ],
+      [
+        115,
+        "Kangaskhan",
+        4
+      ],
+      [
+        123,
+        "Scyther",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": true
+  },
+  "safari-zone-north": {
+    "native": "SafariZone_North",
+    "name": "Safari Zone · North",
+    "kind": "forest",
+    "entrance": [
+      10,
+      34
+    ],
+    "description": "Explore Safari Zone · North. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        111,
+        "Rhyhorn",
+        20
+      ],
+      [
+        32,
+        "Nidoran♂",
+        20
+      ],
+      [
+        102,
+        "Exeggcute",
+        20
+      ],
+      [
+        46,
+        "Paras",
+        15
+      ],
+      [
+        33,
+        "Nidorino",
+        10
+      ],
+      [
+        30,
+        "Nidorina",
+        5
+      ],
+      [
+        49,
+        "Venomoth",
+        5
+      ],
+      [
+        113,
+        "Chansey",
+        4
+      ],
+      [
+        128,
+        "Tauros",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": true
+  },
+  "safari-zone-west": {
+    "native": "SafariZone_West",
+    "name": "Safari Zone · West",
+    "kind": "forest",
+    "entrance": [
+      30,
+      5
+    ],
+    "description": "Explore Safari Zone · West. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        84,
+        "Doduo",
+        20
+      ],
+      [
+        32,
+        "Nidoran♂",
+        20
+      ],
+      [
+        102,
+        "Exeggcute",
+        20
+      ],
+      [
+        48,
+        "Venonat",
+        15
+      ],
+      [
+        33,
+        "Nidorino",
+        10
+      ],
+      [
+        29,
+        "Nidoran♀",
+        5
+      ],
+      [
+        49,
+        "Venomoth",
+        5
+      ],
+      [
+        128,
+        "Tauros",
+        4
+      ],
+      [
+        115,
+        "Kangaskhan",
+        1
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        100
+      ]
+    ],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": true
+  },
+  "safari-zone-center-rest-house": {
+    "native": "SafariZone_Center_RestHouse",
+    "name": "Safari Zone · Center · Rest House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      9
+    ],
+    "description": "Explore Safari Zone · Center · Rest House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": false
+  },
+  "safari-zone-east-rest-house": {
+    "native": "SafariZone_East_RestHouse",
+    "name": "Safari Zone · East · Rest House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      9
+    ],
+    "description": "Explore Safari Zone · East · Rest House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": false
+  },
+  "safari-zone-north-rest-house": {
+    "native": "SafariZone_North_RestHouse",
+    "name": "Safari Zone · North · Rest House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      9
+    ],
+    "description": "Explore Safari Zone · North · Rest House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": false
+  },
+  "safari-zone-west-rest-house": {
+    "native": "SafariZone_West_RestHouse",
+    "name": "Safari Zone · West · Rest House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      9
+    ],
+    "description": "Explore Safari Zone · West · Rest House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": false
+  },
+  "safari-zone-secret-house": {
+    "native": "SafariZone_SecretHouse",
+    "name": "Safari Zone · Secret House",
+    "kind": "gate",
+    "entrance": [
+      3,
+      9
+    ],
+    "description": "Explore Safari Zone · Secret House. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "fuchsia"
+    ],
+    "overview": false
+  },
+  "cerulean-cave-1-f": {
+    "native": "CeruleanCave_1F",
+    "name": "Cerulean Cave · 1F",
+    "kind": "cave",
+    "entrance": [
+      33,
+      21
+    ],
+    "description": "Explore Cerulean Cave · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        82,
+        "Magneton",
+        20
+      ],
+      [
+        47,
+        "Parasect",
+        25
+      ],
+      [
+        42,
+        "Golbat",
+        14
+      ],
+      [
+        67,
+        "Machoke",
+        10
+      ],
+      [
+        57,
+        "Primeape",
+        11
+      ],
+      [
+        132,
+        "Ditto",
+        11
+      ],
+      [
+        101,
+        "Electrode",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        65
+      ],
+      [
+        55,
+        "Golduck",
+        35
+      ]
+    ],
+    "requires": [
+      "champion"
+    ],
+    "overview": false
+  },
+  "cerulean-cave-2-f": {
+    "native": "CeruleanCave_2F",
+    "name": "Cerulean Cave · 2F",
+    "kind": "cave",
+    "entrance": [
+      33,
+      4
+    ],
+    "description": "Explore Cerulean Cave · 2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        42,
+        "Golbat",
+        25
+      ],
+      [
+        67,
+        "Machoke",
+        20
+      ],
+      [
+        82,
+        "Magneton",
+        10
+      ],
+      [
+        47,
+        "Parasect",
+        14
+      ],
+      [
+        64,
+        "Kadabra",
+        11
+      ],
+      [
+        132,
+        "Ditto",
+        11
+      ],
+      [
+        101,
+        "Electrode",
+        4
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "champion"
+    ],
+    "overview": false
+  },
+  "cerulean-cave-b1-f": {
+    "native": "CeruleanCave_B1F",
+    "name": "Cerulean Cave · B1F",
+    "kind": "cave",
+    "entrance": [
+      5,
+      7
+    ],
+    "description": "Explore Cerulean Cave · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        64,
+        "Kadabra",
+        25
+      ],
+      [
+        132,
+        "Ditto",
+        25
+      ],
+      [
+        82,
+        "Magneton",
+        10
+      ],
+      [
+        47,
+        "Parasect",
+        14
+      ],
+      [
+        42,
+        "Golbat",
+        11
+      ],
+      [
+        67,
+        "Machoke",
+        10
+      ],
+      [
+        101,
+        "Electrode",
+        4
+      ]
+    ],
+    "waterPool": [
+      [
+        54,
+        "Psyduck",
+        65
+      ],
+      [
+        55,
+        "Golduck",
+        35
+      ]
+    ],
+    "requires": [
+      "champion"
+    ],
+    "overview": false
+  },
+  "pokemon-league-loreleis-room": {
+    "native": "PokemonLeague_LoreleisRoom",
+    "name": "Pokémon League · Loreleis Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      12
+    ],
+    "description": "Explore Pokémon League · Loreleis Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "victory"
+    ],
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "pokemon-league-brunos-room": {
+    "native": "PokemonLeague_BrunosRoom",
+    "name": "Pokémon League · Brunos Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      12
+    ],
+    "description": "Explore Pokémon League · Brunos Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "lorelei"
+    ],
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "pokemon-league-agathas-room": {
+    "native": "PokemonLeague_AgathasRoom",
+    "name": "Pokémon League · Agathas Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      12
+    ],
+    "description": "Explore Pokémon League · Agathas Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "bruno"
+    ],
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "pokemon-league-lances-room": {
+    "native": "PokemonLeague_LancesRoom",
+    "name": "Pokémon League · Lances Room",
+    "kind": "gate",
+    "entrance": [
+      23,
+      13
+    ],
+    "description": "Explore Pokémon League · Lances Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "agatha"
+    ],
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "pokemon-league-champions-room": {
+    "native": "PokemonLeague_ChampionsRoom",
+    "name": "Pokémon League · Champions Room",
+    "kind": "gate",
+    "entrance": [
+      6,
+      19
+    ],
+    "description": "Explore Pokémon League · Champions Room. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "lance"
+    ],
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "hall-of-fame": {
+    "native": "PokemonLeague_HallOfFame",
+    "name": "Pokémon League · Hall Of Fame",
+    "kind": "gate",
+    "entrance": [
+      5,
+      12
+    ],
+    "description": "Explore Pokémon League · Hall Of Fame. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "champion"
+    ],
+    "overview": false,
+    "scriptedDoorways": true
+  },
+  "rock-tunnel-1-f": {
+    "native": "RockTunnel_1F",
+    "name": "Rock Tunnel · 1F",
+    "kind": "cave",
+    "entrance": [
+      17,
+      2
+    ],
+    "description": "Explore Rock Tunnel · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        74,
+        "Geodude",
+        35
+      ],
+      [
+        56,
+        "Mankey",
+        15
+      ],
+      [
+        66,
+        "Machop",
+        15
+      ],
+      [
+        95,
+        "Onix",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "surge"
+    ],
+    "overview": false
+  },
+  "rock-tunnel-b1-f": {
+    "native": "RockTunnel_B1F",
+    "name": "Rock Tunnel · B1F",
+    "kind": "cave",
+    "entrance": [
+      38,
+      28
+    ],
+    "description": "Explore Rock Tunnel · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        41,
+        "Zubat",
+        30
+      ],
+      [
+        74,
+        "Geodude",
+        35
+      ],
+      [
+        56,
+        "Mankey",
+        15
+      ],
+      [
+        66,
+        "Machop",
+        10
+      ],
+      [
+        95,
+        "Onix",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "surge"
+    ],
+    "overview": false
+  },
+  "seafoam-islands-1-f": {
+    "native": "SeafoamIslands_1F",
+    "name": "Seafoam Islands · 1F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      6
+    ],
+    "description": "Explore Seafoam Islands · 1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        54,
+        "Psyduck",
+        55
+      ],
+      [
+        41,
+        "Zubat",
+        34
+      ],
+      [
+        42,
+        "Golbat",
+        11
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "seafoam-islands-b1-f": {
+    "native": "SeafoamIslands_B1F",
+    "name": "Seafoam Islands · B1F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      6
+    ],
+    "description": "Explore Seafoam Islands · B1F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        54,
+        "Psyduck",
+        40
+      ],
+      [
+        86,
+        "Seel",
+        10
+      ],
+      [
+        41,
+        "Zubat",
+        34
+      ],
+      [
+        42,
+        "Golbat",
+        11
+      ],
+      [
+        55,
+        "Golduck",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "seafoam-islands-b2-f": {
+    "native": "SeafoamIslands_B2F",
+    "name": "Seafoam Islands · B2F",
+    "kind": "cave",
+    "entrance": [
+      7,
+      17
+    ],
+    "description": "Explore Seafoam Islands · B2F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        54,
+        "Psyduck",
+        40
+      ],
+      [
+        86,
+        "Seel",
+        20
+      ],
+      [
+        41,
+        "Zubat",
+        20
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ],
+      [
+        55,
+        "Golduck",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "seafoam-islands-b3-f": {
+    "native": "SeafoamIslands_B3F",
+    "name": "Seafoam Islands · B3F",
+    "kind": "cave",
+    "entrance": [
+      8,
+      14
+    ],
+    "description": "Explore Seafoam Islands · B3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        86,
+        "Seel",
+        40
+      ],
+      [
+        54,
+        "Psyduck",
+        20
+      ],
+      [
+        55,
+        "Golduck",
+        15
+      ],
+      [
+        41,
+        "Zubat",
+        10
+      ],
+      [
+        42,
+        "Golbat",
+        10
+      ],
+      [
+        87,
+        "Dewgong",
+        5
+      ]
+    ],
+    "waterPool": [
+      [
+        86,
+        "Seel",
+        60
+      ],
+      [
+        116,
+        "Horsea",
+        30
+      ],
+      [
+        87,
+        "Dewgong",
+        5
+      ],
+      [
+        54,
+        "Psyduck",
+        4
+      ],
+      [
+        55,
+        "Golduck",
+        1
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "seafoam-islands-b4-f": {
+    "native": "SeafoamIslands_B4F",
+    "name": "Seafoam Islands · B4F",
+    "kind": "cave",
+    "entrance": [
+      15,
+      9
+    ],
+    "description": "Explore Seafoam Islands · B4F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        86,
+        "Seel",
+        50
+      ],
+      [
+        54,
+        "Psyduck",
+        10
+      ],
+      [
+        55,
+        "Golduck",
+        15
+      ],
+      [
+        42,
+        "Golbat",
+        15
+      ],
+      [
+        87,
+        "Dewgong",
+        10
+      ]
+    ],
+    "waterPool": [
+      [
+        86,
+        "Seel",
+        60
+      ],
+      [
+        116,
+        "Horsea",
+        30
+      ],
+      [
+        87,
+        "Dewgong",
+        5
+      ],
+      [
+        54,
+        "Psyduck",
+        4
+      ],
+      [
+        55,
+        "Golduck",
+        1
+      ]
+    ],
+    "requires": [
+      "safari"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-1-f": {
+    "native": "PokemonTower_1F",
+    "name": "Pokémon Tower · 1F",
+    "kind": "cave",
+    "entrance": [
+      10,
+      19
+    ],
+    "description": "Explore Pokémon Tower · 1F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-2-f": {
+    "native": "PokemonTower_2F",
+    "name": "Pokémon Tower · 2F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      10
+    ],
+    "description": "Explore Pokémon Tower · 2F. Follow marked exits and the current quest.",
+    "pool": [],
+    "waterPool": [],
+    "requires": [
+      "rock-tunnel"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-3-f": {
+    "native": "PokemonTower_3F",
+    "name": "Pokémon Tower · 3F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      10
+    ],
+    "description": "Explore Pokémon Tower · 3F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        92,
+        "Gastly",
+        90
+      ],
+      [
+        104,
+        "Cubone",
+        9
+      ],
+      [
+        93,
+        "Haunter",
+        1
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hideout"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-4-f": {
+    "native": "PokemonTower_4F",
+    "name": "Pokémon Tower · 4F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      10
+    ],
+    "description": "Explore Pokémon Tower · 4F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        92,
+        "Gastly",
+        86
+      ],
+      [
+        93,
+        "Haunter",
+        5
+      ],
+      [
+        104,
+        "Cubone",
+        9
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hideout"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-5-f": {
+    "native": "PokemonTower_5F",
+    "name": "Pokémon Tower · 5F",
+    "kind": "cave",
+    "entrance": [
+      4,
+      10
+    ],
+    "description": "Explore Pokémon Tower · 5F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        92,
+        "Gastly",
+        86
+      ],
+      [
+        93,
+        "Haunter",
+        5
+      ],
+      [
+        104,
+        "Cubone",
+        9
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hideout"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-6-f": {
+    "native": "PokemonTower_6F",
+    "name": "Pokémon Tower · 6F",
+    "kind": "cave",
+    "entrance": [
+      11,
+      16
+    ],
+    "description": "Explore Pokémon Tower · 6F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        92,
+        "Gastly",
+        85
+      ],
+      [
+        93,
+        "Haunter",
+        6
+      ],
+      [
+        104,
+        "Cubone",
+        9
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hideout"
+    ],
+    "overview": false
+  },
+  "pokemon-tower-7-f": {
+    "native": "PokemonTower_7F",
+    "name": "Pokémon Tower · 7F",
+    "kind": "cave",
+    "entrance": [
+      11,
+      16
+    ],
+    "description": "Explore Pokémon Tower · 7F. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        92,
+        "Gastly",
+        75
+      ],
+      [
+        93,
+        "Haunter",
+        15
+      ],
+      [
+        104,
+        "Cubone",
+        10
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "hideout"
+    ],
+    "overview": false
+  },
+  "power-plant": {
+    "native": "PowerPlant",
+    "name": "Power Plant",
+    "kind": "cave",
+    "entrance": [
+      4,
+      39
+    ],
+    "description": "Explore Power Plant. Follow marked exits and the current quest.",
+    "pool": [
+      [
+        100,
+        "Voltorb",
+        30
+      ],
+      [
+        81,
+        "Magnemite",
+        30
+      ],
+      [
+        25,
+        "Pikachu",
+        25
+      ],
+      [
+        82,
+        "Magneton",
+        10
+      ],
+      [
+        125,
+        "Electabuzz",
+        5
+      ]
+    ],
+    "waterPool": [],
+    "requires": [
+      "safari"
+    ],
+    "overview": true
   }
 }

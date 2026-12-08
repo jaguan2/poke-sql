@@ -5,6 +5,20 @@ sandboxed Electron shell. The frontend uses a feature-oriented structure:
 behavior, content, styles, and components for a feature live together. There is
 no backend and no runtime API dependency.
 
+The incremental layered-map exporter, rendering boundary, community research
+and migration plan are documented in [World maps](WORLD_MAPS.md).
+The opt-in continuous movement, Surf and visible SQL encounters are documented
+in [Overworld exploration](OVERWORLD_EXPLORATION.md).
+The collection/party increment and evaluated progression architecture are in
+[Gameplay foundation](GAMEPLAY_FOUNDATION.md).
+
+Unova world assets and travel navigation are currently retired. Safari restore
+removes retired visits/bookmarks and relocates a trainer saved in Unova to
+Pallet Town, retaining counters, Bag state, last catch and SQL draft. The
+original expedition/task is archived once as `retiredUnova` inside the save.
+The species catalog, database, sprites and PC records remain independent of
+available world maps; historical Unova rewards still validate.
+
 ```text
 scripts/                    Python data build and sprite vendoring
 web/
@@ -12,7 +26,8 @@ web/
     main.tsx                React entry point
     app/
       App.tsx               Screen composition and app layout styles
-      use-workspace.ts      Workspace state, commands, persistence, async results
+      use-workspace.ts      Workspace navigation, commands and async results
+      use-trainer-preferences.ts  Validated trainer/settings state and persistence
       workspace-types.ts    Selection, submitted query contexts, saved queries
       navigation.ts         Typed sectioned navigation destinations
       components/           Sidebar, workspace library and schema-aware SQL editor
@@ -57,6 +72,28 @@ progress is preserved in the migration transaction, with unknown capture fields
 left unknown. Profile highlights reference at most six owned instance IDs.
 The profile receives its PC showcase as a React node composed by the app.
 
+Collection metadata now has domain `schemaVersion: 2`, independent of the
+unchanged IndexedDB database version 1. `pc/migrations.ts` upgrades old metadata
+inside the write transaction, retains a pre-upgrade metadata backup, initializes
+an empty party and preserves all capture records/unknown fields. Unsupported
+future versions fail without replacement. `partyIds` references up to six owned
+instances in order, with the first as leader; it is separate from `featuredIds`.
+Granular party commands validate the latest transaction state, so stale tabs
+cannot overwrite a whole lineup or exceed the limit. Box moves preserve IDs.
+`use-party-drag.ts` owns transient pointer previews and cancellation. A valid
+drop sends one `party-place` command with source/target instance IDs; the model
+resolves their current positions inside the existing write transaction and
+shifts intervening members. Dragging never writes storage before the drop and
+cannot move a Pokémon between physical boxes. The arrow controls remain available.
+XP, followers, evolution and party-based rewards are not implemented yet.
+
+PC views memoize ID/placement/species-count indexes per collection revision and
+render 30 slots or bounded search pages. Filters use existing favorite, shiny,
+species and party fields. Batch deposits enumerate free placements once instead
+of restarting a slot search per receipt. Persistence still reads/validates the
+whole collection per command; indexed writes and revisioned view patches remain
+future work subject to measurements.
+
 Box captures use a unique placement index. Moving to an occupied slot swaps
 both records in one transaction. The hook serializes local commands and refreshes
 other tabs through BroadcastChannel; each transaction reads canonical IndexedDB
@@ -93,7 +130,8 @@ PC validation and the asset scripts.
   movement rolls. The full habitat registry also retains event species for
   saved encounter validation and SQL grading after their window closes.
 - **Exploration uses one location registry.** `features/safari/regions.ts`
-  adds 15 native FireRed, 14 native Emerald and 17 native Crystal maps to `EXPLORATION_LOCATIONS`; original Safari
+  adds 155 native FireRed, 209 native Emerald and 146 native Crystal maps, plus
+  16 authored Sinnoh locations, to `EXPLORATION_LOCATIONS`; original Safari
   habitats remain in `SAFARI_ZONES`. Movement, saved encounters, SQL grading
   and PC capture locations resolve through the complete registry. A native
   next-tile portal changes the location, arrival coordinate and visited set in
@@ -104,7 +142,8 @@ PC validation and the asset scripts.
   stop held input; ordinary area crossings preserve it. Neighboring terrain
   images decode ahead of travel, and each new area's world starts at its own
   camera position rather than animating from the previous area's coordinates.
-  `canTravelTo` permits direct drops at any included area; active encounters
+  `canTravelTo` permits direct drops at included areas allowed by Adventure
+  progression (all areas in Free Roam); active encounters
   block all travel. Area options include gates and cave floors absent from
   the native town-map overview. Region switching bookmarks the exact location, position
   and direction independently for each region. Additive `visited` and
@@ -122,7 +161,7 @@ PC validation and the asset scripts.
 - **Music follows native area IDs through app composition.** Generated regional
   map data retains each game's music ID. `App` passes the current exploration
   ID into the music player; the features do not import each other's runtime
-  code. The music catalogue resolves seven Kanto, nine Hoenn and ten Johto local themes. Manual track choice
+  code. The music catalogue resolves 23 Kanto, 37 Hoenn and 27 Johto local themes. Manual track choice
   stays separate from the derived area theme, and older saved preferences keep
   volume/mute/repeat while enabling area following by default. Source changes
   snapshot actual playback before replacing the media URL; shared themes do not
@@ -282,3 +321,45 @@ independent. No new worker, network request or privileged desktop API is needed.
 pinned `graphics/interface/bag_male.png` sheet. The full Safari asset builder
 uses the same function. The asset manifest verifies its hash; production checks
 require the frame dimensions. Navigation and the Bag window share the local PNG.
+
+### Interaction feedback
+
+Application motion styling lives in `app/interaction-motion.css`. Brief activation
+pulses acknowledge enabled buttons and native radio/checkbox selections; they do
+not indicate SQL correctness. Run/Stop uses the shared `QueryAction` control in
+practice, mystery and Safari, retaining the button during worker execution.
+Paired icon layers crossfade with a short blur; Bag artwork reserves one fixed
+space for the layers. Native details expand their existing content using
+feature-detected intrinsic-size transitions, retaining native keyboard/focus
+semantics and falling back to ordinary details where unsupported.
+
+Page headings arrive before supporting controls. Existing pages retain their
+own heading focus, the Bag follows the same convention, and App restores
+personalization focus after the destination page mounts. No animation delays
+query execution, cancellation or keyboard input. Reduced-motion preferences
+skip activation pulses, blurs, disclosure transitions and staged entry effects.
+
+
+## Cleanup boundaries — December 1, 2026
+
+Trainer identity, name/model, theme, autocomplete, flee preferences, save errors
+and document theme effects live in app/use-trainer-preferences.ts. The workspace
+controller composes those values/actions with queries and game state rather than
+owning their persistence details. Existing command names and storage keys remain.
+
+Safari zones.ts owns the zone/species catalog and encounter tables. Camera,
+Classic movement/ledge/ice rules and reachable shaking-grass selection live in
+map-navigation.ts. The original feature entry points are re-exported for existing
+callers. Hotspot metadata is indexed once per layout, and one last-position result
+per zone avoids duplicate renderer/model searches. Positions and replacement map
+references invalidate that result; directional ledges are not treated as
+undirected components. Returned coordinates are copied, so callers cannot mutate
+the cached index. No-grass maps skip the reachability search.
+
+shared/pokemon/pokedex-entry.ts owns on-demand access to the bundled descriptions.
+Its chunk remains in the generated complete offline cache; this reduces the main
+JavaScript parse/evaluation payload, not the total first-time offline download.
+The entry UI owns loading/error/cancellation state and retains capture identity,
+types and measurements while descriptions load. A failed chunk never removes a
+capture; reloading retries against the already committed catch. No remote fallback,
+new persistence schema or additional runtime dependency was introduced.

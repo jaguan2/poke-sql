@@ -66,7 +66,8 @@ def gba_points(game, recipes, region):
                 dungeons.setdefault(section, (i % 22, i // 22))
     points = {}
     for id, recipe in recipes.items():
-        data = json.loads(game.text(f"data/maps/{recipe['native']}/map.json"))
+        anchor = recipes[recipe.get("landmark", id)]
+        data = json.loads(game.text(f"data/maps/{anchor['native']}/map.json"))
         section_id = data["region_map_section"]
         section = sections[section_id]
         x, y = dungeons.get(section_id, (section["x"] + (section["width"] - 1) / 2, section["y"] + (section["height"] - 1) / 2))
@@ -99,7 +100,7 @@ def crystal_points(game, recipes):
     # Background coordinates use the original landmark values, before that offset.
     landmarks = {name: {"x": int(x), "y": int(y)} for x, y, name in re.findall(r"\tlandmark\s+(-?\d+),\s*(-?\d+),\s*(\w+)Name", game.text("data/maps/landmarks.asm"))}
     names = {"UnionCave1F": "UnionCave", "SlowpokeWellB1F": "SlowpokeWell"}
-    return {id: landmarks[names.get(recipes[recipe.get("landmark", id)]["native"], recipes[recipe.get("landmark", id)]["native"])] for id, recipe in recipes.items()}
+    return {id: landmarks[recipe.get("mapPoint", names.get(recipes[recipe.get("landmark", id)]["native"], recipes[recipe.get("landmark", id)]["native"]))] for id, recipe in recipes.items()}
 
 
 def map_markers(recipes, points):

@@ -17,12 +17,26 @@ SFXMusicReplacementMod/assets/music/firered/
   Mt. Moon, all floors: dungeon3new.ogg
   Cerulean City / Fuchsia City theme: cities2new.ogg
 
+
+Additional Kanto recordings from the same pinned pack:
+  Celadon: celadonnew.ogg; Cinnabar: cinnabarnew.ogg
+  Evolution: evolutionnew.ogg; Game Corner: gamecornernew.ogg
+  Gyms: gymnew.ogg; Lavender: lavendernew.ogg
+  Mansion: cinnabarmansionnew.ogg; Tower: pokemontowernew.ogg
+  Rocket Hideout: dungeon2new.ogg; Routes 11–15: routes3new.ogg
+  Routes 24–25: routes4new.ogg; Silph Co.: silphconew.ogg
+  Hall of Fame: halloffamenew.ogg; S.S. Anne: ssannenew.ogg
+  Vermilion: vermilionnew.ogg; Indigo Plateau: indigoplateaunew.ogg
+Per-recording source URLs, source hashes, converted hashes, duration and encoder
+are recorded in web/src/features/music/kanto-tracks.json.
+
 Native map music assignments:
 https://github.com/pret/pokefirered/tree/ce6406d8c2eaf46d543c8a2606de0c3cb1951982/data/maps
 OGG sources are converted to 128 kbps, 44.1 kHz stereo MP3 for browser/iPad
-playback, using FFmpeg 9.0.2 and libmp3lame. Source and MP3 hashes are recorded
+playback, using FFmpeg and libmp3lame (encoder versions are recorded per track). Source and MP3 hashes are recorded
 in web/src/features/music/kanto-tracks.json. Rebuild with
-py scripts/vendor_region_music.py kanto. These assets are bundled for this personal project.
+py scripts/vendor_region_music.py kanto for the original set; add later themes
+with py scripts/build_kanto_music.py --ffmpeg <path>. These assets are bundled for this personal project.
 
 Hoenn area music — Pokemon Ruby / Sapphire / Emerald
 Original game soundtrack: Game Freak / Nintendo / The Pokemon Company.
@@ -38,6 +52,15 @@ Source archive: https://www.zophar.net/music/gameboy-advance-gsf/pokemon-sapphir
   127 Rustboro City: Rustboro City, Mauville City
   134 Route 110: Route 117
   141 Verdanturf Town: Verdanturf Town
+
+
+The full Hoenn catalog also uses the original Emerald recordings:
+https://www.zophar.net/music/gameboy-advance-gsf/pokemon-emerald
+Native song IDs are matched to the original GSF song selectors. Per-track source
+URLs, hashes and selector provenance are recorded in hoenn-tracks.json.
+Add missing recordings with py scripts/build_hoenn_music.py --ffmpeg <path>;
+verify/rebuild committed recordings with scripts/vendor_region_music.py hoenn.
+
 Native map music assignments:
 https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/data/maps
 Original MP3 recordings are converted to 128 kbps, 44.1 kHz stereo MP3 with
@@ -60,9 +83,18 @@ Source archive: https://www.zophar.net/music/gameboy-gbs/pokemon-gold
   51 Dark Cave: Slowpoke Well B1F
   53 Road to Goldenrod City: Route 34 and both Ilex Forest gates
   61 Goldenrod City's Theme: Goldenrod City
+
+
 Native map music assignments:
 https://github.com/pret/pokecrystal/blob/9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482/data/maps/maps.asm
 Original MP3 recordings are converted to 128 kbps, 44.1 kHz stereo MP3 with
 FFmpeg 9.0.2 / libmp3lame. Exact URLs and source/output SHA-256 hashes are in
 web/src/features/music/johto-tracks.json. Rebuild with
 py scripts/vendor_region_music.py johto --refresh.
+
+Johto expansion: 17 additional Gold GBS recordings, 27 Johto themes in total.
+Native song numbers are matched to Crystal's pinned constants/music_constants.asm.
+The manifest records source/output hashes, the selector hash and FFmpeg version.
+Add missing map themes with py scripts/build_johto_music.py --ffmpeg <path>.
+Mahogany's shop uses its pre-clear Rocket Hideout theme rather than treating its
+native script selector as a composition. Radio Tower retains its base area theme.

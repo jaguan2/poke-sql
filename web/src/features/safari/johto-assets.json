@@ -2,106 +2,880 @@
   "revision": "9ce4c4e5068ffdf56e23ca3d8dc9178b2465d482",
   "assets": [
     {
-      "file": "new-bark-town.png",
-      "sha256": "a19295d68cd5bcab5b8d207cf76f3a16f407cdea82641ca2bedfc95be16019dd",
-      "recipeSha256": "b0b9a493097a8fb43bd9c6a971bdde07441b67598b9373aa63fc0bd9c508ce28",
-      "layoutSha256": "67ad3e2aedaa456f619aacaf31019bc20493fd684cd8853033c0d1ab09f6afa4"
+      "file": "olivine-gym.png",
+      "sha256": "d569174c1e188a1e8cd078e8ce3decacfcde3251ffff139a8103b94c459db61b",
+      "recipeSha256": "8c299291e0f4f0c61674600a780c70a70a92a03112952307423ac19e9ee94c11",
+      "layoutSha256": "9c479b594c0775a479f31bcf06eb7d44cf32e51a43dc19472dc3538b70bc3a16"
     },
     {
-      "file": "route-29.png",
-      "sha256": "0c3435b690ff1aa285a55a57de89e15151d2b79d3b8a0ca4da6e4d470a1e582d",
-      "recipeSha256": "4f25d8644d17c249053a2210ea1499a3bf46df14e9ddf38ec51a7ea815cceeef",
-      "layoutSha256": "75e77fde7ea4f81c0149a65936c842254653e9e32d041fab3f85beec9e6989b8"
-    },
-    {
-      "file": "cherrygrove-city.png",
-      "sha256": "0bcf16292a4d5a20921dad39637fd7827d7f67fff82632be865de8dfe99b1237",
-      "recipeSha256": "e4745bdaf8c01cfafe89dbed745df62018b5ad2a881d26b859dc66439348118d",
-      "layoutSha256": "389f9267369809ee043ce2df6aa49918d239662572330bf7e2f4782c39339279"
-    },
-    {
-      "file": "route-30.png",
-      "sha256": "ad41a96c650a625d7e1ea42ba1d6c91d9a53dd48c0499fc48a0a85f440624993",
-      "recipeSha256": "7c1a5b35062fb04dd47c3d0e2127a34e5fb3b480b7d7a1bd9a2e3833510c2167",
-      "layoutSha256": "a2ca23ccd6373fe3f6d65112f99915b7e6571a37b4a040a4400142b41c56e1c5"
-    },
-    {
-      "file": "route-31.png",
-      "sha256": "20414a3cd9f78d1f2d5cb383579c49a55cc42b95e051597999e896cce1541f39",
-      "recipeSha256": "939f979e7855ac662182d86cabe6528f9883ebbbd7978b87ae91c0e679f84723",
-      "layoutSha256": "83c4e745fec93009adb6340f95e0dd54e80de0f2edec71cf0067e329aa092cfc"
-    },
-    {
-      "file": "violet-gate.png",
+      "file": "route-38-ecruteak-gate.png",
       "sha256": "0901c68dc3a9c78af6a95b780d3ce9966fe1a13cd1628b78e414fa68dc265fec",
-      "recipeSha256": "88a2c2c8883966aa5fdb055847592fc9a4e42d26ecba92ffaaf435d66fbc5b77",
-      "layoutSha256": "3f6e93f870fbe73c26b8355abb7abf5a954ab1f47eeb74f9a34c91d99f219b98"
+      "recipeSha256": "2d02693d02a15347b3564b17ccd640e058ec05113826b73e6c7a2867f8b307fb",
+      "layoutSha256": "7461c088a4e26ea0cd225aa9a93f21fc11e7b8fb434cd9a61a5b5ab0ca682615"
     },
     {
-      "file": "violet-city.png",
-      "sha256": "c5159ff58fc0bba7265f8157856414e5ba308fe30abdb8bd2fcf101de1c8d4e7",
-      "recipeSha256": "f4f3333071b9d80f1f2d16d2357fb038c6387e916fa22c235faf2c534b083456",
-      "layoutSha256": "0f5a0b2eff1d6025aea04c905765d86302aeeebb328d356f232a9e12e8be819d"
+      "file": "route-38.png",
+      "sha256": "f692c9b98671f3ad57aeef05949aa015fa9148ff96e91fa2b59a6e86d27a7229",
+      "recipeSha256": "c1c671c25ae7efefbd11985abf2ea063002b4f1b0034771302c96b0969b90fb1",
+      "layoutSha256": "c28cc946f11711dab95b544ffc4db553da74078a95f7d30e67c094f619ba068a"
     },
     {
-      "file": "route-32.png",
-      "sha256": "17baf2b12ab0128354bc1d56bf525e5b9e9c48b1fe6c6b0a7f2066f018db6fad",
-      "recipeSha256": "2004e4e7c4d9704891f0717eafc79323204168aec58446e658bb209dcfeb3cd4",
-      "layoutSha256": "2908bc37ae635367af1edf823215bbc2b3fbc59ab26010dc36b7446f975b4555"
+      "file": "route-39.png",
+      "sha256": "7d2a151910e3310fe3e2ba772434bba91817cb1ec5d012cb8130a5421417b79a",
+      "recipeSha256": "0f16860c82dad3957d3643086d02967cf9fa0b5d8f13ed9c76308dcf4ba568ec",
+      "layoutSha256": "ab28eeab9515e44cbc8d635cf5be2825f8b6fb7d68e41a8227170cedcad0dc69"
+    },
+    {
+      "file": "olivine-city.png",
+      "sha256": "a4008a9eeb97281013e033e93ebcee7e88be3207f7a44aebc201998f63d3be51",
+      "recipeSha256": "ba5d3956a4c34d07cc39129b9efb0f1b346e5a3cea4c0a63edafd6bb0f9650b8",
+      "layoutSha256": "8d73c095efaa1ce4bafcce6fa266e975ba7b3e230cf5976c06f4c8817e86740f"
+    },
+    {
+      "file": "mahogany-gym.png",
+      "sha256": "fb40bfea35df1ba64c374f47b4cc126fb9854cbbb9af94ce41a80f113a7b415b",
+      "recipeSha256": "f9b4f4bb58d17dea9e88743d209baa59bb38208e970aa24df54539081488af93",
+      "layoutSha256": "cde401302b12df83cf18deb6fe71b11bea0df81cfc345d0ab1434d8164114419"
+    },
+    {
+      "file": "route-42-ecruteak-gate.png",
+      "sha256": "0901c68dc3a9c78af6a95b780d3ce9966fe1a13cd1628b78e414fa68dc265fec",
+      "recipeSha256": "391ea8f07953c4a4533951142cef82d5ef8698fd1b651a187d96a186482b024f",
+      "layoutSha256": "300a640edb6c76600c0215ee01b98b7638a37841da867f1afb3b1d5fc0e9893a"
+    },
+    {
+      "file": "route-42.png",
+      "sha256": "b075824bc5590cb1ff91997c548324673175f22d895cfa9fd1f9659f8a3e7b7c",
+      "recipeSha256": "00b2578ca570d4e18dba16f5b1cd4070b293a45080946253d723c10f370a5dae",
+      "layoutSha256": "246f55f8e579d615726b1e7f4bb1f6c787e2ed71d66c22efa4fc5f12f8cd89aa"
+    },
+    {
+      "file": "route-44.png",
+      "sha256": "083087d4db5b96998688e0948d1fcb155810efd8b112e657b143579c00932869",
+      "recipeSha256": "e6c9a59eb9ab50e1e7bb91b7df7cd8ac756046e038bd703c30a37a9669079ad2",
+      "layoutSha256": "598e4f6ad2a7fa2eea927127f36f727826a9adc363a7f31b12fb105c9c0ff31d"
+    },
+    {
+      "file": "mahogany-town.png",
+      "sha256": "d65afa5e1d090501b71340952acb9c5b10efbc0445f4bd58ac31df5d44593e89",
+      "recipeSha256": "ff7c79458addf023e6393d5f0d8acbc370e6d32fefe9fea2df3842a701a05da4",
+      "layoutSha256": "5ce6e47e9848b19422c67dba5d7eee37672788692aa85b1049c527dbb8a1aac8"
+    },
+    {
+      "file": "sprout-tower-1-f.png",
+      "sha256": "31f824c43961aec6a0659665c4b4fddafb369ba24f67ac92ee33dd526ba30dad",
+      "recipeSha256": "924b9d701729763c959499a072460e24b18f7ddf081e8d709d7431fbcce245a2",
+      "layoutSha256": "367fc22ff20de039ec81f2e22931376642d045a846fe4940e25d55cec7bcd734"
+    },
+    {
+      "file": "sprout-tower-2-f.png",
+      "sha256": "2d085669d8b0ac3201cab3fc373b2ef0193198454e2a05906456e60d4052c7b7",
+      "recipeSha256": "92658cc24de8f726d6a4d508dac3ace73b9d495e9d26eeb62e2525acdbf39eb2",
+      "layoutSha256": "164ad6a004296c4bedb84e7706fd948337cd7d3fbcd8927c355c6d641736eefd"
+    },
+    {
+      "file": "sprout-tower-3-f.png",
+      "sha256": "9dfc6d482b0d5e3f082642e18b6121943cf34a5bb77b3bb016319b0dd4b54011",
+      "recipeSha256": "0d225c59a80ee20de3f8f111b2ced6eec4d4f53a52d96322dbfb775b687e0839",
+      "layoutSha256": "ee8930a1a116922087a05bc0337da4d042843516b4bd93fe86e175a26cbd4169"
+    },
+    {
+      "file": "tin-tower-1-f.png",
+      "sha256": "8547f0e08e240a5f309631e667f2c91225a79dfe8064ea720e2369277f1f557d",
+      "recipeSha256": "11edd28f568c7e7f230fe7e82e89d0d76bfd75cac54e5ed0d2bdb10b54802fdc",
+      "layoutSha256": "d549ff5ed573cfee294ad4d0a6bf203e03eb3d49c0a31639a37caf2cda4f2c6a"
+    },
+    {
+      "file": "tin-tower-2-f.png",
+      "sha256": "b8e49e0d11d56d3056a9ae99dca91a3d0dc96aaf7f89c10daad6a8b26e8a3ee7",
+      "recipeSha256": "8c75629256a12a7ac450f5de7d4dad8cd30588d9762ad1a4d59aa7f612f9b618",
+      "layoutSha256": "3bb6e3f2c41b0178de43d9a1c23bba674b77eebb34fe99baf32b440ff9efceb3"
+    },
+    {
+      "file": "tin-tower-3-f.png",
+      "sha256": "da36ae14a7e1c1d31fdd70335efb5d685263fd6d537975eb898fac57a2ef4a6d",
+      "recipeSha256": "7f730e0158793908098f2e4308384c198f03dd558b5b4e82ebb0ec04fcde98e3",
+      "layoutSha256": "db20cb709f6a752666e984907cf57604c5329ef69d94308036123e92c2ec72f0"
+    },
+    {
+      "file": "tin-tower-4-f.png",
+      "sha256": "b692e66d9f8cdfba3a8d6ebc75836c8120c0af7909afd50098ece3d4d1491d11",
+      "recipeSha256": "15c15566bf1b697d7280664ff5f76db89b2c0630acacdba4adb4e42573175420",
+      "layoutSha256": "7076c9551c1d26b28fce10fecd3b1a713eb6d6958c1319ac66cfdb0137a3d6e1"
+    },
+    {
+      "file": "tin-tower-5-f.png",
+      "sha256": "16968d93cc36c92c451eb7edfe99fd335d607a8548adaaba02ac4e528ef2df9d",
+      "recipeSha256": "717ef7826cbbb78fe7aeee41fdf25fe9bbfd5c0e46216887e004198cb572da24",
+      "layoutSha256": "07544e3c0f18c24d8a3e2e2ad56e78636dd528915e1c55029d3371c99144270c"
+    },
+    {
+      "file": "tin-tower-6-f.png",
+      "sha256": "c80f9a492a696304891645bbc72d7b58a8b6487d87957fecb0fd1ac65ee031b3",
+      "recipeSha256": "aa8082e78604965ca9147e4acbfc63b3d9e8d47e29ede3b9202ea92804c15ab4",
+      "layoutSha256": "2fd8224e317d040ff09e8917fa49682d116889608832410c9c40d038995648cc"
+    },
+    {
+      "file": "tin-tower-7-f.png",
+      "sha256": "116bed43b91b9c036dbb3fef163b6fef956356f3136d0dd3b8069dc1e425c655",
+      "recipeSha256": "51a994eab5864e45b757dcaa6dbd2487c1fa15c62ce06fd17d4b5d85092df12c",
+      "layoutSha256": "31ca9172e90a143b2773f1efebe2d15179273be3a33a3a775509eb2dd9a73982"
+    },
+    {
+      "file": "tin-tower-8-f.png",
+      "sha256": "a32c9acbd67135640c4fc69c0371eebd081368a572ea224c23c0c9e18b42a7af",
+      "recipeSha256": "45ee8e3287cc9ebdb818a7a08bacec765677d3d3cbde7a2c894e06a5bc8d4cc0",
+      "layoutSha256": "1a6dd4864b753f1f92091d2901715cfb379052671dc0b3e57666c84769c22f9d"
+    },
+    {
+      "file": "tin-tower-9-f.png",
+      "sha256": "6d6f8d8eb48677e2a5b82ff0ebfd9ed6dd7cace63ae16922df78cefc11309330",
+      "recipeSha256": "08edae454775ace16a695a656cf9ddd0c2b68aa2eba383b7e04e8fc5aef682b2",
+      "layoutSha256": "b4193c25630206f9ae6267a8d459587395812d493670a048cce82e071e1d9aa4"
+    },
+    {
+      "file": "burned-tower-1-f.png",
+      "sha256": "dd38f67f1a56ef7d2cb898978bcc1c90b2843ae86e07557013d84758e54d1151",
+      "recipeSha256": "a1acd12df025927641c7cb528579f2fd8e087b43ae9d0f6bbe7981091dff42cb",
+      "layoutSha256": "c291d957f075d795ccb9d87a2fb6e913743a70ff82db50893d90f8a1f18192d9"
+    },
+    {
+      "file": "burned-tower-b1-f.png",
+      "sha256": "6a62d3da016c577a03a5f02ac0882c8b84bcff5e944004438f72237ba1a38f8c",
+      "recipeSha256": "2f95d35f95d979b7b07b0753a6410e885f1e62efb353a88a094b0f7d91b582ba",
+      "layoutSha256": "139c5e6dd9555cc8bb5fafc8fe8bacdc31c4397b6d664f3e20d23e5da124e793"
+    },
+    {
+      "file": "national-park.png",
+      "sha256": "6e3c28cbab2b1965fe2a86cfe4b1b50e6d2cc40c7e3034ed9b4f987ddb67284d",
+      "recipeSha256": "e0e15e98744dc188d3d8ba451b079a27ef83eaec2c6fb13eeb0698422aad474e",
+      "layoutSha256": "c053879a7c7c22536f5436e7e53b3435e53f2a7338ce23614d581927caf2abf6"
+    },
+    {
+      "file": "radio-tower-1-f.png",
+      "sha256": "64e4d571fb99717384d5805cfc74fe19ba8f7fda7182a7ae78eb94dafb0c0b36",
+      "recipeSha256": "d5539a7acbaa2f31a94450790b6882255acff9b6e9b16af8a3f7f6a448b5c047",
+      "layoutSha256": "6708c4f2da5531a6294df20f7c1acd8520af1ca42d3d04d19ff36056149d98b6"
+    },
+    {
+      "file": "radio-tower-2-f.png",
+      "sha256": "d8e44946930549b9ea7255671d8b0bb8131d1e17abefc0814b8fb55cbfc26fb0",
+      "recipeSha256": "dcaa0ed04e5ade8760446d79f0b82137a5c38b36b6cc10aad393c527fe3430f4",
+      "layoutSha256": "80be97e58c69c7d24ab4df367606bca9f519772ce7d3549411fe6fd6668f55be"
+    },
+    {
+      "file": "radio-tower-3-f.png",
+      "sha256": "57dc3bb1b37bdb06a3af0038b844e85119619549e174214fff513259d25e662f",
+      "recipeSha256": "3253c42f1f374e9319f309709211573bdca52d150027ba3b0817aeac9e3eda19",
+      "layoutSha256": "fb8d5d0bce903092e7d6898af0bb91e6e19e61382efad8d154f0acc44d486bd0"
+    },
+    {
+      "file": "radio-tower-4-f.png",
+      "sha256": "4818528e233d30affe96b10fd82bd9ebffe57b5d015adae6d06f8eb10fb57020",
+      "recipeSha256": "0669b3ae29f7a112b5524be9df1a04cccdf73b58e6a5093815cc54165105da0e",
+      "layoutSha256": "682657f8338e20b4298966eb6e8e6dd359ba8063325d2f3db7a9a9281eb7e602"
+    },
+    {
+      "file": "radio-tower-5-f.png",
+      "sha256": "1def4c08ab03a51b45f012d2c928e75618e4f9c326a88a55c61fdc16d680d34c",
+      "recipeSha256": "ba7b03efd87296a80a52473366962f690583d920a4d38d540ab6e434baff6dac",
+      "layoutSha256": "51fc793fc488e8ca16445bf2d76ac9c965c2b535a0425991dd1f1544ea872583"
+    },
+    {
+      "file": "ruins-of-alph-outside.png",
+      "sha256": "f25317e44276d6e947f3686bf17f2d3f7c765d8cebd722fc5db3b519eb48a50a",
+      "recipeSha256": "a2091aaf4e82f9b15d853f4316013fae951b27aeae5941d70581931493c78e57",
+      "layoutSha256": "530843fc22b8d74d364685f973108fbd1b94815cc8e13297a4de3c0cf2d71eca"
+    },
+    {
+      "file": "ruins-of-alph-ho-oh-chamber.png",
+      "sha256": "18bd8e98069bf4be40eb290767dc5c33fe992fd49bf7fe2324edbab1dea9721b",
+      "recipeSha256": "6a5186bef232d907930543d3c93f6ab476a19f5443482e628a7c6abe9ae278f9",
+      "layoutSha256": "c718bfd910c361b14c078eab2c5710fbeb3ba033b207760b9b7400c0e2839892"
+    },
+    {
+      "file": "ruins-of-alph-kabuto-chamber.png",
+      "sha256": "18bd8e98069bf4be40eb290767dc5c33fe992fd49bf7fe2324edbab1dea9721b",
+      "recipeSha256": "cd66f6b21f439467694c99ac0ea930254c37493a530bf772fe9505dedda3bf30",
+      "layoutSha256": "af4abdd85f43a695abaa47fb2876be1ec820ff966c530a49ef1963d4c01ea835"
+    },
+    {
+      "file": "ruins-of-alph-omanyte-chamber.png",
+      "sha256": "18bd8e98069bf4be40eb290767dc5c33fe992fd49bf7fe2324edbab1dea9721b",
+      "recipeSha256": "31b9b145375e34786b132908c6070df87994d9e6e381b7ebfad7699284536a4d",
+      "layoutSha256": "5b8e85bdbc6602865f4196a9cd347653ca5ed7789e804dcfc920224b2648e745"
+    },
+    {
+      "file": "ruins-of-alph-aerodactyl-chamber.png",
+      "sha256": "18bd8e98069bf4be40eb290767dc5c33fe992fd49bf7fe2324edbab1dea9721b",
+      "recipeSha256": "c2174f193192003ec3470bc6e54e657bcc988042b9f917d34139fcdfac7fe851",
+      "layoutSha256": "7d288cf326bd533bf7400887f780f8d8f3cfdcb8fd955eaec2614706b7227d0d"
+    },
+    {
+      "file": "ruins-of-alph-inner-chamber.png",
+      "sha256": "126482398e4f98b561a40cb67e81f96f1ee6119d77709634bc0a9e6351099c7b",
+      "recipeSha256": "3dc682e0995f04755f59389edacd66f8cc02676a6ac40ac6442c290b6af0895f",
+      "layoutSha256": "9752cead50c51ff7998fe9e673e7d806bd250a31dcd86905a91f226a6df58026"
+    },
+    {
+      "file": "ruins-of-alph-research-center.png",
+      "sha256": "99d8d64d816f44b22258eb94f50ed971545141b0fa0db65939b601f95c672950",
+      "recipeSha256": "44db13eccf3367204fd14724976a27293df28175d61bd377689e3f5f9ec859d1",
+      "layoutSha256": "914af541792e0680253dd2b3af93f1c035ec77f8b2fceb124619ae2b60f192e0"
     },
     {
       "file": "union-cave-1f.png",
       "sha256": "dd76db99c29ee870895880654be4eef0f2b1a744f166eb320744f9a3530c0ef9",
-      "recipeSha256": "668388023836f6abdd9560c0d0f9359d8dbd93824576a9a0f53c6b64c19aa0af",
-      "layoutSha256": "dfce99811d84dee938741c3380acf9dc1b709eadacabdaac97b66da58812b4de"
+      "recipeSha256": "d99b1fe05a525ded23a6fe65e036634e26d7808429770b5cf38a5f405d8320e7",
+      "layoutSha256": "14cc134dbd7f43954e8ed30a9d97cbe799bf60f49aa137606830f2181cb91299"
+    },
+    {
+      "file": "union-cave-b1-f.png",
+      "sha256": "d20ee4d4621c15ed0882ec81f96871222a710bd34871c5adcf578c4c422d159b",
+      "recipeSha256": "75341deebc54cb9a2fcaeb9617da0ef9a066d0d12bf65a0795e8f6068cd9ce22",
+      "layoutSha256": "f15090f4357c3fcc4a073dc71e9775cae2cd86992806b5d11ec5dc76c55b3b38"
+    },
+    {
+      "file": "union-cave-b2-f.png",
+      "sha256": "f89f89beb055a1b4b3eb901269d4942300008978adfdf3268af203c57322c21a",
+      "recipeSha256": "bf005a8557a6dcad5e310623b60802cb3c2f4ad3dfb2818cd0099d27bfe1867d",
+      "layoutSha256": "37f7c845b510cd545a3c3f8749bfb6e9da58ee7c444ce3165c04ac54c88e28f6"
+    },
+    {
+      "file": "slowpoke-well-b1f.png",
+      "sha256": "8f686559dc202110751609f087722aa08c09419388b114ebc65fdce358e0c64f",
+      "recipeSha256": "fb6b63e56fcc8e08b3a3a68af8accf13058848b3f7d3006b034218867f17b1b0",
+      "layoutSha256": "2b3499538c58b52d1ee7b4b198df02caec412be920e9e7575bbff64c813a67ff"
+    },
+    {
+      "file": "slowpoke-well-b2-f.png",
+      "sha256": "e13a782bb8dcfa6f91294b0c37db19696d9dc5019cfd15127be87cdcf9085e39",
+      "recipeSha256": "b8e2539a0b5a7be216c6a0bd8a11b4bd6c696d617c4e213b74d2df0baf23f196",
+      "layoutSha256": "ecb9d03fcde0287ed25c75886b8d898c05480f911e710291add9e548d68aa9c7"
+    },
+    {
+      "file": "olivine-lighthouse-1-f.png",
+      "sha256": "3dda76aed2a3ff3fd297f96624ae6bf9c8ee6a05b0d5dabd9be01e4e176929ca",
+      "recipeSha256": "83ce3d07f62cd660225b01f4a6ad105571e118244dd68774eb886c020f846f17",
+      "layoutSha256": "6ad849927734cf82c01e7979c670e8f5902129207e50f245e591561753c19e97"
+    },
+    {
+      "file": "olivine-lighthouse-2-f.png",
+      "sha256": "75b2e5b339d0c6b9f18dcce59ef48ef834853662af9f663d70cd0360459960bf",
+      "recipeSha256": "343e93d97abb42388936309f326ee6d51e7f1825f6e5b3e1869552ade7452f84",
+      "layoutSha256": "624497e38ae9da7ae07a5f994d9aed29d27148e8ac9f90b3f3e3a011625fc035"
+    },
+    {
+      "file": "olivine-lighthouse-3-f.png",
+      "sha256": "ff8b824735cfd052bb537f352f75df564a0264922438031422c0a8a210979f39",
+      "recipeSha256": "02f0bf8edf1205b1b9907353dee22dcfa206ebb054d386172a89fae660a7c99a",
+      "layoutSha256": "fdea4e4ed463df09b9d55cba770e15956c8fd2fe12ba5b652711af019c689185"
+    },
+    {
+      "file": "olivine-lighthouse-4-f.png",
+      "sha256": "c54f339a34e0baeef10f023d2ac585f08e2ec94d4880a0f7ec30244c33b9c6dc",
+      "recipeSha256": "f995e20dbb0e114c79c25a05101c1018cbf9b524a85a09d082f2cd5208a2442c",
+      "layoutSha256": "22885302f057addd773998c8a78c30442372450d4b0ea8785f8d8f1fc4e4de16"
+    },
+    {
+      "file": "olivine-lighthouse-5-f.png",
+      "sha256": "75bf0ad6ab44eb46be905035e0ab6fc2b6766265653ba0a23e5209438b946fa7",
+      "recipeSha256": "1102ab3b0a14c4243f95c0322d7877ddf158cf72739c33b7d20f70770d6b60ca",
+      "layoutSha256": "7b0ef01536a6e840d9bca63f5a32b02b92758b0af7beb37b28c621dd118779d7"
+    },
+    {
+      "file": "olivine-lighthouse-6-f.png",
+      "sha256": "69764bd3d0bec2838dfac60c13dff186affab90811dde02c4182ba78ee774baa",
+      "recipeSha256": "dc6e2e0ac392becfe6f3f476331bedb351dcea828896c939222d96ce914f161b",
+      "layoutSha256": "c1c389c42c7081d8b4b227c1737abcbdce26afb0ee241a48a8a8a1311c560753"
+    },
+    {
+      "file": "mahogany-mart-1-f.png",
+      "sha256": "f9639b1acca3631b59b5abfb52e9af18d7b616cd03fb590391d7ed3aa4a96580",
+      "recipeSha256": "5436c1589d5fc976e34c7edc8eef242c4625230eb7aaf8259599da03628d4884",
+      "layoutSha256": "f885be4c56af10e8f523dd242a13a6aa08990b7d76ea95424fc9ce26cda45cae"
+    },
+    {
+      "file": "team-rocket-base-b1-f.png",
+      "sha256": "040b25b70c79d8fa8674b9fb9ec1cf4e427472fd948d93ead52b152c1d4126c4",
+      "recipeSha256": "43ef8a0f5f1e5e5234bbf67c472eecdf2b7a4091fa7334fa8d87ca98d8c0435d",
+      "layoutSha256": "f413b23fe5fc766276e26c297a146cb4246e153f10e4cf367f432224c4451dbc"
+    },
+    {
+      "file": "team-rocket-base-b2-f.png",
+      "sha256": "1ab1ebdc11f920aad0cbfed7a0be4a6805d87244b06ee9781ef127561c79d42f",
+      "recipeSha256": "ecd476318e3cdd2e947e0364cf3a375358fe70bb98fc1d083b37999e957a7c3f",
+      "layoutSha256": "4a1340a4cb78d828f44e56cbf38feff3e61434c53121b395b6a299ea21c6f0a5"
+    },
+    {
+      "file": "team-rocket-base-b3-f.png",
+      "sha256": "6f7f3f4e8d02444be8d45a22baf8cd01fe2b3a605db3cc67d46c34df23e18fc0",
+      "recipeSha256": "f0f5e5785ef905c8133a55149d089b301f8724f338af8fcabd969bd0689e5326",
+      "layoutSha256": "380d9ca10044c157dc00034d7e637373d1f3b05d3fcfbedcce60b994de574982"
+    },
+    {
+      "file": "ilex-forest.png",
+      "sha256": "e1ea8b6fa8ee569b190798a32b49299f514924fdb25c678e93d7f86449723dcb",
+      "recipeSha256": "b99c7f6445ce8f4edcf30b278566aff173e7f0695d80d1f20671c44d1dcf3afa",
+      "layoutSha256": "81d63552568597f134e121f240640049f55c07a6eaed85e7c7bb11a4493eb7f7"
+    },
+    {
+      "file": "goldenrod-underground.png",
+      "sha256": "c74ebf6979597d4cc94ed46ed71ee7bc8cd815c8a07d7297e6707543db6de0f8",
+      "recipeSha256": "15db2fbc084a73641109f1ccf4f4430004a688a93c3524820058c261ea743c61",
+      "layoutSha256": "14ab277043aba3b49b1afe87768af6c8ef874f45f4e26cb347c3b86cbdb88afc"
+    },
+    {
+      "file": "goldenrod-underground-switch-room-entrances.png",
+      "sha256": "5141e6e5a3f536c28d8bce4f870f07d5c37785bdbc01649bdb9632a5eb54d504",
+      "recipeSha256": "75b607bd8286d626d1db210a9a697e722585625810391ebd0bbb93f9f50f9bd6",
+      "layoutSha256": "a728d938d6ece5a447d59d196428b0238d54eb3c4155557321c97678a1c97be9"
+    },
+    {
+      "file": "goldenrod-underground-warehouse.png",
+      "sha256": "d5a27ec955130df4e9945d9ba362c237f230f7d5b0b63f52d14bbdfda7907111",
+      "recipeSha256": "fdeb6c2de07f5f99b286dd55cf953aad8d7b21361a93fb5b47c7ffa623e974c0",
+      "layoutSha256": "b97af45f3d2e14cba031316bde373ab38c097e36b37d22e5376c5a764ada1c6f"
+    },
+    {
+      "file": "mount-mortar-1-foutside.png",
+      "sha256": "16c605d4bba1efb0150c29c148488957154120345b46061c230b56134f440d0e",
+      "recipeSha256": "3dd419bfa4537270264852feae107f2a9317352894746cb22aee46d95915bfd6",
+      "layoutSha256": "8bab2a2df589c9a1386bc4db099edbb27090a3ff4585603ba2648666282cb998"
+    },
+    {
+      "file": "mount-mortar-1-finside.png",
+      "sha256": "7e49954944f6bfc6c846255a0a4e06b325cb210c7d9a8c567e31a47733653ad1",
+      "recipeSha256": "53b995fc333a6aa0e81f40fb64558674f5155266ddf4f07a7b5b6eee60708e7c",
+      "layoutSha256": "8416cce7937263df933c5b0a4889924dda0f9dc2cee187083b2b2f1b0d42b963"
+    },
+    {
+      "file": "mount-mortar-2-finside.png",
+      "sha256": "409da74a9fdca24da69e2db7d47f9947e12b6907fa0287bd1212188c9790643c",
+      "recipeSha256": "a057992574dcd2f5d04773c0d0a197dc385698eb2db0759fe96ded6dd223d033",
+      "layoutSha256": "e467fb06b781f3af96bdaa05c9912a534195bc3dc4e37e1362f2f36dd0e8285f"
+    },
+    {
+      "file": "mount-mortar-b1-f.png",
+      "sha256": "0b1e3640722916b49e59f4e55679b21209c7ba52f1a3add82d3c48ad6d712b57",
+      "recipeSha256": "7995549532943d3c6cb5b45db1c19e52deab09d6900879dd1cc207962b4f18e0",
+      "layoutSha256": "5500782d3cb2f6ae1a2f0bf90452d14a3f6e547ff9cf2c20848dc25bb0dcf846"
+    },
+    {
+      "file": "ice-path-1-f.png",
+      "sha256": "ff541f98b7d70bee74939eecea66df235b4d43eb781a72d34bb407716379d74d",
+      "recipeSha256": "885874becb41415c21f57f6cb83c8f7d640076fa4709cfc272fee39794a2621b",
+      "layoutSha256": "abe4f3f8c5a856c4e9342ca3128ed035db251dd9e5f18477e5d8a2babfc71e30"
+    },
+    {
+      "file": "ice-path-b1-f.png",
+      "sha256": "78b91e7e7235a5424a0911ed894af0afc2090f830329a0c78f219e675eaee390",
+      "recipeSha256": "f0fae4f542957a032de4c8b139b0a7ed57f26e8507c87d73419da2edea651494",
+      "layoutSha256": "c5ad8a88c156cddff3e10b27bf22ec2601dc88bd09dd5091918579d93939ae7e"
+    },
+    {
+      "file": "ice-path-b2-fmahogany-side.png",
+      "sha256": "85f6944051b16af22793a4f7690327e3dee9f5c10ea5631624448dfd72f7dd10",
+      "recipeSha256": "6ae1752e8e59891361a8778a630648d0269a3cac3958c275d086d77266eeaa23",
+      "layoutSha256": "7e823264291716d2b27455a2d77ee32316594d7ec4ff3ac2ba08c56eb7ec5f37"
+    },
+    {
+      "file": "ice-path-b2-fblackthorn-side.png",
+      "sha256": "93330da9a094b293a5709b7c784cde55406850bf8bf18fc7fa25e067c17bf364",
+      "recipeSha256": "c4f53ed06e65390f6e222f1822865e03118cd9f1ba7a12d7ecbfc4ff2cb0f763",
+      "layoutSha256": "b83a88dbca96f90ae1ca3fcfb35d2220b63dc84295cb8eb0c1c5ee1bbb97b582"
+    },
+    {
+      "file": "ice-path-b3-f.png",
+      "sha256": "43c5da89f402bac795e6f115804e7c52f50a6a6902f9bacf283aa94b416505bb",
+      "recipeSha256": "014768ae7894563c638337066931b066583e50eaa87186926531b4b2930bbe25",
+      "layoutSha256": "3739ae551b87b217341ad19bd14f46ad25f3cd37d8e557cbe95a38ea690e24b5"
+    },
+    {
+      "file": "whirl-island-nw.png",
+      "sha256": "8f3028deee774eeaf43b85725abb639973d7e1deb5148841f3a03e6b02890ebf",
+      "recipeSha256": "f65e26c0688c3bac9f201f0602b84e63c7c30df7c844ade7717ddbbbbb1b63f5",
+      "layoutSha256": "f3462f098a8a5a398c11a8d454613be3e587b670707e40078a69fe81be27ec31"
+    },
+    {
+      "file": "whirl-island-ne.png",
+      "sha256": "dbe58e79b18e00e5d0575d409442a67c26febd6e4f4b76c67b9ef9ae3c866b9f",
+      "recipeSha256": "95cebd0900df773c3b3dbe356b0a4950734f510bdbaa29286fa54b2d5dbe5304",
+      "layoutSha256": "518d3f7422ae9aca58e024c9839e41635c5e838bac17559c65f2df5451c35176"
+    },
+    {
+      "file": "whirl-island-sw.png",
+      "sha256": "a163933005e1113b2d0c7602740347d18bfe2d972ce6b8f60d3f5e655c5ffc9b",
+      "recipeSha256": "80c07d33ff5bcc9223528ea46cfd3771d83058b2375601052ac2e6fa919907b5",
+      "layoutSha256": "27c60d8fcb1d694c1f866be12e5eca2ec8db199d679a5d6f2149c4cfae4c5d88"
+    },
+    {
+      "file": "whirl-island-cave.png",
+      "sha256": "02e21e177f9b33a440a10a994eb6692c38b3002225219797cb5614c03221672d",
+      "recipeSha256": "fc153bb6ac284bb7d83766e1f19527c32827d88f32d15c6f81e8db2fa5963573",
+      "layoutSha256": "b7bfad5246558443575b180df567ee79b020b9c43be353e235348ec7d7a4677b"
+    },
+    {
+      "file": "whirl-island-se.png",
+      "sha256": "8cb7a89e3860120af3e36c981ffedfa954a908a65baf45ebf00ed96663cdb494",
+      "recipeSha256": "85be147e2c0645c2b904c8a32a36b4842efd1746d0ba721f6a2a7faaf75152f4",
+      "layoutSha256": "64313572dcd5161eb1a03fc4a84f2bab5e5157a974c274bee4272e59f4fce491"
+    },
+    {
+      "file": "whirl-island-b1-f.png",
+      "sha256": "3b1ae72c3b99a3ecd1f6cf9c1d9e54eb55ddaf4b5be17ca81a1524995338e8a8",
+      "recipeSha256": "2460e91cafffd5035ceda4d0c0d2a057d5e83c224e6dde3d11b3923fc0effd48",
+      "layoutSha256": "97bb7189ee5381670ccfcd5b97956f266015fa6b6569a2026ddc50f3f9cbd615"
+    },
+    {
+      "file": "whirl-island-b2-f.png",
+      "sha256": "f7b3c8676d61e4eaef9f803e9297e6b0e8cb590084be2ba7eeaf834187610f57",
+      "recipeSha256": "4fa6e11e3a3f0788fff5d22d772fc9c42cde7f29b6fb32cd73201ebd977db2f7",
+      "layoutSha256": "22b57bf6bda4c40aa6d093688505d046e6fc62573b2a8fdbc2d633c4c7e4ce8e"
+    },
+    {
+      "file": "whirl-island-lugia-chamber.png",
+      "sha256": "759407be6806ee3d11426eb632ee837666e327a814bcfbd48e850e7f0ac41c9c",
+      "recipeSha256": "5eaffdd5de78287094de1dc19848a3ea8eb462c9f3b33b1e8bd2e326cd9fd378",
+      "layoutSha256": "26a1548afcd69a1445f0e30f990bcd1ac1fae8efe8953302c333a616ab43d297"
+    },
+    {
+      "file": "silver-cave-room-1.png",
+      "sha256": "a7f1a9d3e6fde12677c7594a544b67f6903c8526ba0633b51e0078f88e637e33",
+      "recipeSha256": "1c6ef899b6673d1d86fa2b485ba5c06984f60720e97d5721f9010f6203d61ee5",
+      "layoutSha256": "19331c3865891fd499b00988424df6cb065c380e6f6f39cbcb14abab6dafadd1"
+    },
+    {
+      "file": "silver-cave-room-2.png",
+      "sha256": "c0a40f9299d0acff12fac165fd43d4c623769a5e0c4a9ae2502fb373e30f2710",
+      "recipeSha256": "bf3eba05593621683dbef4d472d8547ed204eac5034e99484936e086ebbcef3e",
+      "layoutSha256": "f6071a63449c36f48fd41dda9ef8bce6cb4870979e86e36860184076b03e84e1"
+    },
+    {
+      "file": "silver-cave-room-3.png",
+      "sha256": "d9a6b51a1bfa2f3589c2ab2ce8d0f678853104752c7bf4366afbb301d4f98ba4",
+      "recipeSha256": "744aeeafa50a5f6c691f4c2e3914fa98d821f33d3705937e98b76cc3870cef10",
+      "layoutSha256": "1d308de777bce30d17110c65b8baed314d93c52d1613d4cfbd2daa9d9ea24282"
+    },
+    {
+      "file": "silver-cave-item-rooms.png",
+      "sha256": "7b7279c9f969088e5f0edb8786b107456cd5923708875ed5eb147e1bd17fa2ed",
+      "recipeSha256": "730b1cf911d032885857fcc5c8fb1f503808a85ae7e7fff26a63e4bf96c6e7a8",
+      "layoutSha256": "31bd1f1b64f29c5eb6ba03543efcf55bff94ad5e416eb17879e46ff6813d5dd0"
+    },
+    {
+      "file": "dark-cave-violet-entrance.png",
+      "sha256": "0c4dee9aa0933c1dc65d9781e8d72f207cc7189158caeb646709fdfc886a4bb8",
+      "recipeSha256": "45168c0a75f4066093c1143ad364a4d72f68934291abfbad2aa34f7a70dd9687",
+      "layoutSha256": "98f101543e8efc0a12c4911379e175c93b1f271daa7509dd4a487d1508d6fc37"
+    },
+    {
+      "file": "dark-cave-blackthorn-entrance.png",
+      "sha256": "a1e7d4319bcd073cf11d2e5c4e1e409f3ec826b67ffdd373c528270584258aed",
+      "recipeSha256": "feba72e2782281b2945bbfe2893581924ee3eae5fe186ea17bacaaf828f3543a",
+      "layoutSha256": "937d0968e1d07bca097dd4f231d3e3e2d9bcb3124968d8f481fe9b0a73026985"
+    },
+    {
+      "file": "dragons-den-1-f.png",
+      "sha256": "931b26f1edbe43bbec7a029df143fcd979c683a52f22c3d4eb9c8198ddae1402",
+      "recipeSha256": "54ece39b58d422d82d325e2bf30a109b861bc1382b60a3c3fa9efeb076838502",
+      "layoutSha256": "5bd079bffe50aaffb98d15559ff3109487969bafb84fccc741b3d314830c57f5"
+    },
+    {
+      "file": "dragons-den-b1-f.png",
+      "sha256": "b577a555a924f54b9f85de9c566d18f029540a4dd82541b5097a59437e9d3ac0",
+      "recipeSha256": "a489a25c614c5cd93a9573c21903915d7300055ec9bc8a8399dcd99af1bcf876",
+      "layoutSha256": "ded20f72077bc6dba08c4c603782f6367cad925908f322e3f4979434cb282c6b"
+    },
+    {
+      "file": "dragon-shrine.png",
+      "sha256": "ed060256aa32f8287b82bcf0300fd8f7108c4c9665fac8c42ae0722bebffb75d",
+      "recipeSha256": "afc6cb30ba736e6e6898bd6f0c6eec8ec6797c487b8ed2053d5376051aab0b02",
+      "layoutSha256": "d57850195db0c37a1b2244d87ea36dbbd62a55d3ef0feaab947c529ac4bc5a5d"
+    },
+    {
+      "file": "tohjo-falls.png",
+      "sha256": "e7ca39102ac3e523361f91e1131a1e5af789df6ea4524ebe2a62aa8a7ca0e0ab",
+      "recipeSha256": "9cb297d17ba53316035bf493e4541353bdc0c88db146e1362425850958d4ea55",
+      "layoutSha256": "4eaa849b99d8efb46a0d3db170979e6b24d18363139d34a53132d38dc60ea2ba"
+    },
+    {
+      "file": "victory-road.png",
+      "sha256": "9d5604da19184decda1564d1c51b50b41b4589a5784704f8b1f6e981c89f413e",
+      "recipeSha256": "cc0adfe0a5a0d9ae949ded5a6b10ed448884f76d92c80c89e35401cf5907f958",
+      "layoutSha256": "d409d1365ab1a1ae5473a0fddc81bf536e8efb2c5c591559a65ef966b5af5ee9"
+    },
+    {
+      "file": "ecruteak-tin-tower-entrance.png",
+      "sha256": "fd2f3c354bb90d0a1f870a190dac2cc309285635e56e099e6808f3c124c61918",
+      "recipeSha256": "b4e7fb3fc05713529fb874bb1e9f0fd83cc3376ad13e7da457d6d1126374dac7",
+      "layoutSha256": "850b422c85ded8a832368ce13bd35f88f8b46d072afdaf5242e251e5d592048f"
+    },
+    {
+      "file": "wise-trios-room.png",
+      "sha256": "7c893f1e4fb16234740b82567b386f3deb25f0c41d15aa86663abc2fc4f967c4",
+      "recipeSha256": "75a3b3668bac09853a22eca388f233a1938e3fe721854b126d6c5b70dd4da5d8",
+      "layoutSha256": "0e71eaea5362b972cbe1922a23cb5f4c79f7e9e451164775aa70dc0a646561e7"
+    },
+    {
+      "file": "dance-theater.png",
+      "sha256": "55be55f42a373282d636a907e2230e53a64b461a0cf280b4d9ef6a365120f631",
+      "recipeSha256": "8845ec8488ea648946d7be7443763e97c604ebb05dff3ab867dfc5c0102ea278",
+      "layoutSha256": "f9463007c945d0f63f2d1373ea8d259b3f0bbf7b2343787182e6fa4db0f10555"
+    },
+    {
+      "file": "ecruteak-gym.png",
+      "sha256": "bb3209be0fa0636488d7171af6bbbc70dbfe0d9793a38c762ec7422f2feed13a",
+      "recipeSha256": "8556d7c5a91e12f532ff179da71ce75296c124e97219838f1fbdeb4cef4fe5a5",
+      "layoutSha256": "6fc469c735a2e4f416b78e279623587356bd5521c7d860cbdef4ad4e8e1bdafd"
+    },
+    {
+      "file": "ecruteak-city.png",
+      "sha256": "4f8b047981ffe7eb9f3329bb90ae18c5873fb7f4a5423a775b887688ffdbf431",
+      "recipeSha256": "97952d7258ca6fd290e95b51b860e9ecfd8d68da46b0ff97cbbd2cae87bb3ad1",
+      "layoutSha256": "b8b184f50cf7aa88c3a2d7b4095d6657d8bc5a65dde3a9d227178aef44cbbbaa"
+    },
+    {
+      "file": "blackthorn-gym-1-f.png",
+      "sha256": "faa3a61d088bc04619e309c8ef79d49f161a49cd0b570dc2fd873223eb2b2574",
+      "recipeSha256": "c312f7885655b20da199d84ed2d147fe583f9175249d89c399e3a47fa87e8f8c",
+      "layoutSha256": "81e73ebd1799dcd4c5417ff89efc9942c146bf4accec20fb7d5a288834e12557"
+    },
+    {
+      "file": "blackthorn-gym-2-f.png",
+      "sha256": "1dc6c44108fe92f0db5744304f5c632d87a558fdde0f2c0f8314f6c403992e9a",
+      "recipeSha256": "e88d32a96a9d3c4ce0d94b31f01bf9958315006db0d661537ea7513e079b1189",
+      "layoutSha256": "b9780902371947efbff0ce0aebef59d85591efdd44808a3ae50668ae9830f8d7"
+    },
+    {
+      "file": "route-45.png",
+      "sha256": "1223e00c384a79720abada287ef753d15f83dd33c8972f75d1da271be25933ff",
+      "recipeSha256": "5fc2966f4ac0c6553167064e05347f3882605e303af00f222f368e6f455ba212",
+      "layoutSha256": "88adbe25d471d3d972fb05976b9bfaba1c2ecd5658c75fbc1e1facbc3be0aeab"
+    },
+    {
+      "file": "route-46.png",
+      "sha256": "f676d65e4d08af563024ab168b00788486fa8fbd4ccd2ad8bc7823c3d839697a",
+      "recipeSha256": "3a055a5b2e278aa7e76e4435c2d6c01529eea64dadafc489a4000229c04bf02e",
+      "layoutSha256": "af7c87073a06b0fd69726170055ea4ec8a5ad64cfd86dae40597277e66bc937b"
+    },
+    {
+      "file": "blackthorn-city.png",
+      "sha256": "fe9ccc2be8b350d1a6167aa745d40af935aebe494c173544ed2b7f2237647bd6",
+      "recipeSha256": "32d8c34a3fabf9a14c7acb934d9e5a4bdb0fcdc575d926943fa6abca73cc3cb7",
+      "layoutSha256": "f57a68b779194ab88f48a653cd22db1efb6781fff282b199d87b8d45aae3017c"
+    },
+    {
+      "file": "azalea-gym.png",
+      "sha256": "a384019560f6b23338375df0b782875ddb3ba5a60496aa3bccd963962bacd556",
+      "recipeSha256": "a1939752fbfefb22eb2f8cd316488bd4e14de4987cf73a4ba82a63cd584d107b",
+      "layoutSha256": "2d101e78cd6e62263f77fab1689324d35903187ce5a909de117b0ef2b0393e4e"
     },
     {
       "file": "route-33.png",
       "sha256": "789ea5c83f6a60e386dac064b1578d27baecb1178ff55971a90ae48cd3bfd52d",
-      "recipeSha256": "4bbfc9ed9c8ce3a6958ce7e8fde72c9e0835c0c31f5d852e26aab5e8a5eac97c",
+      "recipeSha256": "d5e2dd285409ed7261c1490b137aad172fcbbfcb181d069bdd0993b3956d5c69",
       "layoutSha256": "e92edb48935e5aa9a57194c67d1c04efc4291b0d4ba1bd6befdf94eba8f34d88"
     },
     {
       "file": "azalea-town.png",
       "sha256": "8dc9d2ae8c7c078d42daaf2a3ee837bf9b459e99e6fb311d5c1872a35e738ba6",
-      "recipeSha256": "3dba6243b5fc8e3937ba51e9817fd7a1872957fbf7a43e53763fa6ce564ce49e",
-      "layoutSha256": "9a6f661d3b172d190c2bd6f9ae784c15be65d9f1052b680321ac2606d9db6cc5"
+      "recipeSha256": "01487279c58b778955b1112c8fd831e9951a5ff8460d8aa88c0c143230911761",
+      "layoutSha256": "f71fde6698ef43fad0e6f60f916585c3512f8cf6d48895ff0e6ae3bd65284b90"
     },
     {
-      "file": "slowpoke-well-b1f.png",
-      "sha256": "8f686559dc202110751609f087722aa08c09419388b114ebc65fdce358e0c64f",
-      "recipeSha256": "5873918985d986bca7be321aa8a5d346ae96adff0dbb23386886c214795f175f",
-      "layoutSha256": "e43093f57eb32e0467af186a127c279bbb471c2e2338044a3ccc05cc77b25003"
-    },
-    {
-      "file": "ilex-south-gate.png",
-      "sha256": "0901c68dc3a9c78af6a95b780d3ce9966fe1a13cd1628b78e414fa68dc265fec",
-      "recipeSha256": "5bb7332aa6962a1b7c3d9ac5b0dd208a4e394c1abd0aae5b2ed214794b5da6d2",
-      "layoutSha256": "5967611a6f1f907345935bc4377a64d103829d29ec8eed92976508ed4b55e5ee"
-    },
-    {
-      "file": "ilex-forest.png",
-      "sha256": "e1ea8b6fa8ee569b190798a32b49299f514924fdb25c678e93d7f86449723dcb",
-      "recipeSha256": "bf303ae1b3c2bc30b3532698b5ba88d188b7d49045b82f64040f2242fa5f1a26",
-      "layoutSha256": "198ac7079547c8f8de73f2da8a35a7e15d08aea28a5f1f5a5580a4cb4f18849d"
-    },
-    {
-      "file": "ilex-north-gate.png",
+      "file": "route-43-mahogany-gate.png",
       "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
-      "recipeSha256": "c608ef84d4b83f573a6200df8e22c9263adebf6eaa537cd24efe9e66b249b21c",
-      "layoutSha256": "216d4d1acb6ded66471e976992761fc735475efb2e96f8f8765b335f1c058c46"
+      "recipeSha256": "24f851c51398d97c592d5b3437599f079ca0300b88251cd8be12e2c25fc063ee",
+      "layoutSha256": "77f1881d4d079a3babf195165445e30c6bd229ac480565148ad35ea2d8985721"
+    },
+    {
+      "file": "route-43-gate.png",
+      "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
+      "recipeSha256": "3d0d15bc5e61d50ed4bc55c14eae08c0fb6814c7be0ae718314c2521749cc6f6",
+      "layoutSha256": "adfbb5636bfbce8839c62731092613a11931a3a81160b98474ddcfbe4fb151a8"
+    },
+    {
+      "file": "route-43.png",
+      "sha256": "c19c0270af55688ee255cb1d6bb5985976f77481cb16c2ca25b22b592db64725",
+      "recipeSha256": "39ed4937a6065367f9e1713b0dd149be07eb9834a11fbb082cc61b09510c3d1b",
+      "layoutSha256": "7605e4ed3979344fb4bc6269ea2235a450e2c59d4623fc3109edda98179c3a9a"
+    },
+    {
+      "file": "lake-of-rage.png",
+      "sha256": "0322b228c2e620ae840987d7555ef9bb48764488cb232bfd64e4262180cd8b90",
+      "recipeSha256": "2ad066cee7a4d6b45d23084f0c5ac55d64498a12e4ce2bfb14d066aed9021bf2",
+      "layoutSha256": "eb39b69c8d2d008bb27f88f17dded0fc13509748422b8a668c4c9ee82deeb3c6"
+    },
+    {
+      "file": "route-32.png",
+      "sha256": "17baf2b12ab0128354bc1d56bf525e5b9e9c48b1fe6c6b0a7f2066f018db6fad",
+      "recipeSha256": "1614d4aff8c13cea11bac54dfd88a2a9ee54e4f12642882a5d5620aa0079f912",
+      "layoutSha256": "ff5eac56d75d03754bf5f3e89ea736a3ea2705e0d9f849d2111bda53f764ad51"
+    },
+    {
+      "file": "route-35.png",
+      "sha256": "35b779796522eb8e48c0f81b19a46c7ff30393adafee1ec3717d268ae3691383",
+      "recipeSha256": "275faf77b9fc593733bba0501756d34cfb718e84b50997e7ebf724fdf5d02bba",
+      "layoutSha256": "fd795d0f0357dda3040c0833be940c8f997d0a49a379d9d3e56850020a6fdce0"
+    },
+    {
+      "file": "route-36.png",
+      "sha256": "f43e7945069a6729de29493334bfcca2db3a34bb2949eea93e6a7ff8d9844560",
+      "recipeSha256": "3c8df2935012d82b85e69b63623ba35afd2a42b116d0764c15c3bbabacd74d82",
+      "layoutSha256": "4cecd03271d4ca8910377fa3fc254006b9bcc2e7b20a9bb7abe4a5d22299990d"
+    },
+    {
+      "file": "route-37.png",
+      "sha256": "333ac4adf27f3a507e03952ce9389af8f93fa88c6dcd110c52ee41d263643d94",
+      "recipeSha256": "bcc96f673e967142d519fe3c97a6246c67b8608b4c7569a861d6e563a7319c01",
+      "layoutSha256": "027c193cbac7674297a53cb6b476af0770b73083f837d4062bc96ffc6021ffba"
+    },
+    {
+      "file": "violet-city.png",
+      "sha256": "c5159ff58fc0bba7265f8157856414e5ba308fe30abdb8bd2fcf101de1c8d4e7",
+      "recipeSha256": "3d478d4c51526ce06cf73a08e88b8bbcf7aebb60604f82f5911fc7d9279f16aa",
+      "layoutSha256": "bc3183d64b857433ce96734264151eba0ac8d0c9b66a7158df602a59ab278bfd"
+    },
+    {
+      "file": "violet-gym.png",
+      "sha256": "e23bfb3e28f2ead832f62d12fb812d2c7c149a6f39a26d163a19f53ddbbc6619",
+      "recipeSha256": "cd8e3eca381d992ff3e4709ab47942124c0924806e2eba194b9e6796e0a19c11",
+      "layoutSha256": "3372cde777b917a6ecf50e4754b9cd979bbb052cf38ec2e4db6baf7b28a0a70f"
+    },
+    {
+      "file": "route-32-ruins-of-alph-gate.png",
+      "sha256": "0901c68dc3a9c78af6a95b780d3ce9966fe1a13cd1628b78e414fa68dc265fec",
+      "recipeSha256": "647dc43173ebcd8f5d97969a9aa861a64675b564cbe9bbd2f325f25b9ff27015",
+      "layoutSha256": "2fb8b745202bf09a67e8df64eb26783da5510b625fa7acf79a45f35d3e181b50"
+    },
+    {
+      "file": "route-35-goldenrod-gate.png",
+      "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
+      "recipeSha256": "510145a5cd8a6419ce7d33c67970714c20c97a8213007a7488e6390cb4ea7074",
+      "layoutSha256": "a41be49868d98034dca769c2e363cc385b1f5d18318fd78706f9463186202eb9"
+    },
+    {
+      "file": "route-35-national-park-gate.png",
+      "sha256": "db455075c6729a0a5c6f4ab064eddfab4c13d82fe274d30c1401cd98db936eb9",
+      "recipeSha256": "c7ea8109cd6d65206bf7840aa81031499e5de490be66f485f45f78028cfb7739",
+      "layoutSha256": "77c73184c9a8b48dbb0c43f41b768ee301df4a44ffdb6b829a8821736d5a29af"
+    },
+    {
+      "file": "route-36-ruins-of-alph-gate.png",
+      "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
+      "recipeSha256": "6f8dfb17811388797fffb47d4113c2fa30715a88abdea9e620976ff38c39df99",
+      "layoutSha256": "bbd7f25ab9c08d923dc7c980f558775c0c87103b3146ebbeacbe7531f992c20b"
+    },
+    {
+      "file": "route-36-national-park-gate.png",
+      "sha256": "e5bcab08b7015417ec3511af0d86decf74b83f1e6ef26f5a1f442fdbcf631f22",
+      "recipeSha256": "ead28f63548b3eea8464968e0c0d675506d9d355d7b674ce9ce9eb385bffdc41",
+      "layoutSha256": "a6c349d79fb03738b4547fe7bce19b7476431692c10dc0dd78143491a28462b8"
     },
     {
       "file": "route-34.png",
       "sha256": "80e915512b62612384c10974bed34ff8681caaebc1ac24e739470daa5e15d0bf",
-      "recipeSha256": "ca6732230edd1717f380de97966bfe9c30f11ab5225a8e8108c2a699819db5fb",
-      "layoutSha256": "36a9218c694f3fea262e1aeaa58060fde15cd574b52e4531c6dcba95c429e3b1"
+      "recipeSha256": "0977ea469ce3daf2b5cc572cf07d1c7e5e5109b7a5f5917faa0b6f2d83601bed",
+      "layoutSha256": "9e9e408c3cd1580b311bbd3e00718bf9bce58aa692d12b6e737bf5b14e687fd9"
     },
     {
       "file": "goldenrod-city.png",
       "sha256": "797646e524e35994d50ecaebcbdbc07f3bf05003fe9d5e799a65b7d51b7d7c57",
-      "recipeSha256": "8c92d2d09590b9fc361d92d5993317c84b1090c8476edc04ec569474d1c2517c",
-      "layoutSha256": "f351143b8da7c2014e72b15da3331b992820eb5c43f0e79a790853e4782668e6"
+      "recipeSha256": "a8755fc3c1845722b3c80f0091f1005f53d07a9f229e982151c1e1875190ee7a",
+      "layoutSha256": "c9d9b619ecad52bc8b215ad90be1202c12e5d226a2033409852609b9a9adfe0d"
+    },
+    {
+      "file": "goldenrod-gym.png",
+      "sha256": "9b3ad63b8dedaa8cd45949f43cc652cf485d5fbbd255f5137797c65f7a305d45",
+      "recipeSha256": "c3b1da7e83a1726f1de94400ee14ac341c2dece35cbfe763acdf230da8261189",
+      "layoutSha256": "b56fd285b2351fd98ce93e13042e67f2feb858c3fe26c2d6f89430fc10496f53"
+    },
+    {
+      "file": "ilex-south-gate.png",
+      "sha256": "0901c68dc3a9c78af6a95b780d3ce9966fe1a13cd1628b78e414fa68dc265fec",
+      "recipeSha256": "917a55e2689dd212952030712e8e721f5211ac1d144644711a78cb2ecdb50f19",
+      "layoutSha256": "5967611a6f1f907345935bc4377a64d103829d29ec8eed92976508ed4b55e5ee"
+    },
+    {
+      "file": "ilex-north-gate.png",
+      "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
+      "recipeSha256": "e990d74fd8cd5cfc8e0a5c7bc7ebcfc8d4368e80dd6688192f9465e55696c459",
+      "layoutSha256": "216d4d1acb6ded66471e976992761fc735475efb2e96f8f8765b335f1c058c46"
+    },
+    {
+      "file": "tin-tower-roof.png",
+      "sha256": "25c3c3960bb0ae4e5cc433e9e00d388c414556a6047befe83be3d92581723005",
+      "recipeSha256": "d52c408de159c129a4e12d23a02ad021fd2bdf384eaadfe1f18489ae2a627af7",
+      "layoutSha256": "256c04dd549c9e30b01b98c223c4b36beb2c89b43d02611e0007e1b65fe0a612"
+    },
+    {
+      "file": "johto-route-23.png",
+      "sha256": "34e7f5602882250a7b3d5337c7f679a6ed88d50908030fb59c5059f59d1ca8df",
+      "recipeSha256": "f783599caa7a32b2ca007bd50d131e7ae5e93a1c34f700af18c9c18ed81c8215",
+      "layoutSha256": "380f97136ebf4270732735d051730824a0e21c87aa067368086e94e3d53656da"
+    },
+    {
+      "file": "indigo-plateau-pokecenter-1-f.png",
+      "sha256": "0ace38f975ffa118e0a9f450cfe3f6ec3905021f3cbe43661b258de222f67239",
+      "recipeSha256": "917421214e5329539b455bb227b55e0c44482676265880a3659896a986f6e69f",
+      "layoutSha256": "85d6b9835597f48dde5e50e746def04a26afc00a401fc2045dd0127b109ae701"
+    },
+    {
+      "file": "wills-room.png",
+      "sha256": "61b9cd1bd642e784aec16a6ebec7881e52c9e6a0bd97ae28f6ac0f7ec3c4a8b7",
+      "recipeSha256": "e826cbd5724ca595776c3834cb8e3cf7cfca9e4825b97ac4557c4575aaf6b356",
+      "layoutSha256": "90e69c476f3ab06a3df1335b59fba7678503484f45948231e02c1d1a359df145"
+    },
+    {
+      "file": "kogas-room.png",
+      "sha256": "47d5e7c1660606612fe21f9da80a5d20ede93171d87aa37e67bd99cebc47a5d4",
+      "recipeSha256": "1eb8f7a8dd3eddf184f436aba32fcf787aec4e131bea329312dddc6f7b16619f",
+      "layoutSha256": "233e815ba7d2a4f744744bcfcaf2507d2c91e6dd8ed6c237b6cc1ded8c3fc4ef"
+    },
+    {
+      "file": "brunos-room.png",
+      "sha256": "dcaf425b66277a2f37b099de146e9f63af7d4a7df0182bd8e17e9a64a5d0162a",
+      "recipeSha256": "0ff19d55c56c731bcaa5cc26b97d923a5f85599db6c016b5b9f21086ffab9a4b",
+      "layoutSha256": "798a52c3020e7329efc031731c04cef2149031e095c9b847add2e104e7161510"
+    },
+    {
+      "file": "karens-room.png",
+      "sha256": "3d944992571849e5ba868c546b18c64dede828998c18bbe78b0076cc4fb827d0",
+      "recipeSha256": "7457986adaa791df0e0e2e3b80f1c7325683efa8194b9b1b2e64479e89eb2ce8",
+      "layoutSha256": "667def5594e12155a3e80d751de81e5a160c7e776c656c94509d1f0a015c57ec"
+    },
+    {
+      "file": "lances-room.png",
+      "sha256": "4c8e93bf38c86f809d632ad89e471461d6194e6f0a4b8544f84d6bf6b9090017",
+      "recipeSha256": "d71b4dab0d3dda58570109369abc697d042b71389eb27c7571611433f9152a00",
+      "layoutSha256": "fca340bd2ea8eee32851a9cebf664f7208e5341173c822a36f6d9a410112307a"
+    },
+    {
+      "file": "johto-hall-of-fame.png",
+      "sha256": "d7f4d9eb45d6dacd63b4c8cbe34c46b90e4df129474887c069406dfdb3841e0a",
+      "recipeSha256": "f1c3c048d2e5c9a05b7b9f888873ab20656e0721627a95184540c468592ba070",
+      "layoutSha256": "b7c6858bd1a52a41ca4f76ddb728979bfece5f701f9b0581ce4712e85861182e"
+    },
+    {
+      "file": "route-28.png",
+      "sha256": "a5716e7dfdfed096e935da9d363099d226472f1e0b441271d93af5937e819cb6",
+      "recipeSha256": "8448d17554a6e530ae9141a440be890cbceefe10f267dc3adf81866f8c8fcc60",
+      "layoutSha256": "c6d48dc207182762cfeff4f434f1e35af0c8573998ed6effa22251790487231e"
+    },
+    {
+      "file": "silver-cave-outside.png",
+      "sha256": "39343b30b8b61a00cbc280560840243fd8e0f3f3856617700930a21e3cd63282",
+      "recipeSha256": "39e722e924afbbd7ea84d6a7507fb96fc1f9f3e37186c99fd6e699307f8515a3",
+      "layoutSha256": "bda98508180abadd179d30df2d21deb17e580cc06bd4640a8095b14ec38390bc"
+    },
+    {
+      "file": "route-40.png",
+      "sha256": "d35846e091ad4bf2d0ba13626e2e2cedf3903d5f15c44f4c568b513e19411505",
+      "recipeSha256": "5a77b6fb4c2f57020bf9006aeb543331a47dfe0e9ee75bc74a0d6196d0975952",
+      "layoutSha256": "a04eabc2418b7e9dcb8891c32c6c5831d7bf3aed635bf0cb74a56e2d0cce17a4"
+    },
+    {
+      "file": "route-41.png",
+      "sha256": "9c812c1fd8953e777e09653239197714f700eee37e00c0d51d5134b616ec1e15",
+      "recipeSha256": "ff2ce8541e826ff60766446730fbc4b2fc3b42a293710615e54fd54c65655605",
+      "layoutSha256": "7af662342ca648fe9fabc97e8e1a6e9993a9090b6120db30d777a4f206bdcfab"
+    },
+    {
+      "file": "cianwood-city.png",
+      "sha256": "b6d02fdbdfbaa5420515421d457f7628ff349a2fc042a83567b15b20c759f95a",
+      "recipeSha256": "f25815de38f89c85656f291003b7dd77843d5d447f04a8c1a24fd1e290b82af0",
+      "layoutSha256": "12b6d42d51b6b5c50f6e12828f878f47c8ab697340fe295ca53448cf7e473dd7"
+    },
+    {
+      "file": "cianwood-gym.png",
+      "sha256": "c21f4c344c34fb6928a555689b9b458d6e126d61d59aa2093413a08a94dbc728",
+      "recipeSha256": "b01a8b863e008d543709151ae84d28f02e79bf517a00acff6f3785297bb796fb",
+      "layoutSha256": "ac15ecf2ed609228a557de9167919836f2c1251ecb3940792ec569d66805c82a"
+    },
+    {
+      "file": "cianwood-pharmacy.png",
+      "sha256": "e54d5916fb29c4647452acb74ee02e7d709d49a689ba0938a3dcc0b96fa6fd31",
+      "recipeSha256": "484f5f8565a535e4052f60463abfc596d58d24b91b190d9c16a29f88ec913a25",
+      "layoutSha256": "be4bcfb0dc43ac612dedbadc8d386976403255230454060e47576b1a4292333b"
+    },
+    {
+      "file": "route-40-battle-tower-gate.png",
+      "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
+      "recipeSha256": "265d87669d52979c0dd27bdfbd7e11e30579fbc4137b4fb6a3c373113844b816",
+      "layoutSha256": "c7ff9089d67bea3fa3a9a4aa6537ec2bb5ec3af8ec68d3a2a458653657952548"
+    },
+    {
+      "file": "victory-road-gate.png",
+      "sha256": "626bd176082b802f2c426c4f16dd68f67e220e8530c35e1ac98bb277303012f6",
+      "recipeSha256": "524a2591ef3856c3f8154d25247e209e2cf4ea2d1b8e750b0d6f4d583fbfc580",
+      "layoutSha256": "404a1f164068a554312a7045f9a98226d293ecc24a5a922b01423e3bb88f51cf"
+    },
+    {
+      "file": "route-26.png",
+      "sha256": "19f004196c09183abe4be13dc31e80e80c9d65099297a0fb006b36617454d966",
+      "recipeSha256": "599382aa1603a5414b06b51894d7cb80b9011e5150313eebe584f488f3ac3f42",
+      "layoutSha256": "c8343a5a2298d42ec3c014a22d9406f86ea196f49f99c167b009a2ce45a6bec6"
+    },
+    {
+      "file": "route-27.png",
+      "sha256": "cda317c8856da80ff30fd3eb6efbacc9a6ab40fcf498b30a5ba3ec675f73775e",
+      "recipeSha256": "1afad3d24c55938a9d142b3b3f986cd9737411d5bc2f07a635fe0e1e88fe394c",
+      "layoutSha256": "12eb9c1015e002f6f061587b84f295fc0411cfe846838b426b4d49c855904759"
+    },
+    {
+      "file": "route-29.png",
+      "sha256": "0c3435b690ff1aa285a55a57de89e15151d2b79d3b8a0ca4da6e4d470a1e582d",
+      "recipeSha256": "ef4afec1b302504234a05a290b0ce7c066b9187e0740d26027e8f0aad80489a8",
+      "layoutSha256": "46fcf98883e702758cd12beb40af2f2d6d57fc68388be448f20f84d8d122a9e3"
+    },
+    {
+      "file": "new-bark-town.png",
+      "sha256": "a19295d68cd5bcab5b8d207cf76f3a16f407cdea82641ca2bedfc95be16019dd",
+      "recipeSha256": "28670476fa7a62a6ffc09477e50f34311b5927c6dbfc6a3efe84c07ed39ed78d",
+      "layoutSha256": "3533e0b3d66504b412f2ccb73caa336b1c965f773d3dd1496a1c489cc3f8484c"
+    },
+    {
+      "file": "elms-lab.png",
+      "sha256": "cea6ea125f35bc7e87cbb533fe7d6c66d8fd8d4ec7afa9e7bc0298ab356053d8",
+      "recipeSha256": "9c83bbc9579bd755689f8958c1125d5db58ad77aee3af69922824b48e54810e1",
+      "layoutSha256": "0963c503ca83e0279913e228a7d4b83c0676b37c83a54bb568b3639239f9b06b"
+    },
+    {
+      "file": "route-29-route-46-gate.png",
+      "sha256": "999eedbc4cd158842555f74bd0b489493b4331a4474dde2e91647317d5d209af",
+      "recipeSha256": "5842fd41e513f3bb69e7146cb0373fa46eef1eb9f6279deab30cf0b72e23880d",
+      "layoutSha256": "964438556e09d14d6538b0671cbd09543bffc631f333d27b6df0070d11e873d4"
+    },
+    {
+      "file": "route-30.png",
+      "sha256": "ad41a96c650a625d7e1ea42ba1d6c91d9a53dd48c0499fc48a0a85f440624993",
+      "recipeSha256": "3c53695333425e8341f10a698e1c356515f70645eaf6c70fb5324cf48dc02ad8",
+      "layoutSha256": "7ece4da835809bc437d80575885f87bbd5c949cd5276aac6ac2df61e78675fca"
+    },
+    {
+      "file": "route-31.png",
+      "sha256": "20414a3cd9f78d1f2d5cb383579c49a55cc42b95e051597999e896cce1541f39",
+      "recipeSha256": "d2ca828c3eafa0a4afc398859a417248b324945347f4743a40555fea60c43946",
+      "layoutSha256": "cb6accfc8a8564dd0e2d31b61c54baa2ab24cdde727ba3bfb9e0810bd2fa73a4"
+    },
+    {
+      "file": "cherrygrove-city.png",
+      "sha256": "0bcf16292a4d5a20921dad39637fd7827d7f67fff82632be865de8dfe99b1237",
+      "recipeSha256": "77438055874967e15f8944d233a9320236ead6b99a9c1a5269481ca2e531877f",
+      "layoutSha256": "a3bad4671483412795cc25daa9b250b53ed058bf9ba4d3036c004422aa1dc4ba"
+    },
+    {
+      "file": "mr-pokemons-house.png",
+      "sha256": "be0a2bd1d4456f584545a36cfc815582271fa5104ad20d917c901ebd98fbeb40",
+      "recipeSha256": "e2dc271ba221d2c04012466dc14fbf125ff7b2dfccf99a0abea79642f6ee546b",
+      "layoutSha256": "2c5e5bcdb407f358a4b678b8de2d41b70219cea07f8b73525b964031e2469066"
+    },
+    {
+      "file": "violet-gate.png",
+      "sha256": "0901c68dc3a9c78af6a95b780d3ce9966fe1a13cd1628b78e414fa68dc265fec",
+      "recipeSha256": "f0d1c97c2925c1d65ea046ae941fc26ad5e8120f441089c6f26cf1f7013bb989",
+      "layoutSha256": "3f6e93f870fbe73c26b8355abb7abf5a954ab1f47eeb74f9a34c91d99f219b98"
     }
   ]
 }

@@ -1,4 +1,6 @@
 import type { PokemonProfile } from "../../shared/pokemon/profile";
+import type { ActivityReward } from "../../shared/pokemon/activity";
+import type { TrainerVictory } from "../../shared/pokemon/trainer-victory";
 
 export type DiscoverySource = "safari" | "daily" | "random";
 export type Wallpaper = "forest" | "coast" | "cave" | "city";
@@ -16,15 +18,22 @@ export interface CaptureReceipt {
   location: string | null;
   attempts: number;
   sql: string | null;
+  assisted?: boolean;
+  activity?: ActivityReward;
 }
 export interface CapturedPokemon extends CaptureReceipt {
   boxId: number; slot: number; nickname: string; favorite: boolean;
+  training?: { version: 1; xp: number; pokemon: PokemonProfile; evolutions: { pokemon: PokemonProfile; level: number; evolvedAt?: string }[] };
 }
 export interface Collection {
+  schemaVersion: 2;
   captures: CapturedPokemon[];
   boxes: PCBox[];
   destinationBoxId: number;
   featuredIds: string[];
+  partyIds: string[]; // Ordered instance IDs; first is the leader, separate from the profile.
+  trainerVictories?: TrainerVictory[];
+  migrationBackup?: { schemaVersion: 1; metadata: Record<string, unknown> };
   migrated: boolean;
   legacyRewardIds: string[];
   legacyBackup: Record<string, string | null> | null;
@@ -35,6 +44,13 @@ export interface LegacyImport {
   backup: Record<string, string | null> | null;
 }
 export type CollectionCommand =
+  | { type: "trainer-victory"; victory: TrainerVictory }
+  | { type: "evolve"; id: string; at: string }
+  | { type: "party-add"; id: string }
+  | { type: "party-remove"; id: string }
+  | { type: "party-leader"; id: string }
+  | { type: "party-reorder"; id: string; direction: "earlier" | "later" }
+  | { type: "party-place"; id: string; targetId: string }
   | { type: "deposit"; receipts: CaptureReceipt[] }
   | { type: "add-box" }
   | { type: "rename-box"; boxId: number; name: string }

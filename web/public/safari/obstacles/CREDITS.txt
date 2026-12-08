@@ -1,0 +1,5 @@
+Field obstacle artwork: Pokémon Emerald, Game Freak / Nintendo / The Pokémon Company.
+Native Cut tree, breakable rock and pushable boulder sheets.
+https://github.com/pret/pokeemerald/tree/9103e529c2fbdd7add4a1ff3350c6c1f92112c42/graphics/object_events/pics/misc
+Object locations: pinned FireRed, Emerald and Crystal sources. Only walkable imported locations are included.
+Rebuild: python scripts/build_field_obstacles.py. Source and output hashes: field-obstacles.json.

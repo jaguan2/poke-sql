@@ -5,8 +5,10 @@ import { fieldAssignmentId, isFieldAssignment, rangerSurvey, trackingAssignment 
 import type { PokemonProfile } from "../../shared/pokemon/profile";
 import type { AssignmentId } from "./types";
 import { isSafariSpecies } from "./zones";
+import { adventureAssignment, isAdventureAssignment } from "./adventure";
 
 export function safariAssignment(id: AssignmentId, pokemon: { id: number; name: string }) {
+  if (isAdventureAssignment(id)) return adventureAssignment(id, pokemon);
   if (isFieldAssignment(id)) {
     if (id !== fieldAssignmentId("volcano", pokemon.id)) throw new Error("This field assignment could not be restored.");
     return id === "tracking" ? trackingAssignment(pokemon.id) : rangerSurvey;
@@ -40,7 +42,7 @@ export function checkSafariQuery(db: Database, sql: string, pokemonId: number, a
   const expected = assignmentId === "tracking"
     ? [{ columns: ["id"], values: [[pokemon.id]], truncated: false }]
     : runStatements(db, assignment.sql, true);
-  const fullEntry = isFieldAssignment(assignmentId) ? undefined
+  const fullEntry = isFieldAssignment(assignmentId) || isAdventureAssignment(assignmentId) ? undefined
     : runStatements(db, `SELECT * FROM pokedex WHERE id = ${pokemon.id};`, true);
   const passed = matchesResults(results, expected, true) || (fullEntry !== undefined && matchesResults(results, fullEntry, true));
   const actual = results[0];

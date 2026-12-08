@@ -1,12 +1,16 @@
+import { isFlyDestination } from '../../src/features/safari/fly-travel';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import type { SafariSession } from '../../src/features/safari/types';
 import { regionPortals } from '../../src/features/safari/regions';
 import { zoneById, type ZoneId } from '../../src/features/safari/zones';
-import { routePath, openSafariQuery } from '../fixtures/safari';
+import { waitForFlight, routePath, openSafariQuery } from '../fixtures/safari';
 import { collectionSnapshot } from '../fixtures/pc';
 
-async function open(page: Page) { await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); }
+async function open(page: Page) {
+  await page.addInitScript(session => { if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session)); }, createSafariSession());
+  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+}
 async function saved(page: Page): Promise<SafariSession> { return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!)); }
 async function choose(page: Page, region: string, area: ZoneId) {
   const map = page.locator('.region-map');
@@ -16,13 +20,15 @@ async function choose(page: Page, region: string, area: ZoneId) {
 }
 async function drop(page: Page, region: string, area: ZoneId) {
   await choose(page, region, area);
-  await page.getByRole('button', { name: `Travel to ${zoneById(area).name}`, exact: true }).click();
+  await page.getByRole('button', { name: `${isFlyDestination(area) ? 'Fly' : 'Travel'} to ${zoneById(area).name}`, exact: true }).click();
+  await waitForFlight(page);
 }
 async function step(page: Page, direction: string) {
   await page.keyboard.press(`Arrow${direction[0].toUpperCase()}${direction.slice(1)}`); await page.waitForTimeout(125);
 }
 
 test('choose an unvisited route, forest or cave in any region without awarding a catch, including offline', async ({ page, context }) => {
+  test.setTimeout(60000); // Three native flights plus the complete offline download.
   await open(page);
   await drop(page, 'Kanto', 'mt-moon-b2f');
   expect(await saved(page)).toMatchObject({ zoneId: 'mt-moon-b2f', position: zoneById('mt-moon-b2f').start, catches: 0, encounter: null });
@@ -54,6 +60,7 @@ test('walk from New Bark Town into Route 29, then resume the exact Johto positio
   await drop(page, 'Kanto', 'route-3');
   await choose(page, 'Johto', 'new-bark-town');
   await page.getByRole('button', { name: 'Continue Johto', exact: true }).click();
+  await waitForFlight(page);
   expect(await saved(page)).toMatchObject({ zoneId: before.zoneId, position: before.position, direction: before.direction, catches: 0 });
 });
 
@@ -70,7 +77,7 @@ test('walking in Slowpoke Well starts an encounter; wrong SQL cannot catch or tr
   await expect(page.getByRole('button', { name: /Catch Pokémon/ })).toBeVisible();
   const encounter = (await saved(page)).encounter!;
   await choose(page, 'Hoenn', 'petalburg-woods');
-  await expect(page.getByRole('button', { name: 'Travel to Petalburg Woods', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Fly to Petalburg Woods', exact: true })).toBeDisabled();
   await page.locator('.region-map > summary').click();
   await openSafariQuery(page);
   await page.locator('.cm-content').fill(`SELECT * FROM pokemon WHERE id = ${encounter.pokemonId};`);
@@ -95,7 +102,8 @@ test.describe('Johto on iPad', () => {
       await expect(chart.locator('.region-map-art')).toHaveJSProperty('naturalWidth', 160);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width);
       await page.screenshot({ path: info.outputPath(`johto-ipad-${viewport.width}.png`) });
-      await page.getByRole('button', { name: 'Travel to Route 34', exact: true }).tap();
+      await page.getByRole('button', { name: 'Fly to Route 34', exact: true }).tap();
+      await waitForFlight(page);
       await expect(page.getByRole('group', { name: 'Route 34 exploration map' })).toBeVisible();
       expect(await saved(page)).toMatchObject({ zoneId: 'route-34', catches: 0, encounter: null });
     });
