@@ -1,5 +1,53 @@
 # Project memory
 
+## December 10, 2026 — confirmed flow and readiness fixes
+
+The user chose confirmed fixes first; larger Q4–Q8 features stay in
+[WORK_QUEUE.md](WORK_QUEUE.md). Sinnoh now explicitly presents exploration without
+borrowing Kanto objectives, tasks, badges or directions. Saved Adventure choice,
+regional bookmarks and owned Pokémon are preserved; the relevant chapter resumes
+on return. Route 1 acknowledges the rival encounter. Escape closes rival/Brock
+dialogue and returns keyboard focus to the map.
+
+Battle saves retain the manual draft separately from optional `lastAssistedSql`.
+Assisted actions use the existing grader/turn path without overwriting manual
+work; both texts survive reload. Single-cell name/type research returns neutral
+results. Invalid commands, SQL errors, Stop, saved drafts and reward retries keep
+the existing no-extra-turn/no-replay behavior.
+
+Offline readiness requires an activated worker controlling the page. Uncontrolled
+activation, waiting updates and failed installs have truthful separate statuses;
+a failed update retains the usable old version. Lifecycle listeners are cleaned
+up on disposal. The generated worker/cache rules and desktop protocol are unchanged.
+
+Production build, all 197 engine checks and 38 distinct related browser cases
+have passing evidence. Final verification is recorded in [the scoped review](REVIEWS/2026-12-10-confirmed-fixes.md).
+An initial intermittent offline-update reload failure is retained as a watch item;
+subsequent passing checks do not establish its cause. Two older Sinnoh atlas
+fixtures now explicitly select Free Roam instead of assuming the old default.
+No dataset/schema upgrade, commit, push, release or public gallery change was made.
+
+## December 10, 2026 — memory reconciliation and application scan
+
+The current prioritized queue is [WORK_QUEUE.md](WORK_QUEUE.md). Start with
+regional Adventure coherence (Sinnoh's Kanto-quest fallback, Route 1 arrival text,
+rival dialogue Escape), preservation of manual battle SQL when using Assisted,
+valid inspection-query feedback and truthful offline readiness. Follow with local
+trainer backups, the next Brock-to-Misty battle slice, a scoped Sinnoh chapter,
+measured startup/tablet improvements and verified Windows release preparation.
+
+The working tree was clean at scan start. The Johto/battle/gallery work is
+committed in 05de623 and the shorter README in 1cb468c; earlier "no commit made"
+entries are historical. XP, supported evolution, party management, Safari rotation
+and the three research chapters are implemented despite older foundation notes.
+The existing approved battle sample is complete; later battles remain future work.
+
+Fresh production build passes. Six targeted diagnostic probes reproduce the
+queue's current issues, with evidence under web/test-results/app-scan-2026-12-10.
+These are observations of defects, not passing acceptance tests for fixes.
+Application code and user profiles were unchanged; only review/queue documentation
+was added. No commit, push, release or scheduled automation was performed.
+
 ## December 6, 2026 — curated 18-image gallery
 
 The public gallery is reduced from 57 PNGs to 18 fresh production-browser views,

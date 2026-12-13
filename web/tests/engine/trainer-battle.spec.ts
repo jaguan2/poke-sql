@@ -64,11 +64,18 @@ test('research, invalid actions and destructive SQL do not spend a turn or alter
     db.close();
   } };
   expect(query('SELECT name,power FROM battle_moves;').battleAction).toBeUndefined();
+  const names = query('SELECT name FROM battle_moves;');
+  expect(names.results[0].values).toEqual([['Tackle']]);
+  expect(names.error).toBeUndefined();
+  expect(query("SELECT 'water' AS type;").error).toBeUndefined();
+  expect(query("SELECT 'unknown' AS action;").error).toContain('one action');
+  expect(query('SELECT 3 AS action;').error).toContain('one action');
   expect(query('SELECT 1;').battleAction).toBeUndefined();
   expect(query("SELECT 'move:99999';").error).toContain('one action');
   expect(() => query('DELETE FROM pokemon;')).toThrow();
   const action = battleActions(b)[0].action;
   expect(query(actionSql(action)).battleAction).toBe(action);
+  expect(query(`SELECT action AS choice FROM battle_actions WHERE action='${action}';`).battleAction).toBe(action);
   expect(() => query(`${actionSql(action)} SELECT 1;`)).toThrow();
   expect(b.turn).toBe(0);
   expect(b.party[0].hp).toBe(maxHp(b.party[0]));
@@ -95,6 +102,9 @@ test('switches, forced replacements, fainting, type effects and saved state stay
   expect(first.party[0].hp).toBe(maxHp(first.party[0]));
   expect(damage(initial.party[0], initial.opponents[0], { name: 'Test', type: 'electric', power: 40, category: 'special' })).toBe(0);
   expect(isTrainerBattle(JSON.parse(JSON.stringify(first)))).toBe(true);
+  expect(isTrainerBattle({ ...first, lastAssistedSql: 'SELECT action FROM battle_moves LIMIT 1;' })).toBe(true);
+  expect(isTrainerBattle({ ...first, lastAssistedSql: 7 })).toBe(false);
+  expect(isTrainerBattle({ ...first, lastAssistedSql: 'x'.repeat(100001) })).toBe(false);
   expect(isTrainerBattle({ ...first, opponents: [] })).toBe(false);
   expect(isTrainerBattle({ ...first, potions: 999 })).toBe(false);
 });

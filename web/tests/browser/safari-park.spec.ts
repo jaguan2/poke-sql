@@ -52,6 +52,11 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 820, height: 118
     expect((await preview.locator('[data-pokemon-id]').evaluateAll(nodes => nodes.map(n => Number(n.getAttribute('data-pokemon-id'))))).sort((a,b) => a-b)).toEqual(expectedIds);
     await preview.getByText(/All six habitats/).click();
     const research = page.getByRole('region', { name: 'Encounter research', exact: true });
+    await research.getByRole('button', { name: `Query here · ${zone.name}`, exact: true }).click();
+    await expect(research.locator('.cm-content')).toContainText(`WHERE location_id = '${zone.id}'`);
+    await research.getByRole('button', { name: 'Research locations', exact: true }).click();
+    await expect(research.getByRole('button', { name: `Pin ${wanted.name} · ${zone.name}`, exact: true })).toBeVisible();
+    await research.getByRole('button', { name: 'Back to my draft' }).click();
     await research.locator('.cm-content').fill(`SELECT habitat,pokemon_name,location_id,pokemon_id FROM safari_sightings WHERE pokemon_id=${wanted.id};`);
     await research.getByRole('button', { name: 'Research locations', exact: true }).click();
     await research.getByRole('button', { name: `Pin ${wanted.name} · ${zone.name}`, exact: true }).click();

@@ -55,7 +55,7 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
     setError("");
     setNotice("");
     if (assisted) {
-      put({ ...previous, draft: sql });
+      put({ ...previous, lastAssistedSql: sql });
     }
     try {
       const reply = await run(sql, previous);
@@ -70,7 +70,7 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
         setNotice("Research results. Return one action value to take your turn.");
         return;
       }
-      const next = resolveBattleTurn({ ...previous, draft: assisted ? sql : latest.current.draft }, reply.battleAction);
+      const next = resolveBattleTurn({ ...previous, draft: latest.current.draft, ...(assisted ? { lastAssistedSql: sql } : {}) }, reply.battleAction);
       put(next); // Persist the won state before attempting its durable XP/badge commit.
       if (next.phase === "won")
         await commit(next);

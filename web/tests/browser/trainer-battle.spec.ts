@@ -61,7 +61,7 @@ async function catchTask(page: Page, task: 'oak' | 'viridian' | 'forest', id: nu
   await page.getByRole('button', { name: 'Catch Pokémon', exact: true }).click();
   await page.getByRole('button', { name: 'Keep exploring', exact: true }).click();
 }
-async function begin(page: Page) {
+async function begin(page: Page, startBattle = true) {
   page.setDefaultTimeout(10000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
@@ -74,6 +74,7 @@ async function begin(page: Page) {
   await page.getByRole('button', { name: 'Use', exact: true }).click();
   await page.getByRole('button', { name: 'Close Bag', exact: true }).click();
   await walk(page, 'route-1');
+  if (!startBattle) return;
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Battle Rival', exact: true }).click();
   await expect(page.getByRole('region', { name: 'Trainer battle', exact: true })).toBeVisible();
@@ -160,3 +161,48 @@ for (const viewport of [{ width: 820, height: 1180 }, { width: 1180, height: 820
     expect((await battle(page)).turn).toBe(won.turn);
     expect((await collectionSnapshot(page)).trainerVictories).toHaveLength(1);
   });
+
+
+test.describe('battle draft and dialogue controls', () => {
+  test.use({ hasTouch: true });
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 1180 }, { width: 1180, height: 820 }]) {
+    test(`manual research and Assisted switching survive reload at ${viewport.width}`, async ({ page }, info) => {
+      test.setTimeout(60000);
+      await page.setViewportSize(viewport);
+      await begin(page, false);
+      await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Battle your rival on Route 1');
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('heading', { name: 'Your rival', exact: true })).toHaveCount(0);
+      await expect(page.locator('.safari-map')).toBeFocused();
+      const steps = (await session(page)).steps;
+      await page.keyboard.press('ArrowUp');
+      await expect.poll(async () => (await session(page)).steps).toBe(steps + 1);
+      await page.getByRole('button', { name: 'Talk to Rival', exact: true }).tap();
+      await page.getByRole('button', { name: 'Continue', exact: true }).click();
+      await page.getByRole('button', { name: 'Battle Rival', exact: true }).click();
+      const manual = '-- My unfinished research\nSELECT name FROM battle_moves;';
+      await query(page, manual);
+      await expect(page.locator('.battle-sql-panel [role="alert"]')).toHaveCount(0);
+      await expect(page.getByText('Research results.', { exact: false })).toBeVisible();
+      expect((await battle(page)).turn).toBe(0);
+      await page.getByLabel('Play style', { exact: true }).selectOption('assisted');
+      await page.getByRole('group', { name: 'Battle moves', exact: true }).getByRole('button', { name: /Tackle/ }).tap();
+      await expect.poll(async () => (await battle(page)).turn).toBe(1);
+      const after = await battle(page);
+      expect(after.draft).toBe(manual);
+      expect(after.lastAssistedSql).toContain("'move:33'");
+      await page.getByText('Last assisted SQL', { exact: true }).click();
+      await expect(page.locator('.battle-assisted-sql code')).toHaveText(after.lastAssistedSql!);
+      await page.getByLabel('Play style', { exact: true }).selectOption('sql');
+      await expect(page.locator('.cm-content')).toContainText('My unfinished research');
+      await page.reload();
+      await page.getByRole('button', { name: 'Explore', exact: true }).click();
+      expect((await battle(page)).turn).toBe(1);
+      expect((await battle(page)).draft).toBe(manual);
+      expect((await battle(page)).lastAssistedSql).toBe(after.lastAssistedSql);
+      await page.getByText('Last assisted SQL', { exact: true }).click();
+      await expect(page.locator('.battle-assisted-sql code')).toHaveText(after.lastAssistedSql!);
+      await page.screenshot({ path: info.outputPath('battle-draft-resumed.png') });
+    });
+  }
+});

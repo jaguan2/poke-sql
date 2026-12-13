@@ -1,3 +1,4 @@
+import sinnohRoutes from "./sinnoh-routes.json" with { type: "json" };
 import { JOHTO_STORY, JOHTO_STARTERS, isJohtoTask, mapJohtoStory } from "./johto-story";
 import johtoRoutes from "./johto-routes.json" with { type: "json" };
 import openingEncounters from "./opening-encounters.json" with { type: "json" };
@@ -35,13 +36,15 @@ const moonTrail = new Set<string>(["route-3", "route-4", "mt-moon-1f", "mt-moon-
 export const MAIN_ADVENTURE_TASKS = KANTO_TASKS.filter(task => !OPTIONAL_ADVENTURE_TASKS.includes(task));
 export const HOENN_MAIN_TASKS = HOENN_TASKS.filter(task => !HOENN_OPTIONAL_TASKS.includes(task));
 export const JOHTO_MAIN_TASKS = JOHTO_TASKS.filter(task => !JOHTO_OPTIONAL_TASKS.includes(task));
-export const adventureChapter = (s: Pick<SafariSession, "zoneId">) => Object.prototype.hasOwnProperty.call(johtoRoutes, s.zoneId)
+export const adventureChapter = (s: Pick<SafariSession, "zoneId">) => Object.prototype.hasOwnProperty.call(sinnohRoutes, s.zoneId)
+  ? undefined
+  : Object.prototype.hasOwnProperty.call(johtoRoutes, s.zoneId)
   ? { id: "johto" as const, name: "Johto", main: JOHTO_MAIN_TASKS as readonly AdventureTask[], optional: JOHTO_OPTIONAL_TASKS, gyms: JOHTO_GYM_TASKS, hall: "johto-hall-of-fame", champion: "johto-champion" as const }
   : Object.prototype.hasOwnProperty.call(hoennRoutes, s.zoneId)
   ? { id: "hoenn" as const, name: "Hoenn", main: HOENN_MAIN_TASKS as readonly AdventureTask[], optional: HOENN_OPTIONAL_TASKS, gyms: HOENN_GYM_TASKS, hall: "ever-grande-city-hall-of-fame", champion: "hoenn-champion" as const }
   : { id: "kanto" as const, name: "Kanto", main: MAIN_ADVENTURE_TASKS as readonly AdventureTask[], optional: OPTIONAL_ADVENTURE_TASKS, gyms: GYM_TASKS, hall: "hall-of-fame", champion: "champion" as const };
-export const nextAdventureTask = (s: SafariSession) => adventureChapter(s).main.find(task => !hasMilestone(s, task));
-export const openingStory = (s: SafariSession) => inAdventure(s) && s.adventure?.openingStory === 1 && adventureChapter(s).id === "kanto";
+export const nextAdventureTask = (s: SafariSession) => adventureChapter(s)?.main.find(task => !hasMilestone(s, task));
+export const openingStory = (s: SafariSession) => inAdventure(s) && s.adventure?.openingStory === 1 && adventureChapter(s)?.id === "kanto";
 export function openingBattleStage(s: SafariSession): TrainerStage | undefined {
   if (!openingStory(s) || !hasMilestone(s,"oak")) return;
   if (!s.adventure?.rivalWon) return "rival";
@@ -67,9 +70,11 @@ export function adventureAccess(s: SafariSession, id: string): boolean {
     || moonTrail.has(id) && hasMilestone(s, "pewter") || id === "cerulean-city" && hasMilestone(s, "moon"));
 }
 export function fieldUnlocked(s: SafariSession, kind: "cut" | "smash" | "strength" | "surf" | "fly"): boolean {
-  return !inAdventure(s) || hasMilestone(s, kind === "cut" ? "forest" : kind === "fly" ? "pewter" : "cerulean");
+  return !inAdventure(s) || !adventureChapter(s) || hasMilestone(s, kind === "cut" ? "forest" : kind === "fly" ? "pewter" : "cerulean");
 }
 export function adventureObjective(s: SafariSession): string {
+  const chapter = adventureChapter(s);
+  if (!chapter) return "Explore Sinnoh and research Pokémon locations. Your regional quests resume when you return to Kanto, Hoenn or Johto.";
   if (tutorialActive(s)) {
     if (s.tutorial?.step === "welcome") return "Meet Professor Oak and begin your adventure.";
     if (s.tutorial?.step === "movement") return "Practise walking around Pallet Town. Take three steps.";
@@ -77,15 +82,15 @@ export function adventureObjective(s: SafariSession): string {
     return "Choose Catch, then complete your first SQL task beside the game window.";
   }
   if (openingStory(s)) {
-    if (openingBattleStage(s) === "rival") return "Head north from Pallet Town to Route 1. Your rival is waiting for your first battle.";
+    if (openingBattleStage(s) === "rival") return s.zoneId === "route-1" ? "Battle your rival on Route 1, then continue north to Viridian City." : "Head north from Pallet Town to Route 1. Your rival is waiting for your first battle.";
     if (openingBattleStage(s) === "brock") return s.zoneId === "pewter-gym" ? "Challenge Brock. Defeat Geodude and Onix with your party to earn the Boulder Badge." : "Leave Viridian Forest through its north gate. In Pewter City, walk into Pewter Gym and challenge Brock.";
   }
-  if (adventureChapter(s).id === "johto") {
+  if (chapter.id === "johto") {
     const task = nextAdventureTask(s);
     if (task && isJohtoTask(task)) return s.zoneId === taskLocations[task] ? `${JOHTO_STORY[task].action}.` : JOHTO_STORY[task].objective;
     return s.zoneId === "johto-hall-of-fame" ? "Johto Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary and Mt. Silver research." : "You are the Johto Champion! Enter the Hall of Fame beyond Lance’s room, or explore optional research.";
   }
-  if (adventureChapter(s).id === "hoenn") {
+  if (chapter.id === "hoenn") {
     const task = nextAdventureTask(s);
     if (task && isHoennTask(task)) {
       const story = HOENN_STORY[task];
@@ -93,7 +98,7 @@ export function adventureObjective(s: SafariSession): string {
       if (task === "hoenn-birch") return "Choose Treecko, Torchic or Mudkip with Professor Birch.";
       return story.action === story.label ? `${story.action}.` : `${story.action}. ${story.label}.`;
     }
-    return s.zoneId === adventureChapter(s).hall ? "Hoenn Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary and Frontier research."
+    return s.zoneId === chapter.hall ? "Hoenn Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary and Frontier research."
       : "You are the Hoenn Champion! Enter the Hall of Fame beyond Wallace’s room, or explore optional research.";
   }
   if (!hasMilestone(s, "oak")) return "Visit Professor Oak in Pallet Town and choose your first partner.";
@@ -124,6 +129,7 @@ export const taskDetails: Record<AdventureTask, { title: string; label: string; 
   ...KANTO_STORY, ...HOENN_STORY, ...JOHTO_STORY,
 };
 export function canStartTask(s: SafariSession, task: AdventureTask): boolean {
+  if (!adventureChapter(s)) return false;
   if (openingStory(s) && (task === "pewter" || task !== "oak" && !s.adventure?.rivalWon)) return false;
   if (!inAdventure(s) || !adventureAccess(s, s.zoneId) || s.encounter || s.zoneId !== taskLocations[task] || hasMilestone(s, task)) return false;
   if (tutorialActive(s) && (s.tutorial?.step === "welcome" || s.tutorial?.step === "movement")) return false;
@@ -144,6 +150,7 @@ export function recordAdventureWin(s: SafariSession, id: AssignmentId, pokemonId
 }
 export const isAdventureAssignment = (id: AssignmentId): id is Extract<AssignmentId, `adventure-${string}`> => typeof id === "string" && id.startsWith("adventure-");
 export function adventureCatchAssignment(s: SafariSession): AssignmentId {
+  if (!adventureChapter(s)) return "field-notes";
   if (hasMilestone(s, "cerulean")) return "adventure-abilities";
   return hasMilestone(s, "forest") ? "adventure-types" : "adventure-filter";
 }

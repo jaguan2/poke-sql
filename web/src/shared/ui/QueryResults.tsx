@@ -4,7 +4,7 @@ import { ResultsTable } from "./ResultsTable";
 
 // A script can return 50 capped result sets. Mount only the selected table,
 // and keep editor keystrokes from re-rendering unchanged result cells.
-export const QueryResults = memo(function QueryResults({ results }: { results: QueryResult[] }) {
+export const QueryResults = memo(function QueryResults({ results, searchable = false }: { results: QueryResult[]; searchable?: boolean }) {
   const [selection, setSelection] = useState({ results, index: 0 });
   const index = selection.results === results ? selection.index : 0;
   if (!results.length) return null;
@@ -16,6 +16,6 @@ export const QueryResults = memo(function QueryResults({ results }: { results: Q
       </select></label>
       <button className="btn" disabled={index === results.length - 1} onClick={() => setSelection({ results, index: index + 1 })}>Next result</button>
     </nav>}
-    <ResultsTable key={index} result={results[index]} />
+    <ResultsTable key={index} result={results[index]} searchable={searchable} />
   </>;
 });

@@ -198,10 +198,15 @@ Deliberate schema choices — keep these unless there's a reason not to:
 New Adventure sessions use optional `openingStory: 1`: Oak, Route 1 rival,
 Viridian/forest research, then Brock inside `pewter-gym`. Legacy saves enter
 explicitly without discarding captures or completed milestones. Other Gyms and
-regions remain research tasks. `features/battle` owns the deterministic rules and
-query-only action projection; gameplay stays inside the game window.
+regions remain research tasks. Sinnoh has exploration maps without an authored
+chapter; preserve the saved Adventure preference and regional bookmarks while
+showing exploration, then resume the relevant chapter on return.
+`features/battle` owns the deterministic rules and query-only action projection;
+gameplay stays inside the game window.
 
-`pokesql:trainer-battle` holds battle-local HP, turn, Potions and draft. Persist a
+`pokesql:trainer-battle` holds battle-local HP, turn, Potions and the manual SQL
+draft. Optional `lastAssistedSql` stores the inspected command separately;
+Assisted actions must preserve the manual draft, including across reload. Persist a
 won battle before the PC commit; retry its reward without SQL replay. Optional
 collection `trainerVictories` deduplicates rival/Brock XP and badge progress in the
 existing atomic transaction. Trainer opponents never become captures. Preserve

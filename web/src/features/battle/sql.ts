@@ -29,6 +29,11 @@ export function queryBattleAction(db: Database, sql: string, battle: TrainerBatt
   db.run("PRAGMA query_only=ON");
   const results = runStatements(db, sql, true);
   const value = results[0]?.values[0]?.[0];
-  const action = results.length === 1 && results[0].columns.length === 1 && results[0].values.length === 1 && typeof value === "string" && actions.some(a => a.action === value) ? value : undefined;
-  return { results, battleAction: action, ...(!action && results.length === 1 && results[0].columns.length === 1 && results[0].values.length === 1 && typeof value === "string" ? { error: "Return exactly one action value from battle_actions. Research queries do not spend a turn." } : {}) };
+  const scalar = results.length === 1 && results[0].columns.length === 1 && results[0].values.length === 1;
+  const action = scalar && typeof value === "string" && actions.some(a => a.action === value) ? value : undefined;
+  // A scalar name/type is still useful research. Only an explicit command
+  // result should receive illegal-action feedback; aliases remain flexible.
+  const command = scalar && (results[0].columns[0].toLowerCase() === "action"
+    || typeof value === "string" && /^(move:|switch:|potion$)/.test(value));
+  return { results, battleAction: action, ...(command && !action ? { error: "Return exactly one action value from battle_actions. Research queries do not spend a turn." } : {}) };
 }

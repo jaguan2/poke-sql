@@ -8,20 +8,30 @@ import type { TrainerStage } from "../../shared/pokemon/trainer-victory";
 import { battleActions, bestMoveSql, fighterName, maxHp, trainerName, type Fighter, type TrainerBattle } from "./model";
 import "./TrainerBattle.css";
 
-export function StoryBattlePrompt({stage,done,busy,error,onStart,onPc}:{stage:TrainerStage;done:boolean;busy:boolean;error:string;onStart:()=>void;onPc:()=>void}){
-  const [open,setOpen]=useState(!done),[page,setPage]=useState(0);
-  const promptHeading=useRef<HTMLHeadingElement>(null);
-  useEffect(()=>{if(open)promptHeading.current?.focus({preventScroll:true});},[open,page]);
-  const text=stage==="rival" ? ["Oak chose you for this journey too? Let’s see how our partners work together!","We’ll use our own Pokémon. Try choosing a move with SQL. After our battle, follow Route 1 north to the researcher in Viridian City."]
-    : ["I’m Brock, Pewter’s Gym Leader. You made it through Viridian Forest. Now your party faces my Geodude and Onix.","This sample uses your Kanto party members. Look at your moves and their type effectiveness. Defeat my team to earn the Boulder Badge. My Pokémon stay with me."];
-  if(!open)return <button className="btn adventure-talk" disabled={busy} onClick={()=>setOpen(true)}>Talk to {trainerName(stage)}</button>;
-  return <div className="adventure-gameplay is-open" data-gameplay-overlay="true"><section className="adventure-dialogue game-window" aria-label={`${trainerName(stage)} story`}>
-    <h3 ref={promptHeading} tabIndex={-1}>{stage==="brock"?"Pewter Gym · Brock":"Your rival"}</h3><p>{text[page]}</p>
-    {done&&<p>Your badge is already saved. A rematch will not award it or its experience again.</p>}
-    {error&&<p role="alert">{error}</p>}
-    {page===0?<button className="btn btn-primary" onClick={()=>setPage(1)}>Continue</button>:<button className="btn btn-primary" disabled={busy} onClick={onStart}>Battle {trainerName(stage)}</button>}
-    <button className="btn" disabled={busy} onClick={onPc}>Check party</button><button className="btn adventure-dialogue-close" onClick={()=>setOpen(false)}>Keep exploring</button>
-  </section></div>;
+export function StoryBattlePrompt({ stage, done, busy, error, onStart, onPc }: {
+  stage: TrainerStage; done: boolean; busy: boolean; error: string; onStart: () => void; onPc: () => void;
+}) {
+  const [open, setOpen] = useState(!done), [page, setPage] = useState(0);
+  const root = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (open) heading.current?.focus({ preventScroll: true });
+    else root.current?.closest<HTMLElement>('[role="group"]')?.focus({ preventScroll: true });
+  }, [open, page]);
+  const text = stage === "rival"
+    ? ["Oak chose you for this journey too? Let’s see how our partners work together!", "We’ll use our own Pokémon. Try choosing a move with SQL. After our battle, follow Route 1 north to the researcher in Viridian City."]
+    : ["I’m Brock, Pewter’s Gym Leader. You made it through Viridian Forest. Now your party faces my Geodude and Onix.", "This sample uses your Kanto party members. Look at your moves and their type effectiveness. Defeat my team to earn the Boulder Badge. My Pokémon stay with me."];
+  return <div ref={root} className={`adventure-gameplay${open ? " is-open" : ""}`} data-gameplay-overlay={open ? "true" : undefined}
+    onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>
+    {open ? <section className="adventure-dialogue game-window" aria-label={`${trainerName(stage)} story`}>
+      <h3 ref={heading} tabIndex={-1}>{stage === "brock" ? "Pewter Gym · Brock" : "Your rival"}</h3><p>{text[page]}</p>
+      {done && <p>Your badge is already saved. A rematch will not award it or its experience again.</p>}
+      {error && <p role="alert">{error}</p>}
+      {page === 0 ? <button className="btn btn-primary" onClick={() => setPage(1)}>Continue</button>
+        : <button className="btn btn-primary" disabled={busy} onClick={onStart}>Battle {trainerName(stage)}</button>}
+      <button className="btn" disabled={busy} onClick={onPc}>Check party</button>
+      <button className="btn adventure-dialogue-close" onClick={() => setOpen(false)}>Keep exploring</button>
+    </section> : <button className="btn adventure-talk" disabled={busy} onClick={() => setOpen(true)}>Talk to {trainerName(stage)}</button>}
+  </div>;
 }
 
 function Combatant({fighter,player}:{fighter:Fighter;player?:boolean}){
@@ -51,10 +61,12 @@ export function TrainerBattleWindow({battle,assisted,busy,saved,error,saveError,
     {error&&<p role="alert" className="error-panel">{error}</p>}{saveError&&<p role="status">Battle changes apply this session; this device could not save the battle.</p>}
   </section>;
 }
-export function BattleSqlPanel({active,assisted,busy,error,notice,results,editor,onEdit,onSubmit,onStop}:{active:boolean;assisted:boolean;busy:boolean;error:string;notice:string;results:QueryResult[];editor:(controls:ReactNode)=>ReactNode;onEdit:(sql:string)=>void;onSubmit:()=>void;onStop:()=>void}){
+export function BattleSqlPanel({active,assisted,busy,lastAssistedSql,error,notice,results,editor,onEdit,onSubmit,onStop}:{active:boolean;assisted:boolean;busy:boolean;lastAssistedSql?:string;error:string;notice:string;results:QueryResult[];editor:(controls:ReactNode)=>ReactNode;onEdit:(sql:string)=>void;onSubmit:()=>void;onStop:()=>void}){
   return <aside className="safari-assignment battle-sql-panel"><h3>{assisted?"Battle SQL":"Choose your battle action"}</h3>
     <p>Return one <code>action</code> value from <code>battle_actions</code>. Any currently legal action works. SQL errors and research queries keep your turn.</p>
     <p><code>battle_moves</code> lists your attacks and expected damage. <code>battle_party</code> shows your party’s current HP.</p>
+    {lastAssistedSql && <details className="battle-assisted-sql"><summary>Last assisted SQL</summary><pre><code>{lastAssistedSql}</code></pre></details>}
+    {assisted && <p>Commands run SQL for you. Your manual draft is kept below.</p>}
     {!assisted&&<div className="trainer-sql-examples"><button className="btn" disabled={busy||!active} onClick={()=>onEdit(bestMoveSql)}>Load strongest attack</button><button className="btn" disabled={busy||!active} onClick={()=>onEdit("SELECT action,name,type,effectiveness,expected_damage FROM battle_moves ORDER BY expected_damage DESC;")}>Inspect moves</button></div>}
     {editor(<QueryAction busy={busy} disabled={!active} runAriaLabel="Run battle SQL" stopLabel="Stop battle query" onRun={onSubmit} onStop={onStop}/>)}
     {error&&<p className="error-panel" role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}{results.length>0&&<QueryResults results={results}/>}

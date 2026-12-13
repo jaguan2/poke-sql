@@ -68,10 +68,11 @@ function routeIndex(session: SafariSession, destination: ZoneId) {
 }
 
 export function adventureRoute(session: SafariSession): AdventureRoute | undefined {
-  if (!inAdventure(session) || session.encounter) return;
+  const chapter = adventureChapter(session);
+  if (!inAdventure(session) || session.encounter || !chapter) return;
   const task = nextAdventureTask(session);
   const battle = openingBattleStage(session);
-  const destination = battle === "rival" ? "route-1" : battle === "brock" ? "pewter-gym" : task ? taskLocations[task] : hasMilestone(session, adventureChapter(session).champion) && !session.visited?.includes(adventureChapter(session).hall as ZoneId) ? adventureChapter(session).hall as ZoneId : undefined;
+  const destination = battle === "rival" ? "route-1" : battle === "brock" ? "pewter-gym" : task ? taskLocations[task] : hasMilestone(session, chapter.champion) && !session.visited?.includes(chapter.hall as ZoneId) ? chapter.hall as ZoneId : undefined;
   if (!destination || destination === session.zoneId) return;
   return routeIndex(session, destination).get(key(session.zoneId, session.position)) ?? undefined;
 }

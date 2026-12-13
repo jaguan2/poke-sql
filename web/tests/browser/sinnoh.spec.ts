@@ -4,6 +4,14 @@ import type { SafariSession } from '../../src/features/safari/types';
 import { collectionSnapshot } from '../fixtures/pc';
 import { waitForFlight, openSafariQuery, regionJourney, routePath } from '../fixtures/safari';
 
+// These atlas/Honey Tree cases exercise Free Roam. First-visit Adventure and
+// progress-preserving Sinnoh travel have dedicated tutorial/adventure-flow cases.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(session => {
+    if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
+  }, createSafariSession());
+});
+
 async function saved(page: Page): Promise<SafariSession> {
   return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
 }

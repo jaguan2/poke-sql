@@ -1,7 +1,8 @@
 import { TypeBadge, isPokemonType } from "../pokemon/TypeBadge";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { SqlValue } from "sql.js";
 import type { QueryResult } from "../sql/types";
+import "./ResultsTable.css";
 
 const PAGE_SIZE = 500;
 
@@ -20,24 +21,54 @@ function Cell({ column, value }: { column: string; value: SqlValue }) {
   return <span className={typeof value === "number" ? "cell-num" : undefined}>{text}</span>;
 }
 
-export function ResultsTable({ result }: { result: QueryResult }) {
-  const [pageState, setPageState] = useState({ result, index: 0 });
-  // A replacement result always starts on its first page.
-  const page = pageState.result === result ? pageState.index : 0;
+function searchableText(value: SqlValue) {
+  if (value === null) return "null";
+  if (value instanceof Uint8Array) return "<blob>";
+  return String(value).toLowerCase();
+}
+
+export function ResultsTable({ result, searchable }: { result: QueryResult; searchable: boolean }) {
+  const [view, setView] = useState({ result, page: 0, filter: "" });
+  const page = view.result === result ? view.page : 0;
+  const filter = view.result === result && searchable ? view.filter : "";
+  const needle = filter.trim().toLowerCase();
+  // Filter the fetched set before paging. Never submit a second query or alter
+  // the original rows used for grading, including duplicates and nulls.
+  const matches = useMemo(() => needle
+    ? result.values.filter(row => row.some(value => searchableText(value).includes(needle)))
+    : result.values, [result, needle]);
+  const search = useRef<HTMLInputElement>(null);
+  const changeFilter = (filter: string) => setView({ result, page: 0, filter });
+  const changePage = (page: number) => setView({ result, page, filter });
   const scroll = useRef<HTMLDivElement>(null);
-  useEffect(() => { scroll.current?.scrollTo({ top: 0 }); }, [page, result]);
+  useEffect(() => { scroll.current?.scrollTo({ top: 0 }); }, [page, matches]);
   const start = page * PAGE_SIZE;
-  const rows = result.values.slice(start, start + PAGE_SIZE);
+  const rows = matches.slice(start, start + PAGE_SIZE);
   const notes: string[] = [];
   if (result.truncated) {
     notes.push("query stopped early — add a LIMIT clause to control the result size");
   }
   return (
     <div className="result-block">
-      {result.values.length > PAGE_SIZE && <nav className="result-pagination" aria-label="Result pages">
-        <button className="btn" disabled={page === 0} onClick={() => setPageState({ result, index: page - 1 })}>Previous rows</button>
-        <span role="status">Rows {start + 1}–{start + rows.length} of {result.values.length.toLocaleString()}{result.truncated ? "+" : ""}</span>
-        <button className="btn" disabled={start + PAGE_SIZE >= result.values.length} onClick={() => setPageState({ result, index: page + 1 })}>Next rows</button>
+      {searchable && result.values.length > 1 && <div className="result-filter">
+        <input ref={search} type="search" aria-label="Filter result rows" placeholder="Filter rows across all columns"
+          value={filter} onChange={event => changeFilter(event.currentTarget.value)}
+          onKeyDown={event => {
+            if (event.key === "Escape" && filter) {
+              event.preventDefault();
+              event.stopPropagation();
+              changeFilter("");
+            }
+          }} />
+        {filter && <button type="button" className="btn" onClick={() => { changeFilter(""); search.current?.focus(); }}>Clear filter</button>}
+        <span role="status">{needle && (matches.length
+          ? `${matches.length.toLocaleString()} of ${result.values.length.toLocaleString()} rows`
+          : "No matching rows")}{result.truncated && (needle ? " · Fetched rows only" : "Fetched rows only")}</span>
+      </div>}
+      {matches.length > PAGE_SIZE && <nav className="result-pagination" aria-label="Result pages">
+        <button className="btn" disabled={page === 0} onClick={() => changePage(page - 1)}>Previous rows</button>
+        <span role="status">Rows {start + 1}–{start + rows.length} of {matches.length.toLocaleString()}{result.truncated && !needle ? "+" : ""}</span>
+        <button className="btn" disabled={start + PAGE_SIZE >= matches.length} onClick={() => changePage(page + 1)}>Next rows</button>
       </nav>}
       <div className="table-scroll" ref={scroll} tabIndex={0} role="region" aria-label="Query results">
         <table>

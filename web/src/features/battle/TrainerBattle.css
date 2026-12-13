@@ -18,5 +18,7 @@
 .trainer-move-buttons .btn { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; min-height:52px; }
 .trainer-move-buttons small { font-size:11px; }
 .trainer-party-buttons .btn,.trainer-battle-tools .btn { min-height:44px; }
+.battle-assisted-sql summary { cursor:pointer; }
+.battle-assisted-sql pre { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; }
 .trainer-battle-outcome { padding:12px 0; }
 @media(max-width:600px) { .trainer-battle-field { height:290px; }.trainer-combatant { width:94%; gap:4px; }.trainer-combatant img { width:88px; height:88px; }.trainer-combatant-status { min-width:130px; font-size:12px; }.trainer-battle-window { padding:12px; } }

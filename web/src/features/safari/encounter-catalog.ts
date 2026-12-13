@@ -57,6 +57,17 @@ export function encounterRequirement(session: SafariSession, entry: EncounterLoc
 export const locationConnections = (id: ZoneId) => [...new Set(regionPortals(id).map(p => p.to))];
 export const researchSql = (name: string) => `SELECT region, location, method, base_chance, location_id, pokemon_id\nFROM encounter_locations\nWHERE pokemon_name = '${name.replace(/'/g, "''")}'\nORDER BY region, location, method;`;
 
+export function areaResearchSql(id: ZoneId, park = false) {
+  const fields = park ? "habitat, rarity" : "location, method";
+  const table = park ? "safari_sightings" : "encounter_locations";
+  return `SELECT pokemon_name, ${fields},
+       ROUND(base_chance * 100, 1) AS chance_pct,
+       location_id, pokemon_id
+FROM ${table}
+WHERE location_id = '${id.replace(/'/g, "''")}'
+ORDER BY base_chance DESC, pokemon_name;`;
+}
+
 export function researchTargets(results: readonly QueryResult[], validate: (value: unknown) => value is MapTarget = isMapTarget): MapTarget[] {
   const targets = new Map<string, MapTarget>();
   for (const result of results) {

@@ -11,7 +11,7 @@ import overviews from "./region-overviews.json" with { type: "json" };
 import sinnohOverview from "./sinnoh-overview.json" with { type: "json" };
 import "./RegionMap.css";
 import { isFlyDestination, type EonPokemon } from "./fly-travel";
-import { canLeaveKanto, fieldUnlocked, inAdventure } from "./adventure";
+import { adventureChapter, canLeaveKanto, fieldUnlocked, inAdventure } from "./adventure";
 
 interface RegionOverview { file: string; game: string; width: number; height: number; points: Record<string, { x: number; y: number }>; markers: readonly string[] }
 const regionMaps: Record<RegionId, RegionOverview> = { ...overviews, sinnoh: sinnohOverview };
@@ -19,7 +19,7 @@ const regionMaps: Record<RegionId, RegionOverview> = { ...overviews, sinnoh: sin
 export function RegionMap({ session, disabled, onTravel, onRegion, flightRequested = false, onFlightOpened, registeredIds, seenIds, onPin, onResearch }: { session: SafariSession; disabled: boolean;
   onTravel: (id: ZoneId, mount?: EonPokemon) => void; onRegion: (id: RegionId, mount?: EonPokemon) => void;
   flightRequested?: boolean; onFlightOpened?: () => void;
-  registeredIds: readonly number[]; seenIds: readonly number[]; onPin: (target?: MapTarget) => void; onResearch: (name: string) => void;
+  registeredIds: readonly number[]; seenIds: readonly number[]; onPin: (target?: MapTarget) => void; onResearch: (sql: string) => void;
 }) {
   const details = useRef<HTMLDetailsElement>(null);
   const [mount, setMount] = useState<EonPokemon>("latios");
@@ -36,6 +36,7 @@ export function RegionMap({ session, disabled, onTravel, onRegion, flightRequest
   const visited = visitedLocations(session);
   const selected = zoneById(selection);
   const remote = currentRegion?.id !== regionId;
+  const chapter = adventureChapter({ zoneId: region.start });
   const beginRegion = inAdventure(session) && canLeaveKanto(session) && remote && selection === region.start && fieldUnlocked(session, "fly");
   const [searchPokemon, setSearchPokemon] = useState<number>();
   const matching = new Set(ENCOUNTER_LOCATIONS.filter(e => e.pokemon_id === searchPokemon).map(e => e.location_id));
@@ -74,7 +75,7 @@ export function RegionMap({ session, disabled, onTravel, onRegion, flightRequest
         <small>{visited.includes(selection) ? "Visited" : "Unexplored"} · {region.name}</small><h3>{selected.name}</h3><p>{selected.description}</p>
         {selected.honeyTree && <p>◆ Honey Tree</p>}
         {isFlyDestination(selection) && <label>Flying Pokémon <select aria-label="Flying Pokémon" value={mount} onChange={event => setMount(event.target.value as EonPokemon)}><option value="latios">Latios</option><option value="latias">Latias</option></select></label>}
-        <div className="region-travel-actions"><button type="button" className="btn btn-primary" disabled={disabled || !beginRegion && !canTravelTo(session, selection)} onClick={() => beginRegion ? onRegion(regionId, mount) : onTravel(selection, mount)}>{beginRegion ? `Start ${region.name} journey` : session.zoneId === selection ? "You are here" : `${isFlyDestination(selection) ? "Fly" : "Travel"} to ${selected.name}`}</button>
+        <div className="region-travel-actions"><button type="button" className="btn btn-primary" disabled={disabled || !beginRegion && !canTravelTo(session, selection)} onClick={() => beginRegion ? onRegion(regionId, mount) : onTravel(selection, mount)}>{beginRegion ? chapter ? `Start ${region.name} journey` : `Explore ${region.name}` : session.zoneId === selection ? "You are here" : `${isFlyDestination(selection) ? "Fly" : "Travel"} to ${selected.name}`}</button>
           {remote && resume && <button type="button" className="btn" disabled={disabled || !canLeaveKanto(session)} onClick={() => onRegion(regionId, mount)}>Continue {region.name}</button>}</div>
         {remote && resume && <p>Resume at {zoneById(resume.zoneId).name}. Your position and discoveries are saved.</p>}
         <MapEncounters session={session} id={selection} busy={disabled} registeredIds={registeredIds} seenIds={seenIds} onSelect={selectLocation} onPin={onPin} onResearch={onResearch} />

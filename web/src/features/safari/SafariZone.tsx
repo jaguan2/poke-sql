@@ -63,11 +63,12 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
   onTutorial: (action: "start" | "skip") => void; onExample: (sql: string) => void;
 }) {
   const assisted = session.playStyle === "assisted";
-  const [researchRequest, setResearchRequest] = useState<{ name: string }>();
+  const [researchRequest, setResearchRequest] = useState<{ sql: string }>();
   const target = session.target && (targetEncounters(session.target)[0] ?? (session.park ? { pokemon_name: sessionZone({ zoneId: session.target.zoneId, park: session.park }).species.find(p => p.id === session.target!.pokemonId)?.name ?? "Pokémon", location: zoneById(session.target.zoneId).name, location_id: session.target.zoneId, region: "Safari Zone", method: "Grass", base_chance: null, task_id: null, pokemon_id: session.target.pokemonId } : undefined));
   const bag = session.bag ?? createBag();
   const zone = sessionZone(session);
   const region = regionFor(session.zoneId);
+  const chapter = adventureChapter(session);
   const safe = zone.species.length === 0;
   const featured = featuredZone(today);
   const weather = weatherFor(zone, today);
@@ -107,7 +108,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
     } else scene.current?.scrollIntoView({ block: phase === "catching" ? "center" : "nearest" });
   }, [phase]);
   const gameplay = roaming && !flight.plan ? <>
-    {session.zoneId === adventureChapter(session).hall && session.adventure?.completed.includes(adventureChapter(session).champion) && <HallOfFame region={adventureChapter(session).name as "Kanto" | "Hoenn" | "Johto"} party={hallOfFame} />}
+    {chapter && session.zoneId === chapter.hall && session.adventure?.completed.includes(chapter.champion) && <HallOfFame region={chapter.name as "Kanto" | "Hoenn" | "Johto"} party={hallOfFame} />}
     <TutorialWorld session={session} disabled={actionsDisabled || !adventureReady} onAction={onTutorial} />
     {storyPrompt}
     <AdventurePanel key={`${session.zoneId}:${session.adventure?.active}:${session.adventure?.completed.join(",")}`} session={session} disabled={actionsDisabled || !adventureReady} onTask={onTask} />
@@ -115,7 +116,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
   const fieldGuide = (session.exploration?.enabled && session.exploration.mode === "surfing" || session.fieldMode === "surfing") ? <WaterFieldGuide registeredIds={registeredIds} zone={zone} />
         : safe ? <aside className="safari-field-guide"><h3>SQL field notes</h3><p>Choose an encounter in the game window to open its SQL task here.</p><p>Use Schema &amp; guide to look up tables and columns.</p></aside>
         : <SafariFieldGuide visible={session.exploration?.enabled} shinyOdds={shinyOdds(bag, session.catches)} zone={zone} registeredIds={registeredIds} weather={weather} previousId={session.exploration?.enabled ? undefined : session.lastCatch?.pokemon.id} date={today} />;
-  const researchPanel = <EncounterResearch key={session.park ? "park" : "regional"} park={session.park} request={researchRequest} onRequestLoaded={() => setResearchRequest(undefined)} busy={busy} onQuery={onResearchQuery} onStop={onStop} onPin={onPin} editor={researchEditor} />;
+  const researchPanel = <EncounterResearch key={session.park ? "park" : "regional"} park={session.park} area={session.park || region ? zone.id : undefined} target={session.target} request={researchRequest} onRequestLoaded={() => setResearchRequest(undefined)} busy={busy} onQuery={onResearchQuery} onStop={onStop} onPin={onPin} editor={researchEditor} />;
   return <section ref={expedition} className={`safari-zone safari-${zone.id}`} style={{ "--safari-accent": zone.accent, "--safari-canopy": zone.canopy, "--safari-ground": zone.ground } as CSSProperties} aria-labelledby="safari-title">
     <AdventureObjective session={session} />
     <header className="safari-heading"><div><h2 id="safari-title">{session.park ? "Safari Zone" : region?.name ?? "Safari Zone"}</h2></div><div className="safari-pass"><span>Pokémon caught</span><strong>{session.catches.toString().padStart(2, "0")}</strong></div></header>
@@ -127,7 +128,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
     {!battleWindow && <div className="safari-toolbar">
     <label>Play style <select aria-label="Play style" value={session.playStyle ?? "sql"} disabled={busy} onChange={e => onPlayStyle(e.target.value as "sql" | "assisted")}><option value="sql">Write SQL</option><option value="assisted">Assisted</option></select></label>
     <div className="safari-sound-controls"><SafariSounds phase={phase} /></div>
-    {!session.park && <RegionMap key={session.zoneId} session={session} disabled={actionsDisabled || !!flight.plan} onTravel={flight.travel} onRegion={flight.resume} flightRequested={flightRequested} onFlightOpened={onFlightOpened} registeredIds={registeredIds} seenIds={seenIds} onPin={onPin} onResearch={name => setResearchRequest({ name })} />}
+    {!session.park && <RegionMap key={session.zoneId} session={session} disabled={actionsDisabled || !!flight.plan} onTravel={flight.travel} onRegion={flight.resume} flightRequested={flightRequested} onFlightOpened={onFlightOpened} registeredIds={registeredIds} seenIds={seenIds} onPin={onPin} onResearch={sql => setResearchRequest({ sql })} />}
     {flight.error && <p className="notice" role="alert">{flight.error}</p>}
     {flight.plan && <FlightScene plan={flight.plan} stage={flight.stage} reduced={flight.reduced} trainer={trainer} onCancel={flight.cancel} onSkip={flight.skip} />}
     {roaming && <div className="overworld-mode"><label>Movement <select aria-label="Exploration movement" value={session.exploration?.enabled ? "smooth" : "classic"}
@@ -137,7 +138,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
     {!region && <div className="safari-day-note">Today's featured area: <strong>{zoneById(featured).name}</strong><span>{today} · UTC</span></div>}
     {exploring && !safe && !session.exploration?.enabled && !session.adventure?.active && <p className="safari-rules">{session.park ? "Safari expedition · Unlimited attempts" : fleeAfter === null ? "Relaxed practice · Unlimited attempts" : `Pokémon flee after ${fleeAfter} incorrect answers`}{!session.park && ". Change this in Settings."}</p>}
     {exploring && <div className="safari-item-bar"><button className="btn" disabled={actionsDisabled} onClick={onBag}>Bag</button><span role="status">{bag.repelSteps > 0 ? `Repel · ${bag.repelSteps} steps left` : "Repel inactive"}{shinyOdds(bag, session.catches) < SHINY_ODDS ? " · Shiny Charm active" : ""}</span></div>}
-    {roaming && !session.park && <button className="btn" disabled={actionsDisabled || !adventureReady} onClick={() => onAdventure(!inAdventure(session))}>{inAdventure(session) ? "Free Roam" : session.adventure ? "Continue adventure" : "Visit Professor Oak"}</button>}
+    {roaming && !session.park && chapter && <button className="btn" disabled={actionsDisabled || !adventureReady} onClick={() => onAdventure(!inAdventure(session))}>{inAdventure(session) ? "Free Roam" : session.adventure ? "Continue adventure" : "Visit Professor Oak"}</button>}
     {roaming && !session.park && session.adventure?.openingStory !== 1 && <button className="btn" disabled={actionsDisabled || !adventureReady} onClick={onOpeningSample}>Play Kanto story sample</button>}
     </div>}
         {(phase === "rustling" || phase === "entering") && <button className="btn safari-skip-intro" disabled={busy} onClick={onSkipIntroduction}>Skip introduction</button>}

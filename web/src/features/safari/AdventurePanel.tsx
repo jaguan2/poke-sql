@@ -9,6 +9,7 @@ import "./AdventurePanel.css";
 export function AdventureObjective({ session }: { session: SafariSession }) {
   if (!inAdventure(session)) return null;
   const chapter = adventureChapter(session);
+  if (!chapter) return <aside className="adventure-objective" aria-label="Exploration mode"><strong>Sinnoh exploration</strong><p role="status">{adventureObjective(session)}</p></aside>;
   return <aside className="adventure-objective" aria-label="Adventure objective">
     <strong>Current quest</strong>
     <p role="status">{adventureObjective(session)}</p>
@@ -45,7 +46,7 @@ export function AdventurePanel({ session, disabled, onTask }: {
     onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setConversation({ task, open: false }); } }}>
     {open ? <section ref={dialogue} className="adventure-dialogue game-window" aria-label={details.title} tabIndex={-1}>
       <h3>{details.title}</h3>
-      {starterChoices(task).length > 0 ? <>{narrative && <p>{narrative}</p>}<p>{task === "oak" ? "Choose your first partner." : `Choose your ${adventureChapter(session).name} partner.`}</p><div className="adventure-starters">{starterChoices(task).map(p => <button className="adventure-starter" key={p.id} disabled={disabled} onClick={() => onTask(task, p.id)}>
+      {starterChoices(task).length > 0 ? <>{narrative && <p>{narrative}</p>}<p>{task === "oak" ? "Choose your first partner." : `Choose your ${adventureChapter(session)?.name} partner.`}</p><div className="adventure-starters">{starterChoices(task).map(p => <button className="adventure-starter" key={p.id} disabled={disabled} onClick={() => onTask(task, p.id)}>
         <img src={`${import.meta.env.BASE_URL}sprites/${p.id}.png`} alt="" width={96} height={96}/><strong>Choose {p.name}</strong><span>{p.type}</span></button>)}</div></>
         : <><p>{narrative ?? details.dialogue}</p><button className="btn btn-primary" disabled={disabled} onClick={() => onTask(task)}>{details.action}</button></>}
       <button className="btn adventure-dialogue-close" onClick={() => setConversation({ task, open: false })}>Back to exploring</button>
