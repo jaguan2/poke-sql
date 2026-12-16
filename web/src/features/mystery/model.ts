@@ -1,3 +1,4 @@
+import { MAX_SQL_LENGTH } from "../../shared/sql/types";
 import { readPokemonProfile as readPokemon } from "../../shared/sql/pokemon-profiles";
 import type { Database } from "sql.js";
 import { runStatements } from "../../shared/sql/engine";
@@ -84,7 +85,7 @@ export function isMysteryRound(value: unknown): value is MysteryRound | null {
     || (value.level !== undefined && !isEncounterLevel(value.level)) || !Number.isSafeInteger(value.guessCount) || Number(value.guessCount) < 0
     || !Array.isArray(value.attempts) || value.attempts.length > MYSTERY_HISTORY_LIMIT || value.attempts.length > Number(value.guessCount)) return false;
   return value.attempts.every(attempt => {
-    if (!isRecord(attempt) || typeof attempt.sql !== "string" || attempt.sql.length > 100_000 || !isRecord(attempt.feedback)) return false;
+    if (!isRecord(attempt) || typeof attempt.sql !== "string" || attempt.sql.length > MAX_SQL_LENGTH || !isRecord(attempt.feedback)) return false;
     const feedback = attempt.feedback;
     const pokemon = feedback.pokemon;
     return isPokemonProfile(pokemon) && typeof feedback.matched === "boolean"

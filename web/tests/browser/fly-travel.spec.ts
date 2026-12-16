@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import { createBag } from '../../src/features/safari/bag-model';
@@ -97,7 +98,7 @@ test('Smooth flight reloads at the settled destination offline and falls back to
   await page.emulateMedia({ reducedMotion: 'reduce' }); await seed(page, true);
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-ready', 'true');
-  await page.getByText('Available offline', { exact: true }).waitFor(); await context.setOffline(true);
+  await page.getByText('SQL available offline', { exact: true }).waitFor(); await downloadOfflinePacks(page, ['kanto', 'sinnoh']); await context.setOffline(true);
   await choose(page); await page.getByRole('button', { name: 'Fly to Viridian City', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Eon Flute flight', exact: true })).toHaveCount(0);
   await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-map', 'viridian-city');

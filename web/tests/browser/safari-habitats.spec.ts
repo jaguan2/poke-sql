@@ -1,10 +1,18 @@
 import { test, expect } from '@playwright/test';
 import { nearSafariGrass, openSafariQuery } from '../fixtures/safari';
 import { zoneById, type ZoneId } from '../../src/features/safari/zones';
+import { createSafariSession } from '../../src/features/safari/model';
+
+// These exercise unrestricted legacy habitats, rather than a new Adventure.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(session => {
+    if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
+  }, createSafariSession('forest'));
+});
 
 test('all nine habitats use local game-tile maps and remain available offline', async ({ page, context }, info) => {
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   for (const [id, name] of [
@@ -38,6 +46,7 @@ test('a tundra SQL catch persists its new habitat, species, and progress', async
   }, nearSafariGrass('tundra'));
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('button', { name: /Catch Pokémon/ })).toBeVisible();
   await openSafariQuery(page);

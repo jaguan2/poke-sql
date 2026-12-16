@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import type { SafariSession } from '../../src/features/safari/types';
@@ -52,8 +53,8 @@ test('start Hoenn, walk into Route 101 with its music, then resume both regions 
   await expect(page.getByLabel('Music track')).toHaveValue('hoenn-route-101');
   await expect.poll(() => audio.evaluate(a => !a.paused && a.currentTime > 0)).toBe(true);
   const hoenn = await saved(page);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
-  await context.setOffline(true);
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await downloadOfflinePacks(page, ['hoenn', 'kanto', 'music']); await context.setOffline(true);
   await switchRegion(page, 'Kanto');
   expect(await saved(page)).toMatchObject({ zoneId: kanto.zoneId, position: kanto.position, catches: 0 });
   await switchRegion(page, 'Hoenn');
@@ -68,7 +69,7 @@ test('start Hoenn, walk into Route 101 with its music, then resume both regions 
 test('a Whismur SQL catch reaches PC, and the tunnel can encounter Whismur again', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await seed(page, { ...nearSafariGrass('rusturf-tunnel'), grassSteps: 5 });
-  await open(page); await page.keyboard.press('ArrowLeft');
+  await open(page); await expect(page.locator('.safari-map')).toBeFocused(); await page.keyboard.press('ArrowLeft');
   await expect(page.getByRole('button', { name: /Catch Pokémon/ })).toBeVisible();
   const firstId = (await saved(page)).encounter!.id;
   await openSafariQuery(page);

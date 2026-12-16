@@ -59,7 +59,8 @@ export function MusicPlayer({ enabled, areaMusic, areaRegion }: { enabled: boole
     player.pause();
     if (silent) { player.removeAttribute("src"); player.load(); setPlaybackError(false); return; }
     player.src = `${import.meta.env.BASE_URL}music/${track.file}`;
-    player.load();
+    // Setting src resets the resource automatically. Explicit load() can fetch
+    // audio on startup despite preload="none"; play() loads it when requested.
     setPlaybackError(false);
     if (!resume) return;
     let cancelled = false;

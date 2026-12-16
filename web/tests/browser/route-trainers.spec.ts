@@ -30,7 +30,7 @@ for (const id of ['route-3', 'route-104', 'route-30'] as const) {
     await page.keyboard.press(`Arrow${approach.back[0].toUpperCase()}${approach.back.slice(1)}`);
     await expect(page.locator('.safari-player')).toHaveAttribute('data-x', String(npc.x));
     await expect(page.locator('.safari-player')).toHaveAttribute('data-y', String(npc.y));
-    await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+    await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
     await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
     await expect(decoration).toBeVisible();
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!).encounter)).toBeNull();

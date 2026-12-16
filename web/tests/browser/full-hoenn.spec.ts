@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import initSqlJs from 'sql.js';
 import { readFileSync } from 'node:fs';
@@ -33,9 +34,9 @@ test('Smooth Surf enters a native Dive passage and restores its Classic underwat
   await expect(page.getByRole('group', { name: `${zoneById(portal.to).name} exploration map`, exact: true })).toBeVisible();
   await expect(page.locator('.smooth-overworld')).toHaveCount(0);
   await page.screenshot({ path: info.outputPath('underwater-arrival.png') });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 60000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 60000 });
   const arrival = (await saved(page)).position;
-  await context.setOffline(true); await page.reload();
+  await downloadOfflinePacks(page, ['hoenn']); await context.setOffline(true); await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   expect((await saved(page)).zoneId).toBe(portal.to); expect((await saved(page)).position).toEqual(arrival);
   expect((await collectionSnapshot(page)).captures).toHaveLength(0);
@@ -142,8 +143,8 @@ test.describe('complete Hoenn in the production browser', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await hall.evaluate(node => node.scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: info.outputPath('hall-of-fame.png') });
-      await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 60000 });
-      await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+      await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 60000 });
+      await downloadOfflinePacks(page, ['hoenn']); await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await expect(hall).toBeVisible(); expect((await collectionSnapshot(page)).captures).toHaveLength(58);
       await page.keyboard.press('Escape'); await expect(hall).toHaveCount(0);
       await page.getByRole('button', { name: 'View Hall of Fame', exact: true }).tap(); await expect(hall).toBeVisible();

@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import type { ZoneId } from '../../src/features/safari/zones';
@@ -57,8 +58,9 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 118
 test('land map crossing keeps world camera continuity and fractional player position', async ({ page }) => {
   await seed(page, 'pallet-town', 12, 0, 'up'); await open(page);
   const map = page.locator('.smooth-overworld'); const before = Number(await map.getAttribute('data-camera-y'));
-  await map.focus(); await page.keyboard.down('w'); await page.waitForTimeout(420); await page.keyboard.up('w');
-  await expect(map).toHaveAttribute('data-map', 'route-1');
+  await map.focus(); await page.keyboard.down('w');
+  try { await expect(map).toHaveAttribute('data-map', 'route-1'); }
+  finally { await page.keyboard.up('w'); }
   expect(Math.abs(Number(await map.getAttribute('data-camera-y')) - before)).toBeLessThan(3);
   expect((await position(page)).y).toBeGreaterThan(38);
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!).zoneId)).toBe('route-1');
@@ -92,8 +94,8 @@ test('Surf mounts at a real shoreline, saves on water and restores offline', asy
   await page.keyboard.down('d'); await page.waitForTimeout(400); await page.keyboard.up('d'); await page.waitForTimeout(160);
   const afloat = await position(page); expect(afloat.x).toBeGreaterThan(23);
   await page.locator('.overworld-viewport').screenshot({ path: info.outputPath('surf-route-103.png') });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
-  await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+  await downloadOfflinePacks(page, ['kanto', 'hoenn']); await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(map).toHaveAttribute('data-mode', 'surfing');
   expect(Math.abs((await position(page)).x - afloat.x)).toBeLessThan(.05);
 });
@@ -117,8 +119,8 @@ test('choosing a visible Pokémon reuses SQL catching and retains its PC reward 
   expect((await collectionSnapshot(page)).captures).toMatchObject([{ pokemon: { id: target } }]);
   await page.getByRole('button', { name: 'Keep exploring', exact: true }).click();
   await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-ready', 'true');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
-  await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+  await downloadOfflinePacks(page, ['kanto', 'hoenn']); await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.locator('.smooth-overworld')).toHaveAttribute('data-ready', 'true');
   expect((await collectionSnapshot(page)).captures).toHaveLength(1);
 });

@@ -61,7 +61,7 @@ test('daily and random rounds keep independent drafts and progress, including of
   await page.keyboard.press('ControlOrMeta+Enter');
   await expect(page.getByText('Daily challenge completed.', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: /Run query/ })).toBeDisabled();
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await openDaily(page);

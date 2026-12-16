@@ -27,13 +27,16 @@ web/
     app/
       App.tsx               Screen composition and app layout styles
       use-workspace.ts      Workspace navigation, commands and async results
+      safari-rewards.ts     Capture receipts and committed chapter reconciliation
       use-trainer-preferences.ts  Validated trainer/settings state and persistence
       workspace-types.ts    Selection, submitted query contexts, saved queries
       navigation.ts         Typed sectioned navigation destinations
       components/           Sidebar, workspace library and schema-aware SQL editor
+      deferred-screens.ts   Lazy screen/editor entry points; editor preload
       database/
         client.ts           Worker lifecycle, timeout, cancellation, snapshots
-        worker.ts           Feature-aware SQL command dispatcher
+        worker.ts           Workspace SQL, checkpoints and command dispatch
+        isolated-query.ts   Original-data game/research queries and connection cleanup
         protocol.ts         Typed worker request/reply contract
     features/
       practice/             Question catalogs, samples, challenges, worked answers, SQL guide
@@ -85,7 +88,10 @@ drop sends one `party-place` command with source/target instance IDs; the model
 resolves their current positions inside the existing write transaction and
 shifts intervening members. Dragging never writes storage before the drop and
 cannot move a Pokémon between physical boxes. The arrow controls remain available.
-XP, followers, evolution and party-based rewards are not implemented yet.
+Activity and trainer-victory rewards apply party XP in the same collection
+transaction as their deduplicated receipt. Capture species/level remain history;
+`pc/progression.ts` derives trained levels and supported level evolutions.
+Champion receipts retain a Hall of Fame snapshot. Followers remain future work.
 
 PC views memoize ID/placement/species-count indexes per collection revision and
 render 30 slots or bounded search pages. Filters use existing favorite, shiny,
@@ -363,3 +369,34 @@ The entry UI owns loading/error/cancellation state and retains capture identity,
 types and measurements while descriptions load. A failed chunk never removes a
 capture; reloading retries against the already committed catch. No remote fallback,
 new persistence schema or additional runtime dependency was introduced.
+
+## Startup loading
+
+The initial page keeps workspace state/controllers eager so saved encounters,
+pending rewards and practice drafts retain their existing reconciliation rules.
+`app/deferred-screens.ts` loads noninitial screen UI on navigation. The SQL editor
+starts downloading while database initialization runs. `DeferredScreen` owns the
+loading/error UI; navigation remains available after a failed screen import and
+reload retries without executing saved SQL. Feature CSS travels with its chunk.
+
+The SQL client starts its worker, original-database fetch and IndexedDB snapshot
+read concurrently. The worker immediately downloads/compiles SQLite, then awaits
+the ordinary init message before creating connections. Query IDs, timeouts, Stop
+and last-completed snapshot recovery remain. Game/research grading loads through
+`isolated-query.ts` only on demand, outside ordinary SQL startup. Offline
+registration waits for database readiness; its generated cache still contains
+every production chunk, stylesheet and required asset.
+
+Shared initial/deferred helpers get their own chunks rather than being exported
+from the page or worker entry module. This avoids deferred imports re-running a
+bootstrap's side effects. Deferred JavaScript uses native imports; stylesheet
+preloads remain. This also permits recovery from failed downloads in WebKit,
+where a failed `modulepreload` can otherwise survive reload.
+
+`tests/engine/startup-bundle.spec.ts` limits the main entry plus its static JS
+dependencies to 2 MB, and the SQL bootstrap plus its dependencies to 80 KB. It
+also rejects chunks that import either bootstrap. These are regression budgets,
+not the complete download:
+the editor loads at startup too, and all deferred code remains in the offline
+cache. See the [measured startup review](REVIEWS/2026-12-14-startup.md) for timing
+conditions, results and remaining catalog costs.

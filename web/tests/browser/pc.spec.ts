@@ -32,6 +32,7 @@ test('new Safari and mystery encounters deposit the level rolled for the trainer
   }, nearSafariGrass());
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await page.keyboard.press('a');
   await expect(page.getByRole('button', { name: /Catch Pokémon/ })).toBeVisible();
   const displayedLevel = page.locator('.encounter-nameplate small');
@@ -86,6 +87,7 @@ test('a shiny Safari roll survives offline reload, catch recovery and featuring 
   await page.goto('/');
   const safari = page.getByRole('button', { name: 'Explore', exact: true });
   await safari.click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await page.keyboard.press('a');
   const badge = page.locator('.safari-shiny-badge');
   const sprite = page.getByRole('img', { name: 'Wild Caterpie', exact: true }).locator('img');
@@ -93,7 +95,7 @@ test('a shiny Safari roll survives offline reload, catch recovery and featuring 
   await expect(sprite).toHaveAttribute('src', /\/sprites\/shiny\/10\.png$/);
   const active = await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
   expect(active.encounter.shiny).toBe(true);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await catchPokemon(page);
@@ -217,7 +219,7 @@ test('a Trainer ID features up to six owned Pokémon, reorders them and keeps th
   await lineup.getByRole('button', { name: 'Move Charmander left', exact: true }).click();
   await expect(lineup.locator('strong')).toHaveText(['Charmander', 'Bulbasaur', 'Squirtle', 'Caterpie', 'Pikachu', 'Eevee']);
   await page.screenshot({ path: info.outputPath('featured-profile.png'), animations: 'disabled' });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   // Activation and control are separate browser events on a first visit.
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 25000 }).toBe(true);
   await page.context().setOffline(true); await page.reload();
@@ -289,9 +291,15 @@ test('two tabs catching simultaneously receive different slots and share the upd
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(value => localStorage.setItem('pokesql:safari', JSON.stringify(value)), session('tab-left'));
   await page.goto('/');
+  // Instantiate this tab's expedition before another tab replaces the shared
+  // save with its separate encounter. The IDE no longer starts game controllers.
+  await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await openSafariQuery(page);
   const second = await context.newPage(); await second.emulateMedia({ reducedMotion: 'reduce' });
   await second.addInitScript(value => localStorage.setItem('pokesql:safari', JSON.stringify(value)), session('tab-right'));
   await second.goto('/');
+  await second.getByRole('button', { name: 'Explore', exact: true }).click();
+  await openSafariQuery(second);
   await Promise.all([catchPokemon(page), catchPokemon(second)]);
   await pc(page); await pc(second);
   await expect(page.getByRole('button', { name: /^Slot \d+: Caterpie/ })).toHaveCount(2);

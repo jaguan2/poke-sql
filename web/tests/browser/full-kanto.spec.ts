@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import initSqlJs from 'sql.js';
 import { readFileSync } from 'node:fs';
@@ -110,8 +111,8 @@ test.describe('complete Kanto in the production browser', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await hall.evaluate(node => node.scrollIntoView({ block: 'center' }));
       await page.screenshot({ path: info.outputPath('hall-of-fame.png') });
-      await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 60000 });
-      await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+      await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 60000 });
+      await downloadOfflinePacks(page, ['kanto']); await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await expect(hall).toBeVisible(); expect((await collectionSnapshot(page)).captures).toHaveLength(26);
       await page.keyboard.press('Escape'); await expect(hall).toHaveCount(0);
       await page.getByRole('button', { name: 'View Hall of Fame', exact: true }).tap(); await expect(hall).toBeVisible();

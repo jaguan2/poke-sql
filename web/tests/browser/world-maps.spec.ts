@@ -76,7 +76,7 @@ test('layered maps and atlases survive an offline production reload', async ({ p
     if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
   }, createSafariSession('viridian-city'));
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.locator('.safari-world-foreground')).toHaveAttribute('data-ready', 'true');
   await context.setOffline(true); await page.reload();

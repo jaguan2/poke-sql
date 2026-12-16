@@ -37,7 +37,7 @@ test('Sinnoh works offline from the atlas through a shiny catch and PC deposit',
     };
   });
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await page.locator('.region-map > summary').click();
@@ -96,7 +96,7 @@ test('a nearby Honey Tree starts an immediate offline SQL encounter and can be c
     sessionStorage.setItem('pokesql:safari-controls-seen', 'yes');
   });
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await page.locator('.region-map > summary').click();

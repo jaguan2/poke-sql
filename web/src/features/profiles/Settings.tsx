@@ -2,6 +2,7 @@ import type { SafariFleeLimit } from "../safari/types";
 import { PersonalizationPage } from "./PersonalizationPage";
 import ballThemes from "../../shared/pokemon/ball-themes.json" with { type: "json" };
 import { version } from "../../../package.json";
+import { OfflineDownloads } from "../../shared/ui/OfflineDownloads";
 
 interface Props {
   ballTheme: string; autocomplete: boolean; safariFleeAfter: SafariFleeLimit; saveError: boolean;
@@ -47,5 +48,6 @@ export function Settings({ ballTheme, autocomplete, safariFleeAfter, saveError, 
       <p>On Windows, run the newest setup over your current installation. Your profile, PC Boxes and saved SQL stay on this device.</p>
       <p>Installed copies check automatically when a newer public release is available. Portable copies need the latest portable download.</p>
     </section>
+    <OfflineDownloads />
   </PersonalizationPage>;
 }

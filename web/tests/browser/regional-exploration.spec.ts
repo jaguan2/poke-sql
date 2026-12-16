@@ -14,7 +14,7 @@ for (const width of [1600, 820]) for (const [region, id] of [['kanto','route-1']
     await page.addInitScript(session => {
       if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
     }, session);
-    await page.goto('/'); await page.getByText('Available offline', { exact: true }).waitFor();
+    await page.goto('/'); await page.getByText('SQL available offline', { exact: true }).waitFor();
     await context.setOffline(true);
     await page.getByRole('button', { name: 'Explore', exact: true }).click();
     await page.getByRole('button', { name: 'Got it', exact: true }).click();

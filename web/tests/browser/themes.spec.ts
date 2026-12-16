@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('ball themes change the visible palette and use bundled icons offline', async ({ page, context }, testInfo) => {
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await expect(page.getByRole('group', { name: 'Poké Ball colors', exact: true }).getByRole('radio')).toHaveCount(8);

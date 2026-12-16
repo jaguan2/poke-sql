@@ -39,7 +39,7 @@ test('descriptions load on demand and a failed load keeps the capture safe until
 test.describe('first offline entry', () => {
   test.use({ serviceWorkers: 'allow' });
   test('a description not previously opened is available for the first offline catch', async ({ page, context }) => {
-    await openEncounter(page); await page.getByText('Available offline', { exact: true }).waitFor();
+    await openEncounter(page); await page.getByText('SQL available offline', { exact: true }).waitFor();
     await context.setOffline(true); await catchLapras(page);
     const entry = page.getByRole('article', { name: 'Lapras Pokédex entry', exact: true });
     await expect(entry.locator('.safari-entry-description')).toContainText('Crossing icy seas');

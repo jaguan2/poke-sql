@@ -76,7 +76,7 @@ test('mystery target, notebook, and draft survive offline reload without replayi
   const level = await page.locator('.encounter-nameplate small').textContent();
   await guess(page, 'SELECT id FROM pokedex WHERE id = 5');
   await edit(page, 'SELECT id FROM pokedex WHERE id = 6;');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Who’s That Pokémon?', exact: true }).click();

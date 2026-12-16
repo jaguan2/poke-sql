@@ -1,5 +1,108 @@
 # Project memory
 
+## December 15, 2026 — architecture stages in progress
+
+Implemented protected Adventure/Park loading with explicit invalid/unsupported
+states, raw-save download and immutable backups before explicit replacement.
+SQL now limits each materialized cell to 1 MiB and total run results to 4 MiB,
+including column/row overhead, with a supported 64 MiB SQLite heap ceiling.
+Allocation failures retire the worker; the next explicit command initializes
+from its last completed checkpoint without replaying SQL. This bounds SQLite
+allocations and result materialization, not the entire browser process heap.
+
+Offline installation now generates a roughly 7.85 MB core plus optional regional
+and music packs from the output tree. Hash-identical responses are reused;
+completion markers expose only finished packs; failed replacements preserve the
+previous installation. Legacy complete caches retain their regional/music files.
+Town-map previews and credits stay in core. Settings offers downloads, storage
+estimates and a persistence request. Expanded worked answers use the main scroll
+area to avoid clipping inside an animated nested scroll pane.
+
+GameControllers/GameScreen now load on game entry. A per-app external-store
+channel exposes initialized/reconciled game state; SQL typing does not rerender
+the memoized controller host. Legacy receipt validation is independent of map
+geometry. Battle/Safari worker graders load by action; ordinary first challenges
+do not import them. The initial app/static graph measures about 367 KB versus
+1.78 MB before this stage. Maps still load together after game entry; per-region
+geometry is pending. No new dependencies, shell replacement or engine migration.
+
+Verification: first-stage build + 214 engine/targeted checks + 33 game/PC checks;
+offline failure/update/migration/audio tests; resumed build + targeted regression
+checks and 19 WebKit cases. Final safety checks also passed 15 browser cases and
+three source Electron cases. The app update interrupted the 627-case broad run;
+that interrupted run is not passing evidence. Latest stage evidence is under
+`web/test-results/architecture-resume-2026-12-15/`. Normal Playwright output now
+uses `test-results/browser-engine` so it cannot clear separate review evidence.
+Trainer backup/import and transactional persistence migration remain next,
+followed by world runtime/content compilation. See WORK_QUEUE.md. The existing
+0.2.8 installer has not been rebuilt with these new architecture changes.
+
+## December 15, 2026 — Windows installer 0.2.8
+
+Rebuilt the current dev working tree, including the cleanup and measured startup
+changes, as version 0.2.8. Root `PokeSQL.exe` is the 672,603-byte web installer;
+keep `poke-sql-web-0.2.8-x64.nsis.7z` (315,618,002 bytes) beside it for local setup.
+Both root copies match the validated release artifacts by SHA-256. The previous
+root payload was removed after verifying its archived 0.2.7 copy; old versioned
+release artifacts remain. The offline portable build is 299,231,805 bytes under
+`web/release/`. Build provenance/hashes are in `web/release/local-build.json`.
+
+Production build, release SHA-512/metadata checks, 8 updater unit tests and 12
+packaged desktop checks pass. A real 0.2.7→0.2.8 disposable-profile upgrade keeps
+SQL snapshots/drafts, captures, unknown capture fields and profile highlights.
+Offline/tampered/full-download updater cases pass; differential transfer was
+skipped because no differential fixture was supplied. No updates were applied,
+no live profile used and no release published. Evidence is retained under
+`web/test-results/installer-2026-12-15/`. The upgrade test now reads the configured
+version instead of hardcoding 0.2.7. No commit, push or tag was created.
+
+## December 14, 2026 — measured startup optimization
+
+Preserved the preceding cleanup and reduced combined initial JS (main/shared,
+editor and SQL bootstrap) from 3.85 MB to 2.27 MB, about 41%. Main/static code is
+1.78 MB; worker/static code is 45.7 KB. Editor loading overlaps database startup;
+other screen UI and game grading load on demand. The worker compiles SQLite
+while original data and the saved snapshot load. Offline registration follows
+database readiness; every deferred asset remains in the complete generated cache.
+
+Shared helpers live outside bootstrap chunks, preventing a WebKit worker
+re-import from reinstalling its message handler. Native deferred JS imports
+avoid WebKit's persistent failed-modulepreload cache; CSS is still awaited.
+Regression budgets include static dependencies and reject bootstrap backedges.
+Offline first-use verification stops the actual origin, avoiding WebKit's broken
+offline-emulation path. Existing snapshot, reward, draft and legacy save rules
+remain; no SQL is replayed by loading/reload/retry.
+
+Five alternating runs per version at tablet size, 4× CPU and 8 Mbps show median
+first paint 928→640 ms and editor readiness 2,851→2,524 ms. Encoded startup JS
+falls about 35.5%. Main-thread script CPU did not improve; these are host proxy
+timings, not physical iPad claims. Build, 313 distinct engine/Chrome cases across
+runs/rechecks, 19 WebKit cases and two source-Electron catches pass. Readiness
+fixtures now await map focus and legacy habitat checks explicitly use Free Roam.
+Synchronous regional catalogs remain the main initial-code cost. See
+[startup review and evidence](REVIEWS/2026-12-14-startup.md).
+No installer rebuild, commit, push or publication was performed.
+
+## December 14, 2026 — repository quality cleanup
+
+Reviewed clean `dev` at `3578175` and implemented four verified stages.
+`app/database/isolated-query.ts` now owns fresh original-data game/research
+connections and their cleanup; mutable workspace checkpoints remain in the worker.
+`app/safari-rewards.ts` owns durable receipt construction and indexed committed
+chapter reconciliation, preserving regional starters, legacy Brock rewards and
+trained Hall of Fame snapshots. SQL length/statement limits have one shared owner;
+unknown caught values produce visible fallback errors. Removed the unreferenced
+`battleLocation` export; all dependencies retain traced uses.
+
+Walking maps download tilemap and terrain concurrently with the existing abort,
+validation and cache contracts. A held-response browser check demonstrates the
+removed waterfall and subsequent keyboard walking. Build and 240 distinct
+engine/browser/source-Electron cases pass across staged runs and targeted fixture
+rechecks. The main JS remains about 2.53 MB; full-collection read/validation and
+broader workspace orchestration remain follow-ups. Architecture/queue status is
+reconciled. See [audit, structural review and evidence](REVIEWS/2026-12-14-repository-cleanup.md).
+No installer rebuild, commit, push or publication was performed.
+
 ## December 10, 2026 — confirmed flow and readiness fixes
 
 The user chose confirmed fixes first; larger Q4–Q8 features stay in

@@ -49,7 +49,7 @@ test('a correct SQL catch reveals canonical Pokédex data and restores it offlin
   await page.locator('.safari-encounter').screenshot({ path: info.outputPath('lapras-wide-catch.png'), animations: 'disabled' });
   await page.screenshot({ path: info.outputPath('lapras-wide-window.png'), animations: 'disabled' });
   await entry.screenshot({ path: info.outputPath('lapras-pokedex-entry.png'), animations: 'disabled' });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();

@@ -45,7 +45,7 @@ test('challenge cards show real completion and recover from empty filters offlin
   await expect(page.getByRole('heading', { name: 'No matching questions' })).toBeVisible();
   await page.getByRole('button', { name: 'Show all questions', exact: true }).click();
   await expect(page.locator('.catalog-question')).toHaveCount(15);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Challenges', exact: true }).click();

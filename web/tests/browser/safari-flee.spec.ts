@@ -17,6 +17,7 @@ async function limit(page: Page, value: 'unlimited' | '5' | '8') {
 }
 async function encounter(page: Page) {
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await page.keyboard.press('a');
   await expect(page.getByRole('button', { name: /Catch Pokémon/ })).toBeVisible();
   await openSafariQuery(page);
@@ -50,7 +51,7 @@ test('five chances warn before fleeing, persist through offline reload and allow
   }
   await expect(page.locator('.safari-command-menu p')).toHaveText('Caterpie seems wary…');
   await expect(page.locator('.encounter-nameplate small')).toHaveText(level!);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true); await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await openSafariQuery(page);

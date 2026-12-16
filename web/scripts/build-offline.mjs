@@ -7,65 +7,30 @@ async function files(directory, prefix = '') {
   const result = await Promise.all(entries.map(entry => entry.isDirectory()
     ? files(new URL(`${entry.name}/`, directory), `${prefix}${entry.name}/`)
     : [`${prefix}${entry.name}`]));
-  return result.flat().filter(name => name !== 'sw.js').sort();
+  return result.flat().filter(name => name !== 'sw.js' && name !== 'offline-packs.json').sort();
 }
 const paths = await files(root);
-const hash = createHash('sha256');
-// Worker logic changes need their own cache too, so a failed new installation
-// cannot damage the cache used by an older active worker with identical assets.
-hash.update(await readFile(new URL(import.meta.url)));
-hash.update(byteRange.parseByteRange.toString());
-for (const path of paths) { hash.update(path); hash.update(await readFile(new URL(path, root))); }
-const version = hash.digest('hex').slice(0, 16);
-const source = `// Generated from every production asset; scoped to this deployment path.
-const PREFIX = 'pokesql-offline:' + self.registration.scope + ':';
-const CACHE = PREFIX + '${version}';
-const ASSETS = ${JSON.stringify(paths)};
-const parseByteRange = ${byteRange.parseByteRange.toString()};
-self.addEventListener('install', event => event.waitUntil((async () => {
-  try {
-    const cache = await caches.open(CACHE);
-    for (let i = 0; i < ASSETS.length; i += 32) {
-      await cache.addAll(ASSETS.slice(i, i + 32).map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
-    }
-  } catch (error) {
-    // addAll is atomic per batch, not across the whole installation.
-    await caches.delete(CACHE);
-    throw error;
-  }
-})()));
-self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const key of await caches.keys()) if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key);
-  await self.clients.claim();
-})()));
-self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    if (event.request.mode === 'navigate') return (await cache.match(new URL('index.html', self.registration.scope))) || fetch(event.request);
-    // These are our own immutable static assets. Ignore Vary: Origin from
-    // static hosts: module scripts and precache requests send different Origin headers.
-    const cached = await cache.match(event.request, { ignoreVary: true });
-    const rangeHeader = event.request.headers.get('Range');
-    if (cached && rangeHeader && (url.pathname.endsWith('.mp3') || url.pathname.endsWith('.wav'))) {
-      const content = await cached.arrayBuffer();
-      const range = parseByteRange(rangeHeader, content.byteLength);
-      const headers = new Headers(cached.headers);
-      headers.delete('Content-Encoding');
-      headers.set('Accept-Ranges', 'bytes');
-      if (!range) {
-        headers.set('Content-Range', 'bytes */' + content.byteLength);
-        headers.delete('Content-Length');
-        return new Response(null, { status: 416, headers });
-      }
-      headers.set('Content-Range', 'bytes ' + range.start + '-' + range.end + '/' + content.byteLength);
-      headers.set('Content-Length', String(range.end - range.start + 1));
-      return new Response(content.slice(range.start, range.end + 1), { status: 206, headers });
-    }
-    return cached || fetch(event.request);
-  })());
-});
-`;
+// Region selection and credits remain usable before downloading walking artwork.
+const overviews = JSON.parse(await readFile(new URL('../src/features/safari/region-overviews.json', import.meta.url), 'utf8'));
+const sinnohOverview = JSON.parse(await readFile(new URL('../src/features/safari/sinnoh-overview.json', import.meta.url), 'utf8'));
+const sharedPaths = new Set([...Object.values(overviews), sinnohOverview].map(overview => `safari/${overview.file}`));
+const groups = new Map([['core', { title: 'SQL and shared game files', entries: [] }],
+  ...['kanto', 'johto', 'hoenn', 'sinnoh'].map(id => [id, { title: id[0].toUpperCase() + id.slice(1), entries: [] }]),
+  ['music', { title: 'Game music', entries: [] }]]);
+for (const path of paths) {
+  const region = /^safari\/(?:worlds\/)?(kanto|johto|hoenn|sinnoh)\//.exec(path)?.[1];
+  const shared = sharedPaths.has(path) || /(?:^|\/)(?:CREDITS|README|LICENSE)(?:\.|$)/i.test(path);
+  const id = shared ? 'core' : path.startsWith('music/') ? 'music' : region ?? 'core';
+  const content = await readFile(new URL(path, root));
+  groups.get(id).entries.push({ path, hash: createHash('sha256').update(content).digest('hex'), bytes: content.length });
+}
+const packs = [...groups].map(([id, { title, entries }]) => ({ id, title, entries,
+  bytes: entries.reduce((sum, entry) => sum + entry.bytes, 0),
+  version: createHash('sha256').update(JSON.stringify(entries)).digest('hex').slice(0, 16),
+}));
+const template = await readFile(new URL('./offline-worker.template.js', import.meta.url), 'utf8');
+const version = createHash('sha256').update(template).update(JSON.stringify(packs)).update(byteRange.parseByteRange.toString()).digest('hex').slice(0, 16);
+const source = template.replace('__BUILD_VERSION__', version).replace('__PACKS__', JSON.stringify(packs)).replace('__BYTE_RANGE__', byteRange.parseByteRange.toString());
 await writeFile(new URL('sw.js', root), source);
-console.log(`Offline cache: ${paths.length} assets (${version}).`);
+await writeFile(new URL('offline-packs.json', root), JSON.stringify(packs.map(({ entries, ...pack }) => ({ ...pack, files: entries.length })), null, 2));
+console.log(`Offline core: ${packs[0].bytes} bytes; optional packs: ${packs.slice(1).map(p => `${p.id} ${p.bytes}`).join(', ')} (${version}).`);

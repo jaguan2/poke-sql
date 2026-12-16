@@ -1,14 +1,14 @@
-import { useTrainerBattle } from "./use-trainer-battle";
-import type { TrainerBattle } from "../features/battle/model";
-import { canStartOpeningBattle } from "../features/safari/adventure";
+import { createGameChannel, type GameQueryRunner } from "./game-channel";
+import type { GameControllerProps } from "./GameControllers";
+import { errorMessage } from "../shared/error-message";
+import { MAX_SQL_LENGTH } from "../shared/sql/types";
 import type { ParkExpedition } from "../features/safari/safari-rotation";
-import { addTrainingXp, currentLevel, currentPokemon } from "../features/pc/progression";
 import { useTrainerPreferences } from "./use-trainer-preferences";
 import { dailyProgressForDates } from "../features/mystery/progress";
 import { useSeenPokemon } from "../features/pokedex/use-seen-pokemon";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { encounterLevel, legacyEncounterLevel } from "../shared/pokemon/encounter-level";
-import { queryTrainerBattle, researchEncounters, cancelQuery, checkChallenge, checkSafari, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
+import { researchEncounters, cancelQuery, checkChallenge, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
 import type { TableInfo } from "../shared/sql/types";
 import type { AchievementCatalog } from "../features/pokedex/types";
 import { MYSTERY_INITIAL_QUERY, mysterySolved, recordMysteryGuess } from "../features/mystery/model";
@@ -17,8 +17,6 @@ import { createDailyMysteryRound, isDailyMysteryRound, utcDateKey } from "../fea
 import type { DailyMysteryRound } from "../features/mystery/daily";
 import { useUtcDay } from "../features/mystery/use-utc-day";
 import { useEncounters } from "../features/pokedex/use-encounters";
-import { useSafari } from "./use-safari";
-import type { AssignmentId, SafariCaptureContext, SafariQueryMode } from "../features/safari/types";
 import { CHALLENGES } from "../features/practice/challenges";
 import { SAMPLE_QUERIES } from "../features/practice/samples";
 import { isStringArray, readLocal, writeLocal } from "../shared/storage/local";
@@ -31,10 +29,9 @@ import type { NavigationId, WorkspaceView } from "./navigation";
 import type { CatalogFilters, CatalogKind } from "../features/practice/types";
 import { useCollection } from "../features/pc/use-collection";
 import { collectionDiscoveries, completedDailyDates, dailyRewardId, randomRewardId, readLegacyCollection, restoreRandomRound, restoreSolvedRound } from "./capture-rewards";
-import { zoneById } from "../features/safari/zones";
-import { adventureTaskFor, isAdventureAssignment } from "../features/safari/adventure";
-import { ADVENTURE_TASKS, adventureRewardId, activityXp, isChampionTask } from "../shared/pokemon/activity";
+import { adventureRewardId } from "../shared/pokemon/activity";
 
+const HISTORY_LIMIT = 30;
 const INITIAL_QUERY = "SELECT * FROM pokedex LIMIT 15;";
 const isDrafts = (v: unknown): v is Record<string, string> => !!v && typeof v === "object" && !Array.isArray(v) && Object.values(v).every(x => typeof x === "string");
 const isSaved = (v: unknown): v is SavedQuery[] => Array.isArray(v) && v.every(item => item && typeof item.id === "string" && typeof item.name === "string" && typeof item.sql === "string");
@@ -67,7 +64,7 @@ export function useWorkspace() {
   const today = useUtcDay();
   const mysteryRound = mysteryMode === "daily" ? dailyMysteryRound : randomMysteryRound;
   const [completed, setCompleted] = useState(() => readLocal("completed", [], isStringArray));
-  const [history, setHistory] = useState(() => readLocal("history", [], isStringArray).slice(0, 30));
+  const [history, setHistory] = useState(() => readLocal("history", [], isStringArray).slice(0, HISTORY_LIMIT));
   const [saved, setSaved] = useState(() => readLocal("saved", [], isSaved));
   const [runState, setRunState] = useState<RunState>({ status: "idle", message: "Choose a Get started question, or write SQL above and select Run." });
   const [schema, setSchema] = useState<TableInfo[]>([]);
@@ -123,102 +120,49 @@ export function useWorkspace() {
       setSchema(reply.schema); setChallengeSchema(reply.challengeSchema ?? reply.schema); setNotice(reply.notice); setReady(true);
       setAchievementCatalog(reply.achievementCatalog ?? null);
       setDatasetUpdateAvailable(reply.datasetUpdateAvailable ?? false);
-    }).catch(error => { if (!disposed) setLoadError((error as Error).message); });
+    }).catch(error => { if (!disposed) setLoadError(errorMessage(error, "The database operation could not complete. Try again.")); });
     return () => { disposed = true; };
   }, []);
-  useEffect(() => prepareOffline(setOfflineStatus), []);
+  // Keep the complete offline download behind the initial database load.
+  useEffect(() => { if (ready) return prepareOffline(setOfflineStatus); }, [ready]);
 
-  const runSafariCheck = useCallback(async (sql: string, pokemonId: number, assignmentId: AssignmentId, context: SafariCaptureContext, mode: SafariQueryMode) => {
-    if (!ready || busyRef.current) throw new Error("Wait for the current query before checking a catch.");
+  const [gameChannel] = useState(createGameChannel);
+  const game = useSyncExternalStore(gameChannel.subscribe, gameChannel.getSnapshot);
+  const [gameRequested, setGameRequested] = useState(false);
+  const needsGame = gameRequested || showSafari || view === "bag" || showProfiles;
+  useEffect(() => { if (needsGame) setGameRequested(true); }, [needsGame]);
+  const safari = game ? parkContext ? game.park : game.adventure : null;
+  const runGameQuery = useCallback<GameQueryRunner>(async (sql, work) => {
+    if (!ready || busyRef.current) throw new Error("Wait for the current query before continuing.");
     busyRef.current = true; setBusy(true);
-    setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0, 30));
-    try {
-      const reply = await checkSafari(sql, pokemonId, assignmentId, mode);
-      setSchema(reply.schema);
-      if (mode === "catch" && !reply.error && reply.passed && reply.safariPokemon?.id === pokemonId) {
-        const at = new Date().toISOString();
-        const area = zoneById(context.zoneId).name;
-        const kind = context.assignmentId ? adventureTaskFor(context.assignmentId) ?? "catch" : "catch";
-        const awarded = await pc.award({ id: `safari:${context.id}`, pokemon: reply.safariPokemon, source: "safari", sources: ["safari"],
-          level: context.level, shiny: context.shiny, ball: ballTheme, caughtAt: at, firstRecordedAt: at,
-          assisted: context.assisted === true,
-          location: context.source === "honey-tree" ? `${area} · Honey Tree` : area, attempts: context.attempts + 1, sql,
-          ...(context.assignmentId && isAdventureAssignment(context.assignmentId) ? { activity: { version: 1, kind, partyIds: [...(pc.collection?.partyIds ?? [])], ...(isChampionTask(kind) ? { hallOfFame: (pc.collection?.partyIds ?? []).flatMap(captureId => {
-            const capture = pc.collection?.captures.find(c => c.id === captureId);
-            return capture ? [{ captureId, pokemon: currentPokemon(capture), level: currentLevel(addTrainingXp(capture, activityXp(kind))), shiny: capture.shiny === true }] : [];
-          }) } : {}) } } : {}) });
-        if (!awarded && context.assignmentId && isAdventureAssignment(context.assignmentId)) throw new Error("Your catch is waiting for a PC save. Use Retry PC save; your SQL does not need to run again.");
-        if (awarded && pc.committedCapture(`safari:${context.id}`)?.pokemon.id !== pokemonId) throw new Error("This adventure reward was already claimed in another tab. Return to the route to continue with your saved partner.");
-        return { ...reply, caughtAt: at, assisted: pc.committedCapture(`safari:${context.id}`)?.assisted === true };
-      }
-      return reply;
-    } catch (error) {
-      try { setSchema((await initDb()).schema); } catch { /* The query error stays visible. */ }
+    setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0, HISTORY_LIMIT));
+    try { const reply = await work(); setSchema(reply.schema); return reply; }
+    catch (error) {
+      try { setSchema((await initDb()).schema); } catch { /* Keep the original query error visible. */ }
       throw error;
     } finally { busyRef.current = false; setBusy(false); }
-  }, [ready, pc.award, pc.committedCapture, pc.collection, ballTheme]);
-  const runEncounterResearch = useCallback(async (sql: string, expedition?: ParkExpedition) => {
-    if (!ready || busyRef.current) throw new Error("Wait for the current query before researching locations.");
-    busyRef.current = true; setBusy(true);
-    try {
-      const reply = await researchEncounters(sql, expedition, today);
-      setSchema(reply.schema);
-      setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0, 30));
-      return reply;
-    } finally { busyRef.current = false; setBusy(false); }
-  }, [ready, today]);
-  const runBattleQuery = useCallback(async (sql: string, battle: TrainerBattle) => {
-    if (!ready || busyRef.current) throw new Error("Wait for the current query before taking a battle turn.");
-    busyRef.current = true; setBusy(true);
-    setHistory(previous => [sql, ...previous.filter(item => item !== sql)].slice(0,30));
-    try { const reply = await queryTrainerBattle(sql,battle); setSchema(reply.schema); return reply; }
-    finally { busyRef.current = false; setBusy(false); }
-  },[ready]);
-  const adventure = useSafari(runSafariCheck, safariFleeAfter, trainerIdentity.issuedAt, { skipIntroductions, skipCaptures });
-  const park = useSafari(runSafariCheck, null, trainerIdentity.issuedAt, { storageKey: "park", parkDay: today, parkPaused: busy, skipIntroductions, skipCaptures });
-  const safari = parkContext ? park : adventure;
-  const trainerBattle = useTrainerBattle({ session: adventure.session,
-    party: (pc.collection?.partyIds ?? []).flatMap(id => { const p = pc.collection!.captures.find(c=>c.id===id); return p ? [{ id, pokemonId: currentPokemon(p).id, level: currentLevel(p) ?? 5, shiny: p.shiny === true }] : []; }),
-    ownedIds: pc.collection?.captures.map(p=>p.id), victories: pc.collection?.trainerVictories ?? [], run: runBattleQuery,
-    award: victory => pc.command({type:"trainer-victory",victory}) });
-  const battleStage = canStartOpeningBattle(adventure.session,"rival") && !adventure.session.adventure?.rivalWon ? "rival" as const
-    : canStartOpeningBattle(adventure.session,"brock") ? "brock" as const : undefined;
-
-  useEffect(() => {
-    if (park.session.playStyle !== adventure.session.playStyle) park.actions.setPlayStyle(adventure.session.playStyle ?? "sql");
-  }, [adventure.session.playStyle, park.session.playStyle]);
-  const setPlayStyle = (style: "sql" | "assisted") => { adventure.actions.setPlayStyle(style); park.actions.setPlayStyle(style); };
+  }, [ready]);
+  const runEncounterResearch = useCallback((sql: string, expedition?: ParkExpedition) =>
+    runGameQuery(sql, () => researchEncounters(sql, expedition, today)), [runGameQuery, today]);
+  const gameProps: GameControllerProps = { channel: gameChannel, collection: pc.collection, award: pc.award, command: pc.command,
+    committedCapture: pc.committedCapture, runQuery: runGameQuery, fleeAfter: safariFleeAfter, issuedAt: trainerIdentity.issuedAt,
+    today, busy, collectionReady: pc.collection !== null || !!pc.error, skipIntroductions, skipCaptures, ballTheme };
+  const setPlayStyle = (style: "sql" | "assisted") => game?.setPlayStyle(style);
   const discoveries = useMemo(() => collectionDiscoveries(pc.collection), [pc.collection]);
-  const { encounters, saveError: encounterSaveError, recovered: encountersRecovered } = useEncounters(dailyMysteryRound, randomMysteryRound, safari.session.lastCatch, discoveries);
-  const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari ? !parkContext && trainerBattle.battle ? trainerBattle.battle.opponents[trainerBattle.battle.opponent].pokemonId : safari.visiblePokemonId : undefined);
-  const syncAdventureProgress = adventure.actions.syncProgress;
-  useEffect(() => {
-    if (!pc.collection) return;
-    const completed = ADVENTURE_TASKS.filter(task => pc.collection!.captures.some(c => c.id === adventureRewardId(task) && c.activity?.kind === task) || task === "pewter" && pc.collection!.trainerVictories?.some(win=>win.stage === "brock"));
-    const starter = pc.collection.captures.find(c => c.id === adventureRewardId("oak"));
-    const hoennStarter = pc.collection.captures.find(c => c.id === adventureRewardId("hoenn-birch"));
-    const johtoStarter = pc.collection.captures.find(c => c.id === adventureRewardId("johto-elm"));
-    syncAdventureProgress({ completed, rivalWon: pc.collection.trainerVictories?.some(win=>win.stage === "rival") === true, ...(johtoStarter ? { johtoStarterId: johtoStarter.pokemon.id } : {}), ...(hoennStarter ? { hoennStarterId: hoennStarter.pokemon.id } : {}), ...(starter ? { starterId: starter.pokemon.id } : {}) });
-  }, [pc.collection, adventure.session.adventure?.active, syncAdventureProgress]);
+  const { encounters, saveError: encounterSaveError, recovered: encountersRecovered } = useEncounters(dailyMysteryRound, randomMysteryRound, safari?.session.lastCatch ?? null, discoveries);
+  const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari && game ? !parkContext && game.trainerBattle.battle ? game.trainerBattle.battle.opponents[game.trainerBattle.battle.opponent].pokemonId : safari?.visiblePokemonId : undefined);
   useEffect(() => {
     if (!pc.collection || busyRef.current) return;
     const captures = pc.collection.captures;
     setDailyMysteryRound(previous => previous ? restoreSolvedRound(previous, captures.find(capture => capture.id === dailyRewardId(previous.date, previous.scheduleVersion))) : previous);
     setRandomMysteryRound(previous => previous ? restoreSolvedRound(previous, captures.find(capture => capture.id === randomRewardId(previous))) : previous);
-    for (const game of [adventure, park]) {
-      const encounter = game.session.encounter;
-      const capture = encounter?.outcome === "active" ? captures.find(item => item.id === `safari:${encounter.id}` && item.source === "safari") : undefined;
-      if (capture?.caughtAt && encounter && (encounter.fleeAfter === null || capture.attempts <= encounter.fleeAfter)) game.actions.restoreCatch({
-        encounterId: encounter.id, pokemon: capture.pokemon, attempts: capture.attempts, caughtAt: capture.caughtAt, ...(capture.assisted ? { assisted: true } : {}),
-      }, capture.shiny === true);
-    }
-  }, [pc.collection, busy, adventure.session.encounter, park.session.encounter]);
+  }, [pc.collection, busy]);
 
   const execute = useCallback(async (sql: string, context: QueryContext) => {
     if (!ready || busyRef.current || !sql.trim()) return;
     busyRef.current = true; setBusy(true); setNotice(undefined);
     setHistory(previous => {
-      const next = [sql, ...previous.filter(item => item !== sql)].slice(0, 30);
+      const next = [sql, ...previous.filter(item => item !== sql)].slice(0, HISTORY_LIMIT);
       return next;
     });
     try {
@@ -235,7 +179,7 @@ export function useWorkspace() {
             const source = context.kind === "daily-mystery" ? "daily" : "random";
             await pc.award({ id: context.rewardId, pokemon: feedback.pokemon, source, sources: [source],
               level: context.level, ball: context.ball, caughtAt: at, firstRecordedAt: at, location: null,
-              attempts: context.attempts + 1, sql: sql.length <= 100_000 ? sql : null });
+              attempts: context.attempts + 1, sql: sql.length <= MAX_SQL_LENGTH ? sql : null });
           }
           if (context.kind === "daily-mystery") {
             setDailyMysteryRound(previous => previous && previous.date === context.date && previous.targetId === context.targetId
@@ -250,7 +194,7 @@ export function useWorkspace() {
         });
       }
     } catch (error) {
-      setRunState({ status: "error", message: (error as Error).message });
+      setRunState({ status: "error", message: errorMessage(error, "The database operation could not complete. Try again.") });
       try { setSchema((await initDb()).schema); } catch { /* Keep the recovery error visible; next run retries. */ }
     }
     finally { busyRef.current = false; setBusy(false); }
@@ -285,7 +229,7 @@ export function useWorkspace() {
       setSchema(reply.schema); setNotice(reply.notice);
       if (!reply.error) setDatasetUpdateAvailable(false);
       setRunState(reply.error ? { status: "error", message: reply.error } : { status: "idle", message: "Database restored. Your SQL, saved queries, and challenge progress are still here." });
-    } catch (error) { setRunState({ status: "error", message: (error as Error).message }); }
+    } catch (error) { setRunState({ status: "error", message: errorMessage(error, "The database operation could not complete. Try again.") }); }
     finally { busyRef.current = false; setBusy(false); }
   };
   const handleNewMystery = async () => {
@@ -300,7 +244,7 @@ export function useWorkspace() {
         level: encounterLevel(id, trainerAgeDays(trainerIdentity.issuedAt)), guessCount: 0, attempts: [] });
       setDrafts(previous => ({ ...previous, mystery: MYSTERY_INITIAL_QUERY }));
       setRunState({ status: "idle", message: "A Pokémon is hiding. Start with a guess, then follow the clues." });
-    } catch (error) { setRunState({ status: "error", message: (error as Error).message }); }
+    } catch (error) { setRunState({ status: "error", message: errorMessage(error, "The database operation could not complete. Try again.") }); }
     finally { busyRef.current = false; setBusy(false); }
   };
 
@@ -343,7 +287,7 @@ export function useWorkspace() {
   const loadGuideSql = (sql: string) => {
     if (busyRef.current) return;
     if (safariContext) {
-      if (safari.phase === "battle") { setView(lastGame.current); safari.actions.editDraft(sql); } else loadSql(sql);
+      if (safari?.phase === "battle") { setView(lastGame.current); safari.actions.editDraft(sql); } else loadSql(sql);
       return;
     }
     setView("workspace"); editQuery(sql); setNotice(undefined);
@@ -352,7 +296,7 @@ export function useWorkspace() {
   const previewSql = (sql: string) => {
     if (busyRef.current) return;
     if (safariContext) {
-      if (safari.phase === "battle") { setView(lastGame.current); safari.actions.editDraft(sql); } else loadSql(sql);
+      if (safari?.phase === "battle") { setView(lastGame.current); safari.actions.editDraft(sql); } else loadSql(sql);
       return;
     }
     setView("workspace");
@@ -396,10 +340,10 @@ export function useWorkspace() {
   };
 
   return {
-    trainerBattle, battleStage, ready, loadError, selection, isMystery, challenge, practice, pc, showPc: view === "pc", showBag: view === "bag",
+    game, gameProps, needsGame, ready, loadError, selection, isMystery, challenge, practice, pc, showPc: view === "pc", showBag: view === "bag",
     query, draftKey, drafts, editorSchema, researchSchema: challengeSchema, runEncounterResearch, setPlayStyle, parkUnlocked: pc.collection?.captures.some(c => c.id === adventureRewardId("oak") && c.activity?.kind === "oak") === true, showWorkspace, activeNavigation, catalogKind, catalogFilters, libraryView, completedCount, challengeCount: CHALLENGES.length, showPokedex, showSafari, showProfiles, showSettings, pokedexView, safari, encounters, seenIds, seenSaveError, achievementCatalog, encounterSaveError, encountersRecovered,
     datasetUpdateAvailable, busy, notice, storageError, offlineStatus, ballTheme, trainer, trainerName, trainerIdentity, autocomplete, safariFleeAfter, skipIntroductions, skipCaptures, musicEnabled,
-    profileProgress: { entries: encounters.length, species: achievementCatalog?.speciesCount ?? POKEDEX_SPECIES_COUNT, catches: adventure.session.catches + park.session.catches,
+    profileProgress: { entries: encounters.length, species: achievementCatalog?.speciesCount ?? POKEDEX_SPECIES_COUNT, catches: game ? game.adventure.session.catches + game.park.session.catches : 0,
       challenges: completedCount, challengeTotal: CHALLENGES.length,
       types: new Set(encounters.flatMap(entry => [entry.pokemon.type1, entry.pokemon.type2].filter((type): type is string => type !== null))).size,
       typeTotal: achievementCatalog?.types.length ?? 18 },

@@ -14,6 +14,7 @@ test('quick taps and turns are accepted, and holding into a wall does not move t
   await page.addInitScript(session => localStorage.setItem('pokesql:safari', JSON.stringify(session)), createSafariSession('forest'));
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   const player = page.locator('.safari-player');
   await page.keyboard.press('d'); await page.keyboard.press('a'); await page.keyboard.press('w');
   await expect(player).toHaveAttribute('data-x', '10'); await expect(player).toHaveAttribute('data-y', '16');
@@ -30,6 +31,7 @@ test('one key tap glides across Lake Acuity, locking turns until the trainer lan
   }, { ...createSafariSession('acuity-lakefront'), position: { x: 12, y: 8 } });
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   const map = page.getByRole('group', { name: 'Lake Acuity exploration map' });
   const player = map.locator('.safari-player');
   await page.keyboard.press('ArrowUp');
@@ -44,6 +46,7 @@ test('one key tap glides across Lake Acuity, locking turns until the trainer lan
   await expect(player).toHaveAttribute('data-x', '13');
   await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await expect(player).toHaveAttribute('data-x', '13');
   await expect(player).toHaveAttribute('data-y', '3');
 });
@@ -56,6 +59,7 @@ test('Frostveil reveals the wild Pokémon after the trainer stops on encounter i
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   const map = page.getByRole('group', { name: 'Frostveil Tundra exploration map' });
   const run = page.getByRole('button', { name: 'Run away', exact: true });
   await page.keyboard.press('ArrowUp');
@@ -72,6 +76,7 @@ test('menus and window blur stop held movement until a fresh key press', async (
   await walkingClock(page);
   await page.addInitScript(session => localStorage.setItem('pokesql:safari', JSON.stringify(session)), createSafariSession('forest'));
   await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   const player = page.locator('.safari-player');
   await page.keyboard.down('a'); await page.clock.runFor(120);
   await expect(player).toHaveAttribute('data-x', '8');
@@ -91,6 +96,7 @@ test('an encounter stops held walking and leaving battle does not resume a stale
     localStorage.setItem('pokesql:safari', JSON.stringify(session)); Math.random = () => 0;
   }, nearSafariGrass());
   await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await page.keyboard.down('a'); await page.clock.runFor(2500);
   await expect(page.getByRole('button', { name: 'Run away', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Run away', exact: true }).click(); await page.clock.runFor(350);
@@ -109,6 +115,7 @@ test('neighboring art is ready before travel and a held key continues across an 
   });
   const preloaded = page.waitForResponse(response => response.url().endsWith('/safari/kanto/route-1.png'));
   await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await (await preloaded).finished();
   await page.keyboard.down('w'); await page.clock.runFor(120);
   await expect(page.getByRole('group', { name: 'Route 1 exploration map', exact: true })).toBeVisible();
@@ -130,6 +137,7 @@ test.describe('tablet walking', () => {
       sessionStorage.setItem('pokesql:safari-controls-seen', 'yes');
     }, createSafariSession('forest'));
     await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await expect(page.locator('.safari-map')).toBeFocused();
     const map = page.locator('.safari-map'); await map.scrollIntoViewIfNeeded();
     const bounds = (await map.boundingBox())!, x = bounds.x + bounds.width * .65, y = bounds.y + bounds.height * .35;
     const cdp = await page.context().newCDPSession(page);
@@ -152,6 +160,7 @@ test.describe('tablet walking', () => {
     }, { ...createSafariSession('acuity-lakefront'), position: { x: 13, y: 14 } });
     await page.goto('/');
     await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await expect(page.locator('.safari-map')).toBeFocused();
     const map = page.getByRole('group', { name: 'Lake Acuity exploration map' });
     await map.scrollIntoViewIfNeeded();
     const bounds = (await map.boundingBox())!;
@@ -180,6 +189,7 @@ test('holding a direction starts walking immediately and keeps a steady pace wit
   }, createSafariSession('forest'));
   await page.goto('/');
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   const player = page.locator('.safari-player');
   await page.keyboard.down('a');
   await expect(player).toHaveAttribute('data-x', '9');

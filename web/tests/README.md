@@ -26,7 +26,15 @@ npm exec -- playwright test tests/engine
 npm exec -- playwright test tests/browser/tablet-layout.spec.ts
 npm run test:desktop
 npm run test:updates
+npm exec -- playwright install webkit  # one-time Safari-engine test browser
+npm run test:webkit                   # fresh build + startup/editor/preferences
 ```
+
+The WebKit configuration covers desktop and both primary tablet orientations.
+It exercises the Safari browser engine on the host, not physical iPad hardware.
+Startup checks prove deferred game grading/screens, first-use offline loading,
+failed chunk recovery and overlapping SQLite/database downloads. The engine suite
+also checks emitted entry/worker size budgets after a production build.
 
 The normal runner excludes `desktop/`, `updates/` and `screenshots/`, owns `127.0.0.1:4175`, and refuses an
 already-running server. Desktop checks use their own configuration and isolated

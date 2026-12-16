@@ -39,7 +39,7 @@ test('Profiles shows real progress, saves a name and model offline, and retains 
   await page.screenshot({ path: info.outputPath('profiles-desktop.png'), animations: 'disabled' });
   await page.locator('.trainer-card').screenshot({ path: info.outputPath('trainer-id-card.png'), animations: 'disabled' });
   await page.locator('.model-section').screenshot({ path: info.outputPath('trainer-models.png'), animations: 'disabled' });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Profiles', exact: true }).click();

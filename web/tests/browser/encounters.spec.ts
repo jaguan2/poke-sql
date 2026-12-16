@@ -79,7 +79,7 @@ test('discoveries deduplicate across modes and survive offline reload, the next 
   await expect(page.locator('.encounter-card')).toHaveCount(1);
   await expect(page.locator('.encounter-sources')).toHaveText('Daily mysteryRandom practice');
   const registeredAt = await page.locator('.encounter-card time').getAttribute('datetime');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await openPokedex(page);

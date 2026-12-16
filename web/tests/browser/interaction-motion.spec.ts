@@ -23,13 +23,14 @@ for (const viewport of [{ width: 1600, height: 1100 }, { width: 820, height: 118
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Bag', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Bag', exact: true })).toBeFocused();
     const art = page.locator('.bag-selected-art'); const original = await art.elementHandle();
+    const originalRepel = await art.locator('img[src$="/repel.png"]').elementHandle();
     const choice = page.getByRole('button', { name: 'Super Repel Unlimited', exact: true });
     await choice.click(); await expect(page.locator('.bag-description h3')).toHaveText('Super Repel');
     await expect(choice).toBeFocused();
     const animations = await choice.evaluate(node => node.getAnimations().map(animation => animation.id));
     expect(animations).toContain('action-confirmation');
     expect(await original!.evaluate(node => node.isConnected)).toBe(true);
-    await expect(art.locator('img')).toHaveCount(4);
+    expect(await originalRepel!.evaluate(node => node.isConnected)).toBe(true);
     await expect(art.locator('img[data-active=true]')).toHaveAttribute('src', /super-repel.png$/);
     await page.locator('.bag-page').getByRole('button', { name: 'Use', exact: true }).click();
     await expect(page.locator('.bag-effects')).toContainText('200 steps left');

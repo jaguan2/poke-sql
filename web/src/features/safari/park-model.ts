@@ -1,7 +1,7 @@
 import { createSafariSession, restoreSafariSession } from "./model";
 import { isParkDay, isParkExpedition, nextParkExpedition } from "./safari-rotation";
 import type { SafariSession } from "./types";
-import { writeLocal } from "../../shared/storage/local";
+import { readSave } from "../../shared/storage/save-recovery";
 
 export function createParkSession(seed: number, day?: string): SafariSession {
   const park = nextParkExpedition(undefined, seed);
@@ -22,15 +22,7 @@ export function refreshParkDay(session: SafariSession, day: string): SafariSessi
   if (day <= session.park.day || session.encounter) return session;
   return renewParkSession(session, day);
 }
-export function loadParkSession(): SafariSession {
-  try {
-    const raw = localStorage.getItem("pokesql:park");
-    let saved: unknown;
-    try { saved = JSON.parse(raw ?? "null"); }
-    catch { writeLocal("park-backup", { raw }); saved = null; }
-    const session = restoreSafariSession(saved);
-    if (session?.park && isParkExpedition(session.park)) return session;
-    if (saved !== null) writeLocal("park-backup", saved);
-  } catch { /* A new expedition can still run when storage is unavailable. */ }
-  return createParkSession(crypto.getRandomValues(new Uint32Array(1))[0], new Date().toISOString().slice(0, 10));
-}
+export const readParkSave = () => readSave("park", value => {
+  const session = restoreSafariSession(value);
+  return session?.park && isParkExpedition(session.park) ? session : null;
+}, 3);

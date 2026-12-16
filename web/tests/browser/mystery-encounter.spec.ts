@@ -47,7 +47,7 @@ test('daily encounter shows its sprite, reveals its name on a correct SQL guess,
   await expect(scene.locator('.encounter-sprite')).toHaveCSS('opacity', '0');
   await scene.screenshot({ path: info.outputPath('daily-revealed.png'), animations: 'disabled' });
   await page.screenshot({ path: info.outputPath('daily-workspace.png') });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await openMystery(page);

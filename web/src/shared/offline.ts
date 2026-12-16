@@ -31,7 +31,7 @@ export function prepareOffline(onStatus: (status: string) => void): () => void {
     const controller = workers.controller;
     for (const worker of [active, installing, waiting, controller]) watch(worker);
     if (waiting && active) report("Update ready — reopen all PokéSQL tabs");
-    else if (active && controller === active && active.state === "activated") report("Available offline");
+    else if (active && controller === active && active.state === "activated") report("SQL available offline");
     else if (failed) report("Offline download failed — reload to retry");
     else if (active?.state === "activated" && !installing) report("Reload to enable offline access");
     else report("Preparing offline access…");

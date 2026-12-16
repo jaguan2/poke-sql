@@ -1,9 +1,9 @@
 {
   "name": "poke-sql-web",
   "private": true,
-  "version": "0.2.7",
-  "description": "Practice SQL with a local Pok\u00e9dex database",
-  "author": "Pok\u00e9SQL contributors",
+  "version": "0.2.8",
+  "description": "Practice SQL with a local Pokédex database",
+  "author": "PokéSQL contributors",
   "main": "desktop/main.cjs",
   "engines": {
     "node": ">=22.12.0"
@@ -20,6 +20,7 @@
     "desktop:package": "node node_modules/electron/install.js && electron-builder --win nsis-web portable --x64 --publish never",
     "desktop:package:update-baseline": "electron-builder --win nsis-web --x64 --publish never --config.directories.output=release/update-baseline --config.extraMetadata.version=0.0.1",
     "test": "npm run build && playwright test",
+    "test:webkit": "npm run build && playwright test --config playwright.webkit.config.ts",
     "test:desktop": "playwright test --config playwright.desktop.config.ts",
     "screenshots": "npm run build && playwright test --config playwright.screenshots.config.ts",
     "check:release": "node scripts/check-release.mjs",
@@ -37,7 +38,9 @@
       "package.json"
     ],
     "asar": true,
-    "asarUnpack": ["dist/music/**/*.mp3"],
+    "asarUnpack": [
+      "dist/music/**/*.mp3"
+    ],
     "electronDist": "node_modules/electron/dist",
     "win": {
       "target": [

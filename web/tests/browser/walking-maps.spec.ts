@@ -14,7 +14,7 @@ for (const viewport of [{ width: 1600, height: 1100 }, { width: 820, height: 118
       localStorage.setItem('pokesql:safari', JSON.stringify(session));
     }, session);
     await page.goto('/');
-    await page.getByText('Available offline', { exact: true }).waitFor();
+    await page.getByText('SQL available offline', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Explore', exact: true }).click();
     await page.getByRole('button', { name: 'Got it', exact: true }).click();
     const map = page.getByRole('group', { name: 'Route 202 exploration map', exact: true });

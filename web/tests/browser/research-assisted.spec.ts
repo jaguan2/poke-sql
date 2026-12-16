@@ -94,7 +94,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 820, height: 118
     }
     await page.getByLabel('Play style', { exact: true }).selectOption('sql');
     expect((await saved(page)).adventure?.completed).toContain('oak');
-    await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 60000 });
+    await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 60000 });
     await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
     collection = await collectionSnapshot(page); expect(collection.captures).toHaveLength(viewport.width === 1440 ? 4 : 1); expect((await saved(page)).playStyle).toBe('sql');
     await research.locator('.cm-content').fill("SELECT location, location_id, pokemon_id FROM encounter_locations WHERE pokemon_name='Mudkip';");

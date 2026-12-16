@@ -34,7 +34,7 @@ test('the event board and encounter table lead to a Mythical catch that survives
   await expect(page.getByRole('button', { name: /Catch Pokémon/ })).toBeVisible();
   await openSafariQuery(page);
   await expect(page.getByRole('img', { name: 'Wild Celebi', exact: true })).toBeVisible();
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await page.clock.setFixedTime('2026-01-08T12:00:00Z');
   await context.setOffline(true);
   await page.reload();

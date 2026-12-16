@@ -11,7 +11,7 @@ for (const viewport of [{ width: 1600, height: 1100 }, { width: 820, height: 118
     const nav = page.getByRole('navigation', { name: 'Main navigation' });
     await expect(nav.getByRole('button', { name: 'My Pokédex', exact: true }).locator('img')).toHaveAttribute('src', /game-ui\/pokedex.png$/);
     await expect(page.getByRole('button', { name: 'Settings', exact: true }).locator('img')).toHaveAttribute('src', /game-ui\/options.png$/);
-    await page.getByText('Available offline', { exact: true }).waitFor(); await context.setOffline(true); await page.reload();
+    await page.getByText('SQL available offline', { exact: true }).waitFor(); await context.setOffline(true); await page.reload();
     await nav.getByRole('button', { name: 'PC Boxes', exact: true }).click();
     for (const kind of ['forest', 'coast', 'cave', 'city']) {
       await page.getByRole('combobox', { name: 'Background', exact: true }).selectOption(kind);

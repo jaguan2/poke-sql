@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { isFlyDestination } from '../../src/features/safari/fly-travel';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
@@ -32,8 +33,8 @@ test('choose an unvisited route, forest or cave in any region without awarding a
   await open(page);
   await drop(page, 'Kanto', 'mt-moon-b2f');
   expect(await saved(page)).toMatchObject({ zoneId: 'mt-moon-b2f', position: zoneById('mt-moon-b2f').start, catches: 0, encounter: null });
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
-  await context.setOffline(true);
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await downloadOfflinePacks(page, ['johto']); await context.setOffline(true);
   await drop(page, 'Hoenn', 'route-117');
   await drop(page, 'Johto', 'route-33');
   expect(await saved(page)).toMatchObject({ zoneId: 'route-33', position: { x: 11, y: 9 }, catches: 0, encounter: null });

@@ -1,15 +1,18 @@
 import type { Database } from "sql.js";
-import { MAX_RESULT_ROWS } from "./types";
+import { MAX_RESULT_ROWS, MAX_STATEMENTS } from "./types";
 import type { QueryResult, TableInfo } from "./types";
+import { limitSqlMemory, ResultBudget } from "./memory";
 
 export function runStatements(db: Database, sql: string, readOnly = false): QueryResult[] {
+  limitSqlMemory(db);
+  const budget = new ResultBudget();
   const results: QueryResult[] = [];
   let count = 0;
   let remaining = sql;
   while (remaining) {
     remaining = remaining.replace(/^(?:\s|;|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*/, "");
     if (!remaining) break;
-    if (++count > 50) throw new Error("Run at most 50 statements at a time.");
+    if (++count > MAX_STATEMENTS) throw new Error("Run at most 50 statements at a time.");
     if (readOnly && (count > 1 || !/^(SELECT|WITH)\b/i.test(remaining))) {
       throw new Error("Use one SELECT query (WITH is also supported) in read-only practice modes.");
     }
@@ -26,11 +29,14 @@ export function runStatements(db: Database, sql: string, readOnly = false): Quer
       // after an error (some PRAGMAs have side effects during preparation).
       remaining = remaining.slice(stmt.getSQL().length);
       const columns = stmt.getColumnNames();
+      budget.add(columns);
       const values: QueryResult["values"] = [];
       let truncated = false;
       while (stmt.step()) {
         if (values.length === MAX_RESULT_ROWS) { truncated = true; break; }
-        values.push(stmt.get());
+        const row = stmt.get();
+        budget.add(row);
+        values.push(row);
       }
       if (columns.length) results.push({ columns, values, truncated });
     } finally { stmt.free(); }

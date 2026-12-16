@@ -1,9 +1,45 @@
 # Work queue
 
-Reviewed December 10, 2026 against `dev` at `1cb468c`.
-The user selected confirmed fixes first. Q1–Q3 are implemented in the working
-tree; Q4–Q8 remain queued. See [review and verification](REVIEWS/2026-12-10-confirmed-fixes.md).
-No commit or push has been made for this implementation.
+## Architecture stages — December 15, 2026
+
+Authorized order: save protection/SQL memory → generated offline packs → deferred
+game/content loading → transactional trainer persistence → world runtime/content
+projections → measured engine/shell prototypes. Preserve the pre-existing `dev`
+working tree; no release publication or engine/shell replacement is implied.
+
+- Save/SQL stage: unsupported/invalid Adventure and Park saves are paused, with
+  exact-byte download and backed-up explicit replacement. SQL has cell/run byte
+  limits and a SQLite heap ceiling; allocation failures discard the worker and
+  restore the last completed checkpoint on the next explicit run. Build, 214
+  engine/targeted-browser checks and 33 game/PC/battle checks passed.
+- Offline packs: generated 7.8 MB core, optional four regional packs and music,
+  verified response reuse, atomic completion markers, legacy full-cache migration,
+  Settings controls and storage estimates/persistence request. Failed downloads,
+  waiting updates, origin shutdown, all-track playback and exact ranges verified.
+- Deferred game runtime: implemented. Adventure,
+  Park and battle controllers now mount behind an explicit loading boundary;
+  receipt recovery stays available without loading maps. Graders load by action.
+  Review found an initial-reconciliation readiness race; fixed and rechecked.
+  The app update interrupted the 627-case broad run; do not describe it as passing.
+  Resumed verification passed 45/47 targeted cases, then fixed the remaining
+  nested-answer scrolling and two-tab setup races; all 30 final Chrome cases
+  and 19 WebKit cases passed. Initial app/static JS is approximately 367 KB,
+  down from 1.78 MB; this is emitted size, not a physical-iPad timing claim.
+  Final safety recheck: 15 browser cases and three source Electron smoke cases
+  passed, including memory recovery, raw-save protection and battle/catch saves.
+- Next: trainer backup/export/import and incremental transactional trainer-store
+  migration. Keep PC physical IndexedDB version 1 and domain collection version 2;
+  keep editable practice snapshots separate. Do not migrate irreplaceable state
+  without recovery/round-trip and interrupted-commit evidence.
+- Then: world input/simulation ownership and a single validated content projection;
+  per-region geometry loading remains pending. Phaser, OPFS and Tauri are
+  evaluation gates, not predetermined replacements; physical iPad evidence is
+  still required for hardware performance claims.
+
+Status reconciled December 14, 2026 against `dev` at `3578175`.
+The user selected confirmed fixes first. Q1–Q3 are committed in `3578175`;
+Q4–Q8 remain queued. See [review and verification](REVIEWS/2026-12-10-confirmed-fixes.md).
+The diagnostic baseline below is the December 10 scan at `1cb468c`.
 
 ## Memory reconciliation
 
@@ -136,6 +172,13 @@ IDs. Keep map/SQL encounter parity and shared PC ownership. This is larger conte
 work, not a prerequisite for telling players the truth about the current mode.
 
 ### Q7 — Profile startup and tablet layout before further expansion
+
+**Initial optimization implemented December 14.** The main entry is 1.78 MB and
+the SQL bootstrap is 45.6 KB. Editor/game-screen splitting, on-demand grading and
+parallel SQLite/database loading improve the measured startup path. Full game
+catalogs still have synchronous controller uses. Chrome/WebKit verification and
+controlled tablet-size measurements are recorded in the
+[startup review](REVIEWS/2026-12-14-startup.md); physical-device profiling remains.
 
 At the initial scan, the production main bundle was 2,526,737 bytes (544.48 kB gzip); its SQL
 worker is 1,320,081 bytes. These are measured build sizes, not a measured user

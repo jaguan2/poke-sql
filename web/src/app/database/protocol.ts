@@ -7,6 +7,7 @@ import type { ParkExpedition } from "../../features/safari/safari-rotation";
 import type { TrainerBattle } from "../../features/battle/model";
 
 export interface DbReply {
+  restart?: boolean;
   battleAction?: string;
   schema: TableInfo[];
   challengeSchema?: TableInfo[];

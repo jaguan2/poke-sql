@@ -1,3 +1,5 @@
+import { errorMessage } from "../../shared/error-message";
+import { MAX_SQL_LENGTH } from "../../shared/sql/types";
 import { SIGHTINGS_SQL } from "./park-sightings";
 import { validParkTarget, sessionZone, zoneById, type ZoneId } from "./zones";
 import type { ParkExpedition } from "./safari-rotation";
@@ -14,7 +16,7 @@ export function EncounterResearch({ area, target, request, onRequestLoaded, busy
   onStop: () => void; onPin: (target: MapTarget) => void; editor: (props: ResearchEditorProps) => ReactNode;
 }) {
   const key = park ? "park-research" : "encounter-research";
-  const [draft, setDraft] = useState(() => readLocal(key, park ? SIGHTINGS_SQL : researchSql("Pikachu"), (v): v is string => typeof v === "string" && v.length <= 100_000));
+  const [draft, setDraft] = useState(() => readLocal(key, park ? SIGHTINGS_SQL : researchSql("Pikachu"), (v): v is string => typeof v === "string" && v.length <= MAX_SQL_LENGTH));
   const [preview, setPreview] = useState<string>();
   const sql = preview ?? draft;
   const [results, setResults] = useState<QueryResult[]>([]), [error, setError] = useState("");
@@ -22,7 +24,7 @@ export function EncounterResearch({ area, target, request, onRequestLoaded, busy
   const panel = useRef<HTMLElement>(null), running = useRef(false);
   useEffect(() => { setResults([]); setError(""); }, [park]);
   const edit = (value: string) => {
-    if (busy || value.length > 100_000 || value === sql) return;
+    if (busy || value.length > MAX_SQL_LENGTH || value === sql) return;
     setPreview(undefined);
     setDraft(value);
     setError("");
@@ -53,7 +55,7 @@ export function EncounterResearch({ area, target, request, onRequestLoaded, busy
     if (busy || running.current || !sql.trim()) return;
     running.current = true; setError(""); setResults([]);
     try { const reply = await onQuery(sql); setResults(reply.results ?? []); setError(reply.error ?? ""); }
-    catch (e) { setError((e as Error).message); }
+    catch (e) { setError(errorMessage(e, "The research query could not run. Try again.")); }
     finally { running.current = false; }
   };
   return <section ref={panel} className="encounter-research" aria-label="Encounter research">

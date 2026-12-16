@@ -4,7 +4,7 @@ import ballThemes from "../shared/pokemon/ball-themes.json" with { type: "json" 
 import { isTrainerId, isTrainerName, MAX_TRAINER_NAME } from "../shared/trainer/profile";
 import type { TrainerId } from "../shared/trainer/profile";
 import { createTrainerIdentity, isTrainerIdentity } from "../shared/trainer/identity";
-import { isSafariFleeLimit } from "../features/safari/model";
+import { isSafariFleeLimit } from "../features/safari/types";
 import type { SafariFleeLimit } from "../features/safari/types";
 
 const isBallTheme = (value: unknown): value is string => typeof value === "string" && ballThemes.some(theme => theme.id === value);

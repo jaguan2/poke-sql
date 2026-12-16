@@ -18,7 +18,7 @@ test('retired Unova saves keep their catches and the Unova Pokédex offline with
     if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
   }, legacy);
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await expect(page.getByRole('group', { name: 'Pallet Town exploration map', exact: true })).toBeVisible();
   await page.locator('.region-map > summary').click();

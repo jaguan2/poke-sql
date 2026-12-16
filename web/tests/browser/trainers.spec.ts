@@ -32,7 +32,7 @@ test('trainer choices update walking and mystery scenes, save offline and preser
   await page.getByRole('button', { name: "Today's mystery", exact: true }).click();
   await expect(page.locator('.encounter-trainer')).toHaveAttribute('data-trainer', 'leaf');
   await expect(page.locator('.encounter-trainer')).toHaveCSS('background-image', /trainer-girl-battle\.png/);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();

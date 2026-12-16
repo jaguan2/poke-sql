@@ -17,11 +17,13 @@ for (const viewport of [{ width: 1600, height: 1100 }, { width: 820, height: 118
     await page.keyboard.press('a');
     await expect(bag.getByLabel('Active item effects')).toContainText('100 steps left');
     await page.screenshot({ path: info.outputPath('bag.png') });
-    await bag.getByRole('button', { name: 'Close Bag' }).click(); await page.keyboard.press('a');
+    await bag.getByRole('button', { name: 'Close Bag' }).click();
+    await expect(page.locator('.safari-map')).toBeFocused();
+    await page.keyboard.press('a');
     await expect(page.locator('.safari-item-bar')).toContainText('99 steps left');
     await expect(page.locator('.safari-map')).toBeVisible();
     await expect(page.locator('.safari-battle-scene')).toHaveCount(0);
-    await page.getByText('Available offline', { exact: true }).waitFor();
+    await page.getByText('SQL available offline', { exact: true }).waitFor();
     await context.setOffline(true); await page.reload();
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Bag', exact: true }).click();
     await expect(page.locator('.bag-effects')).toContainText('99 steps left');
@@ -69,6 +71,7 @@ test('a depleted old save can use another Repel after the last protected step', 
     ...nearSafariGrass(), bag: { ...createBag(), repelSteps: 1, used: { repel: 999, 'super-repel': 999, 'max-repel': 999 } },
   });
   await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
   await page.keyboard.press('a'); await expect(page.locator('.safari-item-bar')).toContainText('Repel inactive');
   await expect(page.locator('.safari-map')).toBeVisible();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('button', { name: 'Bag', exact: true }).click();

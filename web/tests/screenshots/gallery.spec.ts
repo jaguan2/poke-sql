@@ -78,7 +78,7 @@ async function open(page: Page, theme: string, options: { safari?: SafariSession
     };
   }), owned);
   await page.reload();
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
 }
 
 async function shoot(page: Page, name: typeof GALLERY_FILES[number], focus?: string) {

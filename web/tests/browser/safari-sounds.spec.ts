@@ -10,7 +10,7 @@ test('Safari catches and opt-in sound cues work offline', async ({ page, context
     Math.random = () => 0;
   }, { ...nearSafariGrass(), grassSteps: 5 });
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   const sounds = page.getByRole('button', { name: 'Sound effects', exact: true });

@@ -49,7 +49,7 @@ test('background offline status updates preserve active SQL completions', async 
   const suggestion = page.getByRole('option', { name: 'LEFT JOIN', exact: true });
   await expect(suggestion).toBeVisible();
   await page.evaluate(() => window.dispatchEvent(new Event('pokesql-test-offline-ready')));
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible();
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible();
   await expect(suggestion).toBeVisible();
   // Respect the same completion interaction guard as a user's reading pause.
   await page.waitForTimeout(100);

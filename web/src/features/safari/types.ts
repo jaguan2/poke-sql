@@ -14,6 +14,7 @@ export type AssignmentId = "field-notes" | "stat-scan" | "type-tracker" | "abili
   | `adventure-${AdventureTask}` | "adventure-filter" | "adventure-types" | "adventure-abilities";
 export type SafariQueryMode = "preview" | "catch";
 export type SafariFleeLimit = null | 5 | 8;
+export const isSafariFleeLimit = (value: unknown): value is SafariFleeLimit => value === null || value === 5 || value === 8;
 export interface SafariCatch { encounterId: string; pokemon: PokemonProfile; attempts: number; caughtAt: string; assisted?: boolean }
 export interface SafariEncounter {
   id: string; pokemonId: number; assignmentId: AssignmentId; attempts: number;

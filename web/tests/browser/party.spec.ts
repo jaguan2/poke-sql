@@ -59,7 +59,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 820, height: 118
     expect(saved.featuredIds).toEqual(old.featuredIds); expect(saved.captures).toHaveLength(7);
     await party.screenshot({ path: info.outputPath('active-party.png') });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width);
-    await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+    await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
     await context.setOffline(true); await page.reload(); await openPC(page);
     const restored = await collectionSnapshot(page); expect(restored.partyIds).toEqual(saved.partyIds); expect(restored.captures).toEqual(saved.captures);
     expect(restored.migrationBackup).toEqual(saved.migrationBackup);

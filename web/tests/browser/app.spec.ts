@@ -88,7 +88,7 @@ test('keeps explicit transactions and temporary tables usable across runs', asyn
 });
 
 test('works offline after caching, including sprites and reload', async ({ page, context }) => {
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true); await page.reload();
   await run(page, 'SELECT name, sprite_url FROM pokedex WHERE id = 6;');
   await expect(page.getByRole('cell', { name: 'Charizard', exact: true })).toBeVisible();

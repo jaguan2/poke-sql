@@ -1,4 +1,6 @@
-import { loadParkSession, renewParkSession, refreshParkDay } from "../features/safari/park-model";
+import { errorMessage } from "../shared/error-message";
+import { MAX_SQL_LENGTH } from "../shared/sql/types";
+import { createParkSession, readParkSave, renewParkSession, refreshParkDay } from "../features/safari/park-model";
 import { validParkTarget } from "../features/safari/zones";
 import { safariAssignment } from "../features/safari/assignments";
 import { isMapTarget, type MapTarget } from "../features/safari/encounter-catalog";
@@ -9,7 +11,9 @@ import { adventureObjective, inAdventure, recordAdventureWin, type AdventureProg
 import type { AdventureTask } from "../shared/pokemon/activity";
 import { finishTutorial, skipTutorial, startTutorialWalk } from "../features/safari/tutorial";
 import type { RegionId } from "../features/safari/regions";
-import { loadSafariSession } from "../features/safari/persistence";
+import { readSafariSave } from "../features/safari/persistence";
+import { createAdventureSession } from "../features/safari/model";
+import { replaceSave, type SaveProblem } from "../shared/storage/save-recovery";
 import { SAFARI_TRANSITIONS } from "../features/safari/animation";
 import type { AssignmentId, SafariCaptureContext, SafariCatch, SafariCheckReply, SafariFleeLimit, SafariPhase, SafariQueryMode, SafariSession } from "../features/safari/types";
 import type { Direction, ZoneId } from "../features/safari/zones";
@@ -21,9 +25,10 @@ import { trainerAgeDays } from "../shared/trainer/identity";
 import { applyObstacleCommand, type ObstacleCommand } from "../features/safari/obstacle-model";
 
 const ICE_STEP_MS = 75;
-interface State { session: SafariSession; phase: SafariPhase; slideMs: number; results: QueryResult[]; message: string; error: string }
+interface State { session: SafariSession; recovery: SaveProblem | null; phase: SafariPhase; slideMs: number; results: QueryResult[]; message: string; error: string }
 interface EncounterRoll { pick: number; id: string; fleeAfter: SafariFleeLimit; trainerDays: number; shinyRoll: number }
 type Action =
+  | { type: "recover"; session: SafariSession }
   | { type: "opening-sample" }
   | { type: "park-day"; day: string }
   | { type: "new-expedition"; day?: string }
@@ -54,10 +59,15 @@ type Action =
   | ({ type: "wild"; pokemonId: number; entityId: string; aquatic: boolean; snapshot: NonNullable<SafariSession["exploration"]>; steps: number } & EncounterRoll);
 
 function initialState(storageKey: string): State {
-  const session = storageKey === "park" ? loadParkSession() : loadSafariSession();
-  return { session, phase: session.encounter ? session.encounter.outcome === "active" ? "battle" : session.encounter.outcome : "roaming", slideMs: 0, results: [], message: "", error: "" };
+  const loaded = storageKey === "park" ? readParkSave() : readSafariSave();
+  const session = loaded.status === "loaded" ? loaded.value : newSession(storageKey);
+  const recovery = loaded.status === "loaded" || loaded.status === "missing" ? null : loaded;
+  return { session, recovery, phase: session.encounter ? session.encounter.outcome === "active" ? "battle" : session.encounter.outcome : "roaming", slideMs: 0, results: [], message: "", error: "" };
 }
+function newSession(key: string) { return key === "park" ? createParkSession(crypto.getRandomValues(new Uint32Array(1))[0], new Date().toISOString().slice(0, 10)) : createAdventureSession(); }
 function reducer(state: State, action: Action): State {
+  if (action.type === "recover") return { ...state, session: action.session, recovery: null, phase: "roaming", slideMs: 0, results: [], message: "", error: "" };
+  if (state.recovery) return state;
   switch (action.type) {
     case "opening-sample": {
       if (state.phase !== "roaming" || state.slideMs || state.session.park) return state;
@@ -138,7 +148,7 @@ function reducer(state: State, action: Action): State {
       const transition = SAFARI_TRANSITIONS[state.phase];
       return transition ? { ...state, phase: transition.next } : state;
     }
-    case "edit": return state.phase !== "battle" ? state : action.sql.length <= 100_000 ? { ...state, session: { ...state.session, draft: action.sql }, error: "", message: "" }
+    case "edit": return state.phase !== "battle" ? state : action.sql.length <= MAX_SQL_LENGTH ? { ...state, session: { ...state.session, draft: action.sql }, error: "", message: "" }
       : { ...state, error: "Keep Safari queries below 100,000 characters." };
     case "error": return { ...state, error: action.message };
     case "restore-catch": {
@@ -184,7 +194,7 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
   }, [storageKey, parkDay, state.phase, parkPaused]);
   const restoreCatch = useCallback((caught: SafariCatch, shiny: boolean) => dispatch({ type: "restore-catch", caught, shiny }), []);
   const syncProgress = useCallback((progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon">) => dispatch({ type: "progress", progress }), []);
-  useEffect(() => { if (!writeLocal(storageKey, state.session)) setSaveError(true); }, [state.session, storageKey]);
+  useEffect(() => { if (!state.recovery && !writeLocal(storageKey, state.session)) setSaveError(true); }, [state.session, state.recovery, storageKey]);
   useEffect(() => {
     if (!state.slideMs) return;
     const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : state.slideMs;
@@ -210,7 +220,7 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
   };
   const run = async (mode: SafariQueryMode, assisted = false) => {
     const encounter = state.session.encounter;
-    if (checking.current || state.phase !== "battle" || !encounter || !assisted && !state.session.draft.trim()) return;
+    if (state.recovery || checking.current || state.phase !== "battle" || !encounter || !assisted && !state.session.draft.trim()) return;
     checking.current = true;
     try {
       const sql = assisted ? safariAssignment(encounter.assignmentId, { id: encounter.pokemonId, name: "" }).sql : state.session.draft;
@@ -219,10 +229,16 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
         zoneId: state.session.zoneId, assisted, attempts: encounter.attempts, source: encounter.source, assignmentId: encounter.assignmentId,
       }, mode);
       dispatch({ type: "reply", id: encounter.id, reply, at: reply.caughtAt ?? new Date().toISOString(), mode });
-    } catch (error) { dispatch({ type: "error", message: (error as Error).message }); }
+    } catch (error) { dispatch({ type: "error", message: errorMessage(error, "The catch query could not run. Try again.") }); }
     finally { checking.current = false; }
   };
   return { ...state, saveError, visiblePokemonId: visibleSafariPokemonId(state.session.encounter, state.phase), actions: { move,
+    recover: () => {
+      if (!state.recovery) return false;
+      const session = newSession(storageKey);
+      if (!replaceSave(storageKey, state.recovery, session)) return false;
+      dispatch({ type: "recover", session }); setSaveError(false); return true;
+    },
     startOpeningSample: () => { if (!checking.current) dispatch({ type: "opening-sample" }); },
     skipIntroduction: () => { if (!checking.current && state.session.encounter) dispatch({ type: "skip-introduction", id: state.session.encounter.id }); },
     newExpedition: () => { if (!checking.current) dispatch({ type: "new-expedition", day: parkDay }); },

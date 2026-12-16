@@ -1,7 +1,4 @@
-import { createAdventureSession, restoreSafariSession } from "./model";
+import { restoreSafariSession } from "./model";
+import { readSave } from "../../shared/storage/save-recovery";
 
-export function loadSafariSession() {
-  try {
-    return restoreSafariSession(JSON.parse(localStorage.getItem("pokesql:safari") ?? "null")) ?? createAdventureSession();
-  } catch { return createAdventureSession(); }
-}
+export const readSafariSave = () => readSave("safari", restoreSafariSession, 3);

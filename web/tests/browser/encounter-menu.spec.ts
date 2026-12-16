@@ -12,7 +12,9 @@ test.beforeEach(async ({ page }) => {
 
 test('the appearance dialogue becomes a command window; Catch opens SQL and Back retains its draft', async ({ page }, info) => {
   await page.setViewportSize({ width: 1600, height: 1200 });
-  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); await page.keyboard.press('a');
+  await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.locator('.safari-map')).toBeFocused();
+  await page.keyboard.press('a');
   await expect(page.getByText('A wild Caterpie appeared!', { exact: true })).toBeVisible();
   await expect(page.locator('.cm-content')).toHaveCount(0);
   const window = page.locator('.encounter-caption');
@@ -39,7 +41,9 @@ test('the appearance dialogue becomes a command window; Catch opens SQL and Back
 for (const viewport of [{ width: 820, height: 1180 }, { width: 1180, height: 820 }]) {
   test(`touch command window and Run work without opening SQL at ${viewport.width}x${viewport.height}`, async ({ page }, info) => {
     await page.setViewportSize(viewport); await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click(); await page.keyboard.press('a');
+    await page.goto('/'); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await expect(page.locator('.safari-map')).toBeFocused();
+    await page.keyboard.press('a');
     const menu = page.locator('.encounter-caption').getByRole('group', { name: 'Encounter commands' });
     await expect(menu).toBeVisible(); await expect(page.locator('.cm-content')).toHaveCount(0);
     const frame = (await page.locator('.safari-battle-scene').boundingBox())!;

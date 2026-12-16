@@ -1,3 +1,4 @@
+import { MAX_SQL_LENGTH } from "../../shared/sql/types";
 import { isParkExpedition } from "./safari-rotation";
 import { sessionZone, validParkTarget } from "./zones";
 import { isMapTarget } from "./encounter-catalog";
@@ -21,6 +22,8 @@ import { retireUnovaReferences } from "./retired-unova";
 import type { RegionId } from "./regions";
 import type { Direction, Position, WeatherId, ZoneId } from "./zones";
 import type { AssignmentId, SafariCheckReply, SafariEncounter, SafariFleeLimit, SafariPhase, SafariSession } from "./types";
+import { isSafariFleeLimit } from "./types";
+import { isSafariCatch } from "./catch";
 import { obstacleZone, obstacleAt, sanitizeObstacles, validObstacleState } from "./obstacles";
 import { obstacleFloor, relocateObstaclePlayer } from "./obstacle-model";
 
@@ -65,7 +68,6 @@ export function createAdventureSession(): SafariSession {
 export const visitedLocations = (session: SafariSession): ZoneId[] => [...new Set<ZoneId>(["pallet-town", ...(session.visited ?? []), session.zoneId])];
 const integer = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0;
 const record = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
-export const isSafariFleeLimit = (value: unknown): value is SafariFleeLimit => value === null || value === 5 || value === 8;
 function isSafariEncounter(value: unknown, zoneId: ZoneId, park?: SafariSession["park"]): value is SafariEncounter {
   const task = record(value) ? adventureTaskFor(value.assignmentId as AssignmentId) : undefined;
   const activity = record(value) && task && taskLocations[task] === zoneId && (starterChoices(task).length ? starterChoices(task).some(p => p.id === value.pokemonId) : value.pokemonId === taskPokemon[task as Exclude<AdventureTask, "oak">].id);
@@ -92,7 +94,7 @@ export function isSafariSession(value: unknown): value is SafariSession {
     || (value.layoutRevision !== undefined && !integer(value.layoutRevision))
     || !["up", "down", "left", "right"].includes(String(value.direction)) || !integer(value.steps)
     || !integer(value.grassSteps) || value.grassSteps > 6 || !integer(value.catches)
-    || typeof value.draft !== "string" || value.draft.length > 100_000
+    || typeof value.draft !== "string" || value.draft.length > MAX_SQL_LENGTH
     || (value.visited !== undefined && (!Array.isArray(value.visited) || value.visited.length > EXPLORATION_LOCATIONS.length
       || !value.visited.every(isZoneId) || new Set(value.visited).size !== value.visited.length))) return false;
   if (value.regionPositions !== undefined) {
@@ -117,12 +119,7 @@ export function isSafariSession(value: unknown): value is SafariSession {
   const encounter = value.encounter;
   if (encounter !== null && !isSafariEncounter(encounter, value.zoneId, value.park as SafariSession["park"])) return false;
   const caught = value.lastCatch;
-  const caughtId = record(caught) && isPokemonProfile(caught.pokemon) ? caught.pokemon.id : undefined;
-  if (caught !== null && (!record(caught) || typeof caught.encounterId !== "string" || !caught.encounterId
-    || !isPokemonProfile(caught.pokemon) || !integer(caught.attempts) || caught.attempts < 1
-    || !isSafariSpecies(caughtId)
-    || typeof caught.caughtAt !== "string" || !Number.isFinite(Date.parse(caught.caughtAt))
-    || new Date(caught.caughtAt).toISOString() !== caught.caughtAt)) return false;
+  if (caught !== null && (!isSafariCatch(caught) || !isSafariSpecies(caught.pokemon.id))) return false;
   if (encounter?.outcome === "fled" && record(caught) && caught.encounterId === encounter.id) return false;
   return encounter === null || encounter.outcome !== "caught" || (record(caught) && caught.encounterId === encounter.id && isPokemonProfile(caught.pokemon) && caught.pokemon.id === encounter.pokemonId);
 }

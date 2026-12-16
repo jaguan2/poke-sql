@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession, visitedLocations } from '../../src/features/safari/model';
 import { safariAssignment } from '../../src/features/safari/assignments';
@@ -20,7 +21,7 @@ async function step(page: Page, direction: Direction) {
 }
 async function saved(page: Page): Promise<SafariSession> { return page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!)); }
 async function edit(page: Page, sql: string) {
-  if (await page.locator('.safari-encounter').count()) await openSafariQuery(page);
+  await openSafariQuery(page);
   await page.locator('.cm-content').focus();
   await page.keyboard.press('ControlOrMeta+A');
   await page.keyboard.insertText(sql);
@@ -43,8 +44,8 @@ test('a new trainer walks from Pallet Town into Route 1 and resumes there offlin
   await page.locator('.safari-map').focus();
   for (const direction of routePath('pallet-town', { x: 6, y: 8 }, { x: 12, y: 0 })) await step(page, direction);
   expect((await saved(page)).encounter).toBeNull();
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
-  await context.setOffline(true);
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await downloadOfflinePacks(page, ['kanto']); await context.setOffline(true);
   await step(page, 'up');
   await expect(page.getByRole('group', { name: 'Route 1 exploration map' })).toBeVisible();
   expect(await saved(page)).toMatchObject({ zoneId: 'route-1', position: { x: 12, y: 39 }, visited: ['pallet-town', 'route-1'], catches: 0 });

@@ -1,3 +1,5 @@
+import { errorMessage } from "../shared/error-message";
+import { MAX_SQL_LENGTH } from "../shared/sql/types";
 import { useEffect, useRef, useState } from "react";
 import { readLocal, writeLocal } from "../shared/storage/local";
 import { trainerVictoryId, type TrainerStage, type TrainerVictory } from "../shared/pokemon/trainer-victory";
@@ -95,11 +97,11 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
           setResults([]);
         }
         catch (cause) {
-          setError((cause as Error).message);
+          setError(errorMessage(cause, "The battle could not start. Try again."));
         }
       },
       edit: (draft: string) => {
-        if (latest.current?.phase === "active" && !working.current && draft.length <= 100000)
+        if (latest.current?.phase === "active" && !working.current && draft.length <= MAX_SQL_LENGTH)
           put({ ...latest.current, draft });
       },
       submit: () => {

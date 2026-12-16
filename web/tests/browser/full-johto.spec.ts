@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import {test,expect,type Page} from '@playwright/test';
 import johtoTracks from '../../src/features/music/johto-tracks.json' with {type:'json'};
 import initSqlJs from 'sql.js';
@@ -18,8 +19,8 @@ const saved=(page:Page):Promise<SafariSession>=>page.evaluate(()=>JSON.parse(loc
 
 test('Johto area recordings all play and seek offline',async({page,context})=>{
  test.setTimeout(90000);
- await page.goto('/');await expect(page.getByText('Available offline',{exact:true})).toBeVisible({timeout:30000});
- await context.setOffline(true);await page.reload();
+ await page.goto('/');await expect(page.getByText('SQL available offline',{exact:true})).toBeVisible({timeout:30000});
+ await downloadOfflinePacks(page, ['johto', 'music']); await context.setOffline(true);await page.reload();
  const audio=page.getByLabel('Music playback');
  for(const track of johtoTracks){
   await page.getByLabel('Music track').selectOption(track.id);
@@ -126,7 +127,7 @@ test.describe('Johto adventure in the production browser',()=>{
    const hall=page.getByRole('region',{name:'Game window',exact:true}).getByRole('region',{name:'Hall of Fame',exact:true});
    await expect(hall).toContainText('Johto Champion');await expect(hall).toContainText('Bulbasaur');await hall.screenshot({path:info.outputPath('johto-hall.png')});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-   await expect(page.getByText('Available offline',{exact:true})).toBeVisible({timeout:60000});await context.setOffline(true);await page.reload();
+   await expect(page.getByText('SQL available offline',{exact:true})).toBeVisible({timeout:60000});await downloadOfflinePacks(page, ['johto', 'music']); await context.setOffline(true);await page.reload();
    await page.getByRole('button',{name:'Explore',exact:true}).click();await expect(hall).toBeVisible();expect((await collectionSnapshot(page)).captures).toHaveLength(collection.captures.length);
    expect((await collectionSnapshot(page)).captures.find(c=>c.id===champion.id)?.activity?.hallOfFame).toEqual(champion.activity?.hallOfFame);
   });

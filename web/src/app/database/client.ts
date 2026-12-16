@@ -38,32 +38,50 @@ function request(data: DbRequest): Promise<DbReply> {
 export function initDb(): Promise<DbReply> {
   initPromise ??= (async () => {
     let storageNotice: string | undefined;
-    if (!loaded) {
-      const response = await fetch(`${import.meta.env.BASE_URL}pokemon.sqlite`);
-      if (!response.ok) throw new Error(`Failed to load database (${response.status}).`);
-      original = new Uint8Array(await response.arrayBuffer());
-      try { saved = await loadSnapshot(); }
-      catch { storageNotice = "Local database storage is unavailable. Changes will last only for this session."; }
-      loaded = true;
-    }
-    worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-    worker.onerror = () => {
+    let booting = true;
+    let bootError: Error | undefined;
+    const activeWorker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
+    worker = activeWorker;
+    activeWorker.onerror = () => {
+      if (worker !== activeWorker) return;
       if (pending) cancelQuery("The SQL worker stopped unexpectedly. Run again to restore the last completed save.");
+      else if (booting) {
+        // Keep this initialization promise owned until its database reads settle.
+        bootError = new Error("The SQL worker could not load. Reload to try again.");
+        worker?.terminate();
+      }
       else {
         // An idle worker can also fail; do not send the next query to a dead
         // worker and make the user wait for an avoidable timeout.
         worker?.terminate(); worker = null; initPromise = null;
       }
     };
-    worker.onmessage = (event: MessageEvent<DbReply & { id: number }>) => {
-      if (!pending || event.data.id !== pending.id) return;
+    activeWorker.onmessage = (event: MessageEvent<DbReply & { id: number }>) => {
+      if (worker !== activeWorker || !pending || event.data.id !== pending.id) return;
       const active = pending;
       pending = null;
       clearTimeout(active.timer);
+      if (event.data.restart) {
+        activeWorker.terminate(); worker = null; initPromise = null;
+      }
       active.resolve(event.data);
     };
+    if (!loaded) {
+      const database = fetch(`${import.meta.env.BASE_URL}pokemon.sqlite`).then(async response => {
+        if (!response.ok) throw new Error(`Failed to load database (${response.status}).`);
+        return new Uint8Array(await response.arrayBuffer());
+      });
+      const snapshot = loadSnapshot().catch(() => {
+        storageNotice = "Local database storage is unavailable. Changes will last only for this session.";
+        return undefined;
+      });
+      [original, saved] = await Promise.all([database, snapshot]);
+      loaded = true;
+    }
+    if (bootError) throw bootError;
     const reply = await request({ action: "init", original, saved });
     if (reply.error) throw new Error(reply.error);
+    booting = false;
     saved = reply.snapshot ?? saved;
     return { ...reply, notice: reply.notice ?? storageNotice };
   })().catch(error => {

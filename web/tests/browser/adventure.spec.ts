@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
 import { adventureAssignment } from '../../src/features/safari/adventure';
@@ -146,8 +147,8 @@ test.describe('extended Kanto chapter', () => {
       await page.getByRole('button', { name: 'Start Hoenn journey', exact: true }).click();
       await waitForFlight(page);
       await expect.poll(async () => (await saved(page)).zoneId).toBe('littleroot-town');
-      await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
-      await context.setOffline(true);
+      await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+      await downloadOfflinePacks(page, ['kanto']); await context.setOffline(true);
       await page.reload();
       await page.getByRole('button', { name: 'Explore', exact: true }).click();
       await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Professor Birch');

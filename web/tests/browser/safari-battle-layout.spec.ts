@@ -11,6 +11,7 @@ for (const width of [1920, 1600, 1440, 1280, 1024, 620, 390, 320]) {
     }, nearSafariGrass());
     await page.goto('/');
     await page.getByRole('button', { name: 'Explore', exact: true }).click();
+    await expect(page.locator('.safari-map')).toBeFocused();
     await page.keyboard.press('ArrowLeft');
     const scene = page.locator('.safari-battle-scene');
     await expect(scene).toBeVisible();
@@ -176,7 +177,7 @@ test('native encounter scenery, Red and bitmap lettering remain available after 
     localStorage.setItem('pokesql:safari', JSON.stringify(session));
   }, nearSafariGrass());
   await page.goto('/');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   await page.locator('.safari-map').screenshot({ path: info.outputPath('red-on-route.png'), animations: 'disabled' });

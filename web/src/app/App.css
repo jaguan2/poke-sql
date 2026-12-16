@@ -451,13 +451,12 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
 
 /* Guided query hints and worked answers share the same disclosure controls. */
 .query-help { margin: 12px 0; }
-.practice-panel:has(.query-help details[open]) { max-height: 50vh; }
+.practice-panel:has(.query-help details[open]) { max-height: none; overflow: visible; }
 .query-help details { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
 .query-help summary { font-weight: 650; }
 .query-help pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel-raised); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.6; }
 .query-help h3 { font-size: 13px; margin: 12px 0 8px; }
 .worked-answer + .worked-answer { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 4px; }
-@media (max-width: 620px) { .practice-panel:has(.query-help details[open]) { max-height: none; } }
 
 /* Keep the desktop workspace comfortable on iPads and other touch computers. */
 @media (pointer: coarse) {

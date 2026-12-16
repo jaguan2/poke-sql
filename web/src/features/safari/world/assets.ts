@@ -16,12 +16,13 @@ async function loadWorldAsset(id: string, signal: AbortSignal): Promise<WorldAss
   const entry = maps[id];
   if (!entry) throw new Error("World map unavailable");
   const url = new URL(`${import.meta.env.BASE_URL}safari/${entry.tilemap}`, window.location.href);
-  const response = await fetch(url, { signal });
+  const metadataUrl = new URL(`${import.meta.env.BASE_URL}safari/${entry.metadata}`, window.location.href);
+  const [response, metadata] = await Promise.all([fetch(url, { signal }), fetch(metadataUrl, { signal })]);
   if (!response.ok) throw new Error("World tilemap unavailable");
-  const map = parseWorldTilemap(await response.json(), entry.width, entry.height);
-  const metadata = await fetch(new URL(`${import.meta.env.BASE_URL}safari/${entry.metadata}`, window.location.href), { signal });
   if (!metadata.ok) throw new Error("World terrain unavailable");
-  const terrain = parseTerrain(await metadata.json(), id, entry.width, entry.height);
+  const [tiles, details] = await Promise.all([response.json(), metadata.json()]);
+  const map = parseWorldTilemap(tiles, entry.width, entry.height);
+  const terrain = parseTerrain(details, id, entry.width, entry.height);
   signal.throwIfAborted();
   const image = new Image();
   // Removing the source cancels an in-flight decode when a queued neighbor is

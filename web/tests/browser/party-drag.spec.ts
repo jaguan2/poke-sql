@@ -46,7 +46,7 @@ test('dragging party members shifts order, previews without saving, and persists
   await member(party, first).dragTo(member(party, second));
   await expect.poll(async () => (await collectionSnapshot(page)).partyIds).toEqual(before.partyIds);
   const saved = await collectionSnapshot(page); expect(saved.captures).toEqual(before.captures); expect(saved.featuredIds).toEqual(before.featuredIds);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 30000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 30000 });
   await context.setOffline(true); await page.reload(); await page.getByRole('button', { name: 'PC Boxes', exact: true }).click();
   expect((await collectionSnapshot(page)).partyIds).toEqual(before.partyIds);
 });

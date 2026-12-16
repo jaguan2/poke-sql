@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { MUSIC_TRACKS } from '../../src/features/music/catalog';
@@ -77,8 +78,8 @@ test('all bundled tracks play offline, seek, and advance through the playlist', 
   const external: string[] = [];
   page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:4175/')) external.push(request.url()); });
   await openWorkspace(page);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
-  await context.setOffline(true);
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await downloadOfflinePacks(page, ['music']); await context.setOffline(true);
   await openWorkspace(page);
   const audio = page.locator('audio');
   for (const track of MUSIC_TRACKS) {
@@ -106,8 +107,8 @@ test('all bundled tracks play offline, seek, and advance through the playlist', 
 
 test('cached audio answers byte ranges with the exact original bytes', async ({ page, context }) => {
   await openWorkspace(page);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
-  await context.setOffline(true);
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await downloadOfflinePacks(page, ['music']); await context.setOffline(true);
   await openWorkspace(page);
   const file = MUSIC_TRACKS[0].file;
   const original = readFileSync(`public/music/${file}`);

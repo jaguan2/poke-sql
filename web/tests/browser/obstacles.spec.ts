@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import { zoneById, type ZoneId, type Direction } from '../../src/features/safari/zones';
@@ -31,7 +32,7 @@ for (const smooth of [false, true]) {
     await map.focus(); await page.keyboard.down('w'); await page.waitForTimeout(300); await page.keyboard.up('w'); await page.waitForTimeout(100);
     if (smooth) expect(Number(await map.getAttribute('data-y'))).toBeLessThan(24.6);
     else expect((await saved(page)).position.y).toBeLessThan(25);
-    await page.getByText('Available offline', { exact: true }).waitFor(); await context.setOffline(true);
+    await page.getByText('SQL available offline', { exact: true }).waitFor(); await downloadOfflinePacks(page, ['kanto', 'hoenn']); await context.setOffline(true);
     const edits = (await saved(page)).fieldObstacles;
     await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
     expect((await saved(page)).fieldObstacles).toEqual(edits);

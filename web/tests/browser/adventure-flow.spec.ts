@@ -51,6 +51,7 @@ async function seed(page: Page) {
     };
   }), { collection, session });
   await page.reload(); await page.getByRole('button', { name: 'Explore', exact: true }).click();
+  await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Bill');
 }
 
 test.describe('regional story and exploration flow', () => {

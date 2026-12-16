@@ -1,3 +1,4 @@
+import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import { createSafariSession } from '../../src/features/safari/model';
 import { regionPortals } from '../../src/features/safari/regions';
@@ -89,9 +90,9 @@ for (const [from, to, theme, stays] of [
     ].find(p => isWalkable(zoneById(from), p))!;
     await seed(page, from, { x: approach.x, y: approach.y });
     await open(page);
-    await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+    await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
     await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true);
-    await context.setOffline(true);
+    await downloadOfflinePacks(page, ['music']); await context.setOffline(true);
     const audio = page.getByLabel('Music playback');
     await play(page);
     await audio.evaluate((a: HTMLAudioElement) => { a.currentTime = 30; });

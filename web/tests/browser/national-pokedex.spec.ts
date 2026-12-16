@@ -63,6 +63,8 @@ test('two open tabs merge sightings without granting ownership or losing either 
       encounter: { id: `two-tabs-${id}`, pokemonId: id, level: 10, assignmentId: 'field-notes', attempts: 0, outcome: 'active', fleeAfter: 8 },
     });
     await tab.goto('/'); await tab.locator('.cm-content').waitFor();
+    await tab.getByRole('button', { name: 'Explore', exact: true }).click();
+    await expect(tab.getByRole('button', { name: 'Run away', exact: true })).toBeVisible();
   }
   for (const tab of [page, second]) {
     await tab.getByRole('button', { name: 'Explore', exact: true }).click();

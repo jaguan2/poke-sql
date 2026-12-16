@@ -1,3 +1,4 @@
+import { MAX_SQL_LENGTH } from "../../shared/sql/types";
 import data from "./battle-data.json" with { type: "json" };
 import type { TrainerStage } from "../../shared/pokemon/trainer-victory";
 interface Species {
@@ -64,7 +65,6 @@ export interface BattleAction {
   expectedDamage: number | null;
   partyId: string | null;
 }
-export const battleLocation = (stage: TrainerStage) => stage === "rival" ? "route-1" : "pewter-gym";
 export const trainerName = (stage: TrainerStage) => stage === "rival" ? "Rival" : "Brock";
 export const fighterName = (fighter: Fighter) => species[fighter.pokemonId].name;
 export function availableMoves(pokemonId: number, level: number): number[] {
@@ -192,8 +192,8 @@ export function isTrainerBattle(value: unknown): value is TrainerBattle {
   const b = value as TrainerBattle;
   if (b.version !== 1 || !(b.stage === "rival" || b.stage === "brock") || ![1, 4, 7].includes(b.starterId) || typeof b.id !== "string" || !b.id || b.id.length > 100
     || !Number.isSafeInteger(b.turn) || b.turn < 0 || b.turn > 10000 || !Number.isInteger(b.potions) || b.potions < 0 || b.potions > 2
-    || typeof b.draft !== "string" || b.draft.length > 100000
-    || (b.lastAssistedSql !== undefined && (typeof b.lastAssistedSql !== "string" || b.lastAssistedSql.length > 100000)) || !Array.isArray(b.log) || b.log.length > 16 || b.log.some(l => typeof l !== "string" || l.length > 500))
+    || typeof b.draft !== "string" || b.draft.length > MAX_SQL_LENGTH
+    || (b.lastAssistedSql !== undefined && (typeof b.lastAssistedSql !== "string" || b.lastAssistedSql.length > MAX_SQL_LENGTH)) || !Array.isArray(b.log) || b.log.length > 16 || b.log.some(l => typeof l !== "string" || l.length > 500))
     return false;
   const valid = (p: Fighter) => p && typeof p.id === "string" && p.id.length > 0 && p.id.length <= 160 && Number.isInteger(p.pokemonId) && p.pokemonId >= 1 && p.pokemonId <= 151 && !!species[p.pokemonId] && Number.isInteger(p.level) && p.level >= 1 && p.level <= 100 && Number.isInteger(p.hp) && p.hp >= 0 && p.hp <= maxHp(p) && typeof p.shiny === "boolean" && availableMoves(p.pokemonId, p.level).length > 0;
   if (!Array.isArray(b.party) || !b.party.length || b.party.length > 6 || !b.party.every(valid) || new Set(b.party.map(p => p.id)).size !== b.party.length || !Array.isArray(b.opponents) || !b.opponents.every(valid))

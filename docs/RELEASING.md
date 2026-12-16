@@ -32,14 +32,14 @@ bytes in `update-transfer.json`. The fixture measures a version-only
 change. Audio, maps or Electron changes can make real updates larger. A second
 case verifies the full-download fallback with an empty cache.
 
-The outputs for 0.2.7 are:
+The outputs for 0.2.8 are:
 
 | File | Purpose |
 | --- | --- |
-| `web/release/nsis-web/PokeSQL-0.2.7-setup.exe` | Small first-time installer |
-| `web/release/nsis-web/poke-sql-web-0.2.7-x64.nsis.7z` | Downloaded application payload |
+| `web/release/nsis-web/PokeSQL-0.2.8-setup.exe` | Small first-time installer |
+| `web/release/nsis-web/poke-sql-web-0.2.8-x64.nsis.7z` | Downloaded application payload |
 | `web/release/nsis-web/latest.yml` | Stable update feed with checksums |
-| `web/release/PokeSQL-0.2.7-portable.exe` | Complete offline/manual-update build |
+| `web/release/PokeSQL-0.2.8-portable.exe` | Complete offline/manual-update build |
 
 The installer URL targets that exact version's release. Before publication, run
 it beside the matching payload to install without a remote download. A local
@@ -50,14 +50,14 @@ EXE is an installer, and the installed app performs subsequent update checks.
 ## Publish a version
 
 1. Run `npm.cmd version <new-version> --no-git-tag-version` from `web/` to update
-   both package files. The prepared local version is `0.2.7`.
+   both package files. The prepared local version is `0.2.8`.
 2. Commit the reviewed source, workflow and lockfile changes. Keep generated
    binaries out of the commit. Push the source normally.
 3. Tag that commit and push the tag, for example:
 
    ```powershell
-   git tag v0.2.7
-   git push origin v0.2.7
+   git tag v0.2.8
+   git push origin v0.2.8
    ```
 
 4. The **Windows build and draft release** workflow runs the production
@@ -113,18 +113,18 @@ unchanged, and a normal push dry run succeeded. No force push is needed.
 
 ## Updating existing 0.2.0 downloads
 
-1. Close PokéSQL and run the 0.2.7 setup. For a local build, keep the matching
-   0.2.7 `.nsis.7z` payload beside the small installer. Use the installed shortcut
+1. Close PokéSQL and run the 0.2.8 setup. For a local build, keep the matching
+   0.2.8 `.nsis.7z` payload beside the small installer. Use the installed shortcut
    afterward. The application ID, origin and profile directory stay the same.
 2. For a portable copy, replace the portable application with the newer portable
    build. Keep its profile location intact. Do not copy application files into
    the saved-data directory.
-3. Publish reviewed `v0.2.7` release assets and `latest.yml` for automatic updates
+3. Publish reviewed `v0.2.8` release assets and `latest.yml` for automatic updates
    from installed copies. Draft releases and uncommitted source changes do not
    reach installed users. Versions must increase; repeated 0.2.0 builds cannot
    trigger an automatic 0.2.0-to-0.2.0 update.
 
-The local 0.2.7 build does not publish a release. At verification time the public
+The local 0.2.8 build does not publish a release. At the November 28 verification, the public
 latest-release endpoint returned 404, so there is no publicly readable update
 release to deliver automatically. If the source repository is private, host
 release assets in an accessible distribution repository and configure the feed
@@ -136,6 +136,26 @@ and the new package against the same disposable profile. Set
 upgrades, including SQL snapshots/drafts, PC captures, extra imported fields
 and featured Pokémon. This never targets the live user profile.
 
+
+## Local dev rebuild — December 15, 2026
+
+Version 0.2.8 includes the current dev working tree's cleanup and startup
+optimizations. The root `PokeSQL.exe` and matching
+`poke-sql-web-0.2.8-x64.nsis.7z` are verified copies of the release outputs.
+The installer is 672,603 bytes, payload 315,618,002 bytes and portable build
+299,231,805 bytes. Keep the root installer and its payload together for local
+setup. The superseded root payload was removed; archived 0.2.7 release outputs
+remain under `web/release/`.
+
+Build/release integrity checks, 8 updater unit tests and 12 packaged desktop
+checks pass, including a real 0.2.7→0.2.8 upgrade against a disposable profile.
+SQL snapshots/drafts, PC captures, unknown fields and highlights are preserved.
+The differential updater case was skipped; offline, tampered and complete
+download cases pass. No live profile was used and no downloaded update executed.
+Evidence is under `web/test-results/installer-2026-12-15/`, with hashes and build
+provenance also in `web/release/local-build.json`. No release, commit, push or tag
+was made. Installed copies need published matching release assets to receive an
+automatic update; this rebuild is available locally.
 
 ## Local dev rebuild — November 28, 2026
 

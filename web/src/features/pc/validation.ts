@@ -1,3 +1,4 @@
+import { MAX_SQL_LENGTH } from "../../shared/sql/types";
 import { isPokemonProfile } from "../../shared/pokemon/profile";
 import { isEncounterLevel } from "../../shared/pokemon/encounter-level";
 import balls from "../../shared/pokemon/ball-themes.json" with { type: "json" };
@@ -29,7 +30,7 @@ export function isCaptureReceipt(v: unknown): v is CaptureReceipt {
     && date(v.firstRecordedAt) && (v.caughtAt === null || date(v.caughtAt))
     && (v.source === "legacy" || (v.caughtAt !== null && v.ball !== null && v.level !== null))
     && (v.location === null || text(v.location, 100)) && positive(v.attempts)
-    && (v.sql === null || text(v.sql, 100_000))
+    && (v.sql === null || text(v.sql, MAX_SQL_LENGTH))
     && (v.assisted === undefined || typeof v.assisted === "boolean")
     && (v.activity === undefined || isActivityReward(v.activity) && v.source === "safari"
       && (v.activity.kind === "catch" || v.id === adventureRewardId(v.activity.kind)));

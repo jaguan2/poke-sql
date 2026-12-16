@@ -61,7 +61,7 @@ test('maximum statement batch and repeated queries stay usable', async ({ page }
   await expect(page.getByRole('alert')).toContainText('100,000 characters');
   await run(page, 'SELECT name, sprite_url FROM pokedex WHERE id = 25;');
   await expect.poll(() => page.locator('img.sprite').evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 96)).toBe(true);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
   const metrics = { readyMs, batchMs, renderedCells, editMs, repeatedRunMs: runs };

@@ -188,7 +188,7 @@ test('walking controls, collisions, biome pools and featured areas work with key
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('radio', { name: 'Dusk Ball', exact: true }).check();
   await page.getByRole('button', { name: 'Done', exact: true }).click();
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await page.screenshot({ path: info.outputPath('safari-forest-desktop.png'), animations: 'disabled' });
 });
 
@@ -237,7 +237,7 @@ test('Safari survives offline reload without replaying its SQL draft and catches
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
   const id = await encounter(page);
   await edit(page, 'DROP TABLE pokemon;');
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
   await context.setOffline(true); await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();

@@ -52,7 +52,7 @@ test('first map entry starts Adventure, teaches walking and SQL, and resumes wit
   await expect(page.locator('.cm-content')).toContainText("WHERE name = 'Bulbasaur'");
   await page.screenshot({ path: info.outputPath('tutorial-first-sql.png') });
   expect((await collectionSnapshot(page)).captures).toHaveLength(0);
-  await expect(page.getByText('Available offline', { exact: true })).toBeVisible({ timeout: 25000 });
+  await expect(page.getByText('SQL available offline', { exact: true })).toBeVisible({ timeout: 25000 });
   await context.setOffline(true);
   await page.reload();
   await page.getByRole('button', { name: 'Explore', exact: true }).click();
