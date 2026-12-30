@@ -1,4 +1,5 @@
 const icons = {
+  gift: { path: "M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C2 8 6 -3 12 8C18 -3 22 8 12 8" },
   book: { path: "M12 5C8 2 3 4 3 4v15s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Zm0 0v15" },
   trophy: { path: "M8 3h8v6a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 1v6m-4 2h8" },
   terminal: { path: "M4 4h16v16H4V4Zm3 4 3 3-3 3m5 1h5" },

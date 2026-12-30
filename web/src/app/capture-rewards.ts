@@ -1,3 +1,4 @@
+import { scope } from "../shared/storage/account";
 import { readLocal } from "../shared/storage/local";
 import { isMysteryRound, mysterySolved, recordMysteryGuess } from "../features/mystery/model";
 import type { MysteryRound } from "../features/mystery/model";
@@ -20,7 +21,7 @@ export function readLegacyCollection(): LegacyImport {
   const backup: Record<string, string | null> = {};
   try {
     for (const key of ["encounters", "safari", "mystery-round", "daily-mystery-round"])
-      backup[key] = localStorage.getItem(`pokesql:${key}`);
+      backup[key] = localStorage.getItem(scope + `pokesql:${key}`);
   } catch { return { discoveries: [], consumedIds: [], backup: null }; }
   const daily = readLocal("daily-mystery-round", null, isDailyMysteryRound);
   const random = readLocal("mystery-round", null, isMysteryRound);
@@ -52,7 +53,7 @@ function legacySafariCatch(raw: string | null | undefined): SafariCatch | null {
 }
 
 export function collectionDiscoveries(collection: Collection | null): PokemonEncounter[] {
-  return recordCollectionEncounters([], collection?.captures.flatMap(capture => [
+  return recordCollectionEncounters([], collection?.captures.filter(c => c.source !== "gift").flatMap(capture => [
     { pokemon: capture.pokemon, firstFoundAt: capture.firstRecordedAt },
     ...(capture.training?.evolutions.map(e => ({ pokemon: e.pokemon, firstFoundAt: e.evolvedAt ?? capture.firstRecordedAt })) ?? []),
   ].map(entry => ({ ...entry, bestGuessCount: capture.attempts, sources: [...capture.sources] }))) ?? []);

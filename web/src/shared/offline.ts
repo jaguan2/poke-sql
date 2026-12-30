@@ -1,8 +1,10 @@
+import { accountId } from "./storage/account";
 /** Activation alone does not mean this page is controlled. Wait for both
  * lifecycle events before promising that an offline reload is ready. */
 export function prepareOffline(onStatus: (status: string) => void): () => void {
   let disposed = false;
   const report = (text: string) => { if (!disposed) onStatus(text); };
+  if (accountId) return () => { disposed = true; };
   if (location.protocol === "pokesql:") { report("Available offline"); return () => { disposed = true; }; }
   if (!import.meta.env.PROD) { report("Development mode"); return () => { disposed = true; }; }
   if (!("serviceWorker" in navigator)) { report("Offline caching unavailable"); return () => { disposed = true; }; }

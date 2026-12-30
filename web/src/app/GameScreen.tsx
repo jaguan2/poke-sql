@@ -1,6 +1,7 @@
 import type { useWorkspace } from "./use-workspace";
 import { SqlEditor } from "./components/SqlEditor";
 import { SafariZone } from "../features/safari/SafariZone";
+import { GiftItems } from "../features/pc/GiftItems";
 import { Bag } from "../features/safari/Bag";
 import { SafariParkLodge } from "../features/safari/SafariParkLodge";
 import { StoryBattlePrompt, TrainerBattleWindow, BattleSqlPanel } from "../features/battle/TrainerBattle";
@@ -18,7 +19,7 @@ export default function GameScreen({ workspace, flightRequested, onFlightOpened,
   const { trainerBattle, battleStage } = game;
   const areaMusic = safari.areaMusic;
   const chapter = adventureChapter(safari.session);
-  if (showBag) return <Bag session={safari.session} canUse={!safari.recovery && safari.phase === "roaming" && !safari.slideMs && !busy} saveError={safari.saveError} onUse={safari.actions.useItem} onClose={actions.openSafari}
+  if (showBag) return <Bag training={<GiftItems pc={pc} disabled={busy || !!trainerBattle.battle || safari.phase !== "roaming" || !!safari.recovery} />} session={safari.session} canUse={!safari.recovery && safari.phase === "roaming" && !safari.slideMs && !busy} saveError={safari.saveError} onUse={safari.actions.useItem} onClose={actions.openSafari}
     onFly={onFly} />;
   return safari.recovery ? <SaveRecovery name={safari.session.park ? "Safari Zone" : "Adventure"} problem={safari.recovery} onStartNew={safari.actions.recover} />
         : safari.session.park && !parkUnlocked ? <section className="safari-park-locked" aria-label="Game window"><h2>Safari Zone</h2><p>The ranger is preparing your expedition. Choose your first partner with Professor Oak to enter.</p><button className="btn" onClick={() => actions.navigate("safari")}>Visit Professor Oak</button></section>

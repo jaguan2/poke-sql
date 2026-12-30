@@ -2,8 +2,17 @@
 
 PokéSQL is a local React application with a SQLite Web Worker and an optional
 sandboxed Electron shell. The frontend uses a feature-oriented structure:
-behavior, content, styles, and components for a feature live together. There is
-no backend and no runtime API dependency.
+behavior, content, styles, and components for a feature live together. Standalone builds
+need no backend. [Hosted mode](HOSTING.md) adds a Fastify session and save API.
+
+Hosted startup takes an account-scoped Web Lock before opening the app. The
+controller in `web/src/app/hosted-save.ts` compares local component fingerprints
+with the last acknowledged revision and restores localStorage, PC and SQLite
+before React reads them. An interrupted restore restarts from the server.
+Committed storage writes notify a serialized upload loop. A revision check on
+the authenticated PostgreSQL row prevents stale writes. Only changed PC and
+database snapshots accompany normal progress updates. The server stores SQLite
+as opaque bytes. The SQL worker never automatically executes a restored draft.
 
 The incremental layered-map exporter, rendering boundary, community research
 and migration plan are documented in [World maps](WORLD_MAPS.md).

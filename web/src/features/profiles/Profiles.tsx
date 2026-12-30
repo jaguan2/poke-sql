@@ -8,7 +8,7 @@ import { PersonalizationPage } from "./PersonalizationPage";
 import { TrainerCard } from "./TrainerCard";
 import type { ProfileProgress } from "./TrainerCard";
 
-interface Props {
+interface Props { titleReward?: string;
   name: string; trainer: TrainerId; identity: TrainerIdentity; progress: ProfileProgress;
   ballTheme: string; saveError: boolean;
   featuredPokemon: ReactNode;
@@ -16,11 +16,11 @@ interface Props {
   onDone: () => void;
 }
 
-export function Profiles({ name, trainer, identity, progress, ballTheme, saveError, featuredPokemon, onNameChange, onTrainerChange, onDone }: Props) {
+export function Profiles({ titleReward, name, trainer, identity, progress, ballTheme, saveError, featuredPokemon, onNameChange, onTrainerChange, onDone }: Props) {
   const [style, setStyle] = useState<"all" | "boy" | "girl">("all");
   return <PersonalizationPage title="Trainer ID" description="Trainer name, appearance and collection progress." saveError={saveError} onDone={onDone}>
     <div className="profile-identity">
-      <TrainerCard name={name} trainer={trainer} identity={identity} progress={progress} ballTheme={ballTheme} />
+      <TrainerCard titleReward={titleReward} name={name} trainer={trainer} identity={identity} progress={progress} ballTheme={ballTheme} />
       <section className="profile-name-panel" aria-labelledby="trainer-name-title">
         <h3 id="trainer-name-title">Trainer details</h3>
         <label htmlFor="trainer-name">Trainer name</label>

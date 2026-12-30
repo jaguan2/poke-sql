@@ -1,3 +1,5 @@
+import { AccountLink, ServerStatus } from "./HostedSave";
+import { accountId } from "../shared/storage/account";
 import { preloadEditor, SqlEditor, GameControllers, GameScreen, PersonalPokedex, PCBoxes, Profiles, Settings, PracticeCatalog, WorkspaceLibrary, MysteryNotebook, MysteryPanel } from "./deferred-screens";
 import { DeferredScreen } from "./components/DeferredScreen";
 import { NavigationIcon } from "./components/NavigationIcon";
@@ -6,11 +8,17 @@ import { confirmAction } from "../shared/ui/action-feedback";
 import "./interaction-motion.css";
 import "../shared/ui/GameWindows.css";
 import { QueryResults } from "../shared/ui/QueryResults";
+import { useServerGifts } from "../features/profiles/server-gifts";
+import { GiftBox } from "../features/profiles/GiftBox";
+import { useDeliveries } from "../features/profiles/deliveries";
+import { activeGift } from "../shared/gift-catalog";
+import { useGifts } from "../features/profiles/gifts";
 import { Sidebar } from "./components/Sidebar";
 import { useEffect, useRef, useState } from "react";
 import { readLocal, writeLocal } from "../shared/storage/local";
 import { QueryHelp } from "../features/practice/QueryHelp";
-import { MusicPlayer } from "../features/music/MusicPlayer";
+import { SoundContext, useSoundSettings, playEffect } from "../shared/sound";
+import { MusicPlayer, useMusicPreferences } from "../features/music/MusicPlayer";
 import { mysterySolved } from "../features/mystery/model";
 import { useWorkspace } from "./use-workspace";
 import { currentPokemon } from "../features/pc/progression";
@@ -39,11 +47,29 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(() => readLocal("menu-open", true, (value): value is boolean => typeof value === "boolean"));
   const [flightRequested, setFlightRequested] = useState(false);
 
+  const box = useGifts(today);
+  const feed = useDeliveries(activeNavigation === "gifts");
+  const claims = pc.collection?.giftClaims ?? [];
+  const serverGifts = useServerGifts(activeNavigation === "gifts", claims);
+  const deliveries = feed.gifts.filter(g => activeGift(g, today) && !claims.some(c => c.id === g.id));
+  const music = useMusicPreferences();
+  const sounds = useSoundSettings();
+  useEffect(() => {
+    if (showBag) return playEffect("bag", sounds.output);
+  }, [showBag, sounds.output]);
   if (loadError) return <div className="load-screen"><h1>Could not load PokéSQL</h1><p>{loadError}</p><button className="btn" onClick={() => location.reload()}>Try again</button></div>;
   if (!ready) return <div className="load-screen"><img src={`${import.meta.env.BASE_URL}sprites/items/poke-ball.png`} alt="" width={64} height={64} className="spin" /><p>Loading your Pokédex…</p></div>;
   const areaMusic = showSafari ? safari?.areaMusic : undefined;
 
-  return <div className="app" onClick={confirmAction}>
+  return <SoundContext.Provider value={sounds}><div className="app" onClick={confirmAction}>
+    {serverGifts.notifications.length > 0 && <aside className="gift-arrival" aria-label="Mystery Gift notification">
+      <div role="status"><strong>New Mystery Gift</strong>
+        <div>{serverGifts.notifications.length === 1 ? serverGifts.notifications[0].title
+          : serverGifts.notifications.length + " gifts are waiting"}</div>
+      </div>
+      <button className="btn btn-primary" disabled={busy} onClick={() => actions.navigate("gifts")}>Open Gift Box</button>
+      <button className="btn btn-secondary" aria-label="Dismiss gift notification" onClick={serverGifts.dismiss}>×</button>
+    </aside>}
     <header className="header">
       <div className="brand">
         <button className="btn btn-secondary menu-button" aria-label={menuOpen ? "Hide menu" : "Show menu"} title={menuOpen ? "Hide menu" : "Show menu"}
@@ -58,6 +84,7 @@ export default function App() {
         <h1>Poké<span className="brand-accent">SQL</span></h1>
       </div>
       <div className="header-personalization">
+        {accountId && <AccountLink busy={busy || pc.busy || !!pc.pendingCount} />}
         <button className="btn btn-secondary header-icon profiles-button" ref={profileButton} aria-label="Profiles" title="Trainer ID" aria-pressed={showProfiles} disabled={busy} onClick={actions.openProfiles}>
           <NavigationIcon name="trainer" />
         </button>
@@ -75,19 +102,24 @@ export default function App() {
       </div>
     </header>
     <div className={`body${menuOpen ? "" : " menu-collapsed"}`}>
-      <Sidebar collapsed={!menuOpen} active={activeNavigation} busy={busy} pokedexCount={encounters.length} pcCount={pc.collection?.captures.length ?? 0} completedCount={completedCount} challengeCount={challengeCount} onNavigate={actions.navigate} />
+      <Sidebar giftCount={box.pending.length + deliveries.length + serverGifts.pending.length} collapsed={!menuOpen} active={activeNavigation} busy={busy} pokedexCount={encounters.length} pcCount={pc.collection?.captures.length ?? 0} completedCount={completedCount} challengeCount={challengeCount} onNavigate={actions.navigate} />
       <main className={`main${isMystery && showWorkspace ? " mystery-workspace" : ""}`}>
         {!showPc && pc.pendingCount > 0 && pc.error && <div className="notice dataset-update" role="status">{pc.pendingCount} caught Pokémon {pc.pendingCount === 1 ? "is" : "are"} waiting to be saved to PC Boxes. {pc.error} Keep this window open if device storage is blocked. <button className="btn" disabled={pc.busy} onClick={() => void pc.retry()}>Retry PC save</button></div>}
         {needsGame && <DeferredScreen><GameControllers {...gameProps} /></DeferredScreen>}
         <DeferredScreen key={activeNavigation}>
-        {showProfiles && !game ? <p role="status">Loading trainer progress…</p> : showProfiles ? <Profiles name={trainerName} trainer={trainer} identity={trainerIdentity} progress={profileProgress} ballTheme={ballTheme} saveError={profileSaveError}
+        {showProfiles && !game ? <p role="status">Loading trainer progress…</p> : showProfiles ? <Profiles titleReward={box.equipped?.title} name={trainerName} trainer={trainer} identity={trainerIdentity} progress={profileProgress} ballTheme={ballTheme} saveError={profileSaveError}
           featuredPokemon={<FeaturedPokemon collection={pc.collection} busy={pc.busy || pc.pendingCount > 0} error={pc.error} onCommand={pc.command} onRetry={pc.retry} onOpenPc={() => actions.navigate("pc")} />}
           onNameChange={actions.changeTrainerName} onTrainerChange={actions.changeTrainer}
           onDone={() => { returnFocus.current = profileButton.current; actions.closePersonalization(); }} />
-        : showSettings ? <Settings skipIntroductions={skipIntroductions} skipCaptures={skipCaptures} musicEnabled={musicEnabled}
+        : showSettings ? <Settings musicVolume={music.preferences.volume} musicMuted={music.preferences.muted}
+          onMusicVolumeChange={volume => music.updatePreferences({ volume, muted: false })} skipIntroductions={skipIntroductions} skipCaptures={skipCaptures} musicEnabled={musicEnabled}
           onSkipIntroductionsChange={actions.changeSkipIntroductions} onSkipCapturesChange={actions.changeSkipCaptures} onMusicEnabledChange={actions.changeMusicEnabled} ballTheme={ballTheme} autocomplete={autocomplete} safariFleeAfter={safariFleeAfter} saveError={profileSaveError}
           onThemeChange={actions.changeTheme} onAutocompleteChange={actions.changeAutocomplete} onSafariFleeAfterChange={actions.changeSafariFleeAfter}
           onDone={() => { returnFocus.current = settingsButton.current; actions.closePersonalization(); }} />
+        : activeNavigation === "gifts" ? <GiftBox server={serverGifts} box={box} feed={{ ...feed, gifts: deliveries }} claims={claims}
+            disabled={pc.busy || !pc.collection || !!pc.pendingCount} error={pc.error}
+            claim={gift => void pc.command({ type: "claim-gift", gift })}
+            onBag={() => actions.navigate("bag")} onPc={() => actions.navigate("pc")} onProfile={actions.openProfiles} />
         : catalogKind ? <PracticeCatalog kind={catalogKind} filters={catalogFilters[catalogKind]} completed={completed} drafts={drafts} busy={busy} onFiltersChange={filters => actions.setCatalogFilters(catalogKind, filters)} onSelect={catalogKind === "samples" ? actions.selectSample : actions.selectChallenge} onFreePractice={() => actions.navigate("workspace")} />
         : libraryView ? <WorkspaceLibrary view={libraryView} schema={editorSchema} history={history} saved={saved} busy={busy} schemaTitle={isMystery ? "Mystery schema" : challenge ? "Challenge schema" : "Schema"}
           onPreviewSql={actions.previewSql} onGuideSql={actions.loadGuideSql} onLoadSql={actions.loadSql} onDeleteSaved={actions.deleteSaved} onClearHistory={actions.clearHistory} />
@@ -133,9 +165,10 @@ export default function App() {
         </div>
         </>}
         </DeferredScreen>
-        <MusicPlayer enabled={musicEnabled} areaRegion={showSafari ? safari?.regionName : undefined} areaMusic={areaMusic} />
-        <footer className="workspace-status"><span>SQLite · stored on this device</span><span role="status">{offlineStatus}</span></footer>
+        <MusicPlayer music={music} master={sounds.master} enabled={musicEnabled} areaRegion={showSafari ? safari?.regionName : undefined} areaMusic={areaMusic} />
+        <footer className="workspace-status">{accountId ? <><span>SQLite · hosted account</span><ServerStatus /></> :
+          <><span>SQLite · stored on this device</span><span role="status">{offlineStatus}</span></>}</footer>
       </main>
     </div>
-  </div>;
+  </div></SoundContext.Provider>;
 }

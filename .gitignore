@@ -27,3 +27,6 @@ data/raw/
 # Editor / OS noise
 .DS_Store
 Thumbs.db
+
+# Local hosted credentials
+/.env

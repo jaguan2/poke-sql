@@ -1,3 +1,4 @@
+import { scope } from "../../shared/storage/account";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { acknowledgeCapture, pendingCaptures, queueCapture } from "./pending";
 import { updateCollection } from "./persistence";
@@ -53,7 +54,7 @@ export function useCollection(readLegacy: () => LegacyImport) {
   }), [enqueue, readLegacy]);
 
   useEffect(() => {
-    const connection = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel("pokesql-pc");
+    const connection = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(scope + "pokesql-pc");
     channel.current = connection;
     if (connection) connection.onmessage = () => { void retry(); };
     void retry();

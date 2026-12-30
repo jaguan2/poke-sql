@@ -19,15 +19,30 @@ class Container extends EventTarget {
   control(worker: Worker | null) { this.controller = worker; this.dispatchEvent(new Event('controllerchange')); }
 }
 const tick = () => new Promise(resolve => setImmediate(resolve));
-function prepare(container?: Container, protocol = 'http:') {
+function prepare(container?: Container, protocol = 'http:', accountId?: string) {
   const source = readFileSync('src/shared/offline.ts', 'utf8').replaceAll('import.meta.env.PROD', 'true').replaceAll('import.meta.env.BASE_URL', JSON.stringify('/'));
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
   const exports: any = {};
-  runInNewContext(js, { exports, navigator: container ? { serviceWorker: container } : {}, location: { protocol } });
+  const require = (id: string) => {
+    if (id !== './storage/account') throw new Error('Unexpected offline dependency ' + id);
+    return { accountId };
+  };
+  runInNewContext(js, { exports, require, navigator: container ? { serviceWorker: container } : {}, location: { protocol } });
   const status: string[] = [];
   const dispose = exports.prepareOffline((s: string) => status.push(s));
   return { status, dispose, last: () => status.at(-1) };
 }
+
+test('hosted sessions skip service worker registration', async () => {
+  const container = new Container(Promise.resolve(new Registration()));
+  let registered = false;
+  container.register = () => { registered = true; return container.result; };
+  const state = prepare(container, 'https:', 'hosted-trainer');
+  await tick();
+  expect(registered).toBe(false);
+  expect(state.status).toEqual([]);
+  state.dispose();
+});
 
 test('offline readiness requires control by the activated registered worker', async () => {
   const registration = new Registration(), worker = new Worker('activated');
@@ -36,9 +51,9 @@ test('offline readiness requires control by the activated registered worker', as
   await tick();
   expect(state.last()).toBe('Reload to enable offline access');
   container.control(new Worker('activated'));
-  expect(state.last()).not.toBe('Available offline');
+  expect(state.last()).not.toBe('SQL available offline');
   container.control(worker);
-  expect(state.last()).toBe('Available offline');
+  expect(state.last()).toBe('SQL available offline');
   state.dispose();
   const count = state.status.length;
   container.control(null); worker.change('redundant'); registration.dispatchEvent(new Event('updatefound'));
@@ -52,7 +67,7 @@ test('controller and worker activation events may arrive in either order', async
   container.controller = worker;
   const state = prepare(container); await tick();
   expect(state.last()).toBe('Preparing offline access…');
-  worker.change('activated'); expect(state.last()).toBe('Available offline');
+  worker.change('activated'); expect(state.last()).toBe('SQL available offline');
   state.dispose();
 });
 
@@ -65,16 +80,16 @@ test('failed installs, retry and waiting updates retain the usable old version',
   const retry = new Worker('installing'); registration.installing = retry; registration.dispatchEvent(new Event('updatefound'));
   expect(state.last()).toBe('Preparing offline access…');
   registration.installing = null; registration.active = retry; container.control(retry); retry.change('activated');
-  expect(state.last()).toBe('Available offline');
+  expect(state.last()).toBe('SQL available offline');
   const update = new Worker('installing'); registration.installing = update; registration.dispatchEvent(new Event('updatefound'));
   registration.installing = null; update.change('redundant');
-  expect(state.last()).toBe('Available offline');
+  expect(state.last()).toBe('SQL available offline');
   const waiting = new Worker('installed'); registration.waiting = waiting; registration.dispatchEvent(new Event('updatefound'));
   expect(state.last()).toBe('Update ready — reopen all PokéSQL tabs');
   registration.active = waiting; registration.waiting = null; waiting.change('activating');
-  expect(state.last()).not.toBe('Available offline');
+  expect(state.last()).not.toBe('SQL available offline');
   container.control(waiting); waiting.change('activated');
-  expect(state.last()).toBe('Available offline');
+  expect(state.last()).toBe('SQL available offline');
   state.dispose();
 });
 

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trainer account · PokéSQL</title>
+<link rel="icon" href="/sprites/items/poke-ball.png">
+<link rel="stylesheet" href="/account.css">
+<script src="/account.js" defer></script>
+</head>
+<body>
+<main>
+  <div class="panel">
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36">
+        <circle cx="20" cy="20" r="18" fill="white"/>
+        <path d="M2 20a18 18 0 0 1 36 0Z" fill="#ed5365"/>
+        <g stroke="currentColor" stroke-width="3"><circle fill="none" cx="20" cy="20" r="18"/><path d="M2 20h36"/><circle cx="20" cy="20" r="7" fill="white"/></g>
+      </svg>
+      <span>PokéSQL</span>
+    </header>
+    <div class="content">
+      <h1 id="title">Checking your session…</h1>
+      <p id="intro"></p>
+      <p id="problem" role="alert"></p>
+      <button hidden id="retry">Try again</button>
+      <form hidden>
+        <label for="username">Username</label>
+        <input id="username" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,24}" maxlength="24" placeholder="Trainer username">
+        <small hidden id="name-help">3–24 letters, numbers or underscores</small>
+        <label for="password">Password</label>
+        <div class="password">
+          <input id="password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="Enter your password">
+          <button type="button" id="reveal" aria-label="Show password" aria-controls="password">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3l18 18"/></svg>
+          </button>
+        </div>
+        <small hidden id="password-help">12–128 characters</small>
+        <button id="submit">Sign in</button>
+        <p id="switch" hidden><span></span> <button type="button" class="text" id="toggle">Create account</button></p>
+      </form>
+      <div hidden id="signed">
+        <a class="primary" href="/">Open PokéSQL</a>
+        <button class="text" id="logout">Sign out</button>
+      </div>
+    </div>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+      Game progress, SQL drafts, history and database edits sync to this server. Admins can see your saved game location, Pokémon, badges and challenge progress.
+    </footer>
+  </div>
+  <aside aria-label="Explore starting towns">
+    <div class="trainer" aria-hidden="true"></div>
+    <div class="caption">
+      <div aria-live="polite"><span id="region">Kanto</span><strong id="town">Pallet Town</strong></div>
+      <button id="prev" aria-label="Previous town"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="Next town"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </aside>
+</main>
+</body></html>

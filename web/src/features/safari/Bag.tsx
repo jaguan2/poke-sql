@@ -5,8 +5,8 @@ import type { SafariSession } from "./types";
 import { fieldUnlocked } from "./adventure";
 import "./Bag.css";
 
-export function Bag({ session, canUse, saveError, onUse, onClose, onFly }: {
-  session: SafariSession; canUse: boolean; saveError: boolean;
+export function Bag({ training, session, canUse, saveError, onUse, onClose, onFly }: {
+  training?: React.ReactNode; session: SafariSession; canUse: boolean; saveError: boolean;
   onUse: (id: BagItemId) => void; onClose: () => void;
   onFly: () => void;
 }) {
@@ -23,6 +23,7 @@ export function Bag({ session, canUse, saveError, onUse, onClose, onFly }: {
   const choosePocket = (next: string) => { setSelectedId(next === "items" ? "repel" : "shiny-charm"); setMessage(""); };
   return <section className="bag-page" aria-labelledby="bag-title">
     <header className="bag-heading"><h2 id="bag-title" ref={heading} tabIndex={-1}>Bag</h2><button className="btn" onClick={onClose}>Close Bag</button></header>
+    {training}
     {saveError && <p className="notice" role="status">Your Bag could not be saved on this device. Keep this window open.</p>}
     <div className="bag-screen game-window">
       <div className="bag-pockets" role="group" aria-label="Bag pockets">{[["items", "Items"], ["key-items", "Key Items"]].map(([id, label]) => <button key={id} aria-pressed={pocket === id} onClick={() => choosePocket(id)}>{label}</button>)}</div>

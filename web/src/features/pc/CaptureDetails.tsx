@@ -26,12 +26,12 @@ export function CaptureDetails({ capture, collection, busy, moving, onCommand, o
       <p className="pc-note">Active party members earn XP from adventure catches and research. Level evolutions are optional; item, friendship and trade evolutions are not available yet.</p>
     </div>}
     <dl className="pc-capture-facts">
-      {capture.training && <div><dt>Originally caught</dt><dd>{capture.pokemon.name} · Lv. {capture.level ?? "unknown"}</dd></div>}
+      {capture.training && <div><dt>{capture.source === "gift" ? "Originally received" : "Originally caught"}</dt><dd>{capture.pokemon.name} · Lv. {capture.level ?? "unknown"}</dd></div>}
       <div><dt>Box</dt><dd>{collection.boxes.find(box => box.id === capture.boxId)?.name} · slot {capture.slot + 1}</dd></div>
-      <div><dt>{capture.caughtAt ? "Caught" : "First recorded"}</dt><dd>{new Date(capture.caughtAt ?? capture.firstRecordedAt).toLocaleDateString()}</dd></div>
-      <div><dt>Source</dt><dd>{{ safari: "Safari Zone", daily: "Daily mystery", random: "Random mystery", legacy: "Imported progress" }[capture.source]}{capture.location && ` · ${capture.location}`}</dd></div>
+      <div><dt>{capture.source === "gift" ? "Received" : capture.caughtAt ? "Caught" : "First recorded"}</dt><dd>{new Date(capture.caughtAt ?? capture.firstRecordedAt).toLocaleDateString()}</dd></div>
+      <div><dt>Source</dt><dd>{{ safari: "Safari Zone", daily: "Daily mystery", random: "Random mystery", gift: "Mystery Gift", legacy: "Imported progress" }[capture.source]}{capture.location && ` · ${capture.location}`}</dd></div>
       {capture.ball && <div><dt>Ball</dt><dd><img src={`${import.meta.env.BASE_URL}sprites/items/${capture.ball}.png`} width={24} height={24} alt={capture.ball.replace(/-/g, " ")} /></dd></div>}
-      <div><dt>{capture.source === "legacy" ? "Best recorded attempts" : "Attempts"}</dt><dd>{capture.attempts}</dd></div>
+      {capture.source !== "gift" && <div><dt>{capture.source === "legacy" ? "Best recorded attempts" : "Attempts"}</dt><dd>{capture.attempts}</dd></div>}
     </dl>
     <form key={`${capture.id}:${capture.nickname}`} className="pc-name-form" onSubmit={event => {
       event.preventDefault(); void onCommand({ type: "nickname", id: capture.id, name: String(new FormData(event.currentTarget).get("nickname") ?? "") });

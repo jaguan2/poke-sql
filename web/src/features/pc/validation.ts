@@ -1,3 +1,4 @@
+import { validCount } from "../../shared/gift-catalog";
 import { MAX_SQL_LENGTH } from "../../shared/sql/types";
 import { isPokemonProfile } from "../../shared/pokemon/profile";
 import { isEncounterLevel } from "../../shared/pokemon/encounter-level";
@@ -20,16 +21,16 @@ const isDiscoverySource = (v: unknown): v is DiscoverySource => v === "safari" |
 export function isCaptureReceipt(v: unknown): v is CaptureReceipt {
   return record(v) && text(v.id, 160) && v.id.length > 0 && isPokemonProfile(v.pokemon)
     && v.pokemon.id <= 1025 && v.pokemon.generationId <= 9
-    && (v.source === "legacy" || isDiscoverySource(v.source))
-    && Array.isArray(v.sources) && v.sources.length > 0 && v.sources.length <= 3
+    && (v.source === "legacy" || v.source === "gift" || isDiscoverySource(v.source))
+    && Array.isArray(v.sources) && (v.source === "gift" ? v.sources.length === 0 : v.sources.length > 0) && v.sources.length <= 3
     && v.sources.every(isDiscoverySource) && new Set(v.sources).size === v.sources.length
-    && (v.source === "legacy" || (v.sources.length === 1 && v.sources[0] === v.source))
+    && (v.source === "legacy" || v.source === "gift" || (v.sources.length === 1 && v.sources[0] === v.source))
     && (v.level === null || isEncounterLevel(v.level))
     && (v.shiny === undefined || typeof v.shiny === "boolean")
     && (v.ball === null || balls.some(ball => ball.id === v.ball))
     && date(v.firstRecordedAt) && (v.caughtAt === null || date(v.caughtAt))
     && (v.source === "legacy" || (v.caughtAt !== null && v.ball !== null && v.level !== null))
-    && (v.location === null || text(v.location, 100)) && positive(v.attempts)
+    && (v.location === null || text(v.location, 100)) && (v.source === "gift" ? v.attempts === 0 && v.sql === null && v.id.startsWith("gift:") : positive(v.attempts))
     && (v.sql === null || text(v.sql, MAX_SQL_LENGTH))
     && (v.assisted === undefined || typeof v.assisted === "boolean")
     && (v.activity === undefined || isActivityReward(v.activity) && v.source === "safari"
@@ -42,6 +43,10 @@ export function isCollection(v: unknown): v is Collection {
     || !v.legacyRewardIds.every(id => text(id, 160))
     || (v.legacyBackup !== null && (!record(v.legacyBackup) || !Object.values(v.legacyBackup).every(value => value === null || typeof value === "string")))) return false;
   const boxIds = new Set<number>();
+  if (v.giftClaims !== undefined && (!Array.isArray(v.giftClaims)
+    || !v.giftClaims.every(g => record(g) && text(g.id, 64) && text(g.title, 60) && date(g.at))
+    || new Set(v.giftClaims.map(g => g.id)).size !== v.giftClaims.length)) return false;
+  if (v.giftItems !== undefined && (!record(v.giftItems) || !validCount(v.giftItems.rare) || !validCount(v.giftItems.small))) return false;
   if (v.trainerVictories !== undefined && (!Array.isArray(v.trainerVictories) || v.trainerVictories.length > 2
     || !v.trainerVictories.every(isTrainerVictory) || new Set(v.trainerVictories.map(win => win.id)).size !== v.trainerVictories.length)) return false;
   for (const [index, box] of v.boxes.entries()) {

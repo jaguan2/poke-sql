@@ -86,6 +86,10 @@ test('name validation and blocked profile writes preserve the session without lo
 });
 
 test('icon shortcuts switch between Trainer ID and settings and return to the expedition', async ({ page }, info) => {
+  // Exercise map focus in Free Roam without the first-visit Adventure dialogue.
+  await page.addInitScript(session => {
+    if (!localStorage.getItem('pokesql:safari')) localStorage.setItem('pokesql:safari', JSON.stringify(session));
+  }, createSafariSession());
   await page.goto('/');
   const profile = page.getByRole('button', { name: 'Profiles', exact: true });
   const settings = page.getByRole('button', { name: 'Settings', exact: true });

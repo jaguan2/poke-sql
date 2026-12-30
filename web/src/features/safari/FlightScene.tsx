@@ -5,7 +5,7 @@ import { isFlyDestination, type FlightPlan } from "./fly-travel";
 import type { FlightStage } from "./use-fly-travel";
 import { zoneById } from "./zones";
 import "./FlightScene.css";
-import { readLocal } from "../../shared/storage/local";
+import { playEffect, useSounds } from "../../shared/sound";
 
 const messages: Record<FlightStage, string> = { preparing: "Preparing flight…", call: "The Eon Flute rings out.", pickup: "Climb aboard!",
   depart: "Taking off…", arrive: "Coming in to land…", drop: "Back on the ground.", leave: "Enjoy exploring!" };
@@ -15,12 +15,10 @@ export function FlightScene({ plan, stage, reduced, trainer, onCancel, onSkip }:
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [anchor, setAnchor] = useState({ x: innerWidth / 2, y: innerHeight / 2, scale: 2 });
+  const { output } = useSounds();
   useEffect(() => {
-    if (stage !== "call" || !readLocal("safari-sounds", false, (value): value is boolean => typeof value === "boolean")) return;
-    const sound = new Audio(`${import.meta.env.BASE_URL}safari/travel/flute.wav`);
-    void sound.play().catch(() => {});
-    return () => sound.pause();
-  }, [stage]);
+    if (stage === "call") return playEffect("flute", output);
+  }, [stage, output]);
   useLayoutEffect(() => {
     const node = dialog.current!; node.showModal();
     return () => { if (node.open) node.close(); document.querySelector<HTMLElement>(".smooth-overworld,.safari-map")?.focus({ preventScroll: true }); };

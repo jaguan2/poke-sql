@@ -173,3 +173,50 @@ test('invalid saved flags use defaults and blocked storage still applies session
   await expect(page.getByLabel('Music playback')).toBeHidden();
   await expect(page.getByRole('status').filter({ hasText: /could not save/ })).toBeVisible();
 });
+
+test('master scales music and Bag effects independently without overwriting their levels', async ({ page }, info) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function() {
+      if (this.src.endsWith('/sounds/bag-open.wav')) {
+        document.body.dataset.bagVolume = String(this.volume);
+      }
+      return play.call(this);
+    };
+  });
+  await page.goto('/');
+  const slider = (name: string) => page.getByRole('slider', { name, exact: true });
+  const audio = page.locator('audio');
+  const loudness = () => audio.evaluate(player => player.volume);
+  const bag = page.getByRole('button', { name: 'Bag', exact: true });
+  await settings(page).click();
+  const effects = page.getByRole('switch', { name: 'Sound effects' });
+  await expect(effects).not.toBeChecked();
+  await effects.check();
+  await slider('Master volume').fill('50');
+  await slider('Music volume').fill('40');
+  await slider('Effects volume').fill('60');
+  await expect.poll(loudness).toBeCloseTo(.2);
+  await page.screenshot({ path: info.outputPath('audio-settings.png') });
+  await bag.click();
+  await expect(page.locator('body')).toHaveAttribute('data-bag-volume', '0.3');
+  await settings(page).click();
+  await slider('Master volume').press('Home');
+  await expect.poll(loudness).toBe(0);
+  await page.reload();
+  await expect.poll(loudness).toBe(0);
+  await bag.click();
+  await expect(page.getByRole('button', { name: 'Close Bag' })).toBeVisible();
+  expect(await page.locator('body').getAttribute('data-bag-volume')).toBeNull();
+  await settings(page).click();
+  await expect(slider('Music volume')).toHaveValue('40');
+  await expect(slider('Effects volume')).toHaveValue('60');
+  await expect(effects).toBeChecked();
+  await slider('Master volume').fill('50');
+  await expect.poll(loudness).toBeCloseTo(.2);
+  await audio.evaluate(a => { a.volume = .15; });
+  await expect(slider('Music volume')).toHaveValue('30');
+  await slider('Master volume').press('End');
+  await expect.poll(loudness).toBeCloseTo(.3);
+});

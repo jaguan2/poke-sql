@@ -4,7 +4,9 @@ import type { CapturedPokemon } from "./types";
 
 /** Capture level/species remain history. Training uses a transparent 100 XP per level. */
 export const currentPokemon = (capture: CapturedPokemon) => capture.training?.pokemon ?? capture.pokemon;
-export const currentLevel = (capture: CapturedPokemon) => capture.training ? Math.min(100, (capture.level ?? 5) + Math.floor(capture.training.xp / 100)) : capture.level;
+export const trainedLevel = (level: number | null, xp?: number | null) =>
+  xp == null ? level : Math.min(100, (level ?? 5) + Math.floor(xp / 100));
+export const currentLevel = (capture: CapturedPokemon) => trainedLevel(capture.level, capture.training?.xp);
 export function addTrainingXp(capture: CapturedPokemon, xp: number): CapturedPokemon {
   const training = capture.training ?? { version: 1 as const, xp: 0, pokemon: capture.pokemon, evolutions: [] };
   return { ...capture, training: { ...training, xp: Math.min(1_000_000, training.xp + xp) } };

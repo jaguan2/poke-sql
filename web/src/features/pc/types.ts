@@ -2,13 +2,15 @@ import type { PokemonProfile } from "../../shared/pokemon/profile";
 import type { ActivityReward } from "../../shared/pokemon/activity";
 import type { TrainerVictory } from "../../shared/pokemon/trainer-victory";
 
+import type { Candy, Delivery } from "../../shared/gift-catalog";
+
 export type DiscoverySource = "safari" | "daily" | "random";
 export type Wallpaper = "forest" | "coast" | "cave" | "city";
 export interface PCBox { id: number; name: string; wallpaper: Wallpaper }
 export interface CaptureReceipt {
   id: string;
   pokemon: PokemonProfile;
-  source: DiscoverySource | "legacy";
+  source: DiscoverySource | "legacy" | "gift";
   sources: DiscoverySource[];
   level: number | null;
   shiny?: boolean;
@@ -32,6 +34,8 @@ export interface Collection {
   destinationBoxId: number;
   featuredIds: string[];
   partyIds: string[]; // Ordered instance IDs; first is the leader, separate from the profile.
+  giftClaims?: { id: string; title: string; at: string }[];
+  giftItems?: Record<Candy, number>;
   trainerVictories?: TrainerVictory[];
   migrationBackup?: { schemaVersion: 1; metadata: Record<string, unknown> };
   migrated: boolean;
@@ -44,6 +48,8 @@ export interface LegacyImport {
   backup: Record<string, string | null> | null;
 }
 export type CollectionCommand =
+  | { type: "claim-gift"; gift: Delivery }
+  | { type: "use-candy"; item: Candy; id: string }
   | { type: "trainer-victory"; victory: TrainerVictory }
   | { type: "evolve"; id: string; at: string }
   | { type: "party-add"; id: string }

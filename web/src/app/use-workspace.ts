@@ -1,3 +1,4 @@
+import { accountId } from "../shared/storage/account";
 import { createGameChannel, type GameQueryRunner } from "./game-channel";
 import type { GameControllerProps } from "./GameControllers";
 import { errorMessage } from "../shared/error-message";
@@ -43,7 +44,9 @@ export function useWorkspace() {
   const [selection, setSelection] = useState<PracticeSelection>(null);
   const [randomMysteryRound, setRandomMysteryRound] = useState<MysteryRound | null>(restoreRandomRound);
   const [dailyMysteryRound, setDailyMysteryRound] = useState<DailyMysteryRound | null>(() => readLocal("daily-mystery-round", null, isDailyMysteryRound));
-  const [view, setView] = useState<WorkspaceView>("workspace");
+  const [view, setView] = useState<WorkspaceView>(() => accountId
+    ? readLocal("resume-view", "workspace", (v): v is WorkspaceView => v === "safari" || v === "park" || v === "pc" || v === "workspace")
+    : "workspace");
   const referenceContext = useRef<"workspace" | "safari" | "park">("workspace");
   const [catalogFilters, setCatalogFilters] = useState<Record<CatalogKind, CatalogFilters>>({ samples: { search: "", category: "all", status: "all" }, challenges: { search: "", category: "all", status: "all" } });
   const personalizationReturn = useRef<Exclude<typeof view, "profiles" | "settings">>("workspace");
@@ -107,6 +110,11 @@ export function useWorkspace() {
   }, [draftKey]);
   const onEditorChange = useCallback((value: string) => editQuery(value), [editQuery]);
 
+  useEffect(() => {
+    if (accountId && (view === "safari" || view === "park" || view === "pc" || view === "workspace"))
+      persist("resume-view", view);
+    if (accountId && (view === "safari" || view === "park")) persist("last-map", view);
+  }, [view, persist]);
   useEffect(() => { persist("drafts", drafts); }, [drafts, persist]);
   useEffect(() => { persist("history", history); }, [history, persist]);
   useEffect(() => { persist("completed", completed); }, [completed, persist]);

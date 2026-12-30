@@ -1,5 +1,45 @@
 # Project memory
 
+## Hosted Mystery Gifts
+
+Migration 004 stores campaigns, account targets and durable receipts separately from trainer saves.
+Migration 005 adds revision checks and a claim history index. Scheduled edits lock the gift and preserve its code.
+The admin dashboard creates timed deliveries and hashed codes. Claim transactions lock the campaign
+before checking capacity. Players finish pending deliveries through the existing idempotent PC command,
+even after retirement. Keep public signed gifts available independently. See [gift operations](MYSTERY_GIFTS.md).
+
+## Audio settings
+
+Master volume scales both music and effects. Store each channel before master
+scaling so muting preserves the mix. Music uses the existing player preference.
+The Sound effects switch is shared with Explore and remains off by default.
+Bag opening, encounters, catches and the Eon Flute use the effects channel.
+The Bag zipper is a locally generated noise effect bundled with the offline core.
+
+## Optional hosting
+
+[Local hosting](HOSTING.md) adds a Fastify and PostgreSQL account service.
+Hosted HTML injects a trainer UUID to scope browser storage. Standalone
+builds retain their original keys and offline service worker. Hosted mode syncs progress, PC
+and completed SQLite checkpoints through revisioned account saves. Hosted
+gift campaigns and redemption codes are still future work.
+
+## Admin dashboard
+
+Hosted admins see the trainer directory at /account. The server checks roles
+for every report and returns only display fields from synced saves. The UI
+uses the game’s map, challenge and badge catalogs. The last-map key tracks
+Adventure or Safari Zone independently of the resume view.
+
+## Gift Box
+
+[Mystery Gift operations](MYSTERY_GIFTS.md) covers the signed GitHub feed,
+local generator and publishing commands. The Gift Box checks on entry and
+manual refresh. The PC transaction stores claim history, gifted Pokémon and
+training items, separate from SQL discoveries. Gift claims travel with the save.
+The bundled Trainer ID title still uses the [title catalog](../web/src/features/profiles/gifts.ts)
+and localStorage. Keep previously claimed titles available.
+
 ## December 15, 2026 — architecture stages in progress
 
 Implemented protected Adventure/Park loading with explicit invalid/unsupported

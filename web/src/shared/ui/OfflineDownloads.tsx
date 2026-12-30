@@ -1,9 +1,14 @@
+import { accountId } from "../storage/account";
 import { useEffect, useState } from "react";
 import { offlinePacks, type OfflinePack } from "../storage/offline-packs";
 import { errorMessage } from "../error-message";
 
 const mb = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 export function OfflineDownloads() {
+  return accountId ? null : <StandaloneDownloads />;
+}
+
+function StandaloneDownloads() {
   const [packs, setPacks] = useState<OfflinePack[]>([]), [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState(""), [usage, setUsage] = useState("");
   const refresh = async () => {

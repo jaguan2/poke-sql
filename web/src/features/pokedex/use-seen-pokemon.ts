@@ -1,3 +1,4 @@
+import { scope } from "../../shared/storage/account";
 import { useEffect, useState } from "react";
 import { readLocal, writeLocal } from "../../shared/storage/local";
 import { POKEDEX_SPECIES_COUNT, type PokemonEncounter } from "./encounters";
@@ -21,7 +22,7 @@ export function useSeenPokemon(encounters: readonly PokemonEncounter[], currentI
   }, [encounters, currentId]);
   useEffect(() => {
     const refresh = (event: StorageEvent) => {
-      if (event.key === "pokesql:seen-pokemon-v1") setSeenIds(previous => mergeIds(previous, readLocal("seen-pokemon-v1", [], isSeenIds)));
+      if (event.key === scope + "pokesql:seen-pokemon-v1") setSeenIds(previous => mergeIds(previous, readLocal("seen-pokemon-v1", [], isSeenIds)));
     };
     window.addEventListener("storage", refresh);
     return () => window.removeEventListener("storage", refresh);

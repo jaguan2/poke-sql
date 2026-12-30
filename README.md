@@ -4,7 +4,7 @@ Explore the Pokémon world and catch Pokémon by writing SQL. Practice with dail
 mysteries, Adventure quests and a rotating Safari Zone, using a Pokédex of
 1,025 Pokémon from Generations I–IX.
 
-Everything runs locally in your browser or the Windows app. No account, backend
+Standalone mode runs locally in your browser or the Windows app. No account, backend
 or cloud database is required. Progress saves on your device, and the app works
 offline after its assets are cached.
 
@@ -37,6 +37,20 @@ blocks `npm`.
 npm run build     # production build
 npm run desktop   # build and launch the Windows app
 ```
+
+## Optional self-hosting
+
+For local trainer accounts and an admin roster, start Docker Desktop and run
+these commands from the repository root with Node 22.12+.
+
+```sh
+node scripts/setup-host.mjs
+docker compose up -d --build
+```
+
+Open [localhost:8080](http://localhost:8080) and register. See the
+[hosting guide](docs/HOSTING.md) to grant admin access. PostgreSQL stores
+accounts, sessions, game progress and SQL workspaces. SQL runs in the browser.
 
 For the prebuilt Windows app, see [GitHub Releases](https://github.com/jaguan2/poke-sql/releases).
 

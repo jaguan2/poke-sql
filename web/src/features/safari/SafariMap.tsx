@@ -1,3 +1,4 @@
+import { scope } from "../../shared/storage/account";
 import type { AdventureRoute } from "./adventure-route";
 import { routeExits } from "./route-exits";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -23,7 +24,7 @@ import { obstacleAt, obstacleName, placedObstacles } from "./obstacles";
 import type { ObstacleCommand } from "./obstacle-model";
 import { fieldUnlocked } from "./adventure";
 
-const controlsKey = "pokesql:safari-controls-seen";
+const controlsKey = scope + "pokesql:safari-controls-seen";
 const terrainFor = (id: ZoneId) => `${import.meta.env.BASE_URL}safari/${regionFor(id)?.id ?? "maps"}/${id}.png`;
 
 export function SafariMap({ zone, session, active, slideMs, rustling, weather, date, onMove, onHoneyTree, onObstacle, trainer, airborne = false, gameplay, questExit, onSurf, onSmooth }: { zone: SafariZoneDefinition; session: SafariSession; active: boolean; slideMs: number; rustling: boolean; weather: WeatherId; date: string; onMove: (direction: Direction) => void; onHoneyTree: () => void; onObstacle: (command: ObstacleCommand) => void; trainer: TrainerId; airborne?: boolean; gameplay?: ReactNode; questExit?: AdventureRoute; onSurf: () => void; onSmooth: () => void }) {

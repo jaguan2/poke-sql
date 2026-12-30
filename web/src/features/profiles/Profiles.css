@@ -30,3 +30,12 @@
 .profile-save-note { padding-top:16px; border-top:1px solid var(--border); }
 @media(max-width:900px) { .profile-identity { grid-template-columns:1fr; }.trainer-options { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media(max-width:620px) { .trainer-options,.theme-options { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.volume-setting { display:grid; grid-template-columns:minmax(110px,1fr) minmax(70px,2fr) 48px; gap:12px; align-items:center; padding:4px 16px; font-size:14px; }
+.volume-setting input { width:100%; min-width:0; height:44px; margin:0; accent-color:var(--highlight); cursor:pointer; }
+.volume-setting input:disabled { cursor:default; }
+.volume-setting span { text-align:right; font-variant-numeric:tabular-nums; }
+@media (max-width:480px) {
+  .volume-setting { grid-template-columns:1fr auto; gap:0; padding:10px 6px; }
+  .volume-setting input { grid-row:2; grid-column:1 / -1; }
+}

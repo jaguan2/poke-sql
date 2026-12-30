@@ -1,9 +1,10 @@
+import { scope, savedLocally } from "../../shared/storage/account";
 import { applyCollectionCommand, createCollection, importLegacy } from "./model";
 import { isCollection } from "./validation";
 import { migrateCollection } from "./migrations";
 import type { CapturedPokemon, Collection, CollectionCommand, LegacyImport } from "./types";
 
-const DATABASE = "pokesql-collection-v1";
+const DATABASE = scope + "pokesql-collection-v1";
 type Metadata = Omit<Collection, "captures">;
 
 function openDatabase(): Promise<IDBDatabase> {
@@ -61,8 +62,53 @@ export async function updateCollection(legacy: LegacyImport, command?: Collectio
       };
       capturesRequest.onsuccess = () => { captures = capturesRequest.result; apply(); };
       metadataRequest.onsuccess = () => { metadata = metadataRequest.result; metadataRead = true; apply(); };
-      tx.oncomplete = () => resolve(next);
+      tx.oncomplete = () => {
+        if (metadata === undefined || command && (command.type !== "deposit" || command.receipts.length))
+          savedLocally("collection");
+        resolve(next);
+      };
       tx.onabort = tx.onerror = () => reject(failure ?? tx.error ?? new Error("PC storage is unavailable."));
+    });
+  } finally { db.close(); }
+}
+
+// Read both stores at one transaction boundary, without running a gameplay command.
+export async function readCollectionSave(): Promise<Collection | null> {
+  const db = await openDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(["captures", "metadata"]);
+      const captures = tx.objectStore("captures").getAll();
+      const metadata = tx.objectStore("metadata").get("state");
+      tx.onabort = () => reject(tx.error);
+      tx.oncomplete = () => {
+        try {
+          resolve(metadata.result === undefined && !captures.result.length ? null
+            : migrateCollection({ ...metadata.result, captures: captures.result }));
+        } catch (error) { reject(error); }
+      };
+    });
+  } finally { db.close(); }
+}
+
+export async function restoreCollectionSave(value: Collection | null) {
+  if (value !== null && !isCollection(value)) throw Error("Invalid PC save.");
+  const db = await openDatabase();
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(["captures", "metadata"], "readwrite");
+      tx.onabort = () => reject(tx.error);
+      tx.oncomplete = () => resolve();
+      try {
+        const store = tx.objectStore("captures");
+        store.clear();
+        tx.objectStore("metadata").delete("state");
+        if (value) {
+          const { captures, ...metadata } = value;
+          for (const capture of captures) store.add(capture);
+          tx.objectStore("metadata").put(metadata, "state");
+        }
+      } catch (error) { tx.abort(); reject(error); }
     });
   } finally { db.close(); }
 }

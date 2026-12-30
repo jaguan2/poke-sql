@@ -71,6 +71,14 @@ app.whenReady().then(() => {
   protocol.handle('pokesql', async request => {
     const url = new URL(request.url);
     if (url.hostname !== 'app' || request.method !== 'GET') return new Response('Not found', { status: 404 });
+    if (url.pathname === '/gift-feed') {
+      try {
+        const feed = await fetch('https://raw.githubusercontent.com/jaguan2/poke-sql/gifts/catalog.json',
+          { redirect: 'error', signal: AbortSignal.timeout(7500) });
+        if (feed.ok) return new Response(feed.body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+      } catch { /* The renderer retains its last verified catalog offline. */ }
+      return new Response(null, { status: 503 });
+    }
     let requested;
     try { requested = decodeURIComponent(url.pathname); } catch { return new Response('Invalid path', { status: 400 }); }
     const filename = path.resolve(root, '.' + (requested === '/' ? '/index.html' : requested));

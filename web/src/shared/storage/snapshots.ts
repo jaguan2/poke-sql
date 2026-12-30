@@ -1,4 +1,5 @@
-const DB_NAME = "pokesql-workspace-v1";
+import { scope, savedLocally } from "./account";
+const DB_NAME = scope + "pokesql-workspace-v1";
 
 async function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -30,13 +31,14 @@ export async function loadSnapshot(): Promise<Uint8Array | undefined> {
   } finally { db.close(); }
 }
 
-export async function saveSnapshot(bytes: Uint8Array): Promise<void> {
+export async function saveSnapshot(bytes: Uint8Array | null): Promise<void> {
   const db = await database();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction("workspace", "readwrite");
-      tx.objectStore("workspace").put(bytes, "database");
-      tx.oncomplete = () => resolve();
+      if (bytes) tx.objectStore("workspace").put(bytes, "database");
+      else tx.objectStore("workspace").delete("database");
+      tx.oncomplete = () => { savedLocally("workspace"); resolve(); };
       tx.onerror = () => reject(tx.error);
       tx.onabort = () => reject(tx.error);
     });

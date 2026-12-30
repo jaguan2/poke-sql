@@ -2,7 +2,8 @@ import type { CaptureReceipt, Collection, CollectionCommand, LegacyImport, PCBox
 import { isCaptureReceipt, WALLPAPERS } from "./validation";
 import { applyPartyCommand } from "./party-model";
 import { activityXp } from "../../shared/pokemon/activity";
-import { addTrainingXp, evolveCapture } from "./progression";
+import { activeGift, candies, validDelivery } from "../../shared/gift-catalog";
+import { currentLevel, addTrainingXp, evolveCapture } from "./progression";
 import { isTrainerVictory, trainerVictoryXp } from "../../shared/pokemon/trainer-victory";
 
 const makeBox = (id: number): PCBox => ({ id, name: `Box ${id}`, wallpaper: WALLPAPERS[(id - 1) % WALLPAPERS.length].id });
@@ -61,6 +62,30 @@ export function importLegacy(collection: Collection, legacy: LegacyImport): Coll
 }
 
 export function applyCollectionCommand(collection: Collection, command: CollectionCommand): Collection {
+  if (command.type === "claim-gift") {
+    const g = command.gift;
+    const at = new Date().toISOString();
+    if (!validDelivery(g) || !activeGift(g, at.slice(0, 10))) throw new Error("This gift is unavailable.");
+    const claims = collection.giftClaims ?? [];
+    if (claims.some(c => c.id === g.id)) return collection;
+    const items = collection.giftItems ?? { rare: 0, small: 0 };
+    const p = g.pokemon;
+    const next = p ? deposit(collection, [{
+      id: "gift:" + g.id, pokemon: p.profile, source: "gift", sources: [], level: p.level,
+      shiny: p.shiny, ball: "poke-ball", caughtAt: at, firstRecordedAt: at, location: g.title, attempts: 0, sql: null,
+    }]) : collection;
+    return { ...next, giftClaims: [...claims, { id: g.id, title: g.title, at }],
+      giftItems: { rare: items.rare + g.items.rare, small: items.small + g.items.small } };
+  }
+  if (command.type === "use-candy") {
+    const { item, id } = command;
+    const items = collection.giftItems;
+    const target = collection.captures.find(c => c.id === id);
+    if (!items || !items[item] || !target || (currentLevel(target) ?? 100) >= 100)
+      throw new Error("Choose an owned Pokémon below level 100 and an available candy.");
+    return { ...collection, giftItems: { ...items, [item]: items[item] - 1 },
+      captures: collection.captures.map(c => c === target ? addTrainingXp(c, candies[item].xp) : c) };
+  }
   if (command.type === "trainer-victory") {
     const victory = command.victory;
     if (!isTrainerVictory(victory) || victory.partyIds.some(id => !collection.captures.some(p => p.id === id))) throw new Error("The battle reward could not be verified.");
@@ -71,7 +96,10 @@ export function applyCollectionCommand(collection: Collection, command: Collecti
     return { ...collection, trainerVictories: [...(collection.trainerVictories ?? []), victory],
       captures: collection.captures.map(p => victory.partyIds.includes(p.id) && !legacy ? addTrainingXp(p,trainerVictoryXp(victory.stage)) : p) };
   }
-  if (command.type === "deposit") return deposit(collection, command.receipts);
+  if (command.type === "deposit") {
+    if (command.receipts.some(r => r.source === "gift")) throw new Error("Use Gift Box to claim a gift.");
+    return deposit(collection, command.receipts);
+  }
   if (command.type === "party-add" || command.type === "party-remove" || command.type === "party-leader" || command.type === "party-reorder" || command.type === "party-place") return applyPartyCommand(collection, command);
   if (command.type === "add-box") return { ...collection, boxes: [...collection.boxes, makeBox(collection.boxes.length + 1)] };
   if (command.type === "featured") {

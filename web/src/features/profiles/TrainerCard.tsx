@@ -2,6 +2,7 @@ import { TRAINERS } from "../../shared/trainer/profile";
 import type { TrainerId } from "../../shared/trainer/profile";
 import type { TrainerIdentity } from "../../shared/trainer/identity";
 import { TrainerSprite } from "../../shared/trainer/TrainerSprite";
+import { SQL_BADGES as BADGES } from "./sql-badges";
 import "./TrainerCard.css";
 
 export interface ProfileProgress {
@@ -9,11 +10,9 @@ export interface ProfileProgress {
   challenges: number; challengeTotal: number; types: number; typeTotal: number;
 }
 
-const BADGES = [1, 2, 4, 6, 8, 10, 12, 15];
+interface Props { titleReward?: string; name: string; trainer: TrainerId; identity: TrainerIdentity; progress: ProfileProgress; ballTheme: string }
 
-interface Props { name: string; trainer: TrainerId; identity: TrainerIdentity; progress: ProfileProgress; ballTheme: string }
-
-export function TrainerCard({ name, trainer, identity, progress, ballTheme }: Props) {
+export function TrainerCard({ titleReward, name, trainer, identity, progress, ballTheme }: Props) {
   const model = TRAINERS[trainer];
   return <article className="trainer-card" aria-label="Your trainer card">
     <div className="trainer-card-top"><span>TRAINER CARD</span><img src={`${import.meta.env.BASE_URL}sprites/items/${ballTheme}.png`} alt="" width={32} height={32} /></div>
@@ -21,6 +20,7 @@ export function TrainerCard({ name, trainer, identity, progress, ballTheme }: Pr
     <div className="trainer-card-body">
       <div className="trainer-card-record">
         <div className="trainer-card-name"><span>Name</span><h3>{name.trim() || "Trainer"}</h3></div>
+        {titleReward && <div className="trainer-card-name">★ {titleReward}</div>}
         <dl className="profile-statistics" aria-label="Your progress">
           <div><dt>Pokédex</dt><dd>{progress.entries} / {progress.species}</dd></div>
           <div><dt>SQL catches</dt><dd>{progress.catches}</dd></div>

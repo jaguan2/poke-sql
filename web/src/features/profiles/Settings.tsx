@@ -4,7 +4,22 @@ import ballThemes from "../../shared/pokemon/ball-themes.json" with { type: "jso
 import { version } from "../../../package.json";
 import { OfflineDownloads } from "../../shared/ui/OfflineDownloads";
 
+import { useSounds } from "../../shared/sound";
+
+function Volume({ label, value, change, disabled }: {
+  label: string; value: number; change: (value: number) => void; disabled?: boolean;
+}) {
+  const percent = Math.round(value * 100);
+  return <label className="volume-setting">
+    <strong>{label}</strong>
+    <input type="range" aria-label={label} min={0} max={100} step={1} value={percent} disabled={disabled}
+      aria-valuetext={percent + "%"} onChange={event => change(event.target.valueAsNumber / 100)} />
+    <span>{percent}%</span>
+  </label>;
+}
+
 interface Props {
+  musicVolume: number; musicMuted: boolean; onMusicVolumeChange: (volume: number) => void;
   ballTheme: string; autocomplete: boolean; safariFleeAfter: SafariFleeLimit; saveError: boolean;
   onThemeChange: (id: string) => void; onAutocompleteChange: (enabled: boolean) => void;
   onSafariFleeAfterChange: (limit: SafariFleeLimit) => void; onDone: () => void;
@@ -12,16 +27,26 @@ interface Props {
   onSkipIntroductionsChange: (enabled: boolean) => void; onSkipCapturesChange: (enabled: boolean) => void; onMusicEnabledChange: (enabled: boolean) => void;
 }
 
-export function Settings({ ballTheme, autocomplete, safariFleeAfter, saveError, onThemeChange, onAutocompleteChange, onSafariFleeAfterChange, onDone, skipIntroductions, skipCaptures, musicEnabled, onSkipIntroductionsChange, onSkipCapturesChange, onMusicEnabledChange }: Props) {
-  return <PersonalizationPage title="Settings" description="Themes, gameplay, audio and SQL preferences." saveError={saveError} onDone={onDone}>
+export function Settings({ musicVolume, musicMuted, onMusicVolumeChange, ballTheme, autocomplete, safariFleeAfter, saveError, onThemeChange, onAutocompleteChange, onSafariFleeAfterChange, onDone, skipIntroductions, skipCaptures, musicEnabled, onSkipIntroductionsChange, onSkipCapturesChange, onMusicEnabledChange }: Props) {
+  const sounds = useSounds();
+  return <PersonalizationPage title="Settings" description="Themes, gameplay, audio and SQL preferences." saveError={saveError || sounds.saveError} onDone={onDone}>
     <section className="profile-section" aria-labelledby="gameplay-preferences-title">
-      <h3 id="gameplay-preferences-title">Gameplay and audio</h3>
+      <h3 id="gameplay-preferences-title">Gameplay</h3>
       <label className="autocomplete-setting"><span><strong>Skip encounter introductions</strong><small>Show encounter text and Catch/Run immediately.</small></span>
         <input type="checkbox" role="switch" aria-label="Skip encounter introductions" checked={skipIntroductions} onChange={event => onSkipIntroductionsChange(event.target.checked)} /></label>
       <label className="autocomplete-setting"><span><strong>Skip catch animations</strong><small>Show the catch result as soon as your SQL is verified.</small></span>
         <input type="checkbox" role="switch" aria-label="Skip catch animations" checked={skipCaptures} onChange={event => onSkipCapturesChange(event.target.checked)} /></label>
-      <label className="autocomplete-setting"><span><strong>Background music</strong><small>Music across all areas and playlists. Sound effects have their own in-game control.</small></span>
+    </section>
+    <section className="profile-section" aria-labelledby="audio-preferences-title">
+      <h3 id="audio-preferences-title">Audio</h3>
+      <Volume label="Master volume" value={sounds.master} change={sounds.changeMaster} />
+      {sounds.master === 0 && <p>All sounds are muted. Raise master volume to hear them again.</p>}
+      <label className="autocomplete-setting"><span><strong>Background music</strong><small>{musicMuted ? "Player muted. Adjust music volume to unmute." : "Area themes and playlists."}</small></span>
         <input type="checkbox" role="switch" aria-label="Background music" checked={musicEnabled} onChange={event => onMusicEnabledChange(event.target.checked)} /></label>
+      <Volume label="Music volume" value={musicVolume} change={onMusicVolumeChange} disabled={!musicEnabled} />
+      <label className="autocomplete-setting"><span><strong>Sound effects</strong><small>Opening the Bag, encounters, catches and the Eon Flute.</small></span>
+        <input type="checkbox" role="switch" aria-label="Sound effects" checked={sounds.enabled} onChange={event => sounds.toggle(event.target.checked)} /></label>
+      <Volume label="Effects volume" value={sounds.effects} change={sounds.changeEffects} disabled={!sounds.enabled} />
     </section>
     <fieldset className="profile-section">
       <legend>Poké Ball colors</legend><p>Your colors also choose the ball used for Safari catches.</p>

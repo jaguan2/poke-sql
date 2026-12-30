@@ -22,7 +22,7 @@ function isMusicPreferences(value: unknown): value is MusicPreferences {
     && (settings.followArea === undefined || typeof settings.followArea === "boolean");
 }
 
-export function MusicPlayer({ enabled, areaMusic, areaRegion }: { enabled: boolean; areaMusic?: string; areaRegion?: string }) {
+export function useMusicPreferences() {
   const [preferences, setPreferences] = useState(() => {
     const saved = readLocal("music", {
       trackId: tracks[0].id, volume: 0.25, muted: false, repeat: false, followArea: true,
@@ -30,6 +30,18 @@ export function MusicPlayer({ enabled, areaMusic, areaRegion }: { enabled: boole
     return { ...saved, trackId: tracks.some(track => track.id === saved.trackId) ? saved.trackId : tracks[0].id };
   });
   const [saveError, setSaveError] = useState(false);
+  const updatePreferences = (changes: Partial<MusicPreferences>) => {
+    setPreferences(current => ({ ...current, ...changes }));
+  };
+  useEffect(() => { if (!writeLocal("music", preferences)) setSaveError(true); }, [preferences]);
+
+  return { preferences, updatePreferences, saveError };
+}
+
+export function MusicPlayer({ music, master, enabled, areaMusic, areaRegion }: {
+  music: ReturnType<typeof useMusicPreferences>; master: number; enabled: boolean; areaMusic?: string; areaRegion?: string;
+}) {
+  const { preferences, updatePreferences, saveError } = music;
   const [playbackError, setPlaybackError] = useState(false);
   const audio = useRef<HTMLAudioElement>(null);
   const continuePlayback = useRef(false);
@@ -38,17 +50,12 @@ export function MusicPlayer({ enabled, areaMusic, areaRegion }: { enabled: boole
   const silent = !enabled || quietArea;
   const track = regional ?? tracks.find(item => item.id === preferences.trackId)!;
 
-  const updatePreferences = (changes: Partial<MusicPreferences>) => {
-    setPreferences(current => ({ ...current, ...changes }));
-  };
-  useEffect(() => { if (!writeLocal("music", preferences)) setSaveError(true); }, [preferences]);
-
   useEffect(() => {
     // Restore loudness only. Reloading a workspace never starts its music.
     const player = audio.current!;
-    player.volume = preferences.volume;
+    player.volume = master * preferences.volume;
     player.muted = preferences.muted;
-  }, [preferences.volume, preferences.muted]);
+  }, [master, preferences.volume, preferences.muted]);
 
   useEffect(() => {
     const player = audio.current!;
@@ -88,8 +95,13 @@ export function MusicPlayer({ enabled, areaMusic, areaRegion }: { enabled: boole
       {/* CORS mode is required for cached media ranges, even on our own origin. */}
       <audio ref={audio} hidden={silent} controls={!silent} crossOrigin="anonymous" loop={!!regional || preferences.repeat} preload="none" aria-label="Music playback"
         onVolumeChange={event => {
-          const { volume, muted } = event.currentTarget;
-          if (volume !== preferences.volume || muted !== preferences.muted) updatePreferences({ volume, muted });
+          // The browser reports the final loudness. Keep the saved music level independent.
+          const player = event.currentTarget;
+          const volume = master && player.volume !== master * preferences.volume
+            ? Math.min(1, player.volume / master) : preferences.volume;
+          if (player.volume > master) player.volume = master;
+          if (volume !== preferences.volume || player.muted !== preferences.muted)
+            updatePreferences({ volume, muted: player.muted });
         }}
         onPlay={event => { if (silent) event.currentTarget.pause(); }}
         onPlaying={event => { if (silent) event.currentTarget.pause(); else setPlaybackError(false); }} onError={() => { if (!silent) setPlaybackError(true); }}

@@ -5,6 +5,7 @@ export const NAVIGATION = [
     { id: "pokedex", label: "My Pokédex", icon: "ball" },
     { id: "pc", label: "PC Boxes", icon: "boxes" },
     { id: "bag", label: "Bag", icon: "bag" },
+    { id: "gifts", label: "Gift Box", icon: "gift" },
     { id: "profiles", label: "Trainer ID", icon: "trainer" },
     { id: "settings", label: "Options", icon: "gear" },
   ] },

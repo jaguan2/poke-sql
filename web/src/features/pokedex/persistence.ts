@@ -1,3 +1,4 @@
+import { scope } from "../../shared/storage/account";
 import { isPokemonEncounters } from "./encounters";
 import type { PokemonEncounter } from "./encounters";
 
@@ -5,7 +6,7 @@ import type { PokemonEncounter } from "./encounters";
 // save, and preserve its exact bytes before any effect can replace it.
 export function loadEncounters(): { entries: PokemonEncounter[]; canSave: boolean; recovered: boolean } {
   let raw: string | null;
-  try { raw = localStorage.getItem("pokesql:encounters"); }
+  try { raw = localStorage.getItem(scope + "pokesql:encounters"); }
   catch { return { entries: [], canSave: false, recovered: false }; }
   if (raw === null) return { entries: [], canSave: true, recovered: false };
   let parsed: unknown;
@@ -23,7 +24,7 @@ export function loadEncounters(): { entries: PokemonEncounter[]; canSave: boolea
     }
   }
   try {
-    localStorage.setItem("pokesql:encounters-recovery", raw);
+    localStorage.setItem(scope + "pokesql:encounters-recovery", raw);
     return { entries, canSave: true, recovered: true };
   } catch {
     // If preserving the old bytes fails, never overwrite the original save.

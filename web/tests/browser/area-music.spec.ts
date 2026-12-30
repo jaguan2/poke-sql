@@ -31,6 +31,8 @@ async function travel(page: Page, name: string) {
 test('walking changes the area theme while playback, pause, mute, manual tracks and reload keep their meaning', async ({ page }) => {
   await seed(page);
   await open(page);
+  // Pallet Town is also the default playlist selection. Wait for the regional player.
+  await expect(page.getByText('Kanto area music', { exact: true })).toBeVisible();
   const audio = page.getByLabel('Music playback');
   const track = page.getByLabel('Music track');
   await expect(track).toHaveValue('kanto-pallet-town');

@@ -1,0 +1,49 @@
+name: pokesql
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pokesql
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run node scripts/setup-host.mjs first}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pokesql -h 127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    image: pokesql-local
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["node", "migrate.mjs"]
+    environment:
+      PGHOST: db
+      PGDATABASE: pokesql
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      APP_PASSWORD: ${APP_PASSWORD:?Run node scripts/setup-host.mjs first}
+  app:
+    image: pokesql-local
+    pull_policy: never
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      PGHOST: db
+      PGDATABASE: pokesql
+      PGUSER: pokesql_app
+      PGPASSWORD: ${APP_PASSWORD}
+      ORIGIN: ${ORIGIN:-http://localhost:8080}
+      REGISTRATION: ${REGISTRATION:-open}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  postgres-data:

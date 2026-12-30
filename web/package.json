@@ -10,6 +10,9 @@
   },
   "type": "module",
   "scripts": {
+    "test:gifts": "node --experimental-strip-types scripts/test-gifts.mjs",
+    "gifts:publish": "node --experimental-strip-types scripts/publish-gifts.mjs --publish",
+    "gifts": "node --experimental-strip-types --experimental-sqlite scripts/gifts.mjs",
     "dev": "vite --configLoader runner",
     "build": "tsc --noEmit && npm run check:architecture && node scripts/check-assets.mjs && vite build --configLoader runner && node scripts/build-offline.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
