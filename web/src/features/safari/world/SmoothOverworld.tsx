@@ -25,6 +25,7 @@ interface Props {
   onInteract: (pokemonId: number, id: string, aquatic: boolean, snapshot: Snapshot, steps: number) => void;
   onPokedex: () => void;
   airborne?: boolean;
+  challenge?: import("../FieldDialogue").LocalChallenge;
   gameplay?: ReactNode;
   onObstacle: (command: ObstacleCommand, snapshot?: Snapshot, steps?: number) => void;
 }
@@ -255,7 +256,7 @@ export function SmoothOverworld(props: Props) {
     </div>
     {feedback && <p className="overworld-feedback" role="status">{feedback}</p>}
     {inAdventure(props.session) && <p className="overworld-feedback">{adventureObjective(props.session)}</p>}
-    {dialogue && <FieldDialogue message={dialogue} onClose={() => commands.current?.closeDialogue()}
+    {dialogue && <FieldDialogue challenge={props.challenge} message={dialogue} onClose={() => commands.current?.closeDialogue()}
       confirm={dialogue.obstacle ? { label: dialogue.title, action: () => commands.current?.closeDialogue(false, dialogue.obstacle) }
         : dialogue.surf ? { label: "Surf", action: () => commands.current?.closeDialogue(true) } : undefined} />}
     <div className="overworld-interactions" aria-label="Nearby Pokémon">

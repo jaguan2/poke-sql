@@ -9,7 +9,7 @@ mkdirSync("test-results", { recursive: true });
 const root = resolve(mkdtempSync("test-results/gift-author-"));
 const cwd = join(root, "web");
 for (const file of ["scripts/gifts.mjs", "scripts/publish-gifts.mjs", "src/shared/gift-catalog.ts",
-  "src/shared/pokemon/profile.ts", "src/shared/pokemon/shiny-sprites.json", "public/pokemon.sqlite"]) {
+  "src/shared/pokemon/profile.ts", "src/shared/pokemon/ivs.ts", "src/shared/pokemon/shiny-sprites.json", "public/pokemon.sqlite"]) {
   mkdirSync(resolve(cwd, file, ".."), { recursive: true });
   copyFileSync(file, join(cwd, file));
 }

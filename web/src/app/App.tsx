@@ -97,7 +97,9 @@ export default function App() {
           <button className="btn btn-secondary" disabled={busy} onClick={actions.returnToWorkspace}>Back to workspace</button>
           {busy ? <button className="btn btn-primary" onClick={() => actions.stop()}>■ Stop query</button> : <button className="btn btn-primary" onClick={actions.openDailyMystery}>Today's mystery</button>}
         </> : <>
-        <button className="btn btn-secondary" disabled={busy} onClick={() => void actions.reset()} title="Restore the original database; keeps saved SQL and progress">Reset DB</button>
+        {!selection && <button className="btn btn-secondary" disabled={busy} onClick={actions.openCollection}>Collection SQL</button>}
+        {selection?.kind === "collection" ? <button className="btn btn-secondary" disabled={busy} onClick={actions.leavePractice}>Back to free practice</button> :
+        <button className="btn btn-secondary" disabled={busy} onClick={() => void actions.reset()} title="Restore the original database; keeps saved SQL and progress">Reset DB</button>}
         </>}
       </div>
     </header>
@@ -118,15 +120,15 @@ export default function App() {
           onDone={() => { returnFocus.current = settingsButton.current; actions.closePersonalization(); }} />
         : activeNavigation === "gifts" ? <GiftBox server={serverGifts} box={box} feed={{ ...feed, gifts: deliveries }} claims={claims}
             disabled={pc.busy || !pc.collection || !!pc.pendingCount} error={pc.error}
-            claim={gift => void pc.command({ type: "claim-gift", gift })}
+            claim={gift => void pc.command({ type: "claim-gift", gift, recipientId: accountId })}
             onBag={() => actions.navigate("bag")} onPc={() => actions.navigate("pc")} onProfile={actions.openProfiles} />
         : catalogKind ? <PracticeCatalog kind={catalogKind} filters={catalogFilters[catalogKind]} completed={completed} drafts={drafts} busy={busy} onFiltersChange={filters => actions.setCatalogFilters(catalogKind, filters)} onSelect={catalogKind === "samples" ? actions.selectSample : actions.selectChallenge} onFreePractice={() => actions.navigate("workspace")} />
-        : libraryView ? <WorkspaceLibrary view={libraryView} schema={editorSchema} history={history} saved={saved} busy={busy} schemaTitle={isMystery ? "Mystery schema" : challenge ? "Challenge schema" : "Schema"}
+        : libraryView ? <WorkspaceLibrary view={libraryView} schema={editorSchema} history={history} saved={saved} busy={busy} schemaTitle={selection?.kind === "collection" && editorSchema.some(t => t.name === "my_pokemon") ? "Collection schema" : isMystery ? "Mystery schema" : challenge ? "Challenge schema" : "Schema"}
           onPreviewSql={actions.previewSql} onGuideSql={actions.loadGuideSql} onLoadSql={actions.loadSql} onDeleteSaved={actions.deleteSaved} onClearHistory={actions.clearHistory} />
-        : showPc ? <PCBoxes collection={pc.collection} error={pc.error} pendingCount={pc.pendingCount} busy={pc.busy} onCommand={pc.command} onRetry={pc.retry} onSafari={actions.openSafari} onProfile={actions.openProfiles} />
+        : showPc ? <PCBoxes collection={pc.collection} error={pc.error} pendingCount={pc.pendingCount} busy={pc.busy} onCommand={pc.command} onRetry={pc.retry} onQuery={actions.openCollection} onSafari={actions.openSafari} onProfile={actions.openProfiles} />
         : (showSafari || showBag) ? <GameScreen workspace={workspace} flightRequested={flightRequested} onFlightOpened={() => setFlightRequested(false)} onFly={() => { setFlightRequested(true); actions.openSafari(); }} />
         : showPokedex ? <PersonalPokedex seenIds={seenIds} ownedIds={pc.collection?.captures.map(capture => currentPokemon(capture).id) ?? []} activeView={pokedexView} onViewChange={actions.setPokedexView} encounters={encounters} catalog={achievementCatalog} saveError={encounterSaveError || seenSaveError} recovered={encountersRecovered} onSafari={actions.openSafari} onDaily={actions.openDailyMystery} onRandom={actions.openRandomMystery} /> : <>
-        {datasetUpdateAvailable && !isMystery && !challenge && <div className="notice dataset-update" role="status">
+        {datasetUpdateAvailable && selection?.kind !== "collection" && !isMystery && !challenge && <div className="notice dataset-update" role="status">
           <strong>New Pokédex fields and forms are available.</strong> Your saved practice database is an older version. Reset DB loads the update and replaces practice database edits. Your SQL drafts, saved queries, and progress stay saved.
           <button className="btn" disabled={busy} onClick={() => void actions.reset()}>Reset DB and load update</button>
         </div>}
@@ -140,7 +142,7 @@ export default function App() {
           <QueryHelp hint={practice.hint} hintSql={practice.hintSql} answer={practice.sql} alternatives={practice.alternatives} busy={busy} onUseAnswer={actions.loadAnswer} />
           <small>{challenge ? "Answers run against the original Pokédex. Your practice database stays separate." : "These examples use your practice database. Reset DB if you want to restore the original data."}</small>
         </section>}
-        <div className="editor-label">{isMystery ? "Your next guess" : practice ? "Your answer" : "Free practice"}</div>
+        <div className="editor-label">{selection?.kind === "collection" ? "Collection SQL · my_pokemon · Read only" : isMystery ? "Your next guess" : practice ? "Your answer" : "Free practice"}</div>
         <SqlEditor draftKey={draftKey} value={query} schema={editorSchema} onChange={actions.editQuery}
           onRun={actions.run} busy={busy} autocomplete={autocomplete} actions={
             <QueryAction busy={busy} disabled={!query.trim() || (isMystery && (!mysteryRound || mysterySolved(mysteryRound)))} onRun={actions.run} onStop={() => actions.stop()} />

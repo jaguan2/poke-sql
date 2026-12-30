@@ -1,6 +1,7 @@
 import { scope, savedLocally } from "../../shared/storage/account";
 import { applyCollectionCommand, createCollection, importLegacy } from "./model";
 import { isCollection } from "./validation";
+import { backfillIVs } from "./individual-values";
 import { migrateCollection } from "./migrations";
 import type { CapturedPokemon, Collection, CollectionCommand, LegacyImport } from "./types";
 
@@ -40,11 +41,14 @@ export async function updateCollection(legacy: LegacyImport, command?: Collectio
       let metadata: Metadata | undefined;
       let metadataRead = false;
       let next: Collection;
+      let upgraded = false;
       let failure: unknown;
       const apply = () => {
         if (!captures || !metadataRead) return;
         try {
-          const previous = migrateCollection(metadata === undefined && captures.length === 0 ? createCollection() : { ...metadata, captures });
+          const stored = migrateCollection(metadata === undefined && captures.length === 0 ? createCollection() : { ...metadata, captures });
+          const previous = backfillIVs(stored);
+          upgraded = stored !== previous;
           // Recover verified outbox receipts first; the journal may already reflect
           // these wins after an interrupted first PC initialization.
           const awarded = command?.type === "deposit" ? applyCollectionCommand(previous, command) : previous;
@@ -63,7 +67,7 @@ export async function updateCollection(legacy: LegacyImport, command?: Collectio
       capturesRequest.onsuccess = () => { captures = capturesRequest.result; apply(); };
       metadataRequest.onsuccess = () => { metadata = metadataRequest.result; metadataRead = true; apply(); };
       tx.oncomplete = () => {
-        if (metadata === undefined || command && (command.type !== "deposit" || command.receipts.length))
+        if (upgraded || metadata === undefined || command && (command.type !== "deposit" || command.receipts.length))
           savedLocally("collection");
         resolve(next);
       };

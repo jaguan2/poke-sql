@@ -1,3 +1,4 @@
+export type PlayStyle = "hybrid" | "sql" | "assisted";
 import type { ParkExpedition } from "./safari-rotation";
 import type { BagState } from "./bag-model";
 import type { PokemonProfile } from "../../shared/pokemon/profile";
@@ -28,7 +29,7 @@ export interface SafariSession {
   steps: number; grassSteps: number; catches: number; encounter: SafariEncounter | null;
   draft: string; lastCatch: SafariCatch | null;
   park?: ParkExpedition;
-  playStyle?: "sql" | "assisted";
+  playStyle?: PlayStyle;
   target?: MapTarget;
   adventure?: AdventureProgress;
   adventureBackup?: unknown;

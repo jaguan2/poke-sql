@@ -11,7 +11,7 @@ import { SafariCommands } from "./SafariCommands";
 export const SafariBattleScene = forwardRef<HTMLDivElement, {
   species: SafariSpecies; zone: SafariZoneDefinition; phase: SafariPhase; encounter: SafariEncounter; registered: boolean; ballTheme: string; trainer: TrainerId;
   assisted?: boolean;
-  commands: { assisted?: boolean; busy: boolean; queryOpen: boolean; onCatch: () => void; onLeave: () => void };
+  commands: { onFight?: () => void; assisted?: boolean; busy: boolean; queryOpen: boolean; onCatch: () => void; onLeave: () => void };
 }>(function SafariBattleScene({ species, zone, phase, encounter, registered, ballTheme, trainer, commands, assisted }, ref) {
   const catching = phase === "catching";
   const caught = phase === "caught";

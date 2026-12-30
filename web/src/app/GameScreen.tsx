@@ -4,6 +4,8 @@ import { SafariZone } from "../features/safari/SafariZone";
 import { GiftItems } from "../features/pc/GiftItems";
 import { Bag } from "../features/safari/Bag";
 import { SafariParkLodge } from "../features/safari/SafariParkLodge";
+import { localTeams } from "../shared/pokemon/kanto-battles";
+import { trainerName } from "../features/battle/model";
 import { StoryBattlePrompt, TrainerBattleWindow, BattleSqlPanel } from "../features/battle/TrainerBattle";
 import { BATTLE_SCHEMA } from "../features/battle/sql";
 import { SIGHTINGS_SCHEMA } from "../features/safari/park-sightings";
@@ -17,6 +19,8 @@ export default function GameScreen({ workspace, flightRequested, onFlightOpened,
     encounters, today, safariFleeAfter, ballTheme, trainer, seenIds, editorSchema, autocomplete } = workspace;
   if (!game || !safari) return <p role="status">Loading exploration…</p>;
   const { trainerBattle, battleStage } = game;
+  const { local, trainers, wild } = trainerBattle;
+  const canBattle = !safari.session.park && !trainerBattle.battle && !pc.busy && !!pc.collection && !busy;
   const areaMusic = safari.areaMusic;
   const chapter = adventureChapter(safari.session);
   if (showBag) return <Bag training={<GiftItems pc={pc} disabled={busy || !!trainerBattle.battle || safari.phase !== "roaming" || !!safari.recovery} />} session={safari.session} canUse={!safari.recovery && safari.phase === "roaming" && !safari.slideMs && !busy} saveError={safari.saveError} onUse={safari.actions.useItem} onClose={actions.openSafari}
@@ -25,9 +29,16 @@ export default function GameScreen({ workspace, flightRequested, onFlightOpened,
         : safari.session.park && !parkUnlocked ? <section className="safari-park-locked" aria-label="Game window"><h2>Safari Zone</h2><p>The ranger is preparing your expedition. Choose your first partner with Professor Oak to enter.</p><button className="btn" onClick={() => actions.navigate("safari")}>Visit Professor Oak</button></section>
         : <SafariZone
           onOpeningSample={safari.actions.startOpeningSample}
+          onFight={canBattle && wild ? () => trainerBattle.actions.start(wild) : undefined}
+          battleError={canBattle && !battleStage ? trainerBattle.error : undefined}
+          challenge={canBattle && trainers.length ? {start:trainerBattle.actions.start, beaten:trainerBattle.beaten} : undefined}
+          localChallenge={canBattle && trainers.length > 0 && <div className="local-trainer">
+            {local ? <button className="btn" onClick={() => trainerBattle.actions.start(local)}>Battle {trainerName(local)} · Lv. {localTeams.get(local)?.[1]}</button> : <strong>All local trainers defeated</strong>}
+            <small>{trainers.filter(stage => trainerBattle.beaten.has(stage)).length}/{trainers.length} trainers · 40 XP each</small>
+          </div>}
           storyPrompt={!safari.session.park && !trainerBattle.battle && battleStage && <StoryBattlePrompt key={battleStage} stage={battleStage} done={battleStage === "brock" && safari.session.adventure?.completed.includes("pewter") === true} busy={busy || pc.busy || !pc.collection} error={trainerBattle.error} onStart={() => trainerBattle.actions.start(battleStage)} onPc={() => actions.navigate("pc")} />}
-          battleWindow={!safari.session.park && trainerBattle.battle && <TrainerBattleWindow battle={trainerBattle.battle} onPlayStyle={setPlayStyle} assisted={safari.session.playStyle === "assisted"} busy={busy || trainerBattle.busy} saved={trainerBattle.saved} error={trainerBattle.battle.phase === "won" ? trainerBattle.error : ""} saveError={trainerBattle.saveError} onAction={id => trainerBattle.actions.action(id,safari.session.playStyle === "assisted")} onClose={trainerBattle.actions.close} onRetry={() => void trainerBattle.actions.retry()} />}
-          battleSql={!safari.session.park && trainerBattle.battle && <BattleSqlPanel lastAssistedSql={trainerBattle.battle.lastAssistedSql} active={trainerBattle.battle.phase === "active"} assisted={safari.session.playStyle === "assisted"} busy={busy || trainerBattle.busy} error={trainerBattle.battle.phase === "active" ? trainerBattle.error : ""} notice={trainerBattle.notice} results={trainerBattle.results} onEdit={trainerBattle.actions.edit} onSubmit={trainerBattle.actions.submit} onStop={() => actions.stop()}
+          battleWindow={!safari.session.park && trainerBattle.battle && <TrainerBattleWindow battle={trainerBattle.battle} onPlayStyle={setPlayStyle} style={safari.session.playStyle ?? "hybrid"} busy={busy || trainerBattle.busy} saved={trainerBattle.saved} error={trainerBattle.battle.phase === "won" ? trainerBattle.error : ""} saveError={trainerBattle.saveError} onAction={id => trainerBattle.actions.action(id,safari.session.playStyle !== "sql")} onClose={trainerBattle.actions.close} onRetry={() => void trainerBattle.actions.retry()} />}
+          battleSql={!safari.session.park && trainerBattle.battle && <BattleSqlPanel lastAssistedSql={trainerBattle.battle.lastAssistedSql} active={trainerBattle.battle.phase === "active"} assisted={safari.session.playStyle !== "sql"} battle={trainerBattle.battle} busy={busy || trainerBattle.busy} error={trainerBattle.battle.phase === "active" ? trainerBattle.error : ""} notice={trainerBattle.notice} results={trainerBattle.results} onEdit={trainerBattle.actions.edit} onSubmit={trainerBattle.actions.submit} onStop={() => actions.stop()}
             editor={controls => <SqlEditor draftKey={`battle:${trainerBattle.battle!.id}`} value={trainerBattle.battle!.draft} schema={[...researchSchema,...BATTLE_SCHEMA]} onChange={trainerBattle.actions.edit} onRun={trainerBattle.actions.submit} busy={busy || trainerBattle.busy} autocomplete={autocomplete} actions={controls}/>} />}
           onSkipIntroduction={safari.actions.skipIntroduction} key={safari.session.park ? "park" : "adventure"} parkControls={safari.session.park && <SafariParkLodge registeredIds={encounters.map(entry => entry.pokemon.id)} date={today} session={safari.session} disabled={busy || safari.phase !== "roaming" || pc.busy || pc.pendingCount > 0} onNext={safari.actions.newExpedition} onHabitat={safari.actions.changeZone} />} session={safari.session} phase={safari.phase} slideMs={safari.slideMs} today={today} busy={busy} saveError={safari.saveError} fleeAfter={safari.session.park ? null : safariFleeAfter} ballTheme={ballTheme} trainer={trainer} musicLink={areaMusic && <a href="#game-music">♫ Music</a>} onRegion={safari.actions.changeRegion} flightRequested={flightRequested} onFlightOpened={onFlightOpened}
           hallOfFame={chapter ? pc.collection?.captures.find(c => c.id === adventureRewardId(chapter.champion))?.activity?.hallOfFame : undefined} adventureReady={!!pc.collection && !pc.busy && !pc.pendingCount} onAdventure={safari.actions.setAdventure} onTask={safari.actions.startTask}

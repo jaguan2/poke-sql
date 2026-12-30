@@ -47,6 +47,7 @@ export function GiftBox({ server, box, onProfile, feed, claims, claim, disabled,
         <small>Mystery Gift</small><h3>{g.title}</h3><p>{g.message}</p>
         <strong>{[g.pokemon && `${g.pokemon.shiny ? "★ Shiny " : ""}${g.pokemon.profile.name} · Lv. ${g.pokemon.level}`,
           g.items.rare && "Rare Candy × " + g.items.rare, g.items.small && "Exp. Candy S × " + g.items.small].filter(Boolean).join(" · ")}</strong>
+        {g.pokemon?.ivs && <p>IVs · {g.pokemon.ivs.join(" / ")}</p>}
         {expires && !received && <p>Claim before {new Date(expires).toLocaleString()}.</p>}
         {g.ends && <p>Claim before {g.ends} at 00:00 UTC.</p>}
         <div><button className="btn btn-primary" disabled={disabled || server.busy || server.loading} onClick={async () => {

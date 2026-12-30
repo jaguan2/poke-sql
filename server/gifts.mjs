@@ -1,3 +1,4 @@
+import { validIVs } from "./ivs.mjs";
 import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { existsSync } from "node:fs";
@@ -88,6 +89,10 @@ export function registerGifts(app, pool, account, dist) {
       if (!profile || !integer(pokemon.level, 5, 100) || typeof pokemon.shiny !== "boolean"
         || (pokemon.shiny && !species.find(p => p.id === profile.id).shiny)) return invalid();
       reward.pokemon = { profile, level: pokemon.level, shiny: pokemon.shiny };
+      if (pokemon.ivs !== undefined) {
+        if (!validIVs(pokemon.ivs)) return invalid();
+        reward.pokemon.ivs = pokemon.ivs;
+      }
     } else if (!rare && !small) return invalid();
     const code = coded && !editing ? randomBytes(10).toString("hex").toUpperCase() : null;
     const created = await transaction(pool, async db => {

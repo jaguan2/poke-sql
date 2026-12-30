@@ -1,3 +1,4 @@
+import type { PlayStyle } from "../features/safari/types";
 import { accountId } from "../shared/storage/account";
 import { createGameChannel, type GameQueryRunner } from "./game-channel";
 import type { GameControllerProps } from "./GameControllers";
@@ -9,7 +10,8 @@ import { dailyProgressForDates } from "../features/mystery/progress";
 import { useSeenPokemon } from "../features/pokedex/use-seen-pokemon";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { encounterLevel, legacyEncounterLevel } from "../shared/pokemon/encounter-level";
-import { researchEncounters, cancelQuery, checkChallenge, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
+import { collectionRows, collectionTable, collectionExample } from "../features/pc/collection-sql";
+import { queryCollection, researchEncounters, cancelQuery, checkChallenge, initDb, queryMystery, resetDb, runQuery, startMystery } from "./database/client";
 import type { TableInfo } from "../shared/sql/types";
 import type { AchievementCatalog } from "../features/pokedex/types";
 import { MYSTERY_INITIAL_QUERY, mysterySolved, recordMysteryGuess } from "../features/mystery/model";
@@ -88,11 +90,13 @@ export function useWorkspace() {
   const challenge = CHALLENGES.find(c => c.id === activeChallenge);
   const sample = selection?.kind === "sample" ? SAMPLE_QUERIES.find(s => s.id === selection.id) : undefined;
   const practice = challenge ? { ...challenge, sql: challenge.solution } : sample;
-  const editorSchema = challenge || isMystery || safariContext ? challengeSchema : schema;
+  const collectionMode = selection?.kind === "collection";
+  const collectionSchema = useMemo(() => [collectionTable, ...challengeSchema], [challengeSchema]);
+  const editorSchema = collectionMode && !safariContext ? collectionSchema : challenge || isMystery || safariContext ? challengeSchema : schema;
   const activeNavigation: NavigationId | null = view !== "workspace" ? view : isMystery ? "mystery" : challenge ? "challenges" : sample ? "get-started" : "workspace";
   const completedCount = CHALLENGES.filter(item => completed.includes(item.id)).length;
-  const draftKey = isMystery ? (mysteryMode === "daily" ? "mystery-daily" : "mystery") : activeChallenge ?? (sample ? `sample:${sample.id}` : "sandbox");
-  const query = drafts[draftKey] ?? (isMystery ? MYSTERY_INITIAL_QUERY : practice ? `-- ${practice.title}\nSELECT ` : INITIAL_QUERY);
+  const draftKey = collectionMode ? "collection" : isMystery ? (mysteryMode === "daily" ? "mystery-daily" : "mystery") : activeChallenge ?? (sample ? `sample:${sample.id}` : "sandbox");
+  const query = drafts[draftKey] ?? (collectionMode ? collectionExample : isMystery ? MYSTERY_INITIAL_QUERY : practice ? `-- ${practice.title}\nSELECT ` : INITIAL_QUERY);
 
   const persist = useCallback((key: string, value: unknown) => {
     const stored = writeLocal(key, value);
@@ -155,7 +159,7 @@ export function useWorkspace() {
   const gameProps: GameControllerProps = { channel: gameChannel, collection: pc.collection, award: pc.award, command: pc.command,
     committedCapture: pc.committedCapture, runQuery: runGameQuery, fleeAfter: safariFleeAfter, issuedAt: trainerIdentity.issuedAt,
     today, busy, collectionReady: pc.collection !== null || !!pc.error, skipIntroductions, skipCaptures, ballTheme };
-  const setPlayStyle = (style: "sql" | "assisted") => game?.setPlayStyle(style);
+  const setPlayStyle = (style: PlayStyle) => game?.setPlayStyle(style);
   const discoveries = useMemo(() => collectionDiscoveries(pc.collection), [pc.collection]);
   const { encounters, saveError: encounterSaveError, recovered: encountersRecovered } = useEncounters(dailyMysteryRound, randomMysteryRound, safari?.session.lastCatch ?? null, discoveries);
   const { seenIds, saveError: seenSaveError } = useSeenPokemon(encounters, showSafari && game ? !parkContext && game.trainerBattle.battle ? game.trainerBattle.battle.opponents[game.trainerBattle.battle.opponent].pokemonId : safari?.visiblePokemonId : undefined);
@@ -174,8 +178,14 @@ export function useWorkspace() {
       return next;
     });
     try {
-      const reply = context.kind === "practice" ? await runQuery(sql) : context.kind === "challenge"
-        ? await checkChallenge(sql, context.challengeId) : await queryMystery(sql, context.targetId);
+      let reply;
+      if (context.kind === "collection") {
+        if (!pc.collection) throw Error("PC Boxes are unavailable. Open PC Boxes and retry.");
+        reply = await queryCollection(sql, collectionRows(pc.collection));
+      } else {
+        reply = context.kind === "practice" ? await runQuery(sql) : context.kind === "challenge"
+          ? await checkChallenge(sql, context.challengeId) : await queryMystery(sql, context.targetId);
+      }
       setSchema(reply.schema); setNotice(reply.notice);
       if (reply.error) setRunState({ status: "error", message: reply.error });
       else {
@@ -206,7 +216,7 @@ export function useWorkspace() {
       try { setSchema((await initDb()).schema); } catch { /* Keep the recovery error visible; next run retries. */ }
     }
     finally { busyRef.current = false; setBusy(false); }
-  }, [ready, pc.award]);
+  }, [ready, pc.award, pc.collection]);
 
   const run = () => {
     if (view !== "workspace") return;
@@ -219,14 +229,15 @@ export function useWorkspace() {
           rewardId: dailyRewardId(dailyMysteryRound.date, dailyMysteryRound.scheduleVersion) });
       } else { void execute(query, { kind: "random-mystery", ...capture, rewardId: randomRewardId(mysteryRound) }); }
     } else {
-      void execute(query, activeChallenge ? { kind: "challenge", challengeId: activeChallenge } : { kind: "practice" });
+      void execute(query, collectionMode ? { kind: "collection" } : activeChallenge ? { kind: "challenge", challengeId: activeChallenge } : { kind: "practice" });
     }
   };
 
   const loadSql = (sql: string) => {
     if (busyRef.current) return;
     setView("workspace");
-    setSelection(null); editQuery(sql, "sandbox");
+    if (collectionMode) editQuery(sql, "collection");
+    else { setSelection(null); editQuery(sql, "sandbox"); }
     setRunState({ status: "idle", message: "Query loaded. Press Run when you are ready." });
   };
   const handleReset = async () => {
@@ -308,7 +319,7 @@ export function useWorkspace() {
       return;
     }
     setView("workspace");
-    if (practice || isMystery) {
+    if (practice || isMystery || collectionMode) {
       editQuery(sql);
       setRunState({ status: "idle", message: isMystery ? "Query loaded. Narrow it to one Pokémon to make a guess." : challenge ? "Query loaded into your answer. Check it against the original database when you are ready." : "Query loaded. Press Run when you are ready." });
     } else { loadSql(sql); void execute(sql, { kind: "practice" }); }
@@ -322,6 +333,11 @@ export function useWorkspace() {
     if (busyRef.current) return;
     setSelection(null); setNotice(undefined);
     setRunState({ status: "idle", message: "Free practice uses your saved database. Your current mystery is waiting in Who’s That Pokémon?" });
+  };
+  const openCollection = () => {
+    if (busyRef.current) return;
+    setView("workspace"); setSelection({ kind: "collection" }); setNotice(undefined);
+    setRunState({ status: "idle", message: "Run the example to compare your Pokémon. Join my_pokemon.pokemon_id to pokedex.id for species data." });
   };
   const leavePractice = () => {
     if (busyRef.current) return;
@@ -366,7 +382,7 @@ export function useWorkspace() {
       openPokedex, openSafari: () => { if (!busyRef.current) setView(lastGame.current); },
       returnToWorkspace: () => { if (!busyRef.current) setView("workspace"); }, openDailyMystery, openRandomMystery,
       selectSample, selectChallenge, loadSql, loadGuideSql, previewSql, loadAnswer, leaveMystery,
-      leavePractice, deleteSaved, clearHistory,
+      openCollection, leavePractice, deleteSaved, clearHistory,
     },
   };
 }

@@ -1,3 +1,4 @@
+import type { PlayStyle } from "../features/safari/types";
 import type { useSafari } from "./use-safari";
 import type { useTrainerBattle } from "./use-trainer-battle";
 import type { DbReply } from "./database/protocol";
@@ -9,8 +10,8 @@ export interface GameRuntime {
   adventure: ExpeditionController;
   park: ExpeditionController;
   trainerBattle: ReturnType<typeof useTrainerBattle>;
-  battleStage: "rival" | "brock" | undefined;
-  setPlayStyle: (style: "sql" | "assisted") => void;
+  battleStage: import("../shared/pokemon/trainer-victory").TrainerStage | undefined;
+  setPlayStyle: (style: PlayStyle) => void;
 }
 
 /** One channel per mounted application. SQL edits do not rerender game hooks. */

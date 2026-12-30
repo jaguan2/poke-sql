@@ -1,3 +1,4 @@
+import { validIVs } from "./ivs.mjs";
 // Project only display fields. A trainer's saved JSON is untrusted and can
 // contain SQL drafts, catch queries and backup fields that stay private.
 function decode(raw) {
@@ -33,6 +34,7 @@ function pokemon(collection) {
       species: species.id, name: text(species.name), nickname: text(c.nickname, 24),
       level: Number.isInteger(c.level) ? c.level : null,
       xp: Number.isInteger(c.training?.xp) ? c.training.xp : null,
+      ivs: validIVs(c.ivs) ? c.ivs : null,
       shiny: c.shiny === true, party: party.indexOf(c.id),
       box: Number.isInteger(c.boxId) ? c.boxId : null, slot: Number.isInteger(c.slot) ? c.slot + 1 : null,
     }];

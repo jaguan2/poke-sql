@@ -5,14 +5,16 @@ import { CaptureDetails } from "./CaptureDetails";
 import { useBoxDrag } from "./use-box-drag";
 import { WALLPAPERS } from "./validation";
 import { ActiveParty } from "./ActiveParty";
+import { appraisal } from "../../shared/pokemon/ivs";
+import { individualValues } from "./individual-values";
 import { indexCollection, filterCollection, type CollectionFilter, type CollectionSort } from "./collection-index";
 import type { CapturedPokemon, Collection, CollectionCommand } from "./types";
 import "./PCBoxes.css";
 
-export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRetry, onSafari, onProfile }: {
+export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRetry, onSafari, onQuery, onProfile }: {
   collection: Collection | null; error: string; pendingCount: number; busy: boolean;
   onCommand: (command: CollectionCommand) => Promise<boolean>; onRetry: () => Promise<boolean>;
-  onSafari: () => void; onProfile: () => void;
+  onQuery: () => void; onSafari: () => void; onProfile: () => void;
 }) {
   const [boxId, setBoxId] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -52,7 +54,8 @@ export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRe
   return <section className="pc-page" aria-labelledby="pc-title">
     <header className="pc-heading"><div><h2 id="pc-title" tabIndex={-1} ref={heading}>PC Boxes</h2>
       <p>{collection ? `${collection.captures.length.toLocaleString()} Pokémon · ${collection.boxes.length} boxes · ${(collection.boxes.length * 30).toLocaleString()} slots` : "Loading caught Pokémon…"}</p></div>
-      <button className="btn" onClick={onProfile}>Trainer ID</button></header>
+      <div className="pc-summary-actions"><button className="btn" onClick={onQuery}>Collection SQL</button>
+        <button className="btn" onClick={onProfile}>Trainer ID</button></div></header>
     {(error || pendingCount > 0) && <div className="notice" role="status"><p>{error}{pendingCount > 0 && ` ${pendingCount} caught Pokémon waiting to be saved. Keep this window open if device storage is blocked.`}</p><button className="btn" disabled={busy} onClick={() => void onRetry()}>Retry PC save</button></div>}
     {!collection || !box ? <p className="pc-note">{error ? "Your existing PC data has been kept. Retry to open it." : "Opening PC storage…"}</p> : <>
       {!collection.migrated && <p className="notice">Existing progress could not be read. It will be imported when local storage is available.</p>}
@@ -69,7 +72,7 @@ export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRe
           <option value="all">All Pokémon</option><option value="favorites">Favorites</option><option value="shiny">Shiny</option><option value="duplicates">Duplicate species</option><option value="party">Active party</option>
         </select></label>
         <label>Sort collection<select value={sort} onChange={event => { setSort(event.target.value as CollectionSort); setVisibleCount(60); }}>
-          <option value="box">Box and slot</option><option value="name">Name</option><option value="level">Highest level</option><option value="newest">Newest first</option>
+          <option value="box">Box and slot</option><option value="name">Name</option><option value="level">Highest level</option><option value="ivs">Highest IVs</option><option value="newest">Newest first</option>
         </select></label>
       </div>
       <p className="pc-note">Drag a Pokémon to any slot to move or swap it. Hold over a box arrow while dragging to change boxes. You can also select a Pokémon and choose Move.</p>
@@ -86,7 +89,7 @@ export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRe
       {movingId && <p className="notice" role="status">Choose a destination slot. Occupied slots will be swapped. <button className="btn" onClick={() => setMovingId(null)}>Cancel move</button></p>}
       <div className="pc-layout">
         <div>{searching ? <section className="pc-search-results" aria-label="Caught Pokémon search results"><h3>{matches.length} matching Pokémon</h3>
-          {matches.slice(0, visibleCount).map(capture => <button className="pc-search-result" key={capture.id} onClick={() => selectCapture(capture)}><img src={pokemonSprite(currentPokemon(capture).id, capture.shiny)} alt="" width={48} height={48} /><span>{capture.nickname || currentPokemon(capture).name}<small>{index.boxesById.get(capture.boxId)?.name} · slot {capture.slot + 1}{currentLevel(capture) !== null && ` · Lv. ${currentLevel(capture)}`}{capture.shiny && " · ✦ Shiny"}</small></span></button>)}
+          {matches.slice(0, visibleCount).map(capture => <button className="pc-search-result" key={capture.id} onClick={() => selectCapture(capture)}><img src={pokemonSprite(currentPokemon(capture).id, capture.shiny)} alt="" width={48} height={48} /><span>{capture.nickname || currentPokemon(capture).name}<small>{index.boxesById.get(capture.boxId)?.name} · slot {capture.slot + 1}{currentLevel(capture) !== null && ` · Lv. ${currentLevel(capture)}`}{capture.shiny && " · ✦ Shiny"} · {appraisal(individualValues(capture)).percentage}% IV</small></span></button>)}
           {matches.length > visibleCount && <button className="btn" onClick={() => setVisibleCount(count => count + 60)}>Show more</button>}
         </section> : <div className="pc-box" data-wallpaper={box.wallpaper}>
           <div className="pc-box-heading"><h3>{box.name}</h3><span>{slots.size}/30</span></div>

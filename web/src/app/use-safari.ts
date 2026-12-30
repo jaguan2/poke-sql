@@ -1,3 +1,4 @@
+import type { PlayStyle } from "../features/safari/types";
 import { errorMessage } from "../shared/error-message";
 import { MAX_SQL_LENGTH } from "../shared/sql/types";
 import { createParkSession, readParkSave, renewParkSession, refreshParkDay } from "../features/safari/park-model";
@@ -32,14 +33,14 @@ type Action =
   | { type: "opening-sample" }
   | { type: "park-day"; day: string }
   | { type: "new-expedition"; day?: string }
-  | { type: "play-style"; style: "sql" | "assisted" }
+  | { type: "play-style"; style: PlayStyle }
   | { type: "target"; target?: MapTarget }
   | { type: "surf"; id: string }
   | { type: "door"; at: { x: number; y: number }; snapshot: NonNullable<SafariSession["exploration"]>; steps: number }
   | { type: "tutorial"; action: "start" | "skip" }
   | { type: "adventure"; active: boolean }
   | { type: "task"; task: AdventureTask; starterId?: number }
-  | { type: "progress"; progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon"> }
+  | { type: "progress"; progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon" | "battlesWon"> }
   | ({ type: "move"; direction: Direction; chance: number; date: string } & EncounterRoll)
   | ({ type: "honey-tree"; zoneId: ZoneId } & EncounterRoll)
   | { type: "zone"; id: ZoneId }
@@ -93,7 +94,7 @@ function reducer(state: State, action: Action): State {
       const previous = state.session.adventure;
       if (!previous) return state;
       const session = finishTutorial({ ...state.session, adventure: { ...previous, ...action.progress } });
-      if (JSON.stringify({ completed: previous.completed, starterId: previous.starterId, hoennStarterId: previous.hoennStarterId, johtoStarterId: previous.johtoStarterId, rivalWon: previous.rivalWon }) === JSON.stringify(action.progress) && session.tutorial === state.session.tutorial) return state;
+      if (JSON.stringify({ completed: previous.completed, starterId: previous.starterId, hoennStarterId: previous.hoennStarterId, johtoStarterId: previous.johtoStarterId, rivalWon: previous.rivalWon, battlesWon: previous.battlesWon }) === JSON.stringify(action.progress) && session.tutorial === state.session.tutorial) return state;
       return { ...state, session };
     }
     case "obstacle": {
@@ -193,7 +194,7 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
     if (storageKey === "park" && parkDay && !parkPaused && !checking.current) dispatch({ type: "park-day", day: parkDay });
   }, [storageKey, parkDay, state.phase, parkPaused]);
   const restoreCatch = useCallback((caught: SafariCatch, shiny: boolean) => dispatch({ type: "restore-catch", caught, shiny }), []);
-  const syncProgress = useCallback((progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon">) => dispatch({ type: "progress", progress }), []);
+  const syncProgress = useCallback((progress: Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon" | "battlesWon">) => dispatch({ type: "progress", progress }), []);
   useEffect(() => { if (!state.recovery && !writeLocal(storageKey, state.session)) setSaveError(true); }, [state.session, state.recovery, storageKey]);
   useEffect(() => {
     if (!state.slideMs) return;
@@ -242,7 +243,7 @@ export function useSafari(check: (sql: string, pokemonId: number, assignmentId: 
     startOpeningSample: () => { if (!checking.current) dispatch({ type: "opening-sample" }); },
     skipIntroduction: () => { if (!checking.current && state.session.encounter) dispatch({ type: "skip-introduction", id: state.session.encounter.id }); },
     newExpedition: () => { if (!checking.current) dispatch({ type: "new-expedition", day: parkDay }); },
-    setPlayStyle: (style: "sql" | "assisted") => { if (!checking.current) dispatch({ type: "play-style", style }); },
+    setPlayStyle: (style: PlayStyle) => { if (!checking.current) dispatch({ type: "play-style", style }); },
     setTarget: (target?: MapTarget) => { if (!checking.current) dispatch({ type: "target", target }); },
     assistedCatch: () => { if (state.session.playStyle === "assisted") void run("catch", true); },
     tutorial: (action: "start" | "skip") => { if (!checking.current) dispatch({ type: "tutorial", action }); },

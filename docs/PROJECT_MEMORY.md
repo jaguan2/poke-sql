@@ -1,5 +1,35 @@
 # Project memory
 
+## Trainer combat
+
+Hybrid is the default whenever a play style is absent. Catching still uses SQL. Trainer battles run the selected command’s SQL automatically. Write SQL fills the editor for manual execution. Assisted also automates catching. Both automated paths keep the manual battle draft and expose the last command. These options apply to Adventure and Safari Zone.
+
+Kanto Adventure includes the Route 1 rival, all eight Gym Leaders, Rocket battles, Victory Road, the Elite Four and a starter-dependent Champion. From Misty onward a win opens local SQL research, which grants the existing story reward. Brock still grants his badge directly. Completed milestones and in-progress research remain valid. Older research-only saves can select **Play Kanto story**.
+
+Quest markers plan through unlocked field obstacles and name the required action on the current path. Players still clear trees and rocks or push boulders themselves. The Hybrid browser journey starts after Misty and uses isolated location checkpoints between objectives. The full Kanto engine test walks the connecting paths. Battle balance checks use automatic moves, story XP and party evolution across all three starters.
+
+Talk to a route trainer or choose the next local challenger below the map. Each trainer awards 40 party XP once. Ordinary wild encounters offer Fight, Catch and Run. Fight keeps the encounter, shiny, level and catch draft intact. The first win per wild species awards 50 party XP. Catch still uses the selected play style.
+
+ Every third action warns of a heavy strike. Guard blocks that strike, cuts normal hits by 75% and boosts the next successful hit by 50%. No repeated Guard while focused. Priority precedes Speed. Potions restore 20 HP and cure status. Switching clears focus and temporary stages. Poison and burn cause damage each turn. Burn also reduces Attack and paralysis halves Speed. A new battle restores HP and PP.
+
+In PC Boxes, expand **Battle moves** for automatic level-up selection or equip up to four learned moves. Custom choices survive training and evolution. The move list includes inherited attacks and supported status moves. New choices apply on the next battle.
+
+## Individual values and Collection SQL
+
+Open PC Boxes, select a Pokémon and expand Appraise. Highest IVs sorts the collection by the six-stat total. Each stat ranges from 0 to 31. Zero, one, two and three stars begin at 0%, 50%, 65% and 80% of 186. A total of 186 is perfect. Combat uses each individual stat with level and species base stats. The star rating is a summary.
+
+Regular rolls use 0–31. Starter rewards have a minimum of 20 per stat and Safari Zone habitat catches have a minimum of 5. Daily catches have at least two perfect stats. Legendary, Mythical, Gym and Champion captures have at least three. Bonuses use the strongest applicable guarantee. Older journal-only records may lack encounter details and use the information retained at import.
+
+Open **Collection SQL** in PC Boxes or Free practice. The workspace has its own draft and allows a single read-only SELECT or WITH statement. For example, compare duplicates by current species.
+
+```sql
+SELECT pokemon_id, name, COUNT(*) AS owned, MAX(iv_percentage) AS best
+FROM my_pokemon
+GROUP BY pokemon_id, name
+HAVING COUNT(*) > 1
+ORDER BY best DESC;
+```
+
 ## Hosted Mystery Gifts
 
 Migration 004 stores campaigns, account targets and durable receipts separately from trainer saves.

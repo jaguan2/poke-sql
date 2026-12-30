@@ -77,7 +77,12 @@ test('the actual main quest can be walked from Oak through the League and Hall o
     }
     const path = regionJourney(session.zoneId, session.position, destination, planned, { surf: fieldUnlocked(session, 'surf'), access: id => adventureAccess(session, id), stopAtDestination: true }).path;
     expect(path, `No route from ${session.zoneId} to ${destination}`).toBeDefined();
+    let previousZone: ZoneId | undefined;
     for (const [i, direction] of path!.entries()) {
+      if (session.zoneId !== previousZone) {
+        previousZone = session.zoneId;
+        expect.soft(adventureRoute(session), `Missing exit from ${session.zoneId} toward ${destination}`).toBeDefined();
+      }
       if (session.bag.repelSteps === 0) session = { ...session, bag: useBagItem(session.bag, session.catches, 'max-repel') };
       session = { ...session, direction };
       const delta = DIRECTION_STEP[direction], tile = { x: session.position.x + delta.x, y: session.position.y + delta.y };

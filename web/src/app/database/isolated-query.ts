@@ -12,6 +12,10 @@ type IsolatedRequest = Exclude<DbRequest, { action: "init" | "reset" | "run" }>;
 export async function runIsolatedQuery(SQL: SqlJsStatic, original: Uint8Array, request: IsolatedRequest): Promise<Omit<DbReply, "schema">> {
   const db = new SQL.Database(original);
   try {
+    if (request.action === "collection-query") {
+      const { addCollectionTable } = await import("../../features/pc/collection-sql");
+      addCollectionTable(db, request.rows);
+    }
     if (request.action === "battle-query") {
       const { queryBattleAction } = await import("../../features/battle/sql");
       return queryBattleAction(db, request.sql, request.battle);
@@ -22,6 +26,7 @@ export async function runIsolatedQuery(SQL: SqlJsStatic, original: Uint8Array, r
     }
     db.run("PRAGMA query_only = ON");
     switch (request.action) {
+      case "collection-query":
       case "encounter-research": return { results: runStatements(db, request.sql, true) };
       case "safari-check": {
         if (request.mode === "preview") return { results: runStatements(db, request.sql, true) };

@@ -1,10 +1,10 @@
 import { test, expect, type Page } from '@playwright/test';
 import { adventureAccess, adventureAssignment } from '../../src/features/safari/adventure';
-import { battleActions, actionSql, maxHp, type TrainerBattle } from '../../src/features/battle/model';
+import { opponentPlan, battleActions, actionSql, maxHp, type TrainerBattle } from '../../src/features/battle/model';
 import { regionJourney, openSafariQuery } from '../fixtures/safari';
 import { collectionSnapshot } from '../fixtures/pc';
 import type { SafariSession } from '../../src/features/safari/types';
-import type { ZoneId } from '../../src/features/safari/zones';
+import { zoneById, type ZoneId } from '../../src/features/safari/zones';
 const session = (page: Page): Promise<SafariSession> => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
 const battle = (page: Page): Promise<TrainerBattle> => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:trainer-battle')!));
 async function query(page: Page, sql: string) {
@@ -20,10 +20,11 @@ async function finish(page: Page, assisted = false) {
       return;
     }
     const p = b.party[b.active], actions = battleActions(b);
-    const a = p.hp === 0 ? actions.find(a => a.kind === 'switch') : p.hp <= maxHp(p) / 2 && b.potions ? actions.find(a => a.kind === 'potion') : actions.filter(a => a.kind === 'move').sort((a, c) => c.expectedDamage! - a.expectedDamage!)[0];
+    const a = p.hp === 0 ? actions.find(a => a.kind === 'switch') : opponentPlan(b).heavy && actions.some(a => a.kind === 'guard') ? actions.find(a => a.kind === 'guard') : p.hp <= maxHp(p) / 2 && b.potions ? actions.find(a => a.kind === 'potion') : actions.filter(a => a.kind === 'move').sort((a, c) => c.expectedDamage! - a.expectedDamage!)[0];
     expect(a).toBeDefined();
     if (assisted) {
-      if (a!.kind === 'potion')
+      if (a!.kind === 'guard') await page.getByRole('button',{name:'Guard',exact:true}).click();
+      else if (a!.kind === 'potion')
         await page.getByRole('button', { name: /^Potion ·/ }).click();
       else if (a!.kind === 'move')
         await page.getByRole('group', { name: 'Battle moves', exact: true }).getByRole('button', { name: new RegExp(a!.name) }).click();
@@ -55,7 +56,7 @@ async function walk(page: Page, destination: ZoneId) {
   }
   expect((await session(page)).zoneId).toBe(destination);
 }
-async function catchTask(page: Page, task: 'oak' | 'viridian' | 'forest', id: number, name: string) {
+async function catchTask(page: Page, task: 'oak' | 'viridian' | 'forest' | 'moon' | 'cerulean', id: number, name: string) {
   await openSafariQuery(page);
   await page.locator('.cm-content').fill(adventureAssignment(`adventure-${task}`, { id, name }).sql);
   await page.getByRole('button', { name: 'Catch Pokémon', exact: true }).click();
@@ -83,6 +84,8 @@ test('walk Oak → rival → forest → Brock; SQL research, reload and rewards 
   test.setTimeout(180000);
   await page.setViewportSize({ width: 1600, height: 1100 });
   await begin(page);
+  await expect(page.getByLabel('Play style', { exact:true })).toHaveValue('hybrid');
+  await page.getByLabel('Play style', {exact:true}).selectOption('sql');
   const original = await battle(page);
   await query(page, 'SELECT name,power FROM battle_moves;');
   await expect(page.getByText('Research results.', { exact: false })).toBeVisible();
@@ -128,6 +131,46 @@ test('walk Oak → rival → forest → Brock; SQL research, reload and rewards 
   await expect(page.getByRole('complementary', { name: 'Adventure objective' })).toContainText('Boulder Badge earned');
   await walk(page, 'route-3');
   expect((await session(page)).adventure?.completed).toContain('pewter');
+  await page.getByLabel('Play style', {exact:true}).selectOption('hybrid');
+  await page.getByRole('button',{name:/Battle Youngster/}).click();
+  await finish(page,true);
+  await page.getByRole('button',{name:'Continue journey'}).click();
+  await expect(page.getByRole('button',{name:/Battle Lass/})).toBeVisible();
+  // Use isolated saved checkpoints for the remaining battle and research handoffs.
+  async function checkpoint(zoneId:ZoneId, wild = false) {
+    const zone = zoneById(zoneId);
+    await page.evaluate(({zone,wild}) => {
+      const s = JSON.parse(localStorage.getItem('pokesql:safari')!);
+      const encounter = wild ? {id:'field-test',pokemonId:16,level:5,shiny:true,assignmentId:'adventure-types',attempts:0,outcome:'active',fleeAfter:null} : null;
+      localStorage.setItem('pokesql:safari',JSON.stringify({...s,zoneId:zone.id,position:zone.start,layoutRevision:zone.layoutRevision ?? 0,
+        encounter,draft:'SELECT name FROM pokedex',visited:[...new Set([...s.visited,zone.id])]}));
+    },{zone,wild});
+    await page.reload();
+    await page.getByRole('button',{name:'Explore',exact:true}).click();
+  }
+  await checkpoint('route-1',true);
+  await page.getByRole('button',{name:'Fight',exact:true}).waitFor();
+  await page.screenshot({path:info.outputPath('wild-choice.png')});
+  await page.getByRole('button',{name:'Fight',exact:true}).click();
+  expect((await battle(page)).opponents[0].shiny).toBe(true);
+  await finish(page,true);
+  await page.getByRole('button',{name:'Return to encounter'}).click();
+  expect((await session(page)).draft).toBe('SELECT name FROM pokedex');
+  await expect(page.getByRole('button',{name:'Catch Pokémon'})).toBeVisible();
+  await checkpoint('mt-moon-b2f');
+  await page.getByRole('button',{name:'Study Mt. Moon Pokémon'}).click();
+  await catchTask(page,'moon',35,'Clefairy');
+  await checkpoint('cerulean-city');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Battle Misty'}).click();
+  await page.screenshot({path:info.outputPath('misty.png')});
+  await finish(page,true);
+  await page.getByRole('button',{name:'Continue journey'}).click();
+  await expect(page.getByRole('button',{name:'Start research'})).toBeVisible();
+  await checkpoint('cerulean-city');
+  await page.getByRole('button',{name:'Start research'}).click();
+  await catchTask(page,'cerulean',121,'Starmie');
+  await expect(page.getByLabel('Adventure objective')).toContainText('Cascade Badge earned');
 });
 for (const viewport of [{ width: 820, height: 1180 }, { width: 1180, height: 820 }])
   test(`assisted battle and failed reward retry at ${viewport.width}×${viewport.height}`, async ({ page }, info) => {
@@ -181,6 +224,7 @@ test.describe('battle draft and dialogue controls', () => {
       await page.getByRole('button', { name: 'Continue', exact: true }).click();
       await page.getByRole('button', { name: 'Battle Rival', exact: true }).click();
       const manual = '-- My unfinished research\nSELECT name FROM battle_moves;';
+      await page.getByLabel('Play style', {exact:true}).selectOption('sql');
       await query(page, manual);
       await expect(page.locator('.battle-sql-panel [role="alert"]')).toHaveCount(0);
       await expect(page.getByText('Research results.', { exact: false })).toBeVisible();
@@ -205,4 +249,42 @@ test.describe('battle draft and dialogue controls', () => {
       await page.screenshot({ path: info.outputPath('battle-draft-resumed.png') });
     });
   }
+});
+
+test('Hybrid starter story uses SQL catches and one-tap combat, preserves Guard and PP', async ({page}, info) => {
+  test.setTimeout(90000);
+  await page.setViewportSize({width:1440,height:1000});
+  await begin(page);
+  const style = page.getByLabel('Play style',{exact:true});
+  await expect(style).toHaveValue('hybrid');
+  await expect(page.locator('.cm-content')).toBeHidden();
+  const start = await battle(page);
+  expect(start.party[0].ivs).toEqual((await collectionSnapshot(page)).captures[0].ivs);
+  await page.getByRole('button',{name:'Guard',exact:true}).click();
+  await expect.poll(async () => (await battle(page)).turn).toBe(1);
+  expect((await battle(page)).party[0].focused).toBe(true);
+  await page.getByRole('group',{name:'Battle moves'}).getByRole('button',{name:/Tackle/}).click();
+  await expect.poll(async () => (await battle(page)).turn).toBe(2);
+  const saved = await battle(page);
+  expect(saved.party[0].pp![33]).toBe(start.party[0].pp![33]-1);
+  expect(saved.draft).toBe(start.draft);
+  expect(saved.lastAssistedSql).toContain('move:33');
+  await page.screenshot({path:info.outputPath('hybrid.png')});
+  await page.reload();
+  await page.getByRole('button',{name:'Explore',exact:true}).click();
+  await expect(style).toHaveValue('hybrid');
+  expect(await battle(page)).toEqual(saved);
+  await finish(page,true);
+  await expect(page.getByRole('button',{name:'Continue journey'})).toBeEnabled();
+  await page.getByRole('button',{name:'Continue journey'}).click();
+  await page.getByRole('button',{name:'PC Boxes',exact:true}).click();
+  await page.getByRole('button',{name:/^Slot 1: Bulbasaur/}).click();
+  await page.locator('.pc-moves summary').click();
+  await page.getByRole('checkbox',{name:/Growl/}).uncheck();
+  await page.getByRole('button',{name:'Save moves'}).click();
+  await expect(page.locator('.pc-moves summary')).toContainText('Custom');
+  expect((await collectionSnapshot(page)).captures[0].battleMoves).toEqual([33]);
+  await page.screenshot({path:info.outputPath('moves.png')});
+  await page.getByRole('button',{name:'Use automatic moves'}).click();
+  await expect(page.locator('.pc-moves summary')).toContainText('Auto');
 });

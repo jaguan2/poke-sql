@@ -10,9 +10,10 @@ import kantoRoutes from "./kanto-routes.json" with { type: "json" };
 import type { SafariSession, AssignmentId } from "./types";
 import type { ZoneId, SafariSpecies } from "./zones";
 import { finishTutorial, tutorialActive } from "./tutorial";
+import { storyTeams, isStoryStage, type StoryStage } from "../../shared/pokemon/kanto-battles";
 import type { TrainerStage } from "../../shared/pokemon/trainer-victory";
 
-export interface AdventureProgress { version: 1; active: boolean; completed: AdventureTask[]; starterId?: number; hoennStarterId?: number; johtoStarterId?: number; openingStory?: 1; rivalWon?: boolean }
+export interface AdventureProgress { version: 1; active: boolean; completed: AdventureTask[]; starterId?: number; hoennStarterId?: number; johtoStarterId?: number; openingStory?: 1; rivalWon?: boolean; battlesWon?: StoryStage[] }
 export const STARTERS = [{ id: 1, name: "Bulbasaur", type: "Grass / Poison" }, { id: 4, name: "Charmander", type: "Fire" }, { id: 7, name: "Squirtle", type: "Water" }] as const;
 export const isStarter = (id: unknown): id is number => STARTERS.some(p => p.id === id);
 export const starterChoices = (task: AdventureTask) => task === "oak" ? STARTERS : task === "hoenn-birch" ? HOENN_STARTERS : task === "johto-elm" ? JOHTO_STARTERS : [];
@@ -27,6 +28,7 @@ export const isAdventureProgress = (v: unknown): v is AdventureProgress => {
     && (!p.completed.includes("hoenn-birch") || HOENN_STARTERS.some(pokemon => pokemon.id === p.hoennStarterId))
     && (p.johtoStarterId === undefined || JOHTO_STARTERS.some(pokemon => pokemon.id === p.johtoStarterId))
     && (!p.completed.includes("johto-elm") || JOHTO_STARTERS.some(pokemon => pokemon.id === p.johtoStarterId))
+    && (p.battlesWon === undefined || Array.isArray(p.battlesWon) && p.battlesWon.every(isStoryStage))
     && (p.openingStory === undefined || p.openingStory === 1) && (p.rivalWon === undefined || typeof p.rivalWon === "boolean");
 };
 export const inAdventure = (s: SafariSession) => s.adventure?.active === true;
@@ -51,7 +53,7 @@ export function openingBattleStage(s: SafariSession): TrainerStage | undefined {
   if (hasMilestone(s,"forest") && !hasMilestone(s,"pewter")) return "brock";
 }
 export function canStartOpeningBattle(s: SafariSession, stage: TrainerStage): boolean {
-  return openingStory(s) && !s.encounter && hasMilestone(s,"oak") && (stage === "rival" ? s.zoneId === "route-1" : s.zoneId === "pewter-gym" && hasMilestone(s,"forest") && s.adventure?.rivalWon === true);
+  return openingStory(s) && !s.encounter && hasMilestone(s,"oak") && (stage === "rival" ? s.zoneId === "route-1" : stage === "brock" && s.zoneId === "pewter-gym" && hasMilestone(s,"forest") && s.adventure?.rivalWon === true);
 }
 export const canLeaveKanto = (s: SafariSession) => !inAdventure(s) || hasMilestone(s, "cerulean");
 const adventureRoutes: Readonly<Record<string, { name: string; requires?: readonly string[] }>> = { ...kantoRoutes, ...hoennRoutes, ...johtoRoutes };
@@ -82,6 +84,11 @@ export function adventureObjective(s: SafariSession): string {
     return "Choose Catch, then complete your first SQL task beside the game window.";
   }
   if (openingStory(s)) {
+    const here = nextAdventureTask(s);
+    if (here && isStoryStage(here) && s.zoneId === taskLocations[here])
+      return s.adventure?.battlesWon?.includes(here)
+        ? `Battle won. Complete the research here for ${taskDetails[here].label}.`
+        : `Defeat ${storyTeams[here][0]}, then complete the research here.`;
     if (openingBattleStage(s) === "rival") return s.zoneId === "route-1" ? "Battle your rival on Route 1, then continue north to Viridian City." : "Head north from Pallet Town to Route 1. Your rival is waiting for your first battle.";
     if (openingBattleStage(s) === "brock") return s.zoneId === "pewter-gym" ? "Challenge Brock. Defeat Geodude and Onix with your party to earn the Boulder Badge." : "Leave Viridian Forest through its north gate. In Pewter City, walk into Pewter Gym and challenge Brock.";
   }
@@ -128,7 +135,16 @@ export const taskDetails: Record<AdventureTask, { title: string; label: string; 
   cerulean: { title: "Cerulean Gym · Misty", label: "Cascade Badge", talk: "Talk to Misty", action: "Challenge Misty", dialogue: "Survey the types on my Staryu and Starmie team. Combine JOIN and GROUP BY to earn the Cascade Badge.", reward: "Cascade Badge earned! Surf and journeys to other regions are available. Continue north on Routes 24 and 25 to help Bill at the Sea Cottage.", lesson: "JOIN finds every type on each team member. GROUP BY type and COUNT(*) count members of each type. Starmie contributes to both its types.", level: 18 },
   ...KANTO_STORY, ...HOENN_STORY, ...JOHTO_STORY,
 };
+export function pendingStoryBattle(s: SafariSession): StoryStage | undefined {
+  if (!openingStory(s)) return;
+  return MAIN_ADVENTURE_TASKS.find((task): task is StoryStage => isStoryStage(task)
+    && !s.adventure?.battlesWon?.includes(task) && taskAvailable(s, task));
+}
 export function canStartTask(s: SafariSession, task: AdventureTask): boolean {
+  if (openingStory(s) && isStoryStage(task) && !s.adventure?.battlesWon?.includes(task)) return false;
+  return taskAvailable(s, task);
+}
+function taskAvailable(s: SafariSession, task: AdventureTask): boolean {
   if (!adventureChapter(s)) return false;
   if (openingStory(s) && (task === "pewter" || task !== "oak" && !s.adventure?.rivalWon)) return false;
   if (!inAdventure(s) || !adventureAccess(s, s.zoneId) || s.encounter || s.zoneId !== taskLocations[task] || hasMilestone(s, task)) return false;
@@ -149,6 +165,13 @@ export function recordAdventureWin(s: SafariSession, id: AssignmentId, pokemonId
     ...(task === "oak" ? { starterId: pokemonId } : task === "hoenn-birch" ? { hoennStarterId: pokemonId } : task === "johto-elm" ? { johtoStarterId: pokemonId } : {}) } });
 }
 export const isAdventureAssignment = (id: AssignmentId): id is Extract<AssignmentId, `adventure-${string}`> => typeof id === "string" && id.startsWith("adventure-");
+export function adventureWildLevel(s: SafariSession): number {
+  if (openingStory(s)) {
+    const last = MAIN_ADVENTURE_TASKS.filter(task => isStoryStage(task) && hasMilestone(s,task)).pop();
+    if (last && isStoryStage(last)) return Math.max(15, storyTeams[last][1] - 2);
+  }
+  return hasMilestone(s, "pewter") ? 15 : hasMilestone(s, "forest") ? 10 : hasMilestone(s, "viridian") ? 7 : 5;
+}
 export function adventureCatchAssignment(s: SafariSession): AssignmentId {
   if (!adventureChapter(s)) return "field-notes";
   if (hasMilestone(s, "cerulean")) return "adventure-abilities";

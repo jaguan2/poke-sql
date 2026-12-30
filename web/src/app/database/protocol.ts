@@ -25,6 +25,7 @@ export interface DbReply {
   safariFeedback?: string;
 }
 export type DbRequest =
+  | { action: "collection-query"; sql: string; rows: ReturnType<typeof import("../../features/pc/collection-sql").collectionRows> }
   | { action: "battle-query"; sql: string; battle: TrainerBattle }
   | { action: "init"; original: Uint8Array; saved?: Uint8Array }
   | { action: "run"; sql: string }

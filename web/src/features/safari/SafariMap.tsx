@@ -27,7 +27,7 @@ import { fieldUnlocked } from "./adventure";
 const controlsKey = scope + "pokesql:safari-controls-seen";
 const terrainFor = (id: ZoneId) => `${import.meta.env.BASE_URL}safari/${regionFor(id)?.id ?? "maps"}/${id}.png`;
 
-export function SafariMap({ zone, session, active, slideMs, rustling, weather, date, onMove, onHoneyTree, onObstacle, trainer, airborne = false, gameplay, questExit, onSurf, onSmooth }: { zone: SafariZoneDefinition; session: SafariSession; active: boolean; slideMs: number; rustling: boolean; weather: WeatherId; date: string; onMove: (direction: Direction) => void; onHoneyTree: () => void; onObstacle: (command: ObstacleCommand) => void; trainer: TrainerId; airborne?: boolean; gameplay?: ReactNode; questExit?: AdventureRoute; onSurf: () => void; onSmooth: () => void }) {
+export function SafariMap({ zone, session, active, slideMs, rustling, weather, date, onMove, onHoneyTree, onObstacle, trainer, airborne = false, gameplay, questExit, onSurf, onSmooth, challenge }: { challenge?: import("./FieldDialogue").LocalChallenge; zone: SafariZoneDefinition; session: SafariSession; active: boolean; slideMs: number; rustling: boolean; weather: WeatherId; date: string; onMove: (direction: Direction) => void; onHoneyTree: () => void; onObstacle: (command: ObstacleCommand) => void; trainer: TrainerId; airborne?: boolean; gameplay?: ReactNode; questExit?: AdventureRoute; onSurf: () => void; onSmooth: () => void }) {
   const map = useRef<HTMLDivElement>(null);
   const [terrainData, setTerrainData] = useState<TerrainMap | null>(null);
   const [dialogue, setDialogue] = useState<(FieldMessage & { water?: boolean; smoothWater?: boolean; obstacle?: ObstacleCommand }) | null>(null);
@@ -139,7 +139,7 @@ export function SafariMap({ zone, session, active, slideMs, rustling, weather, d
         onClick={() => setDialogue({ title: "Reset boulders", text: "Return this area's boulders to their starting places? If a boulder would cover you, you will return to the trailhead.", obstacle: { type: "reset", mapId: zone.id } })}>Reset boulders</button>}
       {feedback && <span role="status">{feedback}</span>}
     </div>
-    {dialogue && <FieldDialogue message={dialogue} onClose={closeDialogue}
+    {dialogue && <FieldDialogue challenge={challenge} message={dialogue} onClose={closeDialogue}
       confirm={dialogue.obstacle ? { label: dialogue.title, action: () => { onObstacle(dialogue.obstacle!); closeDialogue(); } }
         : dialogue.smoothWater ? { label: "Use Smooth movement", action: () => { setDialogue(null); onSmooth(); } }
         : dialogue.water ? { label: session.fieldMode === "surfing" ? "Land" : "Surf", action: () => { setDialogue(null); onSurf(); map.current?.focus({ preventScroll: true }); } } : undefined} />}

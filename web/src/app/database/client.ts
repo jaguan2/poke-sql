@@ -102,6 +102,8 @@ async function execute(data: DbRequest): Promise<DbReply> {
   return reply;
 }
 
+export const queryCollection = (sql: string, rows: ReturnType<typeof import("../../features/pc/collection-sql").collectionRows>) =>
+  execute({ action: "collection-query", sql, rows });
 export const runQuery = (sql: string) => execute({ action: "run", sql });
 export const queryTrainerBattle = (sql: string, battle: TrainerBattle) => execute({ action: "battle-query", sql, battle });
 export const researchEncounters = (sql: string, expedition?: ParkExpedition, date?: string) => execute({ action: "encounter-research", sql, expedition, date });

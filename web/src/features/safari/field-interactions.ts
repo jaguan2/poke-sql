@@ -1,3 +1,4 @@
+import { localStages, type LocalStage } from "../../shared/pokemon/kanto-battles";
 import metadata from "./route-trainers.json" with { type: "json" };
 import sinnohTrainers from "./sinnoh-trainers.json" with { type: "json" };
 import { DIRECTION_STEP } from "./regions";
@@ -33,7 +34,7 @@ export function parseFieldSigns(value: unknown, width: number, height: number): 
   });
 }
 
-export interface FieldMessage { title: string; text: string }
+export interface FieldMessage { trainer?: LocalStage; title: string; text: string }
 export function fieldMessage(zone: SafariZoneDefinition, position: Position, direction: Direction,
   signs: readonly FieldSign[], smooth: boolean, elevation?: number, session?: SafariSession): FieldMessage | undefined {
   const tile = facingTile(position, direction);
@@ -44,7 +45,7 @@ export function fieldMessage(zone: SafariZoneDefinition, position: Position, dir
     : "Explore the grass to find Pokémon. Complete their SQL catch tasks to add them to your collection." }
     : { title: `${zone.name} sign`, text: zone.description };
   const npc = trainersIn(zone.id).find(npc => npc.x === tile.x && npc.y === tile.y);
-  if (npc && session && inAdventure(session)) return { title: "Local Trainer", text: adventureObjective(session) };
+  if (npc && session && inAdventure(session)) return { title: "Local Trainer", text: adventureObjective(session), trainer: localStages(zone.id)[trainersIn(zone.id).indexOf(npc)] };
   if (npc) return { title: ({ youngster: "Youngster", lass: "Lass", bug_catcher: "Bug Catcher", hiker: "Hiker" } as Record<string, string>)[npc.kind] ?? "Trainer",
     text: smooth ? "Approach a visible Pokémon, then interact to try catching it. You can retry its SQL task as often as you need."
       : "Pokémon hide in the grass and caves. Solve their SQL tasks to catch them. The Region map can help you find your next destination." };

@@ -1,6 +1,6 @@
 import { adventureAccess, fieldUnlocked, hasMilestone, inAdventure, nextAdventureTask, taskLocations, adventureChapter, openingBattleStage } from "./adventure";
 import { regionFor, regionPortals, regionTravel } from "./regions";
-import { obstacleZone, placedObstacles, type FieldObstacleState } from "./obstacles";
+import { obstacleName, obstacleZone, placedObstacles, type FieldObstacleState } from "./obstacles";
 import { surfSurface } from "./classic-surf";
 import { isWalkable, movePosition, zoneById, type Position, type ZoneId } from "./zones";
 import type { SafariSession } from "./types";
@@ -15,14 +15,18 @@ function routeIndex(session: SafariSession, destination: ZoneId) {
   const chapter = `${regionFor(session.zoneId)?.id}:${!!session.adventure?.active}:${destination}:${session.adventure?.completed.join(",")}:${session.adventure?.openingStory}:${session.adventure?.rivalWon}`;
   const previous = cached.find(entry => entry.chapter === chapter && entry.fields === session.fieldObstacles);
   if (previous) return previous.routes;
+  const tools = new Map<string,string>();
   const zones = new Map((regionFor(session.zoneId)?.locations ?? []).filter(z => adventureAccess(session, z.id)).map(z => {
     let masked = obstacleZone(z, session.fieldObstacles);
-    // A movable boulder is a field puzzle, not a permanently disconnected exit.
-    // Collisions and individual pushes remain owned by the movement model.
-    const movable = fieldUnlocked(session, "strength") ? placedObstacles(z.id, session.fieldObstacles).filter(o => o.kind === "strength" && !o.removed) : [];
-    if (movable.length) {
+    // Plan through obstacles the player can clear. Actual collisions and
+    // field actions are still enforced by the movement model.
+    const clearable = placedObstacles(z.id, session.fieldObstacles).filter(o => !o.removed && fieldUnlocked(session, o.kind));
+    if (clearable.length) {
       const rows = masked.map.map(row => [...row]);
-      for (const object of movable) rows[object.y][object.x] = z.map[object.y][object.x];
+      for (const object of clearable) {
+        rows[object.y][object.x] = z.map[object.y][object.x];
+        tools.set(key(z.id, object), obstacleName[object.kind]);
+      }
       masked = { ...masked, map: rows.map(row => row.join("")) };
     }
     return [z.id, fieldUnlocked(session, "surf") ? surfSurface(masked) : masked] as const;
@@ -38,6 +42,9 @@ function routeIndex(session: SafariSession, destination: ZoneId) {
   const add = (id: ZoneId, at: Position, route: AdventureRoute | null) => {
     const zone = zones.get(id), token = key(id, at);
     if (!zone || routes.has(token) || !isWalkable(zone, at)) return;
+    const tool = tools.get(token);
+    if (route && tool && !route.instruction.includes(`Use ${tool}`))
+      route = { ...route, instruction: `${route.instruction} Use ${tool} on the way.` };
     routes.set(token, route); queue.push({ id, at });
   };
   const goal = zones.get(destination);
@@ -54,7 +61,7 @@ function routeIndex(session: SafariSession, destination: ZoneId) {
     for (const portal of arrivals.get(key(point.id, point.at)) ?? []) {
       const source = zones.get(portal.id)!;
       const side = portal.y < 0 ? "north" : portal.y >= source.map.length ? "south" : portal.x < 0 ? "west" : portal.x >= source.map[0].length ? "east" : "entrance / ladder";
-      const hint = { next: point.id, x: portal.x, y: portal.y, instruction: `Next exit: ${zoneById(point.id).name} · ${portal.label ?? side}.${placedObstacles(portal.id, session.fieldObstacles).some(o => o.kind === "strength") ? " Use Strength if a boulder blocks the way." : ""}` };
+      const hint = { next: point.id, x: portal.x, y: portal.y, instruction: `Next exit: ${zoneById(point.id).name} · ${portal.label ?? side}.` };
       for (const [direction, dx, dy] of directions) {
         const from = { x: portal.x - dx, y: portal.y - dy };
         const actual = regionTravel(portal.id, from, direction);

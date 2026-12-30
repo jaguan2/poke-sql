@@ -1,3 +1,4 @@
+import { isStoryStage } from "../shared/pokemon/kanto-battles";
 import type { Collection, CaptureReceipt } from "../features/pc/types";
 import { addTrainingXp, currentLevel, currentPokemon } from "../features/pc/progression";
 import { adventureTaskFor, isAdventureAssignment, type AdventureProgress } from "../features/safari/adventure";
@@ -29,14 +30,14 @@ export function safariCaptureReceipt(pokemon: PokemonProfile, context: SafariCap
 }
 
 /** Committed receipts, including legacy Brock rewards, own chapter progress. */
-export function collectionAdventureProgress(collection: Collection): Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon"> {
+export function collectionAdventureProgress(collection: Collection): Pick<AdventureProgress, "completed" | "starterId" | "hoennStarterId" | "johtoStarterId" | "rivalWon" | "battlesWon"> {
   const captures = new Map(collection.captures.map(capture => [capture.id, capture]));
   const victories = new Set(collection.trainerVictories?.map(win => win.stage));
   const completed = ADVENTURE_TASKS.filter(task => captures.get(adventureRewardId(task))?.activity?.kind === task || task === "pewter" && victories.has("brock"));
   const starter = captures.get(adventureRewardId("oak"));
   const hoennStarter = captures.get(adventureRewardId("hoenn-birch"));
   const johtoStarter = captures.get(adventureRewardId("johto-elm"));
-  return { completed, rivalWon: victories.has("rival"),
+  return { completed, rivalWon: victories.has("rival"), battlesWon: [...victories].filter(isStoryStage),
     ...(starter ? { starterId: starter.pokemon.id } : {}),
     ...(hoennStarter ? { hoennStarterId: hoennStarter.pokemon.id } : {}),
     ...(johtoStarter ? { johtoStarterId: johtoStarter.pokemon.id } : {}) };

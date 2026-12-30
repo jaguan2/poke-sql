@@ -28,12 +28,12 @@ test('chapter reconciliation distinguishes receipts, trainer victories and chose
   collection = applyCollectionCommand(collection, { type: 'trainer-victory', victory: {
     id: 'kanto-opening-v1:rival', battleId: 'rival-win', stage: 'rival', partyIds: ['safari:kanto-v1:oak'], wonAt: at } });
   expect(collectionAdventureProgress(collection)).toEqual({ completed: ['oak', 'forest', 'hoenn-birch', 'johto-elm'],
-    starterId: 1, hoennStarterId: 252, johtoStarterId: 152, rivalWon: true });
+    starterId: 1, hoennStarterId: 252, johtoStarterId: 152, rivalWon: true, battlesWon: [] });
   const withGym = applyCollectionCommand(collection, { type: 'trainer-victory', victory: {
     id: 'kanto-opening-v1:brock', battleId: 'brock-win', stage: 'brock', partyIds: ['safari:kanto-v1:oak'], wonAt: at } });
   expect(collectionAdventureProgress(withGym).completed).toEqual(['oak', 'forest', 'pewter', 'hoenn-birch', 'johto-elm']);
   const legacy = deposit(createCollection(), [taskReceipt('pewter')]);
-  expect(collectionAdventureProgress(legacy)).toEqual({ completed: ['pewter'], rivalWon: false });
+  expect(collectionAdventureProgress(legacy)).toEqual({ completed: ['pewter'], rivalWon: false, battlesWon: [] });
 });
 
 for (const task of ['champion', 'hoenn-champion', 'johto-champion'] as const) {

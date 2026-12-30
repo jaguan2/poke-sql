@@ -4,6 +4,8 @@
 
 Sign in as an administrator and open **Account → Mystery Gifts**. Pick **Gift Box** for direct delivery or **Redemption code** for a code you distribute yourself. Choose up to 100 usernames or everyone (including accounts created while the event is active). Include a Pokémon at level 5–100, candy, or both. A star marks species with a shiny sprite.
 
+For a Pokémon, **Individual values** defaults to an automatic roll per recipient. Choose **Perfect** for six 31s or **Custom** for six fixed values in HP, Attack, Defense, Special Attack, Special Defense and Speed order. Explicit values override encounter guarantees. Standalone signed gifts without IVs still work.
+
 Times use your browser’s local zone. Leave the start blank for immediate availability and expiration blank for no deadline. The server checks times when listing and claiming gifts. Expiration is exclusive. Every trainer can claim once. A code can also have a total redemption limit across trainers. Copy the generated code before leaving the page. Only a hash is stored. If lost, retire the event and create a replacement. A replacement is a separate gift, so prior recipients could claim again.
 
 For one trainer, open **Trainers → select a username → Gifts**. The history includes server claims, targeted offers and server-wide Gift Box events. Public codes appear after redemption. **Send gift** opens a direct Gift Box delivery for that username, even before the trainer has synced a save. Leave the start blank to deliver immediately. Use **Mystery Gifts** for shared codes, multiple recipients or changes to scheduled gifts.

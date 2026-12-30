@@ -87,12 +87,23 @@ try {
   expect(JSON.parse(saved.progress["pokesql:drafts"]).sandbox).toBe("DROP TABLE journey;");
   expect((await page.request.post(origin + "/api/save", { headers, data: { format: 1, revision: saved.revision, progress: { "unrelated": "x" } } })).status()).toBe(400);
 
+  const broken = structuredClone(saved.collection);
+  broken.captures[0].ivs = [32,0,0,0,0,0];
+  expect((await page.request.post(origin + "/api/save", { headers, data: {
+    format: 1, revision: saved.revision, progress: saved.progress, collection: broken,
+  } })).status()).toBe(400);
+  const originalRoll = saved.collection.captures[0].ivs;
+  expect(originalRoll.filter(n => n === 31).length).toBeGreaterThanOrEqual(2);
+  // Simulate a pre-appraisal server save. The next device must restore and sync the backfill.
+  run("psql", "-c", "UPDATE trainer_saves SET collection=(collection::jsonb #- '{captures,0,ivs}')::json WHERE account_id='" + user.id + "'");
+  expect((await readSave()).collection.captures[0].ivs).toBeUndefined();
   const other = await browser.newPage();
   expect((await other.request.get(origin + "/api/save", { headers })).status()).toBe(401);
   expect((await other.request.post(origin + "/api/login", { headers: { Origin: origin }, data: login })).ok()).toBe(true);
   await other.goto(origin);
   await expect(other.getByRole("heading", { name: "Kanto" })).toBeVisible();
   await expect(other.getByRole("button", { name: /^Slot 1: .*level/ })).toBeVisible();
+  await expect.poll(async () => (await readSave()).collection.captures[0].ivs).toEqual(originalRoll);
   await other.getByRole("button", { name: "Free practice", exact: true }).click();
   await expect(other.locator(".cm-content")).toHaveText("DROP TABLE journey;");
   await other.locator(".cm-content").fill("SELECT * FROM journey;");
@@ -190,6 +201,8 @@ try {
   await page.getByLabel("Recipients").selectOption("tester");
   await page.getByRole("combobox", { name: "Pokémon" }).selectOption("25");
   await page.getByLabel("Shiny").check();
+  await page.getByRole("combobox", { name: "Individual values" }).selectOption("custom");
+  await page.getByLabel("Speed IV").fill("13");
   await page.getByLabel("Rare Candy").fill("3");
   await page.screenshot({ path: resolve(root, "gift-tablet.png"), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -206,6 +219,7 @@ try {
     return r.json();
   };
   expect((await post("admin/gifts", { ...config, targets: [] })).status()).toBe(400);
+  expect((await post("admin/gifts", { ...config, pokemon: { id: 25, level: 10, shiny: false, ivs: [32,0,0,0,0,0] } })).status()).toBe(400);
   const later = await publish({ starts: new Date(Date.now()+86400000).toISOString() });
   expect((await claim({ id: later.id })).status()).toBe(409);
   const editPath = "admin/gifts/" + later.id + "/edit";
@@ -282,6 +296,7 @@ try {
   expect((await claim({ code })).status()).toBe(409);
   await expect.poll(async () => (await readSave()).collection.captures.length).toBe(2);
   expect((await readSave()).collection.giftItems.rare).toBe(7);
+  expect((await readSave()).collection.captures.find(c => c.source === "gift").ivs).toEqual([31,31,31,31,31,13]);
   await page.screenshot({ path: resolve(root, "gift-player.png") });
   await page.goto(origin + "/account");
   await button("tester").click();

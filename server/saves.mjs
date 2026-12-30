@@ -1,3 +1,4 @@
+import { validIVs } from "./ivs.mjs";
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const size = value => Buffer.byteLength(JSON.stringify(value));
 const sqlite = Buffer.from("SQLite format 3\0");
@@ -12,6 +13,7 @@ function validate(body) {
   }
   const pc = body.collection;
   if (pc !== null && pc !== undefined && (!object(pc) || pc.schemaVersion !== 2 || !Array.isArray(pc.captures)
+    || pc.captures.some(c => c?.ivs !== undefined && !validIVs(c.ivs))
     || !Array.isArray(pc.boxes) || !pc.boxes.length || !Array.isArray(pc.partyIds)
     || !Array.isArray(pc.featuredIds) || size(pc) > 8 * 1024 * 1024)) return false;
   if (body.workspace !== null && body.workspace !== undefined) {

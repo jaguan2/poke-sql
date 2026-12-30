@@ -8,7 +8,7 @@ import { isPokemonProfile } from "../../shared/pokemon/profile";
 import { encounterLevel, isEncounterLevel } from "../../shared/pokemon/encounter-level";
 import { hasShinySprite } from "../../shared/pokemon/sprites";
 import { fieldAssignmentDraft, fieldAssignmentId, isFieldAssignment } from "./field-assignments";
-import { adventureAccess, adventureCatchAssignment, adventureTaskFor, canLeaveKanto, canStartTask, fieldUnlocked, hasMilestone, inAdventure, isAdventureAssignment, isAdventureProgress, recordAdventureWin, taskDetails, taskLocations, taskPokemon } from "./adventure";
+import { adventureWildLevel, adventureAccess, adventureCatchAssignment, adventureTaskFor, canLeaveKanto, canStartTask, fieldUnlocked, inAdventure, isAdventureAssignment, isAdventureProgress, recordAdventureWin, taskDetails, taskLocations, taskPokemon } from "./adventure";
 import type { AdventureProgress } from "./adventure";
 import { adventureRewardId } from "../../shared/pokemon/activity";
 import { starterChoices } from "./adventure";
@@ -109,7 +109,7 @@ export function isSafariSession(value: unknown): value is SafariSession {
     }
   }
   if (value.park !== undefined && (!isParkExpedition(value.park) || !value.park.habitats.some(h => h.id === value.zoneId) || value.adventure !== undefined)) return false;
-  if (value.playStyle !== undefined && value.playStyle !== "sql" && value.playStyle !== "assisted") return false;
+  if (value.playStyle !== undefined && value.playStyle !== "hybrid" && value.playStyle !== "sql" && value.playStyle !== "assisted") return false;
   if (value.target !== undefined && !(value.park !== undefined ? isParkExpedition(value.park) && validParkTarget({ park: value.park }, value.target) : isMapTarget(value.target))) return false;
   if (value.bag !== undefined && !isBagState(value.bag)) return false;
   if (value.adventure !== undefined && !isAdventureProgress(value.adventure)) return false;
@@ -127,7 +127,7 @@ export function isSafariSession(value: unknown): value is SafariSession {
 export function restoreSafariSession(value: unknown): SafariSession | null {
   if (record(value)) {
     if (value.target !== undefined && !(value.park !== undefined ? isParkExpedition(value.park) && validParkTarget({ park: value.park }, value.target) : isMapTarget(value.target))) { const { target, ...saved } = value; value = saved; }
-    if (record(value) && value.playStyle !== undefined && value.playStyle !== "sql" && value.playStyle !== "assisted") { const { playStyle, ...saved } = value; value = saved; }
+    if (record(value) && value.playStyle !== undefined && value.playStyle !== "hybrid" && value.playStyle !== "sql" && value.playStyle !== "assisted") { const { playStyle, ...saved } = value; value = saved; }
   }
   if (record(value) && value.tutorial !== undefined && !validTutorial(value.tutorial, Number(value.steps))) {
     const { tutorial, ...saved } = value;
@@ -282,7 +282,7 @@ function startEncounter(session: SafariSession, pokemonId: number, id: string,
   const assignmentId: AssignmentId = inAdventure(session) ? adventureCatchAssignment(session)
     : fieldAssignmentId(session.zoneId, pokemonId) ?? ASSIGNMENTS[session.catches % ASSIGNMENTS.length];
   const shiny = shinyRoll < 1 / shinyOdds(session.bag ?? createBag(), session.catches) && hasShinySprite(pokemonId);
-  const level = inAdventure(session) ? 5 + (hasMilestone(session, "pewter") ? 10 : hasMilestone(session, "forest") ? 5 : hasMilestone(session, "viridian") ? 2 : 0) : encounterLevel(id, trainerDays);
+  const level = inAdventure(session) ? adventureWildLevel(session) : encounterLevel(id, trainerDays);
   return { ...session, grassSteps: 0, encounter: { id, level, pokemonId, shiny,
     ...(source ? { source } : {}), assignmentId, attempts: 0, outcome: "active", fleeAfter: inAdventure(session) ? null : fleeAfter },
     draft: isAdventureAssignment(assignmentId) ? "SELECT " : isFieldAssignment(assignmentId) ? fieldAssignmentDraft(assignmentId) : "SELECT * FROM pokedex\nWHERE name = " };

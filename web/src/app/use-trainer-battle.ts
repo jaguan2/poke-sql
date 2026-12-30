@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { readLocal, writeLocal } from "../shared/storage/local";
 import { trainerVictoryId, type TrainerStage, type TrainerVictory } from "../shared/pokemon/trainer-victory";
 import { actionSql, createTrainerBattle, isTrainerBattle, maxHp, resolveBattleTurn, type BattlePartyMember, type TrainerBattle } from "../features/battle/model";
-import { canStartOpeningBattle } from "../features/safari/adventure";
+import { localStages } from "../shared/pokemon/kanto-battles";
+import { legacyEncounterLevel } from "../shared/pokemon/encounter-level";
+import { adventureTaskFor, openingStory, pendingStoryBattle, canStartOpeningBattle } from "../features/safari/adventure";
 import type { SafariSession } from "../features/safari/types";
 import type { DbReply } from "./database/protocol";
 import type { QueryResult } from "../shared/sql/types";
@@ -22,6 +24,12 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
   const latest = useRef(battle), working = useRef(false);
   const [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [results, setResults] = useState<QueryResult[]>([]), [busy, setBusy] = useState(false), [saveError, setSaveError] = useState(false);
+  const trainers = openingStory(session) && session.adventure?.rivalWon && !session.encounter ? localStages(session.zoneId) : [];
+  const beaten = new Set(victories.map(win => win.stage));
+  const local = trainers.find(stage => !beaten.has(stage));
+  const encounter = session.encounter;
+  const wild: TrainerStage | undefined = openingStory(session) && session.adventure?.starterId && encounter?.outcome === "active"
+    && !adventureTaskFor(encounter.assignmentId) && encounter.assignmentId !== "tracking" ? `wild:${encounter.pokemonId}` : undefined;
   const saved = !!battle && victories.some(win => win.id === trainerVictoryId(battle.stage));
   const put = (next: TrainerBattle | null) => {
     latest.current = next;
@@ -85,13 +93,14 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
       setBusy(false);
     }
   };
-  return { battle, busy, error, notice, results, saveError, saved,
+  return { battle, local, wild, trainers, beaten, busy, error, notice, results, saveError, saved,
     actions: {
       start: (stage: TrainerStage) => {
-        if (working.current || latest.current || !canStartOpeningBattle(session, stage))
+        if (working.current || latest.current || (!trainers.some(t => t === stage && !beaten.has(t)) && stage !== wild && stage !== pendingStoryBattle(session) && !canStartOpeningBattle(session, stage)))
           return;
         try {
-          put(createTrainerBattle(stage, session.adventure!.starterId!, party, crypto.randomUUID()));
+          put(createTrainerBattle(stage, session.adventure!.starterId!, party, crypto.randomUUID(),
+            stage === wild && encounter ? { level: encounter.level ?? legacyEncounterLevel(encounter.id), shiny: encounter.shiny } : undefined));
           setError("");
           setNotice("");
           setResults([]);

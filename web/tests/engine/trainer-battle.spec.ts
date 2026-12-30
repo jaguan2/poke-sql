@@ -1,7 +1,11 @@
+import { trainersIn, fieldMessage } from '../../src/features/safari/field-interactions';
+import routes from '../../src/features/safari/kanto-routes.json' with { type: 'json' };
+import { localTeams, storyTeams, isStoryStage } from '../../src/shared/pokemon/kanto-battles';
+import { MAIN_ADVENTURE_TASKS, pendingStoryBattle, adventureWildLevel } from '../../src/features/safari/adventure';
 import { test, expect } from '@playwright/test';
 import initSqlJs from 'sql.js';
 import { readFileSync } from 'node:fs';
-import { availableMoves, battleActions, createTrainerBattle, damage, effectiveness, isTrainerBattle, maxHp, resolveBattleTurn, actionSql, type TrainerBattle } from '../../src/features/battle/model';
+import { opponentPlan, availableMoves, battleActions, createTrainerBattle, damage, effectiveness, isTrainerBattle, maxHp, resolveBattleTurn, actionSql, type TrainerBattle } from '../../src/features/battle/model';
 import { queryBattleAction } from '../../src/features/battle/sql';
 import { applyCollectionCommand, createCollection, deposit } from '../../src/features/pc/model';
 import { isCollection } from '../../src/features/pc/validation';
@@ -21,7 +25,10 @@ function finish(initial: TrainerBattle) {
   let b = initial;
   for (let i = 0; i < 100 && b.phase === 'active'; i++) {
     const actions = battleActions(b), player = b.party[b.active];
-    const action = player.hp === 0 ? actions.find(a => a.kind === 'switch') : player.hp <= maxHp(player) / 2 && b.potions > 0 ? actions.find(a => a.kind === 'potion') : actions.filter(a => a.kind === 'move').sort((a, c) => c.expectedDamage! - a.expectedDamage!)[0];
+    const guard = opponentPlan(b).heavy ? actions.find(a => a.kind === 'guard') : undefined;
+    const action = player.hp === 0 ? actions.find(a => a.kind === 'switch') : guard ??
+      (player.hp <= maxHp(player) / 2 && b.potions > 0 ? actions.find(a => a.kind === 'potion') :
+        actions.filter(a => a.kind === 'move').sort((a, c) => c.expectedDamage! - a.expectedDamage!)[0]);
     expect(action, JSON.stringify(b)).toBeDefined();
     b = resolveBattleTurn(b, action!.action);
     expect(isTrainerBattle(b)).toBe(true);
@@ -65,7 +72,7 @@ test('research, invalid actions and destructive SQL do not spend a turn or alter
   } };
   expect(query('SELECT name,power FROM battle_moves;').battleAction).toBeUndefined();
   const names = query('SELECT name FROM battle_moves;');
-  expect(names.results[0].values).toEqual([['Tackle']]);
+  expect(names.results[0].values).toEqual([['Tackle'], ['Growl']]);
   expect(names.error).toBeUndefined();
   expect(query("SELECT 'water' AS type;").error).toBeUndefined();
   expect(query("SELECT 'unknown' AS action;").error).toContain('one action');
@@ -124,6 +131,13 @@ test('trainer rewards are atomic, idempotent training and never create opponent 
     expect(applyCollectionCommand(won, { type: 'trainer-victory', victory })).toBe(won);
     expect(() => applyCollectionCommand(won, { type: 'trainer-victory', victory: { ...victory, stage: 'brock', id: trainerVictoryId('brock'), partyIds: ['not-owned'] } })).toThrow();
     expect(trainerVictoryXp('brock')).toBe(200);
+    let progress = won;
+    for (const stage of ['brock', 'cerulean', 'wild:19', 'local:route-3:0'] as const) {
+      const reward = { ...victory, stage, id: trainerVictoryId(stage), battleId: stage };
+      progress = applyCollectionCommand(progress, { type: 'trainer-victory', victory: reward });
+      expect(isCollection(progress)).toBe(true);
+      expect(applyCollectionCommand(progress, { type: 'trainer-victory', victory: reward })).toBe(progress);
+    }
   }
   finally {
     db.close();
@@ -174,4 +188,47 @@ test('opening story routes require the rival, lead inside Brock’s gym and pres
   finally {
     db.close();
   }
+});
+
+test('Kanto rivals, Gym and League stages gate research and restore every team', () => {
+  const party = [9,6,3,65,130,149].map((pokemonId,i) => ({id:String(i), pokemonId, level:65, shiny:false}));
+  const stages = MAIN_ADVENTURE_TASKS.filter(isStoryStage);
+  expect(stages).toEqual(Object.keys(storyTeams));
+  for (const stage of stages) {
+    const session = { ...createAdventureSession(), tutorial: undefined, zoneId:taskLocations[stage],
+      adventure:{ ...createAdventureSession().adventure!, rivalWon:true, starterId:1,
+        completed:MAIN_ADVENTURE_TASKS.slice(0,MAIN_ADVENTURE_TASKS.indexOf(stage)) } };
+    expect(pendingStoryBattle(session)).toBe(stage);
+    expect(canStartTask(session,stage)).toBe(false);
+    const cleared = {...session, adventure:{...session.adventure, battlesWon:[stage]}};
+    expect(pendingStoryBattle(cleared)).toBeUndefined();
+    expect(canStartTask(cleared,stage)).toBe(true);
+    if (stage === 'champion') expect(adventureWildLevel(session)).toBeGreaterThan(50);
+    expect(finish(createTrainerBattle(stage,1,party,stage)).phase).toBe('won');
+  }
+  for (const stage of localTeams.keys())
+    expect(isTrainerBattle(createTrainerBattle(stage,1,party,stage))).toBe(true);
+  for (const [starter, ace] of [[1,6],[4,9],[7,3]])
+    expect(createTrainerBattle('champion',starter,party,'final').opponents[5].pokemonId).toBe(ace);
+  const wild = createTrainerBattle('wild:19',1,party,'grass',{level:8,shiny:true});
+  expect(wild.opponents[0]).toMatchObject({pokemonId:19,level:8,shiny:true});
+  expect(isTrainerBattle({...wild,stage:'wild:20'})).toBe(false);
+  expect(finish(wild).phase).toBe('won');
+});
+
+test('both movement modes identify every mapped Kanto trainer by stable slot', () => {
+  let count = 0;
+  for (const zoneId of Object.keys(routes)) {
+    const zone = zoneById(zoneId as ZoneId);
+    const session = { ...createAdventureSession(), zoneId:zone.id };
+    trainersIn(zoneId).forEach(({x,y},i) => {
+      count++;
+      for (const smooth of [true,false]) {
+        const stage = fieldMessage(zone,{x,y:y+1},'up',[],smooth,0,session)?.trainer;
+        expect(stage).toBe('local:' + zoneId + ':' + i);
+        expect(localTeams.has(stage!)).toBe(true);
+      }
+    });
+  }
+  expect(count).toBe(76);
 });

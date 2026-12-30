@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { ivLabels, appraisal } from "../shared/pokemon/ivs";
 import type { Delivery } from "../shared/gift-catalog";
 import { pokemonSprite } from "../shared/pokemon/sprites";
 
@@ -59,6 +60,7 @@ export function AdminGifts({ trainers, refresh, direct }: {
   const [everyone, setEveryone] = useState(false);
   const [targets, select] = useState<string[]>(direct ? [direct.username] : []);
   const source = direct ? endpoint + "/species" : endpoint;
+  const [ivMode, setIVMode] = useState("auto");
   const [shiny, setShiny] = useState(false);
   const [species, choose] = useState(0);
   useEffect(() => {
@@ -76,6 +78,8 @@ export function AdminGifts({ trainers, refresh, direct }: {
     select(gift?.targets ?? []);
     setEveryone(gift?.targets === null);
     choose(gift?.reward.pokemon?.profile.id ?? 0);
+    const ivs = gift?.reward.pokemon?.ivs;
+    setIVMode(ivs ? appraisal(ivs).perfect ? "perfect" : "custom" : "auto");
     setShiny(gift?.reward.pokemon?.shiny ?? false);
     setCoded(gift?.coded ?? false);
     fail("");
@@ -121,7 +125,8 @@ export function AdminGifts({ trainers, refresh, direct }: {
     if (!confirm((editing ? "Update " : "Create ") + (coded ? "a code" : "a Gift Box delivery") + " for " + (everyone ? "everyone, including future trainers" : targets.join(", ")) + "?")) return;
     if (await submit(editing ? "/" + editing.id + "/edit" : "", { revision: editing?.revision, title: data.get("title"), message: data.get("message"), rare, small,
       targets: everyone ? null : targets, starts, expires, coded, capacity: Number(data.get("capacity")) || null,
-      pokemon: species ? { id: species, level: Number(data.get("level")), shiny: data.has("shiny") } : null })) {
+      pokemon: species ? { id: species, level: Number(data.get("level")), shiny: data.has("shiny"),
+        ivs: ivMode === "auto" ? undefined : ivLabels.map((_, i) => ivMode === "perfect" ? 31 : Number(data.get("iv" + i))) } : null })) {
         form.reset();
         direct?.sent(!!starts && Date.parse(starts) > Date.now());
       }
@@ -156,13 +161,20 @@ export function AdminGifts({ trainers, refresh, direct }: {
           <div>{targets.map(t => <button key={t} type="button" aria-label={"Remove " + t} onClick={() => select(targets.filter(n => n !== t))}>{t} ×</button>)}</div></>}
           {coded && <label>Total redemptions<input type="number" name="capacity" defaultValue={editing?.capacity ?? ""} min="1" max="1000000" placeholder="Unlimited · once per trainer" /></label>}
           </>}
-          <label>Pokémon<select value={species} onChange={e => { choose(Number(e.target.value)); setShiny(false); }}>
+          <label>Pokémon<select value={species} onChange={e => { choose(Number(e.target.value)); setShiny(false); setIVMode("auto"); }}>
             <option value="0">Items only</option>
             {report.species.map(p => <option key={p.id} value={p.id}>{p.name} #{p.id}{p.shiny && " ★"}</option>)}
           </select></label>
           {selected && <div className="gift-pair"><label>Level<input name="level" type="number" min="5" max="100" defaultValue={editing?.reward.pokemon?.level ?? 5} required /></label>
             <label className="shiny-choice" key={species}><img src={pokemonSprite(species, shiny)} width="56" alt="" />
               <input type="checkbox" disabled={!selected.shiny} checked={shiny} onChange={e => setShiny(e.target.checked)} name="shiny" /> Shiny{!selected.shiny && " unavailable"}</label></div>}
+          {selected && <label>Individual values<select value={ivMode} onChange={e => setIVMode(e.target.value)}>
+            <option value="auto">Automatic per Pokémon</option><option value="perfect">Perfect · 31 in all stats</option>
+            <option value="custom">Custom · 0 to 31</option>
+          </select></label>}
+          {selected && ivMode === "custom" && <div className="gift-pair">{ivLabels.map((name, i) =>
+            <label key={name}>{name} IV<input type="number" required min="0" max="31" name={"iv" + i}
+              defaultValue={editing?.reward.pokemon?.ivs?.[i] ?? 31} /></label>)}</div>}
           <div className="gift-pair">{["rare", "small"].map((key, i) => <label key={key}>{i ? "Exp. Candy S" : "Rare Candy"}
             <input type="number" min="0" max="99" defaultValue={editing?.reward.items[i ? "small" : "rare"] ?? 0} name={key} /></label>)}</div>
           <p>Local time · {Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
@@ -184,6 +196,7 @@ export function AdminGifts({ trainers, refresh, direct }: {
           <h3>{g.title}</h3><p>{g.message}</p>
           <p>{[g.pokemon && (g.pokemon.shiny ? "★ " : "") + g.pokemon.profile.name + " Lv. " + g.pokemon.level,
             g.items.rare && "Rare Candy × " + g.items.rare, g.items.small && "Exp. Candy S × " + g.items.small].filter(Boolean).join(" · ")}</p>
+          {g.pokemon && <p>IVs · {g.pokemon.ivs ? g.pokemon.ivs.join(" / ") : "Automatic"}</p>}
           <p>To {targets ? targets.join(", ") || "deleted trainers" : "everyone"}</p>
           <p>{local(starts)} – {expires ? local(expires) : "No expiry"}</p>
           <ClaimHistory id={id} refresh={refresh + "/" + version} />

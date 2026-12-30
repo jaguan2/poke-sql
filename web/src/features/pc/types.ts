@@ -8,6 +8,7 @@ export type DiscoverySource = "safari" | "daily" | "random";
 export type Wallpaper = "forest" | "coast" | "cave" | "city";
 export interface PCBox { id: number; name: string; wallpaper: Wallpaper }
 export interface CaptureReceipt {
+  ivs?: import("../../shared/pokemon/ivs").IVs;
   id: string;
   pokemon: PokemonProfile;
   source: DiscoverySource | "legacy" | "gift";
@@ -24,6 +25,7 @@ export interface CaptureReceipt {
   activity?: ActivityReward;
 }
 export interface CapturedPokemon extends CaptureReceipt {
+  battleMoves?: number[];
   boxId: number; slot: number; nickname: string; favorite: boolean;
   training?: { version: 1; xp: number; pokemon: PokemonProfile; evolutions: { pokemon: PokemonProfile; level: number; evolvedAt?: string }[] };
 }
@@ -48,9 +50,10 @@ export interface LegacyImport {
   backup: Record<string, string | null> | null;
 }
 export type CollectionCommand =
-  | { type: "claim-gift"; gift: Delivery }
+  | { type: "claim-gift"; gift: Delivery; recipientId?: string }
   | { type: "use-candy"; item: Candy; id: string }
   | { type: "trainer-victory"; victory: TrainerVictory }
+  | { type: "battle-moves"; id: string; moves: number[] | null }
   | { type: "evolve"; id: string; at: string }
   | { type: "party-add"; id: string }
   | { type: "party-remove"; id: string }

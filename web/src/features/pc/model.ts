@@ -1,9 +1,11 @@
 import type { CaptureReceipt, Collection, CollectionCommand, LegacyImport, PCBox } from "./types";
 import { isCaptureReceipt, WALLPAPERS } from "./validation";
 import { applyPartyCommand } from "./party-model";
+import { individualValues } from "./individual-values";
 import { activityXp } from "../../shared/pokemon/activity";
 import { activeGift, candies, validDelivery } from "../../shared/gift-catalog";
-import { currentLevel, addTrainingXp, evolveCapture } from "./progression";
+import { legalMoves } from "../../shared/pokemon/moves";
+import { currentPokemon, currentLevel, addTrainingXp, evolveCapture } from "./progression";
 import { isTrainerVictory, trainerVictoryXp } from "../../shared/pokemon/trainer-victory";
 
 const makeBox = (id: number): PCBox => ({ id, name: `Box ${id}`, wallpaper: WALLPAPERS[(id - 1) % WALLPAPERS.length].id });
@@ -36,7 +38,7 @@ export function deposit(collection: Collection, receipts: CaptureReceipt[]): Col
       for (let slot = 0; slot < 30; slot++) free.push({ boxId: box.id, slot });
     }
     const placement = free[cursor++];
-    captures.push({ ...receipt, ...placement, nickname: "", favorite: false });
+    captures.push({ ...receipt, ivs: individualValues(receipt), ...placement, nickname: "", favorite: false });
     if (receipt.activity) {
       trainingXp.set(receipt.id, trainingXp.get(receipt.id) ?? 0);
       for (const id of receipt.activity.partyIds) {
@@ -70,10 +72,13 @@ export function applyCollectionCommand(collection: Collection, command: Collecti
     if (claims.some(c => c.id === g.id)) return collection;
     const items = collection.giftItems ?? { rare: 0, small: 0 };
     const p = g.pokemon;
-    const next = p ? deposit(collection, [{
+    const receipt: CaptureReceipt | null = p ? {
       id: "gift:" + g.id, pokemon: p.profile, source: "gift", sources: [], level: p.level,
-      shiny: p.shiny, ball: "poke-ball", caughtAt: at, firstRecordedAt: at, location: g.title, attempts: 0, sql: null,
-    }]) : collection;
+      shiny: p.shiny, ivs: p.ivs, ball: "poke-ball", caughtAt: at, firstRecordedAt: at, location: g.title, attempts: 0, sql: null,
+    } : null;
+    // A hosted gift can be recovered on another device after a save conflict.
+    if (receipt) receipt.ivs = individualValues(receipt, command.recipientId);
+    const next = receipt ? deposit(collection, [receipt]) : collection;
     return { ...next, giftClaims: [...claims, { id: g.id, title: g.title, at }],
       giftItems: { rare: items.rare + g.items.rare, small: items.small + g.items.small } };
   }
@@ -120,6 +125,12 @@ export function applyCollectionCommand(collection: Collection, command: Collecti
   }
   const capture = collection.captures.find(item => item.id === command.id);
   if (!capture) throw new Error("This Pokémon is not in your PC.");
+  if (command.type === "battle-moves") {
+    if (command.moves !== null && !legalMoves(currentPokemon(capture).id, currentLevel(capture) ?? 5, command.moves))
+      throw Error("Choose up to four learned moves, including an attack when available.");
+    return { ...collection, captures: collection.captures.map(c => c.id === capture.id
+      ? { ...c, battleMoves: command.moves?.slice() } : c) };
+  }
   if (command.type === "evolve") return { ...collection, captures: collection.captures.map(item => item.id === capture.id ? evolveCapture(item, command.at) : item) };
   if (command.type === "nickname") {
     const nickname = command.name.trim();

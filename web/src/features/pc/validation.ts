@@ -5,8 +5,9 @@ import { isEncounterLevel } from "../../shared/pokemon/encounter-level";
 import balls from "../../shared/pokemon/ball-themes.json" with { type: "json" };
 import type { CaptureReceipt, Collection, DiscoverySource, Wallpaper } from "./types";
 import { isActivityReward, adventureRewardId } from "../../shared/pokemon/activity";
+import { validIVs } from "../../shared/pokemon/ivs";
 import { validTraining } from "./progression";
-import { isTrainerVictory } from "../../shared/pokemon/trainer-victory";
+import { isTrainerVictory, maxVictories } from "../../shared/pokemon/trainer-victory";
 
 export const WALLPAPERS: { id: Wallpaper; name: string }[] = [
   { id: "forest", name: "Forest" }, { id: "coast", name: "Coast" },
@@ -19,7 +20,7 @@ const date = (v: unknown): v is string => typeof v === "string" && Number.isFini
 const isDiscoverySource = (v: unknown): v is DiscoverySource => v === "safari" || v === "daily" || v === "random";
 
 export function isCaptureReceipt(v: unknown): v is CaptureReceipt {
-  return record(v) && text(v.id, 160) && v.id.length > 0 && isPokemonProfile(v.pokemon)
+  return record(v) && (v.ivs === undefined || validIVs(v.ivs)) && text(v.id, 160) && v.id.length > 0 && isPokemonProfile(v.pokemon)
     && v.pokemon.id <= 1025 && v.pokemon.generationId <= 9
     && (v.source === "legacy" || v.source === "gift" || isDiscoverySource(v.source))
     && Array.isArray(v.sources) && (v.source === "gift" ? v.sources.length === 0 : v.sources.length > 0) && v.sources.length <= 3
@@ -47,7 +48,7 @@ export function isCollection(v: unknown): v is Collection {
     || !v.giftClaims.every(g => record(g) && text(g.id, 64) && text(g.title, 60) && date(g.at))
     || new Set(v.giftClaims.map(g => g.id)).size !== v.giftClaims.length)) return false;
   if (v.giftItems !== undefined && (!record(v.giftItems) || !validCount(v.giftItems.rare) || !validCount(v.giftItems.small))) return false;
-  if (v.trainerVictories !== undefined && (!Array.isArray(v.trainerVictories) || v.trainerVictories.length > 2
+  if (v.trainerVictories !== undefined && (!Array.isArray(v.trainerVictories) || v.trainerVictories.length > maxVictories
     || !v.trainerVictories.every(isTrainerVictory) || new Set(v.trainerVictories.map(win => win.id)).size !== v.trainerVictories.length)) return false;
   for (const [index, box] of v.boxes.entries()) {
     if (!record(box) || box.id !== index + 1 || !positive(box.id) || !text(box.name, 32) || !box.name.trim()
@@ -60,6 +61,8 @@ export function isCollection(v: unknown): v is Collection {
     if (!record(capture) || !isCaptureReceipt(capture) || !positive(capture.boxId) || !boxIds.has(capture.boxId)
       || !Number.isInteger(capture.slot) || Number(capture.slot) < 0 || Number(capture.slot) >= 30
       || !text(capture.nickname, 24) || typeof capture.favorite !== "boolean" || ids.has(capture.id)
+      || capture.battleMoves !== undefined && (!Array.isArray(capture.battleMoves) || !capture.battleMoves.length
+        || capture.battleMoves.length > 4 || !capture.battleMoves.every(positive) || new Set(capture.battleMoves).size !== capture.battleMoves.length)
       || capture.training !== undefined && !validTraining(capture.training)) return false;
     const position = `${capture.boxId}:${capture.slot}`;
     if (positions.has(position)) return false;

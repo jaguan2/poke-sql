@@ -1,3 +1,7 @@
+import { chooseTurn } from '../fixtures/kanto-turn';
+import { trainerVictoryId } from '../../src/shared/pokemon/trainer-victory';
+import { isStoryStage, storyTeams } from '../../src/shared/pokemon/kanto-battles';
+import type { TrainerBattle } from '../../src/features/battle/model';
 import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
 import initSqlJs from 'sql.js';
@@ -18,11 +22,18 @@ const opening = MAIN_ADVENTURE_TASKS.slice(0, 6);
 const saved = (page: Page): Promise<SafariSession> => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:safari')!));
 
 /** Seed only this disposable browser's completed opening. Later rewards use real SQL/PC commits. */
-async function seed(page: Page, tasks: AdventureTask[] = opening, fillParty = false) {
+async function seed(page: Page, tasks: AdventureTask[] = opening, fillParty = false, battles = false) {
   const SQL = await initSqlJs(), db = new SQL.Database(readFileSync('public/pokemon.sqlite'));
   let collection = { ...createCollection(), migrated: true };
   try {
     for (const task of tasks) {
+      if (battles && ['viridian','pewter','cerulean'].includes(task)) {
+        const stage = task === 'viridian' ? 'rival' : task === 'pewter' ? 'brock' : 'cerulean';
+        collection = applyCollectionCommand(collection, {type:'trainer-victory', victory:{
+          id:trainerVictoryId(stage), stage, battleId:stage, partyIds:[...collection.partyIds], wonAt:'2026-12-04T12:00:00.000Z'
+        }});
+        if (stage === 'brock') continue;
+      }
       const pokemon = task === 'oak' ? { id: 1, name: 'Bulbasaur' } : taskPokemon[task];
       const sql = adventureAssignment(`adventure-${task}`, pokemon).sql;
       collection = deposit(collection, [{ id: adventureRewardId(task), pokemon: checkSafariQuery(db, sql, pokemon.id, `adventure-${task}`).safariPokemon,
@@ -50,7 +61,7 @@ async function seed(page: Page, tasks: AdventureTask[] = opening, fillParty = fa
     request.onerror = () => reject(request.error);
   }), collection);
   const session: SafariSession = { ...createSafariSession('cerulean-city'), catches: tasks.length,
-    adventure: { version: 1, active: true, starterId: 1, completed: [...tasks] } };
+    adventure: { version: 1, active: true, starterId: 1, completed: [...tasks], ...(battles ? {openingStory:1 as const, rivalWon:true, battlesWon:["cerulean" as const]} : {}) } };
   await page.evaluate(session => localStorage.setItem('pokesql:safari', JSON.stringify(session)), session);
 }
 
@@ -160,4 +171,73 @@ test('Classic Surf survives reload and movement switches; Smooth enters a native
   await expect(page.locator('.safari-map')).toBeVisible();
   await expect(page.getByLabel('Exploration movement').locator('option[value="smooth"]')).toHaveAttribute('disabled', '');
   expect((await collectionSnapshot(page)).captures).toHaveLength(9);
+});
+
+test('Hybrid journey from Cascade Badge through every remaining battle and Hall of Fame', async ({page},info) => {
+  test.setTimeout(480000);
+  page.setDefaultTimeout(10000);
+  await page.setViewportSize({width:1440,height:1000});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await seed(page,opening,true,true);
+  const battle = ():Promise<TrainerBattle> => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:trainer-battle')!));
+  const button = (name:string) => page.getByRole('button',{name,exact:true});
+  for (const task of MAIN_ADVENTURE_TASKS.slice(6)) {
+    const story = KANTO_STORY[task as keyof typeof KANTO_STORY];
+    await at(page,story.location as ZoneId);
+    if (isStoryStage(task)) {
+      await button('Continue').click();
+      await button('Battle '+storyTeams[task][0]).click();
+      await expect(page.getByRole('region',{name:'Trainer battle'})).toBeVisible();
+      let b = await battle();
+      if (['surge','lorelei','champion'].includes(task)) {
+        await expect(button('Guard')).toBeInViewport();
+        await page.screenshot({path:info.outputPath(task+'.png')});
+      }
+      while (b.phase === 'active' && b.turn < 120) {
+        const action = chooseTurn(b);
+        if (action.kind === 'move') await page.getByRole('group',{name:'Battle moves'}).getByRole('button').filter({hasText:action.name}).first().click();
+        else if (action.kind === 'switch') await page.getByRole('group',{name:'Battle party'}).getByRole('button').nth(b.party.findIndex(p => p.id === action.partyId)).click();
+        else if (action.kind === 'guard') await button('Guard').click();
+        else await page.getByRole('button',{name:/^Potion/}).click();
+        await expect.poll(async () => (await battle()).turn).toBe(b.turn+1);
+        b = await battle();
+      }
+      console.log(task,b.phase,b.turn,b.party.map(p=>p.hp).join('/'));
+      expect(b.phase,task).toBe('won');
+      await button('Continue journey').click();
+    }
+    await button(isStoryStage(task) ? 'Start research' : story.action).click();
+    await openSafariQuery(page);
+    await page.getByText('SQL walkthrough',{exact:true}).click();
+    await button('Load worked example').click();
+    await button('Catch Pokémon').click();
+    await button('Keep exploring').click();
+    const pc = await collectionSnapshot(page);
+    expect(pc.captures.some(p=>p.id===adventureRewardId(task))).toBe(true);
+    if (['bill','surge','silph','earth'].includes(task)) {
+      await button('PC Boxes').click();
+      for (const slot of [1,2,3,8]) {
+        const item = page.getByRole('button',{name:new RegExp('^Slot '+slot+':')});
+        if (slot === 8 && task !== 'surge') continue;
+        await item.click();
+        if (slot === 8) await button('Add to party').click();
+        const evolve = page.getByRole('button',{name:/^Evolve into/});
+        while (await evolve.isVisible()) {
+          const name = await evolve.textContent();
+          await evolve.click();
+          await expect(button(name!)).toHaveCount(0);
+        }
+      }
+    }
+  }
+  const pc = await collectionSnapshot(page);
+  expect(pc.trainerVictories).toHaveLength(18);
+  expect(pc.captures.find(p=>p.id===adventureRewardId('champion'))?.activity?.hallOfFame).toHaveLength(6);
+  await expect(page.getByLabel('Adventure objective')).toContainText('Badges · 8/8');
+  const s = await saved(page);
+  const path = regionJourney(s.zoneId,s.position,'hall-of-fame',s.fieldObstacles,{stopAtDestination:true}).path!;
+  await page.locator('.safari-map').focus();
+  for (const dir of path) await page.keyboard.press('Arrow'+dir[0].toUpperCase()+dir.slice(1));
+  await expect(page.getByRole('region',{name:'Hall of Fame',exact:true})).toBeVisible();
+  await page.screenshot({path:info.outputPath('hall.png')});
 });

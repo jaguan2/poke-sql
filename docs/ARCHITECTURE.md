@@ -409,3 +409,17 @@ not the complete download:
 the editor loads at startup too, and all deferred code remains in the offline
 cache. See the [measured startup review](REVIEWS/2026-12-14-startup.md) for timing
 conditions, results and remaining catalog costs.
+
+## Individual values and personal queries
+
+The optional capture field `ivs` stores six integers in HP, Attack, Defense, Special Attack, Special Defense, Speed order. The PC write transaction backfills missing tuples after structural migration and signals hosted sync after commit. Read-only save fingerprints never synthesize values. No storage version changes are needed. The original reward ID, original species and first-recorded date give a reproducible roll. Automatic hosted gifts use the recipient ID instead of the time to survive conflicting devices. Never recompute an existing tuple during training or evolution.
+
+The collection-query worker request materializes `my_pokemon` from selected PC fields in a fresh original database. It uses one-based box and party slots, NULL for unknown levels and non-party positions, and current species IDs for joins. Query-only execution and disposal follow the same rules as encounter research. Never export this projection to practice snapshots.
+
+## Trainer battle rules
+
+The Kanto roster lives in `shared/pokemon/kanto-battles.ts`. Keep existing zone slot indices stable when adding local opponents. The first slots match the NPC order in `route-trainers.json`. Additional opponents are accessible from the area challenge button. Adventure projects committed story victories into `battlesWon` and gates new research starts through `canStartTask`. Only research receipts complete post-Brock milestones, including the Champion party snapshot. Wild battles use the encounter’s level and shiny flag while the encounter remains active. Stable victory IDs bound repeated XP to one win per local slot, story stage or wild species.
+
+Rebuild `web/src/shared/pokemon/battle-data.json` with `py scripts/build_battle_sample.py`. The shared move catalog uses FireRed/LeafGreen level-up data for Kanto, HeartGold/SoulSilver through Sinnoh and the latest available version group up to 27 for later species. It includes positive-power attacks and selected support effects. Multi-turn, multi-hit, special damage formulas, abilities, critical hits, held items and unsupported secondary effects are simplified or omitted. A Pokémon without an effective attack can use Struggle.
+
+PC records optionally hold `battleMoves`. Automatic moves are derived at battle start. Fighter snapshots retain IVs, equipped moves, PP, status, stages and focus. Old battles can omit these fields. Hit and effect rolls depend on the saved battle ID, actor and turn, so inspecting SQL and reloading never consume rolls. The same opponent plan drives the UI, SQL projection and combat resolution. The battle worker only returns a legal action. Turn resolution and victory persistence stay in the existing controller.

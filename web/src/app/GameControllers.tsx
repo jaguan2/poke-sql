@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useState } from
 import { useSafari } from "./use-safari";
 import { useTrainerBattle } from "./use-trainer-battle";
 import { collectionAdventureProgress, safariCaptureReceipt } from "./safari-rewards";
-import { canStartOpeningBattle, isAdventureAssignment } from "../features/safari/adventure";
+import { pendingStoryBattle, canStartOpeningBattle, isAdventureAssignment } from "../features/safari/adventure";
 import { currentLevel, currentPokemon } from "../features/pc/progression";
 import type { useCollection } from "../features/pc/use-collection";
 import type { SafariFleeLimit } from "../features/safari/types";
@@ -39,17 +39,17 @@ function GameControllers({ channel, collection, award, command, committedCapture
   const park = useSafari(check, null, issuedAt, { storageKey: "park", parkDay: today, parkPaused: busy, skipIntroductions, skipCaptures });
   const party = useMemo(() => (collection?.partyIds ?? []).flatMap(id => {
     const p = collection!.captures.find(c => c.id === id);
-    return p ? [{ id, pokemonId: currentPokemon(p).id, level: currentLevel(p) ?? 5, shiny: p.shiny === true }] : [];
+    return p ? [{ id, pokemonId: currentPokemon(p).id, level: currentLevel(p) ?? 5, shiny: p.shiny === true, ivs: p.ivs, moves: p.battleMoves }] : [];
   }), [collection]);
   const ownedIds = useMemo(() => collection?.captures.map(p => p.id), [collection]);
   const awardVictory = useCallback<Parameters<typeof useTrainerBattle>[0]["award"]>(victory => command({ type: "trainer-victory", victory }), [command]);
   const trainerBattle = useTrainerBattle({ session: adventure.session, party, ownedIds,
     victories: collection?.trainerVictories ?? [], run: runBattle, award: awardVictory });
   const battleStage = canStartOpeningBattle(adventure.session, "rival") && !adventure.session.adventure?.rivalWon ? "rival"
-    : canStartOpeningBattle(adventure.session, "brock") ? "brock" : undefined;
+    : canStartOpeningBattle(adventure.session, "brock") ? "brock" : pendingStoryBattle(adventure.session);
   useEffect(() => {
     if (adventure.recovery || park.recovery) return;
-    if (park.session.playStyle !== adventure.session.playStyle) park.actions.setPlayStyle(adventure.session.playStyle ?? "sql");
+    if ((park.session.playStyle ?? "hybrid") !== (adventure.session.playStyle ?? "hybrid")) park.actions.setPlayStyle(adventure.session.playStyle ?? "hybrid");
   }, [adventure.recovery, park.recovery, adventure.session.playStyle, park.session.playStyle]);
   const syncProgress = adventure.actions.syncProgress;
   useEffect(() => { if (collection) syncProgress(collectionAdventureProgress(collection)); }, [collection, adventure.session.adventure?.active, syncProgress]);

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CHALLENGES } from "../features/practice/challenges";
 import { SQL_BADGES } from "../features/profiles/sql-badges";
+import { appraisal, type IVs } from "../shared/pokemon/ivs";
 import { trainedLevel } from "../features/pc/progression";
 import { regionFor } from "../features/safari/regions";
 import { isZoneId, zoneById } from "../features/safari/zones";
@@ -22,7 +23,7 @@ interface Trainer {
 }
 interface Owned {
   name: string; nickname: string; species: number; shiny: boolean;
-  party: number; level: number | null; xp: number | null; box: number; slot: number;
+  ivs: IVs | null; party: number; level: number | null; xp: number | null; box: number; slot: number;
 }
 const gyms = { Kanto: GYM_TASKS, Johto: JOHTO_GYM_TASKS, Hoenn: HOENN_GYM_TASKS };
 const badges = Object.values(gyms).flat();
@@ -105,7 +106,8 @@ function PokemonView({ username, refresh }: { username: string; refresh: number 
     {matches.slice(0, limit).map(p => <div className="owned" key={p.box + "-" + p.slot}>
       <img width="56" height="56" src={pokemonSprite(p.species, p.shiny)} alt="" loading="lazy" />
       <div><strong>{p.shiny && "★ Shiny "}{p.nickname || p.name}</strong>
-        <small>{p.nickname && p.name + " · "}{p.party >= 0 && "Party " + (p.party + 1) + " · "}Box {p.box}, slot {p.slot}</small></div>
+        <small>{p.nickname && p.name + " · "}{p.party >= 0 && "Party " + (p.party + 1) + " · "}Box {p.box}, slot {p.slot}</small>
+        {p.ivs && <small>{appraisal(p.ivs).percentage}% IV · {p.ivs.join(" / ")}</small>}</div>
       <b>Lv. {trainedLevel(p.level, p.xp) ?? "?"}</b>
     </div>)}
     {matches.length > limit && <button onClick={() => setLimit(limit + 30)}>Show more Pokémon</button>}

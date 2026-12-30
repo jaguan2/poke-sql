@@ -1,3 +1,6 @@
+import { MovePicker } from "./MovePicker";
+import { appraisal, ivLabels } from "../../shared/pokemon/ivs";
+import { individualValues } from "./individual-values";
 import { currentPokemon, currentLevel } from "./progression";
 import { availableEvolution } from "./progression";
 import { TypeBadge } from "../../shared/pokemon/TypeBadge";
@@ -12,6 +15,8 @@ export function CaptureDetails({ capture, collection, busy, moving, onCommand, o
   const featured = collection.featuredIds.includes(capture.id);
   const inParty = collection.partyIds.includes(capture.id);
   const evolution = availableEvolution(capture);
+  const ivs = individualValues(capture);
+  const rating = appraisal(ivs);
   const toggleFeatured = () => onCommand({ type: "featured", ids: featured ? collection.featuredIds.filter(id => id !== capture.id) : [...collection.featuredIds, capture.id] });
   return <section className="pc-summary" aria-label="Selected Pokémon">
     <div className="pc-portrait"><img src={pokemonSprite(pokemon.id, capture.shiny)} alt={capture.shiny ? `Shiny ${pokemon.name}` : pokemon.name} width={144} height={144} /></div>
@@ -19,6 +24,16 @@ export function CaptureDetails({ capture, collection, busy, moving, onCommand, o
     {capture.nickname && <p>{pokemon.name}</p>}
     <p>{level === null ? "Level unknown" : `Lv. ${level}`}{capture.shiny && " · ✦ Shiny"}{capture.favorite && " · ★ Favorite"}</p>
     <div className="pc-types"><TypeBadge type={pokemon.type1} />{pokemon.type2 && <TypeBadge type={pokemon.type2} />}</div>
+    <details className="pc-appraisal">
+      <summary>Appraise <span aria-label={rating.stars + " out of 3 stars"}>{"★".repeat(rating.stars)}{"☆".repeat(3 - rating.stars)}</span>
+        <strong>{rating.perfect ? "Perfect!" : rating.percentage + "%"}</strong></summary>
+      <p>Individual values · {rating.total} / 186</p>
+      {ivLabels.map((name, i) => <div key={name} data-perfect={ivs[i] === 31}>
+        <span>{name}</span><meter aria-label={name + " IV"} min={0} max={31} value={ivs[i]} /><b>{ivs[i]}/31</b>
+      </div>)}
+      <p>These values stay with your Pokémon through training and evolution. They contribute to your battle stats alongside species and level.</p>
+    </details>
+    <MovePicker key={capture.id + ":" + pokemon.id + ":" + level} capture={capture} busy={busy} onCommand={onCommand} />
     {capture.training && <div className="pc-training" aria-label="Training progress"><p>{capture.training.xp} XP earned · {level === 100 ? "Maximum level" : `${100 - capture.training.xp % 100} XP to next level`}</p>
       <progress aria-label="XP to next level" max={100} value={level === 100 ? 100 : capture.training.xp % 100}/>
       {evolution && <button className="btn btn-primary" disabled={busy} onClick={() => void onCommand({ type: "evolve", id: capture.id, at: new Date().toISOString() })}>Evolve into {evolution.pokemon.name}</button>}

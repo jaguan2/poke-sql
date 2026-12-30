@@ -1,3 +1,4 @@
+import { validIVs, type IVs } from "./pokemon/ivs.ts";
 import shiny from "./pokemon/shiny-sprites.json" with { type: "json" };
 import { isPokemonProfile, type PokemonProfile } from "./pokemon/profile.ts";
 
@@ -9,7 +10,7 @@ export interface Delivery {
   message: string;
   starts: string;
   ends: string;
-  pokemon: { profile: PokemonProfile; level: number; shiny: boolean } | null;
+  pokemon: { profile: PokemonProfile; level: number; shiny: boolean; ivs?: IVs } | null;
   items: Record<Candy, number>;
 }
 export interface Catalog { revision: number; gifts: Delivery[] }
@@ -29,6 +30,7 @@ export function validDelivery(g: Delivery) {
     && (p === null ? items.rare + items.small > 0 :
       !!p && isPokemonProfile(p.profile) && p.profile.id <= 1025 && p.profile.generationId <= 9
       && Number.isInteger(p.level) && p.level >= 5 && p.level <= 100
+      && (p.ivs === undefined || validIVs(p.ivs))
       && typeof p.shiny === "boolean" && (!p.shiny || shiny.includes(p.profile.id)));
 }
 
