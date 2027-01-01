@@ -98,3 +98,13 @@ test('batch allocation honors the chosen box, wraps into holes and skips repeate
   expect(collection.captures.find(capture => capture.id === 'new:b')).toMatchObject({ boxId: 65, slot: 1 });
   expect(collection.captures).toHaveLength(1922);
 });
+
+test('regional parties only reference distinct owned instances', () => {
+  const pc = deposit(createCollection(),[receipt('a'),receipt('b')]);
+  expect(isCollection({...pc,partyPresets:{johto:['a','b']},levelSync:{hoenn:false}})).toBe(true);
+  for (const partyPresets of [{unknown:['a']},{kanto:[]},{sinnoh:['a','a']},{johto:['other']}])
+    expect(isCollection({...pc,partyPresets})).toBe(false);
+  expect(isCollection({...pc,levelSync:{hoenn:1}})).toBe(false);
+  expect(() => applyCollectionCommand(pc,{type:'save-party',region:'johto'})).toThrow();
+  expect(() => applyCollectionCommand(pc,{type:'load-party',region:'sinnoh'})).toThrow();
+});

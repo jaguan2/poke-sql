@@ -4,7 +4,8 @@ import { SafariZone } from "../features/safari/SafariZone";
 import { GiftItems } from "../features/pc/GiftItems";
 import { Bag } from "../features/safari/Bag";
 import { SafariParkLodge } from "../features/safari/SafariParkLodge";
-import { localTeams } from "../shared/pokemon/kanto-battles";
+import { rematch } from "../shared/pokemon/johto-battles";
+import { localTeamSummary } from "../shared/pokemon/trainer-rosters";
 import { trainerName } from "../features/battle/model";
 import { StoryBattlePrompt, TrainerBattleWindow, BattleSqlPanel } from "../features/battle/TrainerBattle";
 import { BATTLE_SCHEMA } from "../features/battle/sql";
@@ -33,10 +34,10 @@ export default function GameScreen({ workspace, flightRequested, onFlightOpened,
           battleError={canBattle && !battleStage ? trainerBattle.error : undefined}
           challenge={canBattle && trainers.length ? {start:trainerBattle.actions.start, beaten:trainerBattle.beaten} : undefined}
           localChallenge={canBattle && trainers.length > 0 && <div className="local-trainer">
-            {local ? <button className="btn" onClick={() => trainerBattle.actions.start(local)}>Battle {trainerName(local)} · Lv. {localTeams.get(local)?.[1]}</button> : <strong>All local trainers defeated</strong>}
+            {local ? <button className="btn" onClick={() => trainerBattle.actions.start(local)}>Battle {trainerName(local)} · {localTeamSummary(local)}</button> : <strong>All local trainers defeated</strong>}
             <small>{trainers.filter(stage => trainerBattle.beaten.has(stage)).length}/{trainers.length} trainers · 40 XP each</small>
           </div>}
-          storyPrompt={!safari.session.park && !trainerBattle.battle && battleStage && <StoryBattlePrompt key={battleStage} stage={battleStage} done={battleStage === "brock" && safari.session.adventure?.completed.includes("pewter") === true} busy={busy || pc.busy || !pc.collection} error={trainerBattle.error} onStart={() => trainerBattle.actions.start(battleStage)} onPc={() => actions.navigate("pc")} />}
+          storyPrompt={!safari.session.park && !trainerBattle.battle && battleStage && <StoryBattlePrompt key={battleStage} stage={battleStage} done={battleStage === rematch ? trainerBattle.beaten.has(rematch) : battleStage === "brock" && safari.session.adventure?.completed.includes("pewter") === true} busy={busy || pc.busy || !pc.collection} error={trainerBattle.error} onStart={() => trainerBattle.actions.start(battleStage)} onPc={() => actions.navigate("pc")} />}
           battleWindow={!safari.session.park && trainerBattle.battle && <TrainerBattleWindow battle={trainerBattle.battle} onPlayStyle={setPlayStyle} style={safari.session.playStyle ?? "hybrid"} busy={busy || trainerBattle.busy} saved={trainerBattle.saved} error={trainerBattle.battle.phase === "won" ? trainerBattle.error : ""} saveError={trainerBattle.saveError} onAction={id => trainerBattle.actions.action(id,safari.session.playStyle !== "sql")} onClose={trainerBattle.actions.close} onRetry={() => void trainerBattle.actions.retry()} />}
           battleSql={!safari.session.park && trainerBattle.battle && <BattleSqlPanel lastAssistedSql={trainerBattle.battle.lastAssistedSql} active={trainerBattle.battle.phase === "active"} assisted={safari.session.playStyle !== "sql"} battle={trainerBattle.battle} busy={busy || trainerBattle.busy} error={trainerBattle.battle.phase === "active" ? trainerBattle.error : ""} notice={trainerBattle.notice} results={trainerBattle.results} onEdit={trainerBattle.actions.edit} onSubmit={trainerBattle.actions.submit} onStop={() => actions.stop()}
             editor={controls => <SqlEditor draftKey={`battle:${trainerBattle.battle!.id}`} value={trainerBattle.battle!.draft} schema={[...researchSchema,...BATTLE_SCHEMA]} onChange={trainerBattle.actions.edit} onRun={trainerBattle.actions.submit} busy={busy || trainerBattle.busy} autocomplete={autocomplete} actions={controls}/>} />}

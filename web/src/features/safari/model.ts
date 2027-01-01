@@ -282,7 +282,7 @@ function startEncounter(session: SafariSession, pokemonId: number, id: string,
   const assignmentId: AssignmentId = inAdventure(session) ? adventureCatchAssignment(session)
     : fieldAssignmentId(session.zoneId, pokemonId) ?? ASSIGNMENTS[session.catches % ASSIGNMENTS.length];
   const shiny = shinyRoll < 1 / shinyOdds(session.bag ?? createBag(), session.catches) && hasShinySprite(pokemonId);
-  const level = inAdventure(session) ? adventureWildLevel(session) : encounterLevel(id, trainerDays);
+  const level = inAdventure(session) ? adventureWildLevel(session,id) : encounterLevel(id, trainerDays);
   return { ...session, grassSteps: 0, encounter: { id, level, pokemonId, shiny,
     ...(source ? { source } : {}), assignmentId, attempts: 0, outcome: "active", fleeAfter: inAdventure(session) ? null : fleeAfter },
     draft: isAdventureAssignment(assignmentId) ? "SELECT " : isFieldAssignment(assignmentId) ? fieldAssignmentDraft(assignmentId) : "SELECT * FROM pokedex\nWHERE name = " };

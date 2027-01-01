@@ -1,19 +1,20 @@
 import { currentPokemon, currentLevel } from "./progression";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { pokemonSprite } from "../../shared/pokemon/sprites";
 import { usePartyDrag } from "./use-party-drag";
 import type { CapturedPokemon, CollectionCommand } from "./types";
 
-export function ActiveParty({ ids, captures, busy, onCommand, onSelect }: {
-  ids: readonly string[]; captures: ReadonlyMap<string, CapturedPokemon>; busy: boolean;
+export function ActiveParty({ children, ids, captures, busy, onCommand, onSelect }: {
+  children?: ReactNode; ids: readonly string[]; captures: ReadonlyMap<string, CapturedPokemon>; busy: boolean;
   onCommand: (command: CollectionCommand) => Promise<boolean>; onSelect: (capture: CapturedPokemon) => void;
 }) {
   const root = useRef<HTMLElement>(null);
   const dragging = usePartyDrag(root, ids, busy, (id, targetId) => { void onCommand({ type: "party-place", id, targetId }); });
   const held = dragging.drag ? captures.get(dragging.drag.id) : undefined;
   return <section className="pc-party" aria-label="Active party" ref={root}><details onToggle={event => { if (!event.currentTarget.open) dragging.cancel(); }}>
-    <summary><strong>Active party</strong> <span>{ids.length}/6</span></summary>
+    <summary><strong>Active party</strong> <span>{ids.length}/6 · Regional parties &amp; level sync</span></summary>
+    {children}
     <p className="pc-note">Select a Pokémon in your PC to add it. Drag a Pokémon onto another party member to reorder, or use the arrow buttons. The first member is your leader. Your Trainer ID showcase is separate.</p>
     {!ids.length && <p className="pc-note">Your party is empty.</p>}
     <ol className="pc-party-list">{ids.map((id, position) => {

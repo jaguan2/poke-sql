@@ -1,4 +1,4 @@
-import { isStoryStage } from "../shared/pokemon/kanto-battles";
+import { isStoryStage } from "../shared/pokemon/trainer-rosters";
 import type { Collection, CaptureReceipt } from "../features/pc/types";
 import { addTrainingXp, currentLevel, currentPokemon } from "../features/pc/progression";
 import { adventureTaskFor, isAdventureAssignment, type AdventureProgress } from "../features/safari/adventure";

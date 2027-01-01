@@ -2,7 +2,7 @@ const MIN_LEVEL = 5;
 const MAX_LEVEL = 50;
 const LEVEL_SPREAD = 5;
 
-function levelOffset(seed: string, count: number): number {
+export function levelOffset(seed: string, count: number): number {
   let hash = 2166136261;
   for (const character of seed) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
   return (hash >>> 0) % count;

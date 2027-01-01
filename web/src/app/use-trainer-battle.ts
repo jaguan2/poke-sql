@@ -4,16 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { readLocal, writeLocal } from "../shared/storage/local";
 import { trainerVictoryId, type TrainerStage, type TrainerVictory } from "../shared/pokemon/trainer-victory";
 import { actionSql, createTrainerBattle, isTrainerBattle, maxHp, resolveBattleTurn, type BattlePartyMember, type TrainerBattle } from "../features/battle/model";
-import { localStages } from "../shared/pokemon/kanto-battles";
-import { legacyEncounterLevel } from "../shared/pokemon/encounter-level";
-import { adventureTaskFor, openingStory, pendingStoryBattle, canStartOpeningBattle } from "../features/safari/adventure";
+import type { RegionalSettings } from "../shared/pokemon/battle-regions";
+import { regionalBattles } from "../features/safari/regional-battles";
 import type { SafariSession } from "../features/safari/types";
 import type { DbReply } from "./database/protocol";
 import type { QueryResult } from "../shared/sql/types";
 /** Presentation saves are independent of practice/Safari databases. Victory and
 * XP commit atomically in PC metadata; a saved won battle is its retry outbox. */
-export function useTrainerBattle({ session, party, ownedIds, victories, run, award }: {
+export function useTrainerBattle({ session, levelSync, party, ownedIds, victories, run, award }: {
   session: SafariSession;
+  levelSync?: RegionalSettings["levelSync"];
   party: BattlePartyMember[];
   ownedIds: string[] | undefined;
   victories: TrainerVictory[];
@@ -24,13 +24,10 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
   const latest = useRef(battle), working = useRef(false);
   const [error, setError] = useState(""), [notice, setNotice] = useState("");
   const [results, setResults] = useState<QueryResult[]>([]), [busy, setBusy] = useState(false), [saveError, setSaveError] = useState(false);
-  const trainers = openingStory(session) && session.adventure?.rivalWon && !session.encounter ? localStages(session.zoneId) : [];
-  const beaten = new Set(victories.map(win => win.stage));
+  const {region,starterId,cap,story,trainers,wild,opponent} = regionalBattles(session,{levelSync});
+  const beaten = new Set(victories.filter(win => (win.region ?? "kanto") === region).map(win => win.stage));
   const local = trainers.find(stage => !beaten.has(stage));
-  const encounter = session.encounter;
-  const wild: TrainerStage | undefined = openingStory(session) && session.adventure?.starterId && encounter?.outcome === "active"
-    && !adventureTaskFor(encounter.assignmentId) && encounter.assignmentId !== "tracking" ? `wild:${encounter.pokemonId}` : undefined;
-  const saved = !!battle && victories.some(win => win.id === trainerVictoryId(battle.stage));
+  const saved = !!battle && victories.some(win => win.id === trainerVictoryId(battle.stage,battle.region));
   const put = (next: TrainerBattle | null) => {
     latest.current = next;
     setBattle(next);
@@ -52,7 +49,7 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
       put({ ...b, phase: "won", party: b.party.map(p => ({ ...p, hp: maxHp(p) })), opponents: b.opponents.map(p => ({ ...p, hp: 0 })), log: [...b.log, "Victory restored from its saved reward. Your party is healed."].slice(-16) });
   }, [ownedIds, victories]);
   const commit = async (b: TrainerBattle) => {
-    const win: TrainerVictory = { id: trainerVictoryId(b.stage), battleId: b.id, stage: b.stage, partyIds: b.party.map(p => p.id), wonAt: new Date().toISOString() };
+    const win: TrainerVictory = { id: trainerVictoryId(b.stage,b.region), region:b.region, battleId: b.id, stage: b.stage, partyIds: b.party.map(p => p.id), wonAt: new Date().toISOString() };
     if (!await award(win))
       setError("Your victory is waiting for a save. Retry reward save; your battle and SQL do not need to run again.");
   };
@@ -93,14 +90,14 @@ export function useTrainerBattle({ session, party, ownedIds, victories, run, awa
       setBusy(false);
     }
   };
-  return { battle, local, wild, trainers, beaten, busy, error, notice, results, saveError, saved,
+  return { battle, region, story, local, wild, trainers, beaten, busy, error, notice, results, saveError, saved,
     actions: {
       start: (stage: TrainerStage) => {
-        if (working.current || latest.current || (!trainers.some(t => t === stage && !beaten.has(t)) && stage !== wild && stage !== pendingStoryBattle(session) && !canStartOpeningBattle(session, stage)))
+        if (working.current || latest.current || (!trainers.some(t => t === stage && !beaten.has(t)) && stage !== wild && stage !== story))
           return;
         try {
-          put(createTrainerBattle(stage, session.adventure!.starterId!, party, crypto.randomUUID(),
-            stage === wild && encounter ? { level: encounter.level ?? legacyEncounterLevel(encounter.id), shiny: encounter.shiny } : undefined));
+          put(createTrainerBattle(stage, starterId, party, crypto.randomUUID(),
+            opponent, {region,levelCap:cap}));
           setError("");
           setNotice("");
           setResults([]);

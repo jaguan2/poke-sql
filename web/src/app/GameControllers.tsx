@@ -2,7 +2,7 @@ import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useState } from
 import { useSafari } from "./use-safari";
 import { useTrainerBattle } from "./use-trainer-battle";
 import { collectionAdventureProgress, safariCaptureReceipt } from "./safari-rewards";
-import { pendingStoryBattle, canStartOpeningBattle, isAdventureAssignment } from "../features/safari/adventure";
+import { isAdventureAssignment } from "../features/safari/adventure";
 import { currentLevel, currentPokemon } from "../features/pc/progression";
 import type { useCollection } from "../features/pc/use-collection";
 import type { SafariFleeLimit } from "../features/safari/types";
@@ -43,10 +43,9 @@ function GameControllers({ channel, collection, award, command, committedCapture
   }), [collection]);
   const ownedIds = useMemo(() => collection?.captures.map(p => p.id), [collection]);
   const awardVictory = useCallback<Parameters<typeof useTrainerBattle>[0]["award"]>(victory => command({ type: "trainer-victory", victory }), [command]);
-  const trainerBattle = useTrainerBattle({ session: adventure.session, party, ownedIds,
+  const trainerBattle = useTrainerBattle({ session: adventure.session, levelSync:collection?.levelSync, party, ownedIds,
     victories: collection?.trainerVictories ?? [], run: runBattle, award: awardVictory });
-  const battleStage = canStartOpeningBattle(adventure.session, "rival") && !adventure.session.adventure?.rivalWon ? "rival"
-    : canStartOpeningBattle(adventure.session, "brock") ? "brock" : pendingStoryBattle(adventure.session);
+  const battleStage = trainerBattle.story;
   useEffect(() => {
     if (adventure.recovery || park.recovery) return;
     if ((park.session.playStyle ?? "hybrid") !== (adventure.session.playStyle ?? "hybrid")) park.actions.setPlayStyle(adventure.session.playStyle ?? "hybrid");

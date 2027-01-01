@@ -3,6 +3,17 @@ const object = value => value !== null && typeof value === "object" && !Array.is
 const size = value => Buffer.byteLength(JSON.stringify(value));
 const sqlite = Buffer.from("SQLite format 3\0");
 
+function validRegionalParty(pc) {
+  const regions = new Set(["kanto", "johto", "hoenn", "sinnoh"]);
+  if (pc.levelSync !== undefined && (!object(pc.levelSync)
+    || Object.entries(pc.levelSync).some(([key,value]) => !regions.has(key) || typeof value !== "boolean"))) return false;
+  if (pc.partyPresets === undefined) return true;
+  const owned = new Set(pc.captures.map(c => c?.id));
+  return object(pc.partyPresets) && Object.entries(pc.partyPresets).every(([key,ids]) =>
+    regions.has(key) && Array.isArray(ids) && ids.length > 0 && ids.length <= 6 && new Set(ids).size === ids.length
+    && ids.every(id => typeof id === "string" && owned.has(id)));
+}
+
 function validate(body) {
   if (!object(body) || body.format !== 1 || !Number.isInteger(body.revision)
     || body.revision < 0 || body.revision >= 2147483647
@@ -14,7 +25,7 @@ function validate(body) {
   const pc = body.collection;
   if (pc !== null && pc !== undefined && (!object(pc) || pc.schemaVersion !== 2 || !Array.isArray(pc.captures)
     || pc.captures.some(c => c?.ivs !== undefined && !validIVs(c.ivs))
-    || !Array.isArray(pc.boxes) || !pc.boxes.length || !Array.isArray(pc.partyIds)
+    || !validRegionalParty(pc) || !Array.isArray(pc.boxes) || !pc.boxes.length || !Array.isArray(pc.partyIds)
     || !Array.isArray(pc.featuredIds) || size(pc) > 8 * 1024 * 1024)) return false;
   if (body.workspace !== null && body.workspace !== undefined) {
     if (typeof body.workspace !== "string" || body.workspace.length > 22369624) return false;

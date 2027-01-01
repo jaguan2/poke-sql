@@ -33,7 +33,8 @@ import { FlightScene } from "./FlightScene";
 import { obstacleZone } from "./obstacles";
 import type { ObstacleCommand } from "./obstacle-model";
 import { AdventurePanel, AdventureObjective, AdventureSqlHelp } from "./AdventurePanel";
-import { adventureChapter, activitySpecies, adventureAccess, adventureTaskFor, inAdventure, isAdventureAssignment, taskDetails } from "./adventure";
+import { silverStops } from "./johto-encounters";
+import { pendingSilver, adventureChapter, activitySpecies, adventureAccess, adventureTaskFor, inAdventure, isAdventureAssignment, taskDetails } from "./adventure";
 import { adventureRoute, targetRoute } from "./adventure-route";
 import type { AdventureTask } from "../../shared/pokemon/activity";
 import { TutorialSqlGuide, TutorialWorld } from "./SafariTutorial";
@@ -78,6 +79,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
     ?? (session.encounter?.source === "overworld-water" ? waterSpecies.find(species => species.id === session.encounter?.pokemonId) : undefined);
   const assignment = species && session.encounter ? safariAssignment(session.encounter.assignmentId, species) : null;
   const route = useMemo(() => session.target ? targetRoute(session) : adventureRoute(session), [session.zoneId, session.position, session.fieldObstacles, session.adventure, session.encounter, session.target]);
+  const rival = pendingSilver(session);
   const task = session.encounter ? adventureTaskFor(session.encounter.assignmentId) : undefined;
   const roaming = phase === "roaming";
   const actionsDisabled = !roaming || busy || slideMs > 0 || !!battleWindow;
@@ -160,7 +162,7 @@ export function SafariZone({ session, phase, slideMs, today, busy, saveError, fl
       <SafariBattleScene trainer={trainer} ref={scene} key={encounter.id} species={species} zone={zone} phase={phase} encounter={encounter} registered={registeredIds.includes(species.id)} ballTheme={ballTheme}
         assisted={assisted} commands={{ busy, onFight, queryOpen: showQuery, assisted, onCatch: assisted ? onAssisted : () => setQueryEncounterId(showQuery ? undefined : encounter.id), onLeave }} />
           {phase === "fled" && <div className="safari-catch-summary"><button className="btn btn-primary" onClick={onLeave}>Keep exploring</button></div>}
-          {phase === "caught" && <div className="safari-catch-summary" ref={caughtSummary} tabIndex={-1} role="region" aria-label="Caught Pokémon details"><SafariPokedexEntry pokemon={session.lastCatch!.pokemon} shiny={encounter.shiny} /><p>{message || `${species.name} is registered in your collection.`} {session.lastCatch?.assisted ? "Assisted catch." : ""} Completed in {encounter.attempts} {encounter.attempts === 1 ? "query" : "queries"}.</p>{task && <p className="adventure-reward">{taskDetails[task].reward}</p>}<div><button className="btn btn-primary" onClick={onLeave}>Keep exploring</button><button className="btn" onClick={onPokedex}>View Pokédex</button><button className="btn" onClick={onPc}>Open PC Boxes</button></div></div>}
+          {phase === "caught" && <div className="safari-catch-summary" ref={caughtSummary} tabIndex={-1} role="region" aria-label="Caught Pokémon details"><SafariPokedexEntry pokemon={session.lastCatch!.pokemon} shiny={encounter.shiny} /><p>{message || `${species.name} is registered in your collection.`} {session.lastCatch?.assisted ? "Assisted catch." : ""} Completed in {encounter.attempts} {encounter.attempts === 1 ? "query" : "queries"}.</p>{task && <p className="adventure-reward">{rival ? silverStops[rival][1] : taskDetails[task].reward}</p>}<div><button className="btn btn-primary" onClick={onLeave}>Keep exploring</button><button className="btn" onClick={onPokedex}>View Pokédex</button><button className="btn" onClick={onPc}>Open PC Boxes</button></div></div>}
         </> : null}
       </section>
       {battleSql || (exploring ? <div className="safari-research-sidebar">{session.park ? <>{researchPanel}<details><summary>Encounter chances</summary>{fieldGuide}</details></> : <>{fieldGuide}{researchPanel}</>}

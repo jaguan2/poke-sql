@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { SafariSession } from "./types";
-import { isStoryStage } from "../../shared/pokemon/kanto-battles";
+import { isStoryStage } from "../../shared/pokemon/trainer-rosters";
 import type { AdventureTask } from "../../shared/pokemon/activity";
 import { openingStory, adventureObjective, canStartTask, hasMilestone, inAdventure, adventureChapter, starterChoices, taskDetails } from "./adventure";
 import { ADVENTURE_TASKS, ALL_OPTIONAL_TASKS } from "../../shared/pokemon/activity";
@@ -37,7 +37,7 @@ export function AdventurePanel({ session, disabled, onTask }: {
   }, [open, task]);
   if (!task) return null;
   const details = taskDetails[task];
-  const won = openingStory(session) && isStoryStage(task) && session.adventure?.battlesWon?.includes(task);
+  const won = isStoryStage(task) && session.adventure?.battlesWon?.includes(task);
   const storyText: Partial<Record<AdventureTask,string>> = {
     oak: "Choose a partner to travel with you. Your rival is waiting on Route 1. After that, visit the researcher in Viridian City and follow the forest trail to Brock’s Gym.",
     viridian: "You and your rival made a good start. Before you enter Viridian Forest, help me identify the Flying Pokémon on Route 1. Your field notes will help you catch it. Then follow Route 2 north to the forest ranger.",

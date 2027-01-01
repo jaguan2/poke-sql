@@ -4,7 +4,8 @@ import { TypeBadge } from "../../shared/pokemon/TypeBadge";
 import { QueryResults } from "../../shared/ui/QueryResults";
 import { QueryAction } from "../../shared/ui/QueryAction";
 import type { QueryResult } from "../../shared/sql/types";
-import { roster } from "../../shared/pokemon/kanto-battles";
+import { johtoBattleAdvice, isSilverStage, rematch, silverDialogue } from "../../shared/pokemon/johto-battles";
+import { roster } from "../../shared/pokemon/trainer-rosters";
 import type { TrainerStage } from "../../shared/pokemon/trainer-victory";
 import type { PlayStyle } from "../safari/types";
 import { moves, moveHint } from "../../shared/pokemon/moves";
@@ -20,16 +21,19 @@ export function StoryBattlePrompt({ stage, done, busy, error, onStart, onPc }: {
     if (open) heading.current?.focus({ preventScroll: true });
     else root.current?.closest<HTMLElement>('[role="group"]')?.focus({ preventScroll: true });
   }, [open, page]);
-  const text = stage === "rival"
+  const text = isSilverStage(stage) || stage === rematch ? silverDialogue[stage] : stage === "rival"
     ? ["Oak chose you for this journey too? Let’s see how our partners work together!", "We’ll use our own Pokémon. Choose a move or guard against a heavy hit. After our battle, follow Route 1 north to the researcher in Viridian City."]
     : stage === "brock" ? ["I’m Brock, Pewter’s Gym Leader. You made it through Viridian Forest. Now your party faces my Geodude and Onix.", "Look at your moves and their type effectiveness. Defeat my team to earn the Boulder Badge. My Pokémon stay with me."]
     : [`${trainerName(stage)} challenges you with ${roster(stage,1)!.length - 2} Pokémon. Their strongest is Lv. ${roster(stage,1)![1] + 1}.`,
-      "Win the battle, then complete the research here to claim your reward. You can check your party first."];
+      johtoBattleAdvice(stage) ?? "Win the battle, then complete the research here to claim your reward. You can check your party first."];
   return <div ref={root} className={`adventure-gameplay${open ? " is-open" : ""}`} data-gameplay-overlay={open ? "true" : undefined}
     onKeyDown={event => { if (open && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); setOpen(false); } }}>
     {open ? <section className="adventure-dialogue game-window" aria-label={`${trainerName(stage)} story`}>
       <h3 ref={heading} tabIndex={-1}>{stage === "brock" ? "Pewter Gym · Brock" : stage === "rival" ? "Your rival" : trainerName(stage)}</h3><p>{text[page]}</p>
-      {done && <p>Your badge is already saved. A rematch will not award it or its experience again.</p>}
+      {(isSilverStage(stage) || stage === rematch) && <p>{roster(stage)!.length - 2} Pokémon · Highest level {roster(stage)![1] + 1}</p>}
+      {page === 1 && johtoBattleAdvice(stage) && <p>Win, then finish the SQL study here to advance.</p>}
+      {done && stage === rematch && <p>Practice match · no additional XP.</p>}
+      {done && stage !== rematch && <p>Your badge is already saved. A rematch will not award it or its experience again.</p>}
       {error && <p role="alert">{error}</p>}
       {page === 0 ? <button className="btn btn-primary" onClick={() => setPage(1)}>Continue</button>
         : <button className="btn btn-primary" disabled={busy} onClick={onStart}>Battle {trainerName(stage)}</button>}
@@ -41,7 +45,7 @@ export function StoryBattlePrompt({ stage, done, busy, error, onStart, onPc }: {
 
 function Combatant({fighter,player}:{fighter:Fighter;player?:boolean}){
   return <div className={`trainer-combatant ${player?"is-player":"is-opponent"}`}>
-    <div className="trainer-combatant-status"><strong>{fighterName(fighter)}</strong><span>Lv. {fighter.level}</span><progress aria-label={`${player?"Your":"Opponent"} ${fighterName(fighter)} HP`} max={maxHp(fighter)} value={fighter.hp}/><small>{fighter.hp} / {maxHp(fighter)} HP{fighter.hp===0?" · Fainted":""}
+    <div className="trainer-combatant-status"><strong>{fighter.shiny && <span aria-label="Shiny" role="img">✦ </span>}{fighterName(fighter)}</strong><span>Lv. {fighter.level}</span><progress aria-label={`${player?"Your":"Opponent"} ${fighterName(fighter)} HP`} max={maxHp(fighter)} value={fighter.hp}/><small>{fighter.hp} / {maxHp(fighter)} HP{fighter.hp===0?" · Fainted":""}
         {fighter.status && " · " + fighter.status}{fighter.focused && " · Focused"}
         {Object.entries(fighter.stages ?? {}).filter(([,n]) => n).map(([key,n]) => <span key={key}> · {key} {n > 0 ? "+" : ""}{n}</span>)}</small></div>
     <img key={fighter.id + ":" + fighter.hp} src={pokemonSprite(fighter.pokemonId,fighter.shiny)} alt={`${player?"Your":"Opponent"} ${fighterName(fighter)}`} width={112} height={112}/>
@@ -59,6 +63,7 @@ export function TrainerBattleWindow({battle,style,busy,saved,error,saveError,onA
   return <section className="trainer-battle-window" aria-label="Trainer battle">
     <header><h3 ref={heading} tabIndex={-1}>{trainerName(battle.stage)} · {battle.phase==="active"?`Turn ${battle.turn+1}`:battle.phase==="won"?"Victory":"Party defeated"}</h3>{battle.opponents.length > 1 && <span>Opponent {battle.opponent + 1} / {battle.opponents.length}</span>}
     <label>Play style <select aria-label="Play style" value={style} disabled={busy} onChange={e=>onPlayStyle(e.target.value as PlayStyle)}><option value="hybrid">Hybrid</option><option value="sql">Write SQL</option><option value="assisted">Assisted</option></select></label></header>
+    {battle.levelCap && battle.levelCap < 100 && <small>Level sync · Lv. {battle.levelCap} max · Change in PC Boxes → Active party</small>}
     <div className="trainer-battle-field"><Combatant fighter={battle.opponents[battle.opponent]}/><Combatant fighter={player} player/></div>
     <div className="trainer-battle-log game-window" role="log" aria-label="Battle messages" aria-live="polite">{battle.log.slice(-3).map((line,i)=><p key={`${battle.turn}:${i}`}>{line}</p>)}</div>
     {battle.phase==="active"?<>
@@ -79,7 +84,8 @@ export function TrainerBattleWindow({battle,style,busy,saved,error,saveError,onA
       {battle.party.length > 1 && <div className="trainer-party-buttons" role="group" aria-label="Battle party">{battle.party.map((p,i)=><button className="btn" key={p.id} aria-pressed={i===battle.active} disabled={busy||i===battle.active||p.hp===0} onClick={()=>onAction(`switch:${p.id}`)}>{fighterName(p)} · {p.hp}/{maxHp(p)}</button>)}</div>}
     </>:<div className="trainer-battle-outcome">
       {battle.phase==="won"?<><p>{battle.stage==="rival"?"Your rival: Good battle! Oak will be proud. Head north to Viridian City, then follow the forest trail to Pewter.":battle.stage==="brock"?"Brock: You earned the Boulder Badge. Follow Route 3 east toward Mt. Moon. Keep training your own party!"
-        :battle.stage.startsWith("wild:")?"Return to the encounter to catch this Pokémon. The first win against each species earns 50 party XP."
+        :isSilverStage(battle.stage) || battle.stage === rematch ? silverDialogue[battle.stage][2]
+        :battle.stage.startsWith("wild:")?"Return to the encounter to catch this Pokémon. The first win against each species in this region earns 50 party XP."
         :battle.stage.startsWith("local:")?"Local trainer defeated. Your party earned 40 XP."
         :`${trainerName(battle.stage)} defeated. Complete the research here to claim your reward.`}</p><p>{saved?"Experience and progress saved. No opponent Pokémon were caught.":"Saving your victory…"}</p>{!saved&&<button className="btn" disabled={busy} onClick={onRetry}>Retry reward save</button>}</>:<p>Your party will be healed for the next attempt. No Pokémon or progress were lost.</p>}
       <button className="btn btn-primary" disabled={busy||battle.phase==="won"&&!saved} onClick={onClose}>{battle.stage.startsWith("wild:")?"Return to encounter":battle.phase==="won"?"Continue journey":"Heal and return"}</button>

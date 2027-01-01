@@ -14,6 +14,16 @@ Talk to a route trainer or choose the next local challenger below the map. Each 
 
 In PC Boxes, expand **Battle moves** for automatic level-up selection or equip up to four learned moves. Custom choices survive training and evolution. The move list includes inherited attacks and supported status moves. New choices apply on the next battle.
 
+## Regional parties and battle levels
+
+Open PC Boxes → Active party to save or load one lineup per region. Travelling keeps the current party. Level sync defaults on in each region and can be disabled independently. It limits new battles to the regional badge cap through the League. Sinnoh uses the wild opponent’s level plus three while it has no badge chapter. Adventure wild battles use the destination region’s starter after Oak, Elm or Birch. Sinnoh only needs an active party. Hoenn and Sinnoh have no authored trainer teams yet.
+
+## Johto trainers and encounters
+
+After choosing Elm’s partner, challenge the 89 mapped trainers directly or use the next local battle below the map. Routes 28, 39, 41 and 42 have five additional challengers through this control. Silver appears in Cherrygrove City, Azalea Town, Burned Tower, Goldenrod Underground and Victory Road before the next research task. His partner counters Elm’s starter and evolves over the journey. Champions can return to New Bark Town for a repeatable match with first-win XP only. Previously completed research stays complete. All eight Gym Leaders, Will, Koga, Bruno, Karen and Lance require a battle win followed by a SQL study of their distinct team species. Clair’s study unlocks the Dragon’s Den visit for the Rising Badge. Each League room heals the party for its own battle. The final study records the Hall of Fame. Completed tasks remain valid without retroactive battle receipts.
+
+Johto wild Pokémon have area-specific level ranges in Adventure, visible on the region map. The existing species pools and SQL research chances are unchanged. Catch assignments advance from filters to types after Falkner and abilities after Morty. Sudowoodo and the shiny Lake of Rage Gyarados also offer Fight before the usual catch task.
+
 ## Individual values and Collection SQL
 
 Open PC Boxes, select a Pokémon and expand Appraise. Highest IVs sorts the collection by the six-stat total. Each stat ranges from 0 to 31. Zero, one, two and three stars begin at 0%, 50%, 65% and 80% of 186. A total of 186 is perfect. Combat uses each individual stat with level and species base stats. The star rating is a summary.

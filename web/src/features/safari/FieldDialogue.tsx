@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { localTeams, type LocalStage } from "../../shared/pokemon/kanto-battles";
+import { localTeamSummary, localTeams, type LocalStage } from "../../shared/pokemon/trainer-rosters";
 import type { FieldMessage } from "./field-interactions";
 import "./FieldDialogue.css";
 
@@ -22,9 +22,9 @@ export function FieldDialogue({ message, onClose, confirm, challenge }: { challe
   }, []);
   const stage = message.trainer;
   if (stage && challenge) {
-    const [name, level] = localTeams.get(stage)!;
+    const [name] = localTeams.get(stage)!;
     const won = challenge.beaten.has(stage);
-    message = { title:name, text:won ? "Good match! You’ve already earned my training reward." : `Ready to battle? My team trains at Lv. ${level}–${level+1}. Win 40 XP for your party.` };
+    message = { title:name, text:won ? "Good match! You’ve already earned my training reward." : `Ready to battle? ${localTeamSummary(stage)}. Win 40 XP for your party.` };
     if (!won) confirm = { label:"Battle", action:() => { onClose(); challenge.start(stage); } };
   }
   return <dialog ref={dialog} className="field-dialogue" aria-label={message.title}

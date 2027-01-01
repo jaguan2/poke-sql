@@ -1,6 +1,7 @@
 import { MAX_SQL_LENGTH } from "../../shared/sql/types";
-import { roster } from "../../shared/pokemon/kanto-battles";
-import { isTrainerStage, type TrainerStage } from "../../shared/pokemon/trainer-victory";
+import { roster } from "../../shared/pokemon/trainer-rosters";
+import { isBattleRegion, regionalRules, type BattleRegion } from "../../shared/pokemon/battle-regions";
+import { validRegionalStage, isTrainerStage, type TrainerStage } from "../../shared/pokemon/trainer-victory";
 import { validIVs, type IVs } from "../../shared/pokemon/ivs";
 import { availableMoves, factors, legalMoves, moves, species, type Move, type Stat } from "../../shared/pokemon/moves";
 export { availableMoves, type Move } from "../../shared/pokemon/moves";
@@ -24,7 +25,9 @@ export interface TrainerBattle {
   version: 1;
   id: string;
   stage: TrainerStage;
-  starterId: number;
+  starterId?: number;
+  region?: BattleRegion;
+  levelCap?: number;
   party: Fighter[];
   opponents: Fighter[];
   active: number;
@@ -73,7 +76,7 @@ export function damage(attacker: Fighter, defender: Fighter, move: Move): number
   return Math.max(1, Math.floor(base * (move !== moves[0] && species[attacker.pokemonId].types.includes(move.type) ? 1.5 : 1) * effect * (attacker.focused ? 1.5 : 1)));
 }
 type Wild = { level: number; shiny?: boolean };
-function opponentTeam(stage: TrainerStage, starterId: number, wild?: Wild): BattlePartyMember[] {
+function opponentTeam(stage: TrainerStage, starterId: number | undefined, wild?: Wild): BattlePartyMember[] {
   if (stage.startsWith("wild:")) {
     if (!wild) throw new Error("The wild encounter is no longer available.");
     return [{ id: stage, pokemonId: Number(stage.slice(5)), level: wild.level, shiny: !!wild.shiny }];
@@ -86,9 +89,16 @@ function opponentTeam(stage: TrainerStage, starterId: number, wild?: Wild): Batt
   return stage === "rival" ? [{ id: "rival-partner", pokemonId: starterId === 1 ? 4 : starterId === 4 ? 7 : 1, level: 4, shiny: false }]
     : [{ id: "brock-geodude", pokemonId: 74, level: 8, shiny: false }, { id: "brock-onix", pokemonId: 95, level: 9, shiny: false }];
 }
-export function createTrainerBattle(stage: TrainerStage, starterId: number, party: BattlePartyMember[], id: string, wild?: Wild): TrainerBattle {
-  if (![1, 4, 7].includes(starterId))
-    throw new Error("Choose your partner with Professor Oak first.");
+type BattleContext = { region?: BattleRegion; levelCap?: number };
+function validContext(stage: TrainerStage, starter: number | undefined, {region = "kanto", levelCap}: BattleContext) {
+  if (!isBattleRegion(region) || !validRegionalStage(stage,region)) return false;
+  const rules = regionalRules[region];
+  return (rules.starters.length ? starter !== undefined && rules.starters.includes(starter) : starter === undefined)
+    && (levelCap === undefined || Number.isInteger(levelCap) && levelCap >= 1 && levelCap <= 100);
+}
+export function createTrainerBattle(stage: TrainerStage, starterId: number | undefined, party: BattlePartyMember[], id: string, wild?: Wild, context: BattleContext = {}): TrainerBattle {
+  if (!isTrainerStage(stage) || !validContext(stage,starterId,context))
+    throw new Error("Choose a valid partner for this region first.");
   const eligible = eligibleParty(party);
   if (!eligible.length)
     throw new Error("Add a Pokémon to your party in PC Boxes.");
@@ -99,7 +109,9 @@ export function createTrainerBattle(stage: TrainerStage, starterId: number, part
     const ids = p.moves && legalMoves(p.pokemonId, p.level, p.moves) ? p.moves : availableMoves(p.pokemonId, p.level);
     return { ...p, hp: maxHp(p), moves: ids, pp: Object.fromEntries(ids.map(id => [id, moves[id].pp])) };
   };
-  return { version: 1, id, stage, starterId, party: eligible.map(heal), opponents: team.map(heal), active: 0, opponent: 0, turn: 0, potions: 2, phase: "active", draft: "SELECT action, name, type, effectiveness, expected_damage\nFROM battle_moves\nORDER BY expected_damage DESC;", log: [`${trainerName(stage)} challenges you! Go, ${species[eligible[0].pokemonId].name}!`] };
+  const {region,levelCap} = context;
+  const synced = eligible.map(p => heal(levelCap && p.level > levelCap ? {...p,level:levelCap} : p));
+  return { version: 1, id, stage, starterId, region, levelCap, party: synced, opponents: team.map(heal), active: 0, opponent: 0, turn: 0, potions: 2, phase: "active", draft: "SELECT action, name, type, effectiveness, expected_damage\nFROM battle_moves\nORDER BY expected_damage DESC;", log: [`${trainerName(stage)} challenges you! Go, ${species[eligible[0].pokemonId].name}!`] };
 }
 export const remainingPP = (p: Fighter, id: number) => p.pp?.[id] ?? moves[id].pp;
 function choices(p: Fighter, target: Fighter) {
@@ -280,7 +292,7 @@ export function isTrainerBattle(value: unknown): value is TrainerBattle {
   if (!value || typeof value !== "object")
     return false;
   const b = value as TrainerBattle;
-  if (b.version !== 1 || !isTrainerStage(b.stage) || ![1, 4, 7].includes(b.starterId) || typeof b.id !== "string" || !b.id || b.id.length > 100
+  if (b.version !== 1 || !isTrainerStage(b.stage) || !validContext(b.stage,b.starterId,b) || typeof b.id !== "string" || !b.id || b.id.length > 100
     || !Number.isSafeInteger(b.turn) || b.turn < 0 || b.turn > 10000 || !Number.isInteger(b.potions) || b.potions < 0 || b.potions > 2
     || typeof b.draft !== "string" || b.draft.length > MAX_SQL_LENGTH
     || (b.lastAssistedSql !== undefined && (typeof b.lastAssistedSql !== "string" || b.lastAssistedSql.length > MAX_SQL_LENGTH)) || !Array.isArray(b.log) || b.log.length > 16 || b.log.some(l => typeof l !== "string" || l.length > 500))
@@ -294,7 +306,7 @@ export function isTrainerBattle(value: unknown): value is TrainerBattle {
     && (p.focused === undefined || typeof p.focused === "boolean")
     && (p.stages === undefined || !!p.stages && typeof p.stages === "object" && !Array.isArray(p.stages)
       && Object.entries(p.stages).every(([key,n]) => ["attack","defense","speed"].includes(key) && Number.isInteger(n) && Math.abs(n) <= 2));
-  if (!Array.isArray(b.party) || !b.party.length || b.party.length > 6 || !b.party.every(valid) || new Set(b.party.map(p => p.id)).size !== b.party.length || !Array.isArray(b.opponents) || !b.opponents.length || b.opponents.length > 6 || !b.opponents.every(valid))
+  if (!Array.isArray(b.party) || !b.party.length || b.party.length > 6 || !b.party.every(p => valid(p) && p.level <= (b.levelCap ?? 100)) || new Set(b.party.map(p => p.id)).size !== b.party.length || !Array.isArray(b.opponents) || !b.opponents.length || b.opponents.length > 6 || !b.opponents.every(valid))
     return false;
   const team = opponentTeam(b.stage, b.starterId, b.opponents[0]);
   const prior = previousLevels[b.stage];

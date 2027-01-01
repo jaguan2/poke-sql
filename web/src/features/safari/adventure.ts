@@ -10,7 +10,11 @@ import kantoRoutes from "./kanto-routes.json" with { type: "json" };
 import type { SafariSession, AssignmentId } from "./types";
 import type { ZoneId, SafariSpecies } from "./zones";
 import { finishTutorial, tutorialActive } from "./tutorial";
-import { storyTeams, isStoryStage, type StoryStage } from "../../shared/pokemon/kanto-battles";
+import { isSilverStage, type SilverStage } from "../../shared/pokemon/johto-battles";
+import { levelOffset } from "../../shared/pokemon/encounter-level";
+import { silverStops, johtoWildRange } from "./johto-encounters";
+import { regionalCap } from "../../shared/pokemon/battle-regions";
+import { storyTeams, isStoryStage, type StoryStage } from "../../shared/pokemon/trainer-rosters";
 import type { TrainerStage } from "../../shared/pokemon/trainer-victory";
 
 export interface AdventureProgress { version: 1; active: boolean; completed: AdventureTask[]; starterId?: number; hoennStarterId?: number; johtoStarterId?: number; openingStory?: 1; rivalWon?: boolean; battlesWon?: StoryStage[] }
@@ -83,19 +87,23 @@ export function adventureObjective(s: SafariSession): string {
     if (s.tutorial?.step === "partner" || !s.encounter) return "Choose Bulbasaur, Charmander, or Squirtle as your first partner.";
     return "Choose Catch, then complete your first SQL task beside the game window.";
   }
-  if (openingStory(s)) {
+  if (openingStory(s) || chapter.id === "johto") {
     const here = nextAdventureTask(s);
-    if (here && isStoryStage(here) && s.zoneId === taskLocations[here])
+    if (here && isStoryStage(here) && !pendingSilver(s) && s.zoneId === taskLocations[here])
       return s.adventure?.battlesWon?.includes(here)
         ? `Battle won. Complete the research here for ${taskDetails[here].label}.`
         : `Defeat ${storyTeams[here][0]}, then complete the research here.`;
+  }
+  if (openingStory(s)) {
     if (openingBattleStage(s) === "rival") return s.zoneId === "route-1" ? "Battle your rival on Route 1, then continue north to Viridian City." : "Head north from Pallet Town to Route 1. Your rival is waiting for your first battle.";
     if (openingBattleStage(s) === "brock") return s.zoneId === "pewter-gym" ? "Challenge Brock. Defeat Geodude and Onix with your party to earn the Boulder Badge." : "Leave Viridian Forest through its north gate. In Pewter City, walk into Pewter Gym and challenge Brock.";
   }
   if (chapter.id === "johto") {
     const task = nextAdventureTask(s);
+    const rival = pendingSilver(s);
+    if (rival) return s.zoneId === silverStops[rival][0] ? "Battle Silver. Check your party before you challenge him." : silverStops[rival][1];
     if (task && isJohtoTask(task)) return s.zoneId === taskLocations[task] ? `${JOHTO_STORY[task].action}.` : JOHTO_STORY[task].objective;
-    return s.zoneId === "johto-hall-of-fame" ? "Johto Champion. Your party is recorded in the Hall of Fame. Explore optional Legendary and Mt. Silver research." : "You are the Johto Champion! Enter the Hall of Fame beyond Lance’s room, or explore optional research.";
+    return s.zoneId === "johto-hall-of-fame" ? "Johto Champion. Your party is recorded in the Hall of Fame. Look for Silver in New Bark Town or explore Mt. Silver." : "You are the Johto Champion! Enter the Hall of Fame beyond Lance’s room, or explore optional research.";
   }
   if (chapter.id === "hoenn") {
     const task = nextAdventureTask(s);
@@ -135,13 +143,21 @@ export const taskDetails: Record<AdventureTask, { title: string; label: string; 
   cerulean: { title: "Cerulean Gym · Misty", label: "Cascade Badge", talk: "Talk to Misty", action: "Challenge Misty", dialogue: "Survey the types on my Staryu and Starmie team. Combine JOIN and GROUP BY to earn the Cascade Badge.", reward: "Cascade Badge earned! Surf and journeys to other regions are available. Continue north on Routes 24 and 25 to help Bill at the Sea Cottage.", lesson: "JOIN finds every type on each team member. GROUP BY type and COUNT(*) count members of each type. Starmie contributes to both its types.", level: 18 },
   ...KANTO_STORY, ...HOENN_STORY, ...JOHTO_STORY,
 };
+export function pendingSilver(s: SafariSession): SilverStage | undefined {
+  if (!inAdventure(s) || adventureChapter(s)?.id !== "johto" || !s.adventure?.johtoStarterId) return;
+  const task = nextAdventureTask(s);
+  if (task && isSilverStage(task) && !s.adventure.battlesWon?.includes(task)) return task;
+}
 export function pendingStoryBattle(s: SafariSession): StoryStage | undefined {
-  if (!openingStory(s)) return;
-  return MAIN_ADVENTURE_TASKS.find((task): task is StoryStage => isStoryStage(task)
+  const chapter = adventureChapter(s);
+  if (!chapter || chapter.id === "kanto" && !openingStory(s)) return;
+  const rival = pendingSilver(s);
+  if (rival) return !s.encounter && silverStops[rival][0] === s.zoneId ? rival : undefined;
+  return chapter.main.find((task): task is StoryStage => isStoryStage(task)
     && !s.adventure?.battlesWon?.includes(task) && taskAvailable(s, task));
 }
 export function canStartTask(s: SafariSession, task: AdventureTask): boolean {
-  if (openingStory(s) && isStoryStage(task) && !s.adventure?.battlesWon?.includes(task)) return false;
+  if ((adventureChapter(s)?.id !== "kanto" || openingStory(s)) && isStoryStage(task) && !s.adventure?.battlesWon?.includes(task)) return false;
   return taskAvailable(s, task);
 }
 function taskAvailable(s: SafariSession, task: AdventureTask): boolean {
@@ -165,7 +181,17 @@ export function recordAdventureWin(s: SafariSession, id: AssignmentId, pokemonId
     ...(task === "oak" ? { starterId: pokemonId } : task === "hoenn-birch" ? { hoennStarterId: pokemonId } : task === "johto-elm" ? { johtoStarterId: pokemonId } : {}) } });
 }
 export const isAdventureAssignment = (id: AssignmentId): id is Extract<AssignmentId, `adventure-${string}`> => typeof id === "string" && id.startsWith("adventure-");
-export function adventureWildLevel(s: SafariSession): number {
+export function adventureWildLevel(s: SafariSession, seed = ""): number {
+  const chapter = adventureChapter(s);
+  if (!chapter) return 15;
+  if (chapter.id === "johto") {
+    const range = johtoWildRange(s.zoneId);
+    if (range) return range[0] + levelOffset(seed, range[1]-range[0]+1);
+  }
+  if (chapter.id !== "kanto") {
+    const cap = regionalCap(chapter.id, s.adventure?.completed ?? [])!;
+    return hasMilestone(s,chapter.champion) ? 55 : Math.max(5,cap - 8);
+  }
   if (openingStory(s)) {
     const last = MAIN_ADVENTURE_TASKS.filter(task => isStoryStage(task) && hasMilestone(s,task)).pop();
     if (last && isStoryStage(last)) return Math.max(15, storyTeams[last][1] - 2);
@@ -174,6 +200,8 @@ export function adventureWildLevel(s: SafariSession): number {
 }
 export function adventureCatchAssignment(s: SafariSession): AssignmentId {
   if (!adventureChapter(s)) return "field-notes";
+  if (adventureChapter(s)?.id === "johto") return hasMilestone(s,"johto-morty") ? "adventure-abilities"
+    : hasMilestone(s,"johto-falkner") ? "adventure-types" : "adventure-filter";
   if (hasMilestone(s, "cerulean")) return "adventure-abilities";
   return hasMilestone(s, "forest") ? "adventure-types" : "adventure-filter";
 }

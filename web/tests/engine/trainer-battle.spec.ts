@@ -1,6 +1,6 @@
 import { trainersIn, fieldMessage } from '../../src/features/safari/field-interactions';
 import routes from '../../src/features/safari/kanto-routes.json' with { type: 'json' };
-import { localTeams, storyTeams, isStoryStage } from '../../src/shared/pokemon/kanto-battles';
+import { trainerRegion, localTeams, storyTeams, isStoryStage } from '../../src/shared/pokemon/trainer-rosters';
 import { MAIN_ADVENTURE_TASKS, pendingStoryBattle, adventureWildLevel } from '../../src/features/safari/adventure';
 import { test, expect } from '@playwright/test';
 import initSqlJs from 'sql.js';
@@ -193,7 +193,7 @@ test('opening story routes require the rival, lead inside Brock’s gym and pres
 test('Kanto rivals, Gym and League stages gate research and restore every team', () => {
   const party = [9,6,3,65,130,149].map((pokemonId,i) => ({id:String(i), pokemonId, level:65, shiny:false}));
   const stages = MAIN_ADVENTURE_TASKS.filter(isStoryStage);
-  expect(stages).toEqual(Object.keys(storyTeams));
+  expect(stages).toEqual(Object.keys(storyTeams).filter(key => trainerRegion(key) === "kanto"));
   for (const stage of stages) {
     const session = { ...createAdventureSession(), tutorial: undefined, zoneId:taskLocations[stage],
       adventure:{ ...createAdventureSession().adventure!, rivalWon:true, starterId:1,
@@ -206,7 +206,7 @@ test('Kanto rivals, Gym and League stages gate research and restore every team',
     if (stage === 'champion') expect(adventureWildLevel(session)).toBeGreaterThan(50);
     expect(finish(createTrainerBattle(stage,1,party,stage)).phase).toBe('won');
   }
-  for (const stage of localTeams.keys())
+  for (const stage of localTeams.keys()) if (trainerRegion(stage) === "kanto")
     expect(isTrainerBattle(createTrainerBattle(stage,1,party,stage))).toBe(true);
   for (const [starter, ace] of [[1,6],[4,9],[7,3]])
     expect(createTrainerBattle('champion',starter,party,'final').opponents[5].pokemonId).toBe(ace);

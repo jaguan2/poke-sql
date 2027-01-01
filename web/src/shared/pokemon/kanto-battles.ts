@@ -1,7 +1,7 @@
-type Roster = [name: string, level: number, ...species: number[]];
+export type Roster = [name: string, level: number, ...species: number[]];
 
 // Keys follow Adventure tasks. Levels reflect the 100 XP training curve.
-export const storyTeams = {
+export const kantoStoryTeams = {
   cerulean: ["Misty", 12, 120, 121],
   surge: ["Lt. Surge", 16, 100, 25, 26],
   celadon: ["Erika", 23, 71, 114, 45],
@@ -19,13 +19,10 @@ export const storyTeams = {
   lance: ["Lance", 56, 130, 148, 148, 142, 149],
   champion: ["Champion Rival", 61, 18, 65, 112, 103, 130, 6],
 } satisfies Record<string, Roster>;
-export type StoryStage = keyof typeof storyTeams;
-export const isStoryStage = (key: string): key is StoryStage => Object.prototype.hasOwnProperty.call(storyTeams, key);
-
 // Stable zone and slot IDs keep individual trainer rewards separate on revisits.
-const locals: Record<string, Roster[]> = {};
+export const kantoLocals: Record<string, Roster[]> = {};
 function area(zone: string, level: number, ...teams: [string, ...number[]][]) {
-  locals[zone] = teams.map(([name, ...team]) => [name, level, ...team]);
+  kantoLocals[zone] = teams.map(([name, ...team]) => [name, level, ...team]);
 }
 const y = "Youngster", b = "Bug Catcher", l = "Lass", h = "Hiker";
 area("viridian-city", 6, [y,19]);
@@ -69,17 +66,3 @@ area("route-21-south", 37, ["Swimmer",91,62]);
 area("pokemon-mansion-1-f", 38, [y,77,126]);
 area("route-22", 7, ["Camper",29,32]);
 area("route-23", 44, ["Ace Trainer",59,103,130]);
-
-export type LocalStage = `local:${string}:${number}`;
-export const localTeams = new Map<LocalStage, Roster>();
-export function localStages(zone: string): LocalStage[] {
-  return (locals[zone] ?? []).map((_, i): LocalStage => `local:${zone}:${i}`);
-}
-for (const zone of Object.keys(locals))
-  localStages(zone).forEach((key,i) => localTeams.set(key, locals[zone][i]));
-
-export function roster(stage: string, starter: number): Roster | undefined {
-  if (stage === "champion" && starter !== 1)
-    return ["Champion Rival", 61, 18, 65, 112, ...(starter === 4 ? [59,103,9] : [130,59,3])];
-  return isStoryStage(stage) ? storyTeams[stage] : localTeams.get(stage as LocalStage);
-}

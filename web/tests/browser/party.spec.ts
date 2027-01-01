@@ -144,3 +144,46 @@ test.describe('touch party controls', () => {
     await expect(party.getByRole('listitem')).toHaveCount(1); expect((await collectionSnapshot(page)).captures).toHaveLength(7);
   });
 });
+
+test('regional presets and sync settings survive reload without changing collection ownership', async ({page},info) => {
+  await page.setViewportSize({width:820,height:1180});
+  await seed(page,await oldCollection());
+  await page.reload();
+  await openPC(page);
+  const party = page.getByRole('region',{name:'Active party'});
+  const region = party.getByLabel('Party region');
+  const button = (name:string) => party.getByRole('button',{name,exact:true});
+  for (const slot of [1,2]) {
+    await page.getByRole('button',{name:new RegExp('^Slot '+slot+':')}).click();
+    await selected(page).getByRole('button',{name:'Add to party'}).click();
+    await expect.poll(async () => (await collectionSnapshot(page)).partyIds.length).toBe(slot);
+  }
+  await party.locator('summary').click();
+  await region.selectOption('johto');
+  await button('Save active party').click();
+  await expect(party).toContainText('Johto party saved.');
+  await party.getByRole('checkbox').click();
+  await expect(party.getByRole('checkbox')).not.toBeChecked();
+  await expect(party).toContainText('Full levels');
+  await party.getByRole('button',{name:'Remove from party'}).last().click();
+  await button('Replace preset').click();
+  await button('Cancel').click();
+  await region.selectOption('hoenn');
+  await expect(party.getByRole('checkbox')).toBeChecked();
+  await button('Save active party').click();
+  await expect(party).toContainText('Hoenn party saved.');
+  await page.reload();
+  await openPC(page);
+  await party.locator('summary').click();
+  await region.selectOption('johto');
+  await expect(party.getByRole('checkbox')).not.toBeChecked();
+  await button('Load party').click();
+  await expect(party).toContainText('Johto party is now active.');
+  await party.locator('summary').scrollIntoViewIfNeeded();
+  await page.screenshot({path:info.outputPath('regional-party.png')});
+  const pc = await collectionSnapshot(page);
+  expect(pc.partyIds).toEqual(['owned:0','owned:1']);
+  expect(pc.partyPresets?.hoenn).toEqual(['owned:0']);
+  expect(pc.captures).toHaveLength(7);
+  expect(pc.featuredIds).toEqual(['owned:6']);
+});

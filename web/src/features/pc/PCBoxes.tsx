@@ -4,6 +4,7 @@ import { pokemonSprite } from "../../shared/pokemon/sprites";
 import { CaptureDetails } from "./CaptureDetails";
 import { useBoxDrag } from "./use-box-drag";
 import { WALLPAPERS } from "./validation";
+import { RegionalParty } from "./RegionalParty";
 import { ActiveParty } from "./ActiveParty";
 import { appraisal } from "../../shared/pokemon/ivs";
 import { individualValues } from "./individual-values";
@@ -11,8 +12,8 @@ import { indexCollection, filterCollection, type CollectionFilter, type Collecti
 import type { CapturedPokemon, Collection, CollectionCommand } from "./types";
 import "./PCBoxes.css";
 
-export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRetry, onSafari, onQuery, onProfile }: {
-  collection: Collection | null; error: string; pendingCount: number; busy: boolean;
+export function PCBoxes({ initialRegion, collection, error, pendingCount, busy, onCommand, onRetry, onSafari, onQuery, onProfile }: {
+  initialRegion?: import("../../shared/pokemon/battle-regions").BattleRegion; collection: Collection | null; error: string; pendingCount: number; busy: boolean;
   onCommand: (command: CollectionCommand) => Promise<boolean>; onRetry: () => Promise<boolean>;
   onQuery: () => void; onSafari: () => void; onProfile: () => void;
 }) {
@@ -59,7 +60,9 @@ export function PCBoxes({ collection, error, pendingCount, busy, onCommand, onRe
     {(error || pendingCount > 0) && <div className="notice" role="status"><p>{error}{pendingCount > 0 && ` ${pendingCount} caught Pokémon waiting to be saved. Keep this window open if device storage is blocked.`}</p><button className="btn" disabled={busy} onClick={() => void onRetry()}>Retry PC save</button></div>}
     {!collection || !box ? <p className="pc-note">{error ? "Your existing PC data has been kept. Retry to open it." : "Opening PC storage…"}</p> : <>
       {!collection.migrated && <p className="notice">Existing progress could not be read. It will be imported when local storage is available.</p>}
-      <ActiveParty ids={collection.partyIds} captures={index.byId} busy={locked} onCommand={onCommand} onSelect={selectCapture} />
+      <ActiveParty ids={collection.partyIds} captures={index.byId} busy={locked} onCommand={onCommand} onSelect={selectCapture}>
+        <RegionalParty initialRegion={initialRegion} collection={collection} busy={locked} onCommand={onCommand} />
+      </ActiveParty>
       <div className="pc-toolbar">
         <button className="btn" aria-label="Previous box" data-pc-switch={box.id - 1} disabled={box.id === 1} onClick={() => changeBox(box.id - 1)}>←</button>
         <label className="pc-box-select">Box<select value={box.id} onChange={event => changeBox(Number(event.target.value))}>

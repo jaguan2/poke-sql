@@ -83,3 +83,11 @@
 .pc-moves input { flex:none; width:18px; height:18px; accent-color:var(--highlight); }
 .pc-moves small { display:block; color:var(--text-dim); margin-top:5px; line-height:1.4; }
 .pc-moves .btn { margin:0 6px 10px 0; }
+.pc-regional { margin:12px 0; min-width:0; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--panel); }
+.pc-regional legend { font-weight:600; padding:0 6px; }
+.pc-regional > div,.pc-regional label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.pc-regional select,.pc-regional button,.pc-regional label { min-height:44px; }
+.pc-regional input[type=checkbox] { flex:none; width:19px; min-height:19px; height:19px; margin:0; accent-color:var(--highlight); }
+.pc-regional label { cursor:pointer; font-size:14px; color:var(--text); }
+.pc-regional select { flex:1 1 110px; width:auto; font:inherit; padding:6px 12px; color:var(--text); background:var(--panel-raised); border:1px solid var(--border); border-radius:6px; }
+.pc-regional [role=status] { color:var(--highlight); font-size:13px; }

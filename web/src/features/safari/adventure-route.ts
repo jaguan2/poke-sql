@@ -1,4 +1,5 @@
-import { adventureAccess, fieldUnlocked, hasMilestone, inAdventure, nextAdventureTask, taskLocations, adventureChapter, openingBattleStage } from "./adventure";
+import { silverStops } from "./johto-encounters";
+import { pendingSilver, adventureAccess, fieldUnlocked, hasMilestone, inAdventure, nextAdventureTask, taskLocations, adventureChapter, openingBattleStage } from "./adventure";
 import { regionFor, regionPortals, regionTravel } from "./regions";
 import { obstacleName, obstacleZone, placedObstacles, type FieldObstacleState } from "./obstacles";
 import { surfSurface } from "./classic-surf";
@@ -79,7 +80,8 @@ export function adventureRoute(session: SafariSession): AdventureRoute | undefin
   if (!inAdventure(session) || session.encounter || !chapter) return;
   const task = nextAdventureTask(session);
   const battle = openingBattleStage(session);
-  const destination = battle === "rival" ? "route-1" : battle === "brock" ? "pewter-gym" : task ? taskLocations[task] : hasMilestone(session, chapter.champion) && !session.visited?.includes(chapter.hall as ZoneId) ? chapter.hall as ZoneId : undefined;
+  const silver = pendingSilver(session);
+  const destination = silver ? silverStops[silver][0] : battle === "rival" ? "route-1" : battle === "brock" ? "pewter-gym" : task ? taskLocations[task] : hasMilestone(session, chapter.champion) && !session.visited?.includes(chapter.hall as ZoneId) ? chapter.hall as ZoneId : undefined;
   if (!destination || destination === session.zoneId) return;
   return routeIndex(session, destination).get(key(session.zoneId, session.position)) ?? undefined;
 }

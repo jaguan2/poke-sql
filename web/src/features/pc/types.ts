@@ -1,3 +1,4 @@
+import type { BattleRegion, RegionalSettings } from "../../shared/pokemon/battle-regions";
 import type { PokemonProfile } from "../../shared/pokemon/profile";
 import type { ActivityReward } from "../../shared/pokemon/activity";
 import type { TrainerVictory } from "../../shared/pokemon/trainer-victory";
@@ -29,7 +30,7 @@ export interface CapturedPokemon extends CaptureReceipt {
   boxId: number; slot: number; nickname: string; favorite: boolean;
   training?: { version: 1; xp: number; pokemon: PokemonProfile; evolutions: { pokemon: PokemonProfile; level: number; evolvedAt?: string }[] };
 }
-export interface Collection {
+export interface Collection extends RegionalSettings {
   schemaVersion: 2;
   captures: CapturedPokemon[];
   boxes: PCBox[];
@@ -50,6 +51,9 @@ export interface LegacyImport {
   backup: Record<string, string | null> | null;
 }
 export type CollectionCommand =
+  | { type: "save-party"; region: BattleRegion }
+  | { type: "load-party"; region: BattleRegion }
+  | { type: "level-sync"; region: BattleRegion; enabled: boolean }
   | { type: "claim-gift"; gift: Delivery; recipientId?: string }
   | { type: "use-candy"; item: Candy; id: string }
   | { type: "trainer-victory"; victory: TrainerVictory }

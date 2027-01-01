@@ -2,6 +2,10 @@ import { test, expect } from '@playwright/test';
 import initSqlJs from 'sql.js';
 import { readFileSync } from 'node:fs';
 import { JOHTO_LOCATIONS, regionPortals, regionTravel, DIRECTION_STEP } from '../../src/features/safari/regions';
+import { isStoryStage } from '../../src/shared/pokemon/trainer-rosters';
+import { isSilverStage } from '../../src/shared/pokemon/johto-battles';
+import { silverStops } from '../../src/features/safari/johto-encounters';
+import { regionalBattles } from '../../src/features/safari/regional-battles';
 import { adventureAccess, adventureAssignment, canStartTask, fieldUnlocked, JOHTO_MAIN_TASKS, nextAdventureTask, taskLocations, taskPokemon } from '../../src/features/safari/adventure';
 import { adventureRoute } from '../../src/features/safari/adventure-route';
 import { checkSafariQuery } from '../../src/features/safari/assignments';
@@ -56,7 +60,7 @@ test('all Johto studies require progress, grade the full SQL assignment and rest
  const completed=[...opening];
  try{for(const task of JOHTO_TASKS){
    const story=JOHTO_STORY[task];
-   const s:SafariSession={...initial(),...createSafariSession(taskLocations[task]),adventure:{version:1,active:true,starterId:1,johtoStarterId:152,completed:story.optional?[...opening,...JOHTO_MAIN_TASKS]:[...completed]}};
+   const s:SafariSession={...initial(),...createSafariSession(taskLocations[task]),adventure:{version:1,active:true,starterId:1,johtoStarterId:152,battlesWon:isStoryStage(task)?[task]:[],completed:story.optional?[...opening,...JOHTO_MAIN_TASKS]:[...completed]}};
    expect(canStartTask(s,task),task).toBe(true);
    if(task!=='johto-elm') expect(canStartTask({...s,adventure:{...s.adventure!,completed:opening}},task),task).toBe(false);
    const active=startAdventureTask(s,task,task==='johto-elm'?152:undefined);
@@ -124,6 +128,12 @@ test('Johto main quest walks Elm to Lance and the Hall of Fame with real Surf an
 
  try{for(const task of JOHTO_MAIN_TASKS){
    expect(nextAdventureTask(session)).toBe(task);
+   if (isStoryStage(task)) {
+     travel(isSilverStage(task) ? silverStops[task][0] : taskLocations[task]);
+     expect(canStartTask(session,task)).toBe(false);
+     expect(regionalBattles(session).story).toBe(task);
+     session = {...session,adventure:{...session.adventure!,battlesWon:[...session.adventure!.battlesWon??[],task]}};
+   }
    travel(taskLocations[task]);expect(canStartTask(session,task),task).toBe(true);
    session=startAdventureTask(session,task,task==='johto-elm'?152:undefined);
    const p=taskPokemon[task];const reply=checkSafariQuery(db,adventureAssignment(`adventure-${task}`,p).sql,p.id,`adventure-${task}`);

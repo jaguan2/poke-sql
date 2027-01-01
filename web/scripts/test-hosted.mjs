@@ -87,6 +87,11 @@ try {
   expect(JSON.parse(saved.progress["pokesql:drafts"]).sandbox).toBe("DROP TABLE journey;");
   expect((await page.request.post(origin + "/api/save", { headers, data: { format: 1, revision: saved.revision, progress: { "unrelated": "x" } } })).status()).toBe(400);
 
+  for (const invalid of [{partyPresets:{johto:["unknown"]}}, {levelSync:{hoenn:"yes"}}]) {
+    expect((await page.request.post(origin + "/api/save", { headers, data: {
+      format:1, revision:saved.revision, progress:saved.progress, collection:{...saved.collection,...invalid},
+    } })).status()).toBe(400);
+  }
   const broken = structuredClone(saved.collection);
   broken.captures[0].ivs = [32,0,0,0,0,0];
   expect((await page.request.post(origin + "/api/save", { headers, data: {

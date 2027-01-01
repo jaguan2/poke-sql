@@ -1,6 +1,6 @@
 import { chooseTurn } from '../fixtures/kanto-turn';
 import { trainerVictoryId } from '../../src/shared/pokemon/trainer-victory';
-import { isStoryStage, storyTeams } from '../../src/shared/pokemon/kanto-battles';
+import { isStoryStage, storyTeams } from '../../src/shared/pokemon/trainer-rosters';
 import type { TrainerBattle } from '../../src/features/battle/model';
 import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import { test, expect, type Page } from '@playwright/test';
@@ -61,7 +61,9 @@ async function seed(page: Page, tasks: AdventureTask[] = opening, fillParty = fa
     request.onerror = () => reject(request.error);
   }), collection);
   const session: SafariSession = { ...createSafariSession('cerulean-city'), catches: tasks.length,
-    adventure: { version: 1, active: true, starterId: 1, completed: [...tasks], ...(battles ? {openingStory:1 as const, rivalWon:true, battlesWon:["cerulean" as const]} : {}) } };
+    adventure: { version: 1, active: true, starterId: 1, completed: [...tasks],
+      ...(tasks.includes("johto-elm") ? {johtoStarterId:152} : {}),
+      ...(tasks.includes("hoenn-birch") ? {hoennStarterId:252} : {}), ...(battles ? {openingStory:1 as const, rivalWon:true, battlesWon:["cerulean" as const]} : {}) } };
   await page.evaluate(session => localStorage.setItem('pokesql:safari', JSON.stringify(session)), session);
 }
 
@@ -240,4 +242,39 @@ test('Hybrid journey from Cascade Badge through every remaining battle and Hall 
   for (const dir of path) await page.keyboard.press('Arrow'+dir[0].toUpperCase()+dir.slice(1));
   await expect(page.getByRole('region',{name:'Hall of Fame',exact:true})).toBeVisible();
   await page.screenshot({path:info.outputPath('hall.png')});
+});
+
+test('travelling party uses the destination cap and resumes wild battles in all three later regions', async ({page},info) => {
+  test.setTimeout(90000);
+  page.setDefaultTimeout(8000);
+  await page.setViewportSize({width:1180,height:820});
+  await seed(page,[...opening,'johto-elm','hoenn-birch'],false,true);
+  const read = (): Promise<TrainerBattle> => page.evaluate(() => JSON.parse(localStorage.getItem('pokesql:trainer-battle')!));
+  const button = (name:string) => page.getByRole('button',{name,exact:true});
+  for (const [region,zoneId,pokemonId,starterId,cap] of [
+    ['johto','route-29',16,152,13],['hoenn','route-101',261,252,15],['sinnoh','route-201',396,undefined,11]
+  ] as const) {
+    const checkpoint = {...createSafariSession(zoneId),adventure:(await saved(page)).adventure,
+      encounter:{id:region,pokemonId,level:8,assignmentId:'adventure-abilities',attempts:0,outcome:'active',fleeAfter:null}};
+    await page.evaluate(s=>localStorage.setItem('pokesql:safari',JSON.stringify(s)),checkpoint);
+    await page.reload();
+    await button('Explore').click();
+    await button('Fight').click();
+    await expect(page.getByText('Level sync · Lv. '+cap+' max',{exact:false})).toBeVisible();
+    const start = await read();
+    expect(start.region).toBe(region);
+    expect(start.starterId).toBe(starterId);
+    expect(start.party[0].level).toBe(cap);
+    await button('Guard').click();
+    await expect.poll(async () => (await read()).turn).toBe(1);
+    const turn = await read();
+    await page.reload();
+    await button('Explore').click();
+    await expect(button('Forfeit battle')).toBeVisible();
+    expect(await read()).toEqual(turn);
+    await page.screenshot({path:info.outputPath(region+'.png')});
+    await button('Forfeit battle').click();
+    await expect(button('Fight')).toBeVisible();
+    expect(currentLevel((await collectionSnapshot(page)).captures.find(p=>p.id===start.party[0].id)!)).toBeGreaterThan(cap);
+  }
 });

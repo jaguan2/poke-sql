@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { isTrainerBattle, createTrainerBattle, resolveBattleTurn, type BattlePartyMember } from '../../src/features/battle/model';
 import { MAIN_ADVENTURE_TASKS, taskDetails, taskPokemon } from '../../src/features/safari/adventure';
-import { isStoryStage, storyTeams } from '../../src/shared/pokemon/kanto-battles';
+import { isStoryStage } from '../../src/shared/pokemon/trainer-rosters';
 import { activityXp } from '../../src/shared/pokemon/activity';
 import { trainerVictoryXp } from '../../src/shared/pokemon/trainer-victory';
 import { chooseTurn } from '../fixtures/kanto-turn';
@@ -46,7 +46,7 @@ test('a party trained through story rewards can finish Kanto with each starter',
       }
     }
   }
-  expect(results.size).toBe(Object.keys(storyTeams).length-1);
+  expect(results.size).toBe(MAIN_ADVENTURE_TASKS.filter(isStoryStage).length-1);
   for(const [task,scores] of results) {
     console.log(task,scores.filter(Boolean).length,'wins, mean survivors',scores.reduce((a,b)=>a+b)/scores.length);
     for(const i of [0,10,20]) expect.soft(scores.slice(i,i+10).filter(Boolean).length,task+' starter '+i).toBeGreaterThanOrEqual(5);

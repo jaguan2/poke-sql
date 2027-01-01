@@ -7,6 +7,7 @@ import type { CaptureReceipt, Collection, DiscoverySource, Wallpaper } from "./t
 import { isActivityReward, adventureRewardId } from "../../shared/pokemon/activity";
 import { validIVs } from "../../shared/pokemon/ivs";
 import { validTraining } from "./progression";
+import { validRegionalSettings } from "../../shared/pokemon/battle-regions";
 import { isTrainerVictory, maxVictories } from "../../shared/pokemon/trainer-victory";
 
 export const WALLPAPERS: { id: Wallpaper; name: string }[] = [
@@ -68,6 +69,7 @@ export function isCollection(v: unknown): v is Collection {
     if (positions.has(position)) return false;
     ids.add(capture.id); positions.add(position);
   }
+  if (!validRegionalSettings(v, ids)) return false;
   if (v.migrationBackup !== undefined && (!record(v.migrationBackup) || v.migrationBackup.schemaVersion !== 1 || !record(v.migrationBackup.metadata))) return false;
   if (v.trainerVictories?.some(win => win.partyIds.some(id => !ids.has(id)))) return false;
   if (!Array.isArray(v.partyIds) || v.partyIds.length > 6 || v.partyIds.some(id => typeof id !== "string" || !ids.has(id))

@@ -1,5 +1,6 @@
 import type { CaptureReceipt, Collection, CollectionCommand, LegacyImport, PCBox } from "./types";
 import { isCaptureReceipt, WALLPAPERS } from "./validation";
+import { isBattleRegion } from "../../shared/pokemon/battle-regions";
 import { applyPartyCommand } from "./party-model";
 import { individualValues } from "./individual-values";
 import { activityXp } from "../../shared/pokemon/activity";
@@ -81,6 +82,19 @@ export function applyCollectionCommand(collection: Collection, command: Collecti
     const next = receipt ? deposit(collection, [receipt]) : collection;
     return { ...next, giftClaims: [...claims, { id: g.id, title: g.title, at }],
       giftItems: { rare: items.rare + g.items.rare, small: items.small + g.items.small } };
+  }
+  if (command.type === "save-party" || command.type === "load-party" || command.type === "level-sync") {
+    const { region } = command;
+    if (!isBattleRegion(region)) throw new Error("Choose a region.");
+    if (command.type === "level-sync") {
+      if (typeof command.enabled !== "boolean") throw new Error("Choose a level sync setting.");
+      return { ...collection, levelSync: { ...collection.levelSync, [region]: command.enabled } };
+    }
+    const ids = command.type === "save-party" ? collection.partyIds : collection.partyPresets?.[region];
+    if (!ids?.length) throw new Error("Choose a party first.");
+    return command.type === "save-party"
+      ? { ...collection, partyPresets: { ...collection.partyPresets, [region]: [...ids] } }
+      : { ...collection, partyIds: [...ids] };
   }
   if (command.type === "use-candy") {
     const { item, id } = command;

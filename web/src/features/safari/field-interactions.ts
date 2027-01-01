@@ -1,4 +1,4 @@
-import { localStages, type LocalStage } from "../../shared/pokemon/kanto-battles";
+import { localStages, type LocalStage } from "../../shared/pokemon/trainer-rosters";
 import metadata from "./route-trainers.json" with { type: "json" };
 import sinnohTrainers from "./sinnoh-trainers.json" with { type: "json" };
 import { DIRECTION_STEP } from "./regions";

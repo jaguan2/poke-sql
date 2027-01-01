@@ -476,3 +476,6 @@ button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px 
 .save-choices h2 { font-size:20px; margin:0; }
 .save-choices p { font-size:14px; color:var(--text-dim); }
 .save-choices button { justify-content:center; min-height:44px; }
+
+/* Lake of Rage shares the regular offline sprite. */
+img[src$="/sprites/130.png#shiny"] { filter:hue-rotate(154deg) saturate(1.6); }

@@ -10,7 +10,7 @@ import honeyPool from "./honey-tree-pool.json" with { type: "json" };
 import type { Direction, Position, SafariSpecies, SafariZoneDefinition, ZoneId } from "./zones";
 
 const maps = { ...kantoMaps, ...hoennMaps, ...johtoMaps, ...sinnohMaps };
-export type RegionId = "kanto" | "hoenn" | "johto" | "sinnoh";
+export type RegionId = import("../../shared/pokemon/battle-regions").BattleRegion;
 export type RegionLocationId = keyof typeof maps;
 interface RouteRecipe {
   native?: string; name: string; kind: string; description: string; pool: (string | number)[][];

@@ -1,4 +1,5 @@
 import { placedObstacles, obstacleName } from "./obstacles";
+import { johtoWildRange } from "./johto-encounters";
 import { fieldUnlocked } from "./adventure";
 import { useState } from "react";
 import { areaResearchSql, researchSql, ENCOUNTER_LOCATIONS, RESEARCH_SPECIES, encounterRequirement, locationConnections, type MapTarget } from "./encounter-catalog";
@@ -28,9 +29,11 @@ export function MapEncounters({ session, id, busy, registeredIds, seenIds, onSel
   session: SafariSession; id: ZoneId; busy: boolean; registeredIds: readonly number[]; seenIds: readonly number[];
   onSelect: (id: ZoneId) => void; onPin: (target?: MapTarget) => void; onResearch: (sql: string) => void;
 }) {
+  const range = session.adventure?.active && johtoWildRange(id);
   const entries = ENCOUNTER_LOCATIONS.filter(e => e.location_id === id);
   return <section aria-label={`${zoneById(id).name} Pokémon`}>
     <h4>Pokémon here</h4>
+    {range && entries.some(e => e.base_chance !== null) && <p>Wild Pokémon · Lv. {range[0]}–{range[1]}</p>}
     {!!entries.length && <button className="btn" disabled={busy} onClick={() => onResearch(areaResearchSql(id))}>Research {zoneById(id).name} with SQL</button>}
     <p>Base chances describe ordinary encounters. Weather and your last catch can change the next roll.</p>
     {!entries.length && <p>No catch locations are recorded here.</p>}

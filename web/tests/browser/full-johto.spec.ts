@@ -1,3 +1,8 @@
+import { chooseTurn } from '../fixtures/kanto-turn';
+import { isStoryStage, storyTeams } from '../../src/shared/pokemon/trainer-rosters';
+import { isSilverStage } from '../../src/shared/pokemon/johto-battles';
+import { silverStops } from '../../src/features/safari/johto-encounters';
+import type { TrainerBattle } from '../../src/features/battle/model';
 import { downloadOfflinePacks } from '../fixtures/offline-packs';
 import {test,expect,type Page} from '@playwright/test';
 import johtoTracks from '../../src/features/music/johto-tracks.json' with {type:'json'};
@@ -85,11 +90,55 @@ test.describe('Johto adventure in the production browser',()=>{
  test.use({hasTouch:true});
  for(const viewport of [{width:1440,height:1000},{width:820,height:1180},{width:1180,height:820}]){
   test(`Elm, all badges, the League and Hall of Fame persist offline at ${viewport.width}px`,async({page,context},info)=>{
-   test.setTimeout(240000);await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});
-   await seed(page,opening,viewport.width===1180);
+   test.setTimeout(360000);await page.setViewportSize(viewport);await page.emulateMedia({reducedMotion:'reduce'});
+   await seed(page,opening,true);
    // Geometry is walked separately by the engine journey. Here every dialogue,
    // explicit catch query and durable PC receipt runs through the real renderer.
    for(const task of JOHTO_MAIN_TASKS){
+    if (task === 'johto-mr-pokemon') {
+      await at(page,'route-29');
+      await page.getByRole('button',{name:/^Battle Youngster Finn/}).click();
+      await page.getByRole('group',{name:'Battle moves'}).getByRole('button').first().click();
+      await expect.poll(async()=>JSON.parse((await page.evaluate(()=>localStorage.getItem('pokesql:trainer-battle')))! ).turn).toBe(1);
+      const leave = page.getByRole('button',{name:/^(Continue journey|Forfeit battle)$/});
+      await leave.click();
+    }
+    if (task === 'johto-ilex' || task === 'johto-director' || task === 'johto-victory') {
+      await page.getByRole('button',{name:'PC Boxes',exact:true}).click();
+      for (const slot of [1,2,3]) {
+        await page.getByRole('button',{name:new RegExp('^Slot '+slot+':')}).click();
+        const evolve=page.getByRole('button',{name:/^Evolve into/});
+        while(await evolve.isVisible()) {
+          const name=await evolve.textContent();
+          await evolve.click();
+          await expect(page.getByRole('button',{name:name!,exact:true})).toHaveCount(0);
+        }
+      }
+    }
+    if (isStoryStage(task)) {
+      await at(page,isSilverStage(task) ? silverStops[task][0] : taskLocations[task]);
+      const button = (name:string) => page.getByRole('button',{name,exact:true});
+      await button('Continue').click();
+      await button('Battle '+storyTeams[task][0]).click();
+      const read = ():Promise<TrainerBattle> => page.evaluate(()=>JSON.parse(localStorage.getItem('pokesql:trainer-battle')!));
+      await expect(button('Guard')).toBeVisible();
+      let battle = await read();
+      expect(battle.stage).toBe(task);
+      if (task==='johto-champion') await page.screenshot({path:info.outputPath('lance.png')});
+      if (task==='johto-victory') await page.screenshot({path:info.outputPath('silver.png')});
+      while (battle.phase==='active' && battle.turn<100) {
+        const action = chooseTurn(battle);
+        if(action.kind==='move') await page.getByRole('group',{name:'Battle moves'}).getByRole('button').filter({hasText:action.name}).first().click();
+        else if(action.kind==='guard') await button('Guard').click();
+        else if(action.kind==='potion') await page.getByRole('button',{name:/^Potion/}).click();
+        else await page.getByRole('group',{name:'Battle party'}).getByRole('button').nth(battle.party.findIndex(p=>p.id===action.partyId)).click();
+        await expect.poll(async()=> (await read()).turn).toBe(battle.turn+1);
+        battle=await read();
+      }
+      expect(battle.phase,task).toBe('won');
+      await button('Continue journey').click();
+      expect((await collectionSnapshot(page)).trainerVictories?.filter(v=>v.stage===task)).toHaveLength(1);
+    }
     const story=JOHTO_STORY[task];await at(page,story.location as ZoneId);
     const game=page.getByRole('region',{name:'Game window',exact:true});
     const dialogue=game.getByRole('region',{name:story.title,exact:true});await expect(dialogue).toBeVisible();
@@ -98,7 +147,19 @@ test.describe('Johto adventure in the production browser',()=>{
       expect((await collectionSnapshot(page)).captures).toHaveLength(opening.length);
       await dialogue.screenshot({path:info.outputPath('elm-starters.png')});
     }
-    await dialogue.getByRole('button',{name:task==='johto-elm'?'Choose Totodile':story.action,exact:task!=='johto-elm'}).tap();
+    await dialogue.getByRole('button',{name:task==='johto-elm'?'Choose Totodile':isStoryStage(task)?'Start research':story.action,exact:task!=='johto-elm'}).tap();
+    if (task === 'johto-rage' || task === 'johto-sudowoodo') {
+      await page.getByRole('button',{name:'Fight',exact:true}).click();
+      await expect(page.getByRole('region',{name:'Trainer battle'})).toBeVisible();
+      const wild=await page.evaluate(()=>JSON.parse(localStorage.getItem('pokesql:trainer-battle')!).opponents[0]);
+      expect(wild.shiny).toBe(task==='johto-rage');
+      expect(wild.pokemonId).toBe(story.pokemon.id);
+      if(task==='johto-rage') {
+        await expect(page.locator('.trainer-combatant.is-opponent img')).toHaveCSS('filter', /hue-rotate/);
+        await page.screenshot({path:info.outputPath('lake-of-rage.png')});
+      }
+      await page.getByRole('button',{name:'Forfeit battle'}).click();
+    }
     await openSafariQuery(page);
     if(task==='johto-falkner'){
       await page.locator('.cm-content').fill('SELECT 1;');await page.getByRole('button',{name:'Catch Pokémon',exact:true}).click();
@@ -116,7 +177,7 @@ test.describe('Johto adventure in the production browser',()=>{
     if(task==='johto-whitney'||task==='johto-radio') await game.screenshot({path:info.outputPath(`${task}-map.png`)});
    }
    const collection=await collectionSnapshot(page);expect(collection.captures).toHaveLength(opening.length+JOHTO_MAIN_TASKS.length);
-   expect(collection.partyIds).toHaveLength(viewport.width===1180?6:2);
+   expect(collection.partyIds).toHaveLength(6);
    const champion=collection.captures.find(c=>c.id===adventureRewardId('johto-champion'))!;
    expect(champion.activity?.hallOfFame).toHaveLength(collection.partyIds.length);
    expect(collection.captures.find(c=>c.id===adventureRewardId('johto-elm'))?.pokemon.name).toBe('Totodile');
@@ -125,11 +186,16 @@ test.describe('Johto adventure in the production browser',()=>{
    const s=await saved(page),path=regionJourney(s.zoneId,s.position,'johto-hall-of-fame',undefined,{stopAtDestination:true}).path!;
    await page.locator('.safari-map').focus();for(const direction of path)await page.keyboard.press(`Arrow${direction[0].toUpperCase()}${direction.slice(1)}`);
    const hall=page.getByRole('region',{name:'Game window',exact:true}).getByRole('region',{name:'Hall of Fame',exact:true});
-   await expect(hall).toContainText('Johto Champion');await expect(hall).toContainText('Bulbasaur');await hall.screenshot({path:info.outputPath('johto-hall.png')});
+   await expect(hall).toContainText('Johto Champion');await expect(hall).toContainText('Venusaur');await hall.screenshot({path:info.outputPath('johto-hall.png')});
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
    await expect(page.getByText('SQL available offline',{exact:true})).toBeVisible({timeout:60000});await downloadOfflinePacks(page, ['johto', 'music']); await context.setOffline(true);await page.reload();
    await page.getByRole('button',{name:'Explore',exact:true}).click();await expect(hall).toBeVisible();expect((await collectionSnapshot(page)).captures).toHaveLength(collection.captures.length);
    expect((await collectionSnapshot(page)).captures.find(c=>c.id===champion.id)?.activity?.hallOfFame).toEqual(champion.activity?.hallOfFame);
+   await at(page,'new-bark-town');
+   await expect(page.getByRole('region',{name:'Silver story'})).toContainText('Elm invited me back');
+   await page.getByRole('button',{name:'Continue',exact:true}).click();
+   await page.getByRole('button',{name:'Battle Silver'}).click();
+   await expect(page.getByRole('region',{name:'Trainer battle'})).toContainText('Opponent 1 / 6');
   });
  }
 });
